@@ -1,7 +1,7 @@
 import argparse
 from architectures.sequential import sequential_graph
 from architectures.evaluator_optimizer import evaluator_optimizer_graph
-# from architectures.supervisor import supervisor_graph                  
+from architectures.supervisor import supervisor_graph                  
 
 # Standard-Testfall für lokale Experimente
 DUMMY_ISSUE = {
@@ -18,7 +18,7 @@ def run_architecture(arch_name: str, issue_data: dict):
     graphs = {
         "sequential": sequential_graph,
         "cyclic": evaluator_optimizer_graph,
-        # "supervisor": supervisor_graph
+        "supervisor": supervisor_graph
     }
 
     if arch_name not in graphs:
@@ -67,4 +67,4 @@ def run_architecture(arch_name: str, issue_data: dict):
     return final_state
 
 if __name__ == "__main__":
-    run_architecture(arch_name="sequential", issue_data=DUMMY_ISSUE)
+    run_architecture(arch_name="supervisor", issue_data=DUMMY_ISSUE)
