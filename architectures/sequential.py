@@ -2,9 +2,26 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import HumanMessage, SystemMessage
 from state import AgentState
-from agents import llm_with_tools, tools, ANALYST_PROMPT, CODER_PROMPT, TESTER_PROMPT
+from agents import (
+    llm_with_tools, 
+    tools, 
+    invoke_llm_with_tracking, 
+    ANALYST_PROMPT, 
+    CODER_PROMPT, 
+    TESTER_PROMPT
+)
 
 tool_node = ToolNode(tools)
+
+# HELFER: STATE-METRIKEN AKKUMULIEREN
+def update_state_with_metrics(state: AgentState, response_msg, metrics: dict) -> dict:
+    """Addiert die Token- & Kostenwerte auf den bisherigen State auf."""
+    return {
+        "messages": [response_msg],
+        "prompt_tokens": state.get("prompt_tokens", 0) + metrics.get("prompt_tokens", 0),
+        "completion_tokens": state.get("completion_tokens", 0) + metrics.get("completion_tokens", 0),
+        "total_cost_usd": state.get("total_cost_usd", 0.0) + metrics.get("cost_usd", 0.0)
+    }
 
 # 1. KNOTEN-DEFINITIONEN
 
@@ -13,8 +30,10 @@ def analyst_node(state: AgentState):
         SystemMessage(content=ANALYST_PROMPT),
         HumanMessage(content=f"Issue: {state['issue_description']}\nAnalysiere die relevanten Dateien.")
     ]
-    response = llm_with_tools.invoke(messages)
-    return {"messages": [response]}
+    
+    # --- TRACKING ANWENDEN ---
+    response, metrics = invoke_llm_with_tracking(llm_with_tools, messages)
+    return update_state_with_metrics(state, response, metrics)
 
 def coder_node(state: AgentState):
     messages = [SystemMessage(content=CODER_PROMPT)] + list(state["messages"]) + [
@@ -24,15 +43,19 @@ def coder_node(state: AgentState):
             "Nutze zwingend das Tool `write_file`."
         ))
     ]
-    response = llm_with_tools.invoke(messages)
-    return {"messages": [response]}
+    
+    # --- TRACKING ANWENDEN ---
+    response, metrics = invoke_llm_with_tracking(llm_with_tools, messages)
+    return update_state_with_metrics(state, response, metrics)
 
 def tester_node(state: AgentState):
     messages = [SystemMessage(content=TESTER_PROMPT)] + list(state["messages"]) + [
         HumanMessage(content="Führe jetzt Unittests mit dem Tool `run_pytest` aus und gib das Ergebnis an.")
     ]
-    response = llm_with_tools.invoke(messages)
-    return {"messages": [response]}
+    
+    # --- TRACKING ANWENDEN ---
+    response, metrics = invoke_llm_with_tracking(llm_with_tools, messages)
+    return update_state_with_metrics(state, response, metrics)
 
 def evaluator_node(state: AgentState):
     """Wertet den State NACH der Ausführung des Test-Tools aus."""

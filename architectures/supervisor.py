@@ -4,7 +4,15 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode
 from langchain_core.messages import HumanMessage, SystemMessage
 from state import AgentState
-from agents import llm, llm_with_tools, tools, ANALYST_PROMPT, CODER_PROMPT, TESTER_PROMPT
+from agents import (
+    llm, 
+    llm_with_tools, 
+    tools, 
+    invoke_llm_with_tracking, 
+    ANALYST_PROMPT, 
+    CODER_PROMPT, 
+    TESTER_PROMPT
+)
 
 tool_node = ToolNode(tools)
 
@@ -32,6 +40,16 @@ Regeln:
 - Wähle NIEMALS mehrmals hintereinander 'analyst', wenn dieser bereits geantwortet hat!
 """
 
+# HELFER: STATE-METRIKEN AKKUMULIEREN
+def update_state_with_metrics(state: AgentState, response_msg, metrics: dict) -> dict:
+    """Addiert die Token- & Kostenwerte auf den bisherigen State auf."""
+    return {
+        "messages": [response_msg],
+        "prompt_tokens": state.get("prompt_tokens", 0) + metrics.get("prompt_tokens", 0),
+        "completion_tokens": state.get("completion_tokens", 0) + metrics.get("completion_tokens", 0),
+        "total_cost_usd": state.get("total_cost_usd", 0.0) + metrics.get("cost_usd", 0.0)
+    }
+
 # 1. KNOTEN-DEFINITIONEN
 
 def supervisor_node(state: AgentState):
@@ -49,23 +67,29 @@ def supervisor_node(state: AgentState):
     structured_llm = llm.with_structured_output(RouterDecision)
     prompt_messages = [SystemMessage(content=SUPERVISOR_PROMPT)] + messages
     
-    decision = structured_llm.invoke(prompt_messages)
+    # --- TRACKING ANWENDEN ---
+    decision, metrics = invoke_llm_with_tracking(structured_llm, prompt_messages)
     print(f"🧠 [SUPERVISOR ENTSCHEIDUNG #{current_steps}]: {decision.next_node} | Grund: {decision.reasoning}")
 
-    return {
-        "messages": [HumanMessage(content=f"DECISION: {decision.next_node}")],
-        "iteration_count": current_steps
-    }
+    # Kombiniere das Decision-Feedback mit den akkumulierten Metriken
+    update_dict = update_state_with_metrics(
+        state=state, 
+        response_msg=HumanMessage(content=f"DECISION: {decision.next_node}"), 
+        metrics=metrics
+    )
+    update_dict["iteration_count"] = current_steps
+    
+    return update_dict
 
 def analyst_node(state: AgentState):
-    # Dem Analysten explizit das Issue übergeben
     messages = [
         SystemMessage(content=ANALYST_PROMPT),
         HumanMessage(content=f"Issue: {state['issue_description']}\nAnalysiere die relevanten Dateien im Repository.")
     ] + list(state.get("messages", []))
     
-    response = llm_with_tools.invoke(messages)
-    return {"messages": [response]}
+    # --- TRACKING ANWENDEN ---
+    response, metrics = invoke_llm_with_tracking(llm_with_tools, messages)
+    return update_state_with_metrics(state, response, metrics)
 
 def coder_node(state: AgentState):
     messages = [
@@ -73,15 +97,18 @@ def coder_node(state: AgentState):
         HumanMessage(content=f"Issue: {state['issue_description']}\nBehebe den Fehler in der betroffenen Quellcode-Datei mit write_file.")
     ] + list(state.get("messages", []))
     
-    response = llm_with_tools.invoke(messages)
-    return {"messages": [response]}
+    # --- TRACKING ANWENDEN ---
+    response, metrics = invoke_llm_with_tracking(llm_with_tools, messages)
+    return update_state_with_metrics(state, response, metrics)
 
 def tester_node(state: AgentState):
     messages = [SystemMessage(content=TESTER_PROMPT)] + list(state.get("messages", [])) + [
         HumanMessage(content="Führe jetzt Unittests mit dem Tool `run_pytest` aus.")
     ]
-    response = llm_with_tools.invoke(messages)
-    return {"messages": [response]}
+    
+    # --- TRACKING ANWENDEN ---
+    response, metrics = invoke_llm_with_tracking(llm_with_tools, messages)
+    return update_state_with_metrics(state, response, metrics)
 
 def evaluator_node(state: AgentState):
     messages = state.get("messages", [])

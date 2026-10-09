@@ -21,3 +21,8 @@ class AgentState(TypedDict):
     # Metriken für deine Evaluation (RQ2 & RQ3)
     iteration_count: int       # Zählt, wie oft der Code überarbeitet wurde
     is_resolved: bool          # Welches Ergebnis liefert der Benchmark (True/False)
+
+    # Kosten und Token Tracking
+    prompt_tokens: int
+    completion_tokens: int
+    total_cost_usd: float
