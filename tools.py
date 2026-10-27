@@ -4,9 +4,16 @@ import os
 import subprocess
 from langchain_core.tools import tool
 
-
-# Bestimme das Hauptverzeichnis deines Projekts als absolute Grenze
+# Standard-Basisverzeichnis (Fallback)
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+# Aktuelles Arbeits-Repository für die Tools (wird dynamisch angepasst)
+CURRENT_REPO_DIR = BASE_DIR
+
+def set_active_repo(repo_path: str):
+    """Setzt das aktive Repository für alle Datei- und Test-Tools."""
+    global CURRENT_REPO_DIR
+    CURRENT_REPO_DIR = os.path.abspath(repo_path)
 
 # Docker Client initialisieren
 try:
@@ -15,35 +22,36 @@ except Exception:
     docker_client = None
 
 def _is_safe_path(file_path: str) -> bool:
-    """Prüft, ob der Pfad strikt innerhalb des Projektordners liegt."""
-    target_path = os.path.abspath(os.path.join(BASE_DIR, file_path))
-    # True nur, wenn der Zielpfad mit dem BASE_DIR beginnt
-    return target_path.startswith(BASE_DIR)
+    """Prüft, ob der Pfad strikt innerhalb des aktiven Repositories liegt."""
+    target_path = os.path.abspath(os.path.join(CURRENT_REPO_DIR, file_path))
+    return target_path.startswith(CURRENT_REPO_DIR)
 
 @tool
 def read_file(file_path: str) -> str:
-    """Liest den Inhalt einer Datei aus dem Repository."""
+    """Liest den Inhalt einer Datei aus dem aktiven Repository."""
     if not _is_safe_path(file_path):
         return "SECURITY ERROR: Zugriff außerhalb des Projektverzeichnisses verweigert!"
         
+    full_path = os.path.join(CURRENT_REPO_DIR, file_path) if not os.path.isabs(file_path) else file_path
     try:
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(full_path, "r", encoding="utf-8") as f:
             return f.read()
     except Exception as e:
         return f"Fehler beim Lesen der Datei {file_path}: {str(e)}"
 
 @tool
 def write_file(file_path: str, content: str) -> str:
-    """Überschreibt eine Datei mit neuem Code oder erstellt sie."""
+    """Überschreibt eine Datei mit neuem Code oder erstellt sie im aktiven Repository."""
     if not _is_safe_path(file_path):
         return "SECURITY ERROR: Schreiben außerhalb des Projektverzeichnisses verweigert!"
         
+    full_path = os.path.join(CURRENT_REPO_DIR, file_path) if not os.path.isabs(file_path) else file_path
     try:
-        dirname = os.path.dirname(file_path)
+        dirname = os.path.dirname(full_path)
         if dirname:
             os.makedirs(dirname, exist_ok=True)
             
-        with open(file_path, "w", encoding="utf-8") as f:
+        with open(full_path, "w", encoding="utf-8") as f:
             f.write(content)
         return f"Datei {file_path} erfolgreich aktualisiert."
     except Exception as e:
@@ -51,12 +59,11 @@ def write_file(file_path: str, content: str) -> str:
 
 @tool
 def run_pytest(test_path: str = "") -> str:
-    """Führt pytest im lokalen Repository aus."""
+    """Führt pytest im aktiven Repository aus."""
     if test_path and not _is_safe_path(test_path):
         return "SECURITY ERROR: Test-Pfad liegt außerhalb des Projektverzeichnisses!"
         
     try:
-        # sys.executable nimmt exakt die python.exe aus deiner aktiven venv
         cmd = [sys.executable, "-m", "pytest"]
         if test_path:
             cmd.append(test_path)
@@ -65,8 +72,8 @@ def run_pytest(test_path: str = "") -> str:
             cmd,
             capture_output=True,
             text=True,
-            timeout=30,
-            cwd=BASE_DIR
+            timeout=60,
+            cwd=CURRENT_REPO_DIR  # Führt pytest direkt im Repo-Ordner aus!
         )
         
         output = result.stdout + "\n" + result.stderr
@@ -76,30 +83,20 @@ def run_pytest(test_path: str = "") -> str:
             return f"FAIL: Tests fehlgeschlagen.\n\n{output}"
             
     except subprocess.TimeoutExpired:
-        return "ERROR: Test-Ausführung ist in einen Timeout gelaufen (30s)."
+        return "ERROR: Test-Ausführung ist in einen Timeout gelaufen (60s)."
     except Exception as e:
         return f"Fehler bei der Test-Ausführung: {str(e)}"
 
 @tool
 def run_pytest_in_docker(instance_id: str, repo_path: str, test_path: str = "") -> str:
-    """
-    Führt pytest im isolierten SWE-bench Docker-Container für die jeweilige Instance-ID aus.
-    
-    Args:
-        instance_id: Die SWE-bench ID (z.B. 'astropy__astropy-12907')
-        repo_path: Der lokale Pfad zum Repository auf dem Host
-        test_path: Optionaler Pfad zu spezifischen Tests
-    """
+    """Führt pytest im isolierten SWE-bench Docker-Container aus."""
     if not docker_client:
         return "ERROR: Docker ist nicht gestartet oder der Docker-Client konnte nicht initialisiert werden."
 
-    # Image-Name nach SWE-bench Standard
     image_name = f"swebench/sweb.eval.x86_64.{instance_id}:v1"
-    
     abs_repo_path = os.path.abspath(repo_path)
     
     try:
-        # Container mit ge-mountetem Repository starten und Test ausführen
         container = docker_client.containers.run(
             image=image_name,
             command=f"pytest {test_path}".strip(),
@@ -111,7 +108,6 @@ def run_pytest_in_docker(instance_id: str, repo_path: str, test_path: str = "") 
             remove=True
         )
         
-        # Output abwarten (mit Timeout)
         result = container.wait(timeout=120)
         logs = container.logs().decode("utf-8")
         
