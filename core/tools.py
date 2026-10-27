@@ -9,6 +9,15 @@ from pathlib import Path
 
 from langchain_core.tools import tool
 
+EXCLUDED_DIRS = {
+    ".git",
+    ".venv",
+    ".venv-wsl",
+    "__pycache__",
+    ".pytest_cache",
+    "workspace_repos",
+    "results",
+}
 
 class RepositoryTools:
     def __init__(self, repo_path: str | Path):
@@ -65,6 +74,8 @@ class RepositoryTools:
                 return "ERROR: Ungültiger Suchbegriff"
             matches = []
             for path in self.root.rglob("*.py"):
+                if any(part in EXCLUDED_DIRS for part in path.parts):
+                    continue
                 if any(p in {".git", ".venv", "venv", "__pycache__"} for p in path.parts):
                     continue
                 if not path.resolve().is_relative_to(self.root):
@@ -82,6 +93,7 @@ class RepositoryTools:
         @tool
         def apply_patch(patch: str) -> str:
             """Wendet einen Unified-Diff-Patch auf erlaubte Quellcodedateien an."""
+            patch = normalize_patch(patch)
             if not patch or len(patch) > 200_000:
                 return "ERROR: Patch leer oder zu groß"
             if "GIT binary patch" in patch or "Binary files" in patch:
@@ -140,3 +152,25 @@ def run_local_tests(repo_path: str | Path, test_path: str = "test_calculator.py"
                 "output": (result.stdout + "\n" + result.stderr)[-12000:]}
     except subprocess.TimeoutExpired:
         return {"exit_code": None, "passed": False, "output": f"Timeout nach {timeout}s"}
+
+
+def normalize_patch(patch: str) -> str:
+    """Ergänzt bei einfachen Unified Diffs die Git-Pfadpräfixe."""
+    lines = patch.splitlines(keepends=True)
+
+    normalized = []
+
+    for line in lines:
+        if line.startswith("--- ") and not line.startswith("--- a/"):
+            path = line[4:].strip()
+            if path != "/dev/null":
+                line = f"--- a/{path}\n"
+
+        elif line.startswith("+++ ") and not line.startswith("+++ b/"):
+            path = line[4:].strip()
+            if path != "/dev/null":
+                line = f"+++ b/{path}\n"
+
+        normalized.append(line)
+
+    return "".join(normalized)

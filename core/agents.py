@@ -19,6 +19,15 @@ Untersuche relevante Dateien mit deinen Lesewerkzeugen. Du darfst nichts veränd
 Erkläre die wahrscheinliche Ursache, betroffene Dateien und eine konkrete Reparaturstrategie.
 Stütze dich auf den tatsächlichen Code; erfinde keine Dateiinhalte.
 Wenn Informationen fehlen, nutze die bereitgestellten Tools.
+
+WICHTIGE REGELN FÜR DATEIPFADE:
+- Alle Dateipfade sind relativ zum Repository-Root.
+- Verwende niemals absolute Pfade.
+- Wenn du das Hauptverzeichnis untersuchen möchtest,
+  verwende subdirectory=".".
+- Beispiel: read_file(file_path="calculator.py").
+- Suche nur innerhalb des aktuellen Repositorys.
+- Bearbeite niemals Testdateien.
 """
 
 CODER_PROMPT = """Du reparierst einen Fehler in einem Python-Repository.
@@ -30,6 +39,15 @@ Dateiinhalt erneut und korrigiere den Patch. Führe selbst keine Tests aus:
 Der lokale LangGraph-Harness startet sie nach deinem Reparaturversuch.
 Beschreibe zum Schluss kurz, was du geändert hast. Behaupte niemals, Tests seien
 bestanden, solange kein echtes Testergebnis vorliegt.
+
+WICHTIGE REGELN FÜR DATEIPFADE:
+- Alle Dateipfade sind relativ zum Repository-Root.
+- Verwende niemals absolute Pfade.
+- Wenn du das Hauptverzeichnis untersuchen möchtest,
+  verwende subdirectory=".".
+- Beispiel: read_file(file_path="calculator.py").
+- Suche nur innerhalb des aktuellen Repositorys.
+- Bearbeite niemals Testdateien.
 """
 
 
@@ -127,6 +145,11 @@ def run_agent(
                 result = f"ERROR: Tool {name!r} ist für {role} nicht freigegeben"
             else:
                 result = _tool_result(tool, call.get("args", {}))
+
+            # DEBUG: Tool-Aufruf und Ergebnis protokollieren
+            print(f"\n[TOOL] {name}")
+            print(f"[ARGS] {call.get('args', {})}")
+            print(f"[RESULT] {str(result)[:2000]}")
             feedback = ToolMessage(content=result, tool_call_id=call["id"], name=name)
             conversation.append(feedback)
             emitted.append(feedback)
