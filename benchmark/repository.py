@@ -45,6 +45,22 @@ def get_repository_root(path: Path) -> Path:
     return Path(root).resolve()
 
 
+def get_git_directory(path: Path) -> Path:
+    """Ermittelt den Git-Pfad für normale und Bare-Repositories."""
+    path = path.resolve()
+
+    is_bare = git_output(
+        path,
+        "rev-parse",
+        "--is-bare-repository",
+    )
+
+    if is_bare == "true":
+        return path
+
+    return get_repository_root(path)
+
+
 def get_head_commit(repository: Path) -> str:
     return git_output(repository, "rev-parse", "HEAD")
 
@@ -78,7 +94,7 @@ def isolated_worktree(
 
     Die Arbeitskopie wird auch bei Fehlern wieder entfernt.
     """
-    source_repository = get_repository_root(source_repository)
+    source_repository = get_git_directory(source_repository)
     base_commit = commit or get_head_commit(source_repository)
 
     # Git-Revision vor dem Anlegen auflösen und validieren.
@@ -133,3 +149,95 @@ def isolated_worktree(
                 shutil.rmtree(temp_root, ignore_errors=True)
         else:
             shutil.rmtree(temp_root, ignore_errors=True)
+
+
+    
+def get_repository_cache_path(
+    repository_name: str,
+    cache_root: Path,
+) -> Path:
+    """Liefert den lokalen Cache-Pfad eines GitHub-Repositories."""
+    import re
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",
+        repository_name,
+    ):
+        raise ValueError(
+            f"Ungültiger Repository-Name: {repository_name}"
+        )
+
+    return cache_root / repository_name.replace("/", "__")
+
+
+def ensure_repository_cached(
+    repository_name: str,
+    cache_root: Path,
+) -> Path:
+    """Klont ein Repository bei Bedarf als Bare-Repository.
+
+    Bestehende Caches werden vor der Nutzung aktualisiert.
+    """
+    cache_root.mkdir(parents=True, exist_ok=True)
+
+    repository_path = get_repository_cache_path(
+        repository_name,
+        cache_root,
+    )
+
+    if not repository_path.exists():
+        url = f"https://github.com/{repository_name}.git"
+
+        print(f"[GIT] Klone Repository: {url}")
+
+        result = subprocess.run(
+            [
+                "git",
+                "clone",
+                "--bare",
+                url,
+                str(repository_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        if result.returncode != 0:
+            raise RuntimeError(
+                "Repository konnte nicht geklont werden:\n"
+                + result.stderr
+            )
+    else:
+        print(
+            f"[GIT] Verwende Repository-Cache: "
+            f"{repository_path}"
+        )
+
+        result = run_git(
+            repository_path,
+            "fetch",
+            "--all",
+            "--prune",
+        )
+
+        if result.returncode != 0:
+            raise RuntimeError(
+                "Repository-Cache konnte nicht aktualisiert werden:\n"
+                + result.stderr
+            )
+
+    return repository_path
+
+
+def verify_base_commit(
+    repository_path: Path,
+    base_commit: str,
+) -> str:
+    """Prüft, ob der angegebene Commit lokal verfügbar ist."""
+    return git_output(
+        repository_path,
+        "rev-parse",
+        "--verify",
+        f"{base_commit}^{{commit}}",
+    )
