@@ -1,4 +1,5 @@
 """Lokaler Architekturvergleich mit dem Calculator-Testfall."""
+
 from __future__ import annotations
 
 import argparse
@@ -13,6 +14,9 @@ from architectures.evaluator_optimizer import (
 )
 from architectures.sequential import (
     build_sequential_graph,
+)
+from architectures.supervisor import (
+    build_supervisor_graph,
 )
 from core.state import AgentState
 
@@ -95,14 +99,17 @@ def verify_demo_repo(repo: Path) -> None:
 
 
 def main() -> None:
-
     parser = argparse.ArgumentParser(
         description="MAS-Vergleich: Calculator-Smoke-Test"
     )
 
     parser.add_argument(
         "--architecture",
-        choices=("sequential", "cyclic"),
+        choices=(
+            "sequential",
+            "cyclic",
+            "supervisor",
+        ),
         default="sequential",
     )
 
@@ -112,11 +119,22 @@ def main() -> None:
         default=3,
     )
 
+    parser.add_argument(
+        "--max-supervisor-steps",
+        type=int,
+        default=12,
+    )
+
     args = parser.parse_args()
 
     if args.max_iterations < 1:
         parser.error(
             "--max-iterations muss mindestens 1 sein"
+        )
+
+    if args.max_supervisor_steps < 1:
+        parser.error(
+            "--max-supervisor-steps muss mindestens 1 sein"
         )
 
     repo = Path(__file__).resolve().parent
@@ -139,8 +157,14 @@ def main() -> None:
 
     if args.architecture == "sequential":
         graph = build_sequential_graph()
-    else:
+
+    elif args.architecture == "cyclic":
         graph = build_evaluator_optimizer_graph()
+
+    else:
+        graph = build_supervisor_graph(
+            max_supervisor_steps=args.max_supervisor_steps
+        )
 
     initial_state: AgentState = {
         "messages": [],
@@ -153,57 +177,57 @@ def main() -> None:
         "test_output": "",
         "test_exit_code": None,
         "tests_passed": False,
+        "last_tested_iteration": 0,
+        "is_resolved": False,
         "prompt_tokens": 0,
         "completion_tokens": 0,
         "total_cost_usd": 0.0,
         "supervisor_steps": 0,
+        "analyst_completed": False,
+        "next_agent": "analyst",
     }
 
     print(
         f"Starte {args.architecture}-Calculator-Lauf "
-        f"(max. {maximum} Versuch/e) ..."
+        f"(max. {maximum} Coder-Versuch/e) ..."
     )
 
     final_state = graph.invoke(
         initial_state,
         config={
             "recursion_limit": max(
-                25,
+                30,
+                3 * args.max_supervisor_steps + 10,
                 4 * maximum + 10,
             )
         },
     )
 
     print("\n=== Ergebnis ===")
-
-    print(
-        "Architektur:",
-        args.architecture,
-    )
-
+    print("Architektur:", args.architecture)
     print(
         "Coder-Versuche:",
-        final_state.get("iteration_count"),
+        final_state.get("iteration_count", 0),
     )
-
+    print(
+        "Supervisor-Schritte:",
+        final_state.get("supervisor_steps", 0),
+    )
     print(
         "Tests bestanden:",
-        final_state.get("tests_passed"),
+        final_state.get("tests_passed", False),
     )
-
     print(
         "Pytest-Exit-Code:",
         final_state.get("test_exit_code"),
     )
-
     print(
         "Input-Tokens:",
-        final_state.get("prompt_tokens"),
+        final_state.get("prompt_tokens", 0),
     )
-
     print(
         "Output-Tokens:",
-        final_state.get("completion_tokens"),
+        final_state.get("completion_tokens", 0),
     )
 
     print(
@@ -211,8 +235,6 @@ def main() -> None:
         final_state.get("test_output", ""),
     )
 
-    # Nur den Calculator-Patch anzeigen.
-    # Andere Änderungen im MAS-Projekt ignorieren.
     patch = git(
         repo,
         "diff",
