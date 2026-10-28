@@ -1,62 +1,146 @@
-"""Lokaler Calculator-Smoke-Test für die sequentielle LangGraph-Architektur.
-
-Aufruf im Projektordner: python main.py
-"""
+"""Lokaler Architekturvergleich mit dem Calculator-Testfall."""
 from __future__ import annotations
 
+import argparse
 import os
 import subprocess
 from pathlib import Path
 
-from architectures.sequential import build_sequential_graph
-from core.state import AgentState
-
 from dotenv import load_dotenv
 
-load_dotenv()
+from architectures.evaluator_optimizer import (
+    build_evaluator_optimizer_graph,
+)
+from architectures.sequential import (
+    build_sequential_graph,
+)
+from core.state import AgentState
+
 
 ISSUE = (
-    "Die Funktion divide(a, b) in calculator.py wirft bei b=0 eine Exception. "
-    "Laut Anforderung soll sie stattdessen 0 zurückgeben. "
-    "Untersuche den Produktionscode und behebe den Fehler. "
+    "Die Funktion divide(a, b) in calculator.py wirft "
+    "bei b=0 eine Exception. Laut Anforderung soll sie "
+    "stattdessen 0 zurückgeben. Untersuche den "
+    "Produktionscode und behebe den Fehler. "
     "Verändere keine Tests."
 )
 
 
+def git(
+    repo: Path,
+    *args: str,
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", *args],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
 def verify_demo_repo(repo: Path) -> None:
-    """Verhindert unklare Diffs und Änderungen an nicht versionierten Testdateien."""
-    required = ("calculator.py", "test_calculator.py")
+    required = (
+        "calculator.py",
+        "test_calculator.py",
+    )
+
     for filename in required:
         if not (repo / filename).is_file():
-            raise SystemExit(f"Fehlende Demo-Datei: {filename}")
+            raise SystemExit(
+                f"Fehlende Demo-Datei: {filename}"
+            )
 
-    inside = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"], cwd=repo,
-        capture_output=True, text=True, check=False,
+    root = git(
+        repo,
+        "rev-parse",
+        "--show-toplevel",
     )
-    if inside.returncode != 0 or Path(inside.stdout.strip()).resolve() != repo:
-        raise SystemExit("Starte die Demo im Wurzelverzeichnis eines Git-Repositories.")
 
-    tracked = subprocess.run(
-        ["git", "ls-files", "--error-unmatch", *required], cwd=repo,
-        capture_output=True, text=True, check=False,
+    if (
+        root.returncode != 0
+        or Path(root.stdout.strip()).resolve() != repo
+    ):
+        raise SystemExit(
+            "Bitte im Git-Repository-Root starten."
+        )
+
+    tracked = git(
+        repo,
+        "ls-files",
+        "--error-unmatch",
+        *required,
     )
+
     if tracked.returncode != 0:
-        raise SystemExit("calculator.py und test_calculator.py müssen in Git getrackt sein.")
+        raise SystemExit(
+            "Calculator und Test müssen von Git "
+            "versioniert sein."
+        )
 
-    clean = subprocess.run(
-        ["git", "status", "--porcelain", "--", *required], cwd=repo,
-        capture_output=True, text=True, check=False,
+    clean = git(
+        repo,
+        "status",
+        "--porcelain",
+        "--",
+        *required,
     )
+
     if clean.returncode != 0 or clean.stdout.strip():
-        raise SystemExit("Calculator/Test sind nicht sauber. Änderungen zuerst sichern oder zurücksetzen.")
+        raise SystemExit(
+            "Calculator oder Test hat lokale Änderungen. "
+            "Sichere sie oder setze gezielt "
+            "calculator.py zurück."
+        )
 
 
 def main() -> None:
+
+    parser = argparse.ArgumentParser(
+        description="MAS-Vergleich: Calculator-Smoke-Test"
+    )
+
+    parser.add_argument(
+        "--architecture",
+        choices=("sequential", "cyclic"),
+        default="sequential",
+    )
+
+    parser.add_argument(
+        "--max-iterations",
+        type=int,
+        default=3,
+    )
+
+    args = parser.parse_args()
+
+    if args.max_iterations < 1:
+        parser.error(
+            "--max-iterations muss mindestens 1 sein"
+        )
+
     repo = Path(__file__).resolve().parent
+
+    load_dotenv(repo / ".env")
+
     verify_demo_repo(repo)
+
     if not os.getenv("OPENAI_API_KEY"):
-        raise SystemExit("OPENAI_API_KEY fehlt. Lade ihn sicher als Umgebungsvariable.")
+        raise SystemExit(
+            "OPENAI_API_KEY fehlt "
+            "(Umgebungsvariable oder .env)."
+        )
+
+    maximum = (
+        1
+        if args.architecture == "sequential"
+        else args.max_iterations
+    )
+
+    if args.architecture == "sequential":
+        graph = build_sequential_graph()
+    else:
+        graph = build_evaluator_optimizer_graph()
 
     initial_state: AgentState = {
         "messages": [],
@@ -64,7 +148,7 @@ def main() -> None:
         "repo_path": str(repo),
         "instance_id": "local-calculator",
         "iteration_count": 0,
-        "max_iterations": 1,
+        "max_iterations": maximum,
         "current_patch": "",
         "test_output": "",
         "test_exit_code": None,
@@ -74,17 +158,83 @@ def main() -> None:
         "total_cost_usd": 0.0,
         "supervisor_steps": 0,
     }
-    print("Starte sequentiellen Calculator-Lauf ...")
-    final_state = build_sequential_graph().invoke(initial_state)
+
+    print(
+        f"Starte {args.architecture}-Calculator-Lauf "
+        f"(max. {maximum} Versuch/e) ..."
+    )
+
+    final_state = graph.invoke(
+        initial_state,
+        config={
+            "recursion_limit": max(
+                25,
+                4 * maximum + 10,
+            )
+        },
+    )
+
     print("\n=== Ergebnis ===")
-    print("Coder-Versuche:", final_state.get("iteration_count"))
-    print("Tests bestanden:", final_state.get("tests_passed"))
-    print("Pytest-Exit-Code:", final_state.get("test_exit_code"))
-    print("Input-Tokens:", final_state.get("prompt_tokens"))
-    print("Output-Tokens:", final_state.get("completion_tokens"))
-    print("\n=== Testausgabe ===\n", final_state.get("test_output", ""))
-    print("\n=== Git-Patch ===\n", final_state.get("current_patch", ""))
-    print("\nHinweis: Lokaler Teststatus ist kein offizieller SWE-bench-Resolved-Status.")
+
+    print(
+        "Architektur:",
+        args.architecture,
+    )
+
+    print(
+        "Coder-Versuche:",
+        final_state.get("iteration_count"),
+    )
+
+    print(
+        "Tests bestanden:",
+        final_state.get("tests_passed"),
+    )
+
+    print(
+        "Pytest-Exit-Code:",
+        final_state.get("test_exit_code"),
+    )
+
+    print(
+        "Input-Tokens:",
+        final_state.get("prompt_tokens"),
+    )
+
+    print(
+        "Output-Tokens:",
+        final_state.get("completion_tokens"),
+    )
+
+    print(
+        "\n=== Testausgabe ===\n",
+        final_state.get("test_output", ""),
+    )
+
+    # Nur den Calculator-Patch anzeigen.
+    # Andere Änderungen im MAS-Projekt ignorieren.
+    patch = git(
+        repo,
+        "diff",
+        "--",
+        "calculator.py",
+    )
+
+    print(
+        "\n=== Calculator-Patch ===\n",
+        patch.stdout,
+    )
+
+    if patch.returncode != 0:
+        print(
+            "WARNUNG: Git-Diff konnte nicht gelesen werden:",
+            patch.stderr,
+        )
+
+    print(
+        "\nHinweis: Lokaler Teststatus ist kein "
+        "offizieller SWE-bench-Resolved-Status."
+    )
 
 
 if __name__ == "__main__":
