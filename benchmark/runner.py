@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import subprocess
 import sys
@@ -28,10 +27,11 @@ from benchmark.repository import (
     isolated_worktree,
 )
 from core.state import AgentState
+from benchmark.metrics import collect_metrics
+from benchmark.results import save_result
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS_DIRECTORY = PROJECT_ROOT / "results"
 
 CALCULATOR_ISSUE = (
     "Die Funktion divide(a, b) in calculator.py wirft "
@@ -141,31 +141,6 @@ def create_initial_state(
     }
 
 
-def save_result(result: dict[str, Any]) -> Path:
-    RESULTS_DIRECTORY.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    filename = (
-        f"{result['architecture']}_"
-        f"{result['run_id']}.json"
-    )
-
-    destination = RESULTS_DIRECTORY / filename
-
-    destination.write_text(
-        json.dumps(
-            result,
-            indent=2,
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
-
-    return destination
-
-
 def run_benchmark(
     architecture: str,
     *,
@@ -208,40 +183,36 @@ def run_benchmark(
             max_iterations,
         )
 
-        started = time.perf_counter()
+        with collect_metrics() as collector:
+            started = time.perf_counter()
 
-        final_state = graph.invoke(
-            initial_state,
-            config={
-                "recursion_limit": max(
-                    30,
-                    3 * max_supervisor_steps + 10,
-                    4 * max_iterations + 10,
-                )
-            },
-        )
+            final_state = graph.invoke(
+                initial_state,
+                config={
+                    "recursion_limit": max(
+                        30,
+                        3 * max_supervisor_steps + 10,
+                        4 * max_iterations + 10,
+                    )
+                },
+            )
 
-        duration = time.perf_counter() - started
+            duration = time.perf_counter() - started
+            detailed_metrics = collector.snapshot()
 
-        # Patch vor dem Löschen des Worktrees sichern.
-        patch = get_patch(
-            repository,
-            actual_commit,
-        )
+        # Patch muss vor dem Entfernen des Worktrees gesichert werden.
+        patch = get_patch(repository, actual_commit)
 
         result: dict[str, Any] = {
             "run_id": run_id,
-            "timestamp_utc": datetime.now(
-                timezone.utc
-            ).isoformat(),
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "architecture": architecture,
             "instance_id": "local-calculator",
             "base_commit": actual_commit,
             "model": os.getenv("MODEL_NAME", "gpt-4o"),
             "configuration": {
                 "max_iterations": (
-                    1 if architecture == "sequential"
-                    else max_iterations
+                    1 if architecture == "sequential" else max_iterations
                 ),
                 "max_supervisor_steps": (
                     max_supervisor_steps
@@ -251,35 +222,20 @@ def run_benchmark(
             },
             "metrics": {
                 "duration_seconds": round(duration, 3),
-                "coder_attempts": final_state.get(
-                    "iteration_count", 0
-                ),
-                "supervisor_steps": final_state.get(
-                    "supervisor_steps", 0
-                ),
-                "input_tokens": final_state.get(
-                    "prompt_tokens", 0
-                ),
-                "output_tokens": final_state.get(
-                    "completion_tokens", 0
-                ),
+                "coder_attempts": final_state.get("iteration_count", 0),
+                "supervisor_steps": final_state.get("supervisor_steps", 0),
+                "input_tokens": final_state.get("prompt_tokens", 0),
+                "output_tokens": final_state.get("completion_tokens", 0),
                 "total_tokens": (
                     final_state.get("prompt_tokens", 0)
                     + final_state.get("completion_tokens", 0)
                 ),
+                **detailed_metrics,
             },
             "evaluation": {
-                "local_tests_passed": final_state.get(
-                    "tests_passed", False
-                ),
-                "test_exit_code": final_state.get(
-                    "test_exit_code"
-                ),
-                "test_output": final_state.get(
-                    "test_output", ""
-                ),
-                # Wird erst durch die offizielle
-                # SWE-bench-Evaluation bestimmt.
+                "local_tests_passed": final_state.get("tests_passed", False),
+                "test_exit_code": final_state.get("test_exit_code"),
+                "test_output": final_state.get("test_output", ""),
                 "swe_bench_resolved": None,
             },
             "patch": patch,

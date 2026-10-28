@@ -19,6 +19,8 @@ from langchain_openai import ChatOpenAI
 from core.state import AgentState
 from core.tools import RepositoryTools
 
+from benchmark.metrics import record_tool, record_tokens
+
 
 Role = Literal["analyst", "coder"]
 
@@ -219,6 +221,8 @@ def run_agent(
         input_tokens += in_tok
         output_tokens += out_tok
 
+        record_tokens(role, in_tok, out_tok)
+
         conversation.append(reply)
         emitted.append(reply)
 
@@ -255,6 +259,8 @@ def run_agent(
                     tool,
                     call.get("args", {}),
                 )
+
+            record_tool(name, result)
 
             if os.getenv("MAS_DEBUG_TOOLS") == "1":
                 print(

@@ -15,6 +15,8 @@ from core.agents import analyst_node, coder_node
 from core.state import AgentState
 from core.test_runner import tester_node
 
+from benchmark.metrics import record_tokens
+
 
 AgentChoice = Literal["analyst", "coder", "tester", "FINISH"]
 
@@ -179,6 +181,11 @@ def build_supervisor_graph(
         # Tokenverbrauch des Supervisor-Modells erfassen.
         if "raw" in locals() and isinstance(raw, AIMessage):
             usage = raw.usage_metadata or {}
+            record_tokens(
+                "supervisor",
+                int(usage.get("input_tokens", 0)),
+                int(usage.get("output_tokens", 0)),
+            )
             update["prompt_tokens"] = (
                 state.get("prompt_tokens", 0)
                 + int(usage.get("input_tokens", 0))
