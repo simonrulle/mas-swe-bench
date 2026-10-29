@@ -1,0 +1,56 @@
+2026-10-28 12:33:45,928 - INFO - Creating container for sqlfluff__sqlfluff-1625...
+2026-10-28 12:33:47,014 - INFO - Container for sqlfluff__sqlfluff-1625 created: 1a13ea1680e94bb7e796e28635ad4beb049b6c8a04bcc2987f50833953d705ba
+2026-10-28 12:33:47,287 - INFO - Container for sqlfluff__sqlfluff-1625 started: 1a13ea1680e94bb7e796e28635ad4beb049b6c8a04bcc2987f50833953d705ba
+2026-10-28 12:33:47,287 - INFO - Intermediate patch for sqlfluff__sqlfluff-1625 written to logs/run_evaluation/mas_sqlfluff_1625_01/mas-sequential/sqlfluff__sqlfluff-1625/patch.diff, now applying to container...
+2026-10-28 12:33:47,466 - INFO - Failed to apply patch to container: git apply --verbose
+2026-10-28 12:33:47,539 - INFO - Failed to apply patch to container: git apply --verbose --reject
+2026-10-28 12:33:47,604 - INFO - >>>>> Applied Patch:
+patching file src/sqlfluff/rules/L031.py
+patch unexpectedly ends in middle of line
+Hunk #1 succeeded at 75 with fuzz 1.
+
+2026-10-28 12:33:47,785 - INFO - Git diff before:
+diff --git a/src/sqlfluff/rules/L031.py b/src/sqlfluff/rules/L031.py
+index 838c6ce5d..74e497ba0 100644
+--- a/src/sqlfluff/rules/L031.py
++++ b/src/sqlfluff/rules/L031.py
+@@ -75,6 +75,11 @@ class Rule_L031(BaseRule):
+                 "table_expression"
+             )
+ 
++            # Check if there is any join clause present
++            has_join = any(seg.is_type("join_clause") for seg in from_clause_and_after)
++            if not has_join:
++                return None
++
+             # Find base table
+             base_table = None
+             if from_expression_element:
+2026-10-28 12:33:47,785 - INFO - Eval script for sqlfluff__sqlfluff-1625 written to logs/run_evaluation/mas_sqlfluff_1625_01/mas-sequential/sqlfluff__sqlfluff-1625/eval.sh; copying to container...
+2026-10-28 12:33:59,304 - INFO - Test runtime: 11.45 seconds
+2026-10-28 12:33:59,309 - INFO - Test output for sqlfluff__sqlfluff-1625 written to logs/run_evaluation/mas_sqlfluff_1625_01/mas-sequential/sqlfluff__sqlfluff-1625/test_output.txt
+2026-10-28 12:33:59,369 - INFO - Git diff after:
+diff --git a/src/sqlfluff/rules/L031.py b/src/sqlfluff/rules/L031.py
+index 838c6ce5d..74e497ba0 100644
+--- a/src/sqlfluff/rules/L031.py
++++ b/src/sqlfluff/rules/L031.py
+@@ -75,6 +75,11 @@ class Rule_L031(BaseRule):
+                 "table_expression"
+             )
+ 
++            # Check if there is any join clause present
++            has_join = any(seg.is_type("join_clause") for seg in from_clause_and_after)
++            if not has_join:
++                return None
++
+             # Find base table
+             base_table = None
+             if from_expression_element:
+2026-10-28 12:33:59,369 - INFO - Grading answer for sqlfluff__sqlfluff-1625...
+2026-10-28 12:33:59,417 - INFO - report: {'sqlfluff__sqlfluff-1625': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test/cli/commands_test.py::test__cli__command_directed']}, 'PASS_TO_PASS': {'success': ['test/cli/commands_test.py::test__cli__command_dialect', 'test/cli/commands_test.py::test__cli__command_dialect_legacy', 'test/cli/commands_test.py::test__cli__command_lint_parse[command7]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command8]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command9]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command10]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command11]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command12]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command13]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command16]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command17]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command18]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command19]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command20]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command21]', 'test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command0-1]', 'test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command1-1]', 'test/cli/commands_test.py::test__cli__command_lint_parse_with_retcode[command2-1]', 'test/cli/commands_test.py::test__cli__command_lint_warning_explicit_file_ignored', 'test/cli/commands_test.py::test__cli__command_lint_skip_ignore_files', 'test/cli/commands_test.py::test__cli__command_versioning', 'test/cli/commands_test.py::test__cli__command_version', 'test/cli/commands_test.py::test__cli__command_rules', 'test/cli/commands_test.py::test__cli__command_dialects', 'test/cli/commands_test.py::test__cli__command__fix[L001-test/fixtures/linter/indentation_errors.sql]', 'test/cli/commands_test.py::test__cli__command__fix[L008-test/fixtures/linter/whitespace_errors.sql]', 'test/cli/commands_test.py::test__cli__command__fix[L008-test/fixtures/linter/indentation_errors.sql]', 'test/cli/commands_test.py::test__cli__command__fix[L003-test/fixtures/linter/indentation_error_hard.sql]', 'test/cli/commands_test.py::test__cli__command_fix_stdin[select', 'test/cli/commands_test.py::test__cli__command_fix_stdin[', 'test/cli/commands_test.py::test__cli__command_fix_stdin_logging_to_stderr', 'test/cli/commands_test.py::test__cli__command_fix_stdin_error_exit_code[create', 'test/cli/commands_test.py::test__cli__command_fix_stdin_error_exit_code[select', 'test/cli/commands_test.py::test__cli__command__fix_no_force[L001-test/fixtures/linter/indentation_errors.sql-y-0-0]', 'test/cli/commands_test.py::test__cli__command__fix_no_force[L001-test/fixtures/linter/indentation_errors.sql-n-65-1]', 'test/cli/commands_test.py::test__cli__command_parse_serialize_from_stdin[yaml]', 'test/cli/commands_test.py::test__cli__command_parse_serialize_from_stdin[json]', 'test/cli/commands_test.py::test__cli__command_lint_serialize_from_stdin[select', 'test/cli/commands_test.py::test__cli__command_lint_serialize_from_stdin[SElect', 'test/cli/commands_test.py::test__cli__command_fail_nice_not_found[command0]', 'test/cli/commands_test.py::test__cli__command_fail_nice_not_found[command1]', 'test/cli/commands_test.py::test___main___help', 'test/cli/commands_test.py::test_encoding[utf-8-ascii]', 'test/cli/commands_test.py::test_encoding[utf-8-sig-UTF-8-SIG]', 'test/cli/commands_test.py::test_encoding[utf-32-UTF-32]'], 'failure': ['test/cli/commands_test.py::test__cli__command_lint_stdin[command0]', 'test/cli/commands_test.py::test__cli__command_lint_stdin[command1]', 'test/cli/commands_test.py::test__cli__command_lint_stdin[command2]', 'test/cli/commands_test.py::test__cli__command_lint_stdin[command3]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command0]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command1]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command2]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command3]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command4]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command5]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command6]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command14]', 'test/cli/commands_test.py::test__cli__command_lint_parse[command15]', 'test/cli/commands_test.py::test__cli__command_fix_stdin[SELECT', 'test/cli/commands_test.py::test__cli__command_fix_stdin_safety', 'test/cli/commands_test.py::test__cli__command_lint_serialize_multiple_files[yaml]', 'test/cli/commands_test.py::test__cli__command_lint_serialize_multiple_files[json]', 'test/cli/commands_test.py::test__cli__command_lint_serialize_multiple_files[github-annotation]', 'test/cli/commands_test.py::test__cli__command_lint_serialize_github_annotation']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sqlfluff__sqlfluff-1625: resolved: False
+2026-10-28 12:33:59,418 - INFO - Attempting to stop container sweb.eval.sqlfluff__sqlfluff-1625.mas_sqlfluff_1625_01...
+2026-10-28 12:34:14,665 - INFO - Attempting to remove container sweb.eval.sqlfluff__sqlfluff-1625.mas_sqlfluff_1625_01...
+2026-10-28 12:34:14,699 - INFO - Container sweb.eval.sqlfluff__sqlfluff-1625.mas_sqlfluff_1625_01 removed.
+2026-10-28 12:34:14,699 - INFO - Attempting to remove image swebench/sweb.eval.x86_64.sqlfluff_1776_sqlfluff-1625:latest...
+2026-10-28 12:34:15,473 - INFO - Image swebench/sweb.eval.x86_64.sqlfluff_1776_sqlfluff-1625:latest removed.

@@ -20,7 +20,10 @@ from architectures.evaluator_optimizer import (
 )
 from architectures.sequential import build_sequential_graph
 from architectures.supervisor import build_supervisor_graph
+from benchmark.dataset import SWEBenchInstance, get_instance
 from benchmark.repository import (
+    ensure_repository_cached,
+    verify_base_commit,
     get_head_commit,
     get_patch,
     get_repository_root,
@@ -32,6 +35,7 @@ from benchmark.results import save_result
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CACHE_ROOT = PROJECT_ROOT / "workspace_repos" / "cache"
 
 CALCULATOR_ISSUE = (
     "Die Funktion divide(a, b) in calculator.py wirft "
@@ -113,6 +117,7 @@ def create_initial_state(
     repository: Path,
     architecture: str,
     max_iterations: int,
+    instance: SWEBenchInstance | None = None,
 ) -> AgentState:
     effective_maximum = (
         1 if architecture == "sequential"
@@ -121,9 +126,11 @@ def create_initial_state(
 
     return {
         "messages": [],
-        "issue_description": CALCULATOR_ISSUE,
+        "issue_description": (
+            instance.problem_statement if instance else CALCULATOR_ISSUE
+        ),
         "repo_path": str(repository),
-        "instance_id": "local-calculator",
+        "instance_id": (instance.instance_id if instance else "local-calculator"),
         "iteration_count": 0,
         "max_iterations": effective_maximum,
         "current_patch": "",
@@ -145,6 +152,8 @@ def run_benchmark(
     architecture: str,
     *,
     base_commit: str,
+    instance: SWEBenchInstance | None = None,
+    split: str | None = None,
     max_iterations: int = 3,
     max_supervisor_steps: int = 12,
 ) -> dict[str, Any]:
@@ -161,8 +170,13 @@ def run_benchmark(
         f"[BENCHMARK] Basis-Commit: {base_commit[:12]}"
     )
 
+    source_repository = PROJECT_ROOT
+    if instance is not None:
+        source_repository = ensure_repository_cached(instance.repo, CACHE_ROOT)
+        base_commit = verify_base_commit(source_repository, instance.base_commit)
+
     with isolated_worktree(
-        PROJECT_ROOT,
+        source_repository,
         commit=base_commit,
     ) as (repository, actual_commit):
 
@@ -170,7 +184,10 @@ def run_benchmark(
             f"[BENCHMARK] Worktree: {repository}"
         )
 
-        check_calculator_fixture(repository)
+        if instance is None:
+            check_calculator_fixture(repository)
+        else:
+            print("[BENCHMARK] SWE-bench: Tests deaktiviert (Docker-Harness folgt).")
 
         graph = build_graph(
             architecture,
@@ -181,6 +198,7 @@ def run_benchmark(
             repository,
             architecture,
             max_iterations,
+            instance=instance,
         )
 
         with collect_metrics() as collector:
@@ -207,7 +225,10 @@ def run_benchmark(
             "run_id": run_id,
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "architecture": architecture,
-            "instance_id": "local-calculator",
+            "instance_id": instance.instance_id if instance else "local-calculator",
+            "benchmark_type": "swe-bench-lite" if instance else "calculator",
+            "split": split if instance else None,
+            "repository": instance.repo if instance else None,
             "base_commit": actual_commit,
             "model": os.getenv("MODEL_NAME", "gpt-4o"),
             "configuration": {
@@ -233,10 +254,14 @@ def run_benchmark(
                 **detailed_metrics,
             },
             "evaluation": {
-                "local_tests_passed": final_state.get("tests_passed", False),
+                "local_tests_passed": (
+                    final_state.get("tests_passed", False)
+                    if instance is None else None
+                ),
                 "test_exit_code": final_state.get("test_exit_code"),
                 "test_output": final_state.get("test_output", ""),
                 "swe_bench_resolved": None,
+                "status": "not_evaluated" if instance else "local_tests_only",
             },
             "patch": patch,
         }
@@ -278,6 +303,18 @@ def main() -> None:
         default=12,
     )
 
+    parser.add_argument(
+        "--instance-id",
+        default=None,
+        help="SWE-bench-Lite-Instanz; ohne Angabe Calculator-Demo",
+    )
+
+    parser.add_argument(
+        "--split",
+        choices=("dev", "test"),
+        default="dev",
+    )
+
     args = parser.parse_args()
 
     if args.max_iterations < 1:
@@ -288,6 +325,12 @@ def main() -> None:
     if args.max_supervisor_steps < 1:
         parser.error(
             "--max-supervisor-steps muss mindestens 1 sein"
+        )
+
+    if args.instance_id and args.architecture != "sequential":
+        parser.error(
+            "SWE-bench unterstützt derzeit nur sequential: "
+            "cyclic und supervisor benötigen zuerst eine echte Test-Rückmeldung."
         )
 
     load_dotenv(PROJECT_ROOT / ".env")
@@ -306,7 +349,13 @@ def main() -> None:
 
     # Einmalig festlegen: alle Architekturen
     # verwenden exakt denselben Basis-Commit.
-    base_commit = get_head_commit(PROJECT_ROOT)
+    instance = (
+        get_instance(args.instance_id, args.split)
+        if args.instance_id else None
+    )
+    base_commit = (
+        instance.base_commit if instance else get_head_commit(PROJECT_ROOT)
+    )
 
     architectures = (
         ["sequential", "cyclic", "supervisor"]
@@ -320,6 +369,8 @@ def main() -> None:
         result = run_benchmark(
             architecture,
             base_commit=base_commit,
+            instance=instance,
+            split=args.split if instance else None,
             max_iterations=args.max_iterations,
             max_supervisor_steps=args.max_supervisor_steps,
         )
@@ -332,9 +383,13 @@ def main() -> None:
         metrics = result["metrics"]
         evaluation = result["evaluation"]
 
+        status = (
+            "not_evaluated" if result["benchmark_type"] == "swe-bench-lite"
+            else str(evaluation["local_tests_passed"])
+        )
         print(
             f"{result['architecture']}: "
-            f"passed={evaluation['local_tests_passed']}, "
+            f"passed={status}, "
             f"attempts={metrics['coder_attempts']}, "
             f"tokens={metrics['total_tokens']}, "
             f"duration={metrics['duration_seconds']}s"
