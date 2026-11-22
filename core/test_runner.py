@@ -11,7 +11,6 @@ from core.docker_test_runner import run_docker_tests
 from core.issue_reproduction import read_reproduction, run_confirmed_reproduction
 from core.patch_validation import validate_current_patch
 from core.state import AgentState
-from core.tools import run_local_tests
 
 
 def tester_node(state: AgentState) -> dict[str, Any]:
@@ -29,20 +28,6 @@ def tester_node(state: AgentState) -> dict[str, Any]:
                 else "invalid_patch"
             ),
             "regression_test_status": "not_run",
-            "issue_reproduction_status": "not_available",
-            "issue_reproduction_output": "",
-        }
-
-    if instance_id == "local-calculator":
-        record_test()
-        result = run_local_tests(state["repo_path"], test_path="test_calculator.py", timeout=60)
-        return {
-            "patch_applicable": True,
-            "test_output": validation.message + "\n" + result["output"],
-            "test_exit_code": result["exit_code"],
-            "tests_passed": result["passed"],
-            "test_status": "passed" if result["passed"] else "failed",
-            "regression_test_status": "passed" if result["passed"] else "failed",
             "issue_reproduction_status": "not_available",
             "issue_reproduction_output": "",
         }

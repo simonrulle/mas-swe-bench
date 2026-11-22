@@ -12,7 +12,7 @@ def export_prediction(result_path: Path, output_path: Path) -> dict[str, str]:
     instance_id = result.get("instance_id", "")
     patch = result.get("patch", "")
 
-    if not instance_id or instance_id == "local-calculator":
+    if not instance_id:
         raise ValueError("Die Ergebnisdatei enthält keine SWE-bench-Instanz.")
 
     if not isinstance(patch, str) or not patch.strip():

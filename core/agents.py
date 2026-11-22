@@ -134,7 +134,7 @@ def _tools_for_role(repo_path: str, role: Role, instance_id: str) -> list[BaseTo
         }
 
     selected = [entry for entry in tools if entry.name in allowed]
-    if role == "analyst" and instance_id != "local-calculator":
+    if role == "analyst":
         @tool
         def submit_issue_reproduction(code: str) -> str:
             """Pruefe ein eigenes Python-Issue-Beispiel auf dem Basis-Commit.
@@ -213,7 +213,7 @@ def run_agent(
                 analyst_summary = str(prior.content)[:6000]
                 break
 
-    repro = read_reproduction(repo_path) if state.get("instance_id") != "local-calculator" else None
+    repro = read_reproduction(repo_path)
     repro_context = (
         f"Eigener eingefrorener Issue-Test (auf Basis-Commit fehlgeschlagen):\n"
         f"{repro['code'][:5000]}\n"
@@ -335,7 +335,7 @@ def run_agent(
 
     # Wird beim Abschluss eines Analysten-Schrittes auch im LangGraph-State
     # gespeichert und ist damit spaeter im JSON-Log nachvollziehbar.
-    if role == "analyst" and state.get("instance_id") != "local-calculator":
+    if role == "analyst":
         record = read_reproduction(repo_path)
         if record is not None:
             result["issue_reproduction_baseline"] = record["baseline_status"]

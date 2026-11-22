@@ -4,7 +4,6 @@ from __future__ import annotations
 import os
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 from langchain_core.tools import tool
@@ -219,22 +218,6 @@ class RepositoryTools:
             return result.stdout[:100000] if result.returncode == 0 else f"ERROR: {result.stderr}"
 
         return [list_files, read_file, search_code, apply_patch, replace_text, get_git_diff]
-
-
-def run_local_tests(repo_path: str | Path, test_path: str = "test_calculator.py", timeout: int = 60) -> dict:
-    """Deterministischer lokaler Smoke-Test; keine offizielle SWE-bench-Evaluation."""
-    repo = RepositoryTools(repo_path)
-    target = repo._path(test_path)
-    if not target.is_file():
-        raise FileNotFoundError(target)
-    try:
-        result = subprocess.run([sys.executable, "-m", "pytest", "-q", test_path],
-                                cwd=repo.root, capture_output=True, text=True,
-                                timeout=timeout, check=False)
-        return {"exit_code": result.returncode, "passed": result.returncode == 0,
-                "output": (result.stdout + "\n" + result.stderr)[-12000:]}
-    except subprocess.TimeoutExpired:
-        return {"exit_code": None, "passed": False, "output": f"Timeout nach {timeout}s"}
 
 
 def normalize_patch(patch: str) -> str:

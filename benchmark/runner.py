@@ -5,8 +5,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import subprocess
-import sys
 import time
 import uuid
 from datetime import datetime, timezone
@@ -24,7 +22,6 @@ from benchmark.dataset import SWEBenchInstance, get_instance
 from benchmark.repository import (
     ensure_repository_cached,
     verify_base_commit,
-    get_head_commit,
     get_patch,
     get_repository_root,
     isolated_worktree,
@@ -39,14 +36,6 @@ from benchmark.results import save_result
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CACHE_ROOT = PROJECT_ROOT / "workspace_repos" / "cache"
-
-CALCULATOR_ISSUE = (
-    "Die Funktion divide(a, b) in calculator.py wirft "
-    "bei b=0 eine Exception. Laut Anforderung soll sie "
-    "stattdessen 0 zurückgeben. Untersuche den "
-    "Produktionscode und behebe den Fehler. "
-    "Verändere keine Tests."
-)
 
 
 def build_graph(architecture: str):
@@ -64,64 +53,15 @@ def build_graph(architecture: str):
     )
 
 
-def check_calculator_fixture(repository: Path) -> None:
-    """Stellt sicher, dass der Demo-Test zunächst fehlschlägt."""
-
-    required_files = (
-        "calculator.py",
-        "test_calculator.py",
-    )
-
-    for filename in required_files:
-        if not (repository / filename).is_file():
-            raise RuntimeError(
-                f"Datei fehlt im Basis-Commit: {filename}"
-            )
-
-    result = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "pytest",
-            "-q",
-            "test_calculator.py",
-        ],
-        cwd=repository,
-        capture_output=True,
-        text=True,
-        timeout=60,
-        check=False,
-    )
-
-    if result.returncode != 1:
-        raise RuntimeError(
-            "Calculator-Fixture hat nicht den erwarteten "
-            "fehlgeschlagenen Teststatus.\n"
-            f"Exit-Code: {result.returncode}\n"
-            f"{result.stdout}\n{result.stderr}"
-        )
-
-    if "ZeroDivisionError" not in (
-        result.stdout + result.stderr
-    ):
-        raise RuntimeError(
-            "Der Ausgangstest schlägt fehl, aber nicht "
-            "mit dem erwarteten ZeroDivisionError.\n"
-            f"{result.stdout}\n{result.stderr}"
-        )
-
-
 def create_initial_state(
     repository: Path,
-    instance: SWEBenchInstance | None = None,
+    instance: SWEBenchInstance,
 ) -> AgentState:
     return {
         "messages": [],
-        "issue_description": (
-            instance.problem_statement if instance else CALCULATOR_ISSUE
-        ),
+        "issue_description": instance.problem_statement,
         "repo_path": str(repository),
-        "instance_id": (instance.instance_id if instance else "local-calculator"),
+        "instance_id": instance.instance_id,
         "iteration_count": 0,
         "current_patch": "",
         "test_output": "",
@@ -152,7 +92,7 @@ def run_benchmark(
     architecture: str,
     *,
     base_commit: str,
-    instance: SWEBenchInstance | None = None,
+    instance: SWEBenchInstance,
     split: str | None = None,
     max_total_tokens: int = 500_000,
 ) -> dict[str, Any]:
@@ -165,7 +105,7 @@ def run_benchmark(
         + "_"
         + uuid.uuid4().hex[:8]
     )
-    instance_id = instance.instance_id if instance else "local-calculator"
+    instance_id = instance.instance_id
     model_name = get_model_name()
 
     # Ergebnisobjekt früh initialisieren: Auch abgebrochene Läufe benötigen
@@ -175,9 +115,9 @@ def run_benchmark(
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "architecture": architecture,
         "instance_id": instance_id,
-        "benchmark_type": "swe-bench-lite" if instance else "calculator",
-        "split": split if instance else None,
-        "repository": instance.repo if instance else None,
+        "benchmark_type": "swe-bench-lite",
+        "split": split,
+        "repository": instance.repo,
         "base_commit": base_commit,
         "model": model_name,
         "configuration": {
@@ -213,7 +153,7 @@ def run_benchmark(
             "test_exit_code": None,
             "test_output": "",
             "swe_bench_resolved": None,
-            "status": "not_evaluated" if instance else "local_tests_only",
+            "status": "not_evaluated",
         },
         "run_status": "completed",
         "termination_reason": None,
@@ -226,10 +166,8 @@ def run_benchmark(
     print(f"[BENCHMARK] Basis-Commit: {base_commit[:12]}")
 
     try:
-        source_repository = PROJECT_ROOT
-        if instance is not None:
-            source_repository = ensure_repository_cached(instance.repo, CACHE_ROOT)
-            base_commit = verify_base_commit(source_repository, instance.base_commit)
+        source_repository = ensure_repository_cached(instance.repo, CACHE_ROOT)
+        base_commit = verify_base_commit(source_repository, instance.base_commit)
 
         with isolated_worktree(
             source_repository,
@@ -238,16 +176,12 @@ def run_benchmark(
             result["base_commit"] = actual_commit
             print(f"[BENCHMARK] Worktree: {repository}")
 
-            if instance is None:
-                check_calculator_fixture(repository)
-            else:
-                # Bild/Setup erfolgen VOR der gemessenen Agenten-Ausführung.
-                # Es werden hier weder SWE-bench-Bewertungstests ausgeführt
-                # noch Testpatches oder Referenzpatches an Agenten gegeben.
-                test_environment = ensure_docker_test_environment(instance.instance_id)
-                result["configuration"]["internal_test_environment"] = test_environment
-                print("[BENCHMARK] Interne Repository-Tests:", test_environment["tests"])
-                print("[BENCHMARK] Docker-Image:", test_environment["image"])
+            # Docker-/Repository-Setup erfolgt VOR der Agenten-Zeitmessung.
+            # Offizielle SWE-bench-Testpatches und Referenzpatches bleiben verborgen.
+            test_environment = ensure_docker_test_environment(instance.instance_id)
+            result["configuration"]["internal_test_environment"] = test_environment
+            print("[BENCHMARK] Interne Repository-Tests:", test_environment["tests"])
+            print("[BENCHMARK] Docker-Image:", test_environment["image"])
 
             graph = build_graph(architecture)
             initial_state = create_initial_state(repository, instance=instance)
@@ -326,16 +260,15 @@ def run_benchmark(
 
             # Reproduktion und ihr Baseline-Fehlschlag ausserhalb des Git-Patches
             # sichern. Dies gilt auch bei einem Tokenlimit-Abbruch.
-            if instance is not None:
-                try:
-                    repro_record = read_reproduction(repository)
-                    if repro_record is not None:
-                        result["evaluation"]["issue_reproduction_baseline"] = repro_record["baseline_status"]
-                        result["evaluation"]["issue_reproduction_code"] = repro_record["code"]
-                        result["evaluation"]["issue_reproduction_baseline_output"] = repro_record.get("baseline_output", "")
-                        result["evaluation"]["issue_reproduction_sha256"] = repro_record["sha256"]
-                except Exception as exc:
-                    result["evaluation"]["issue_reproduction_record_error"] = str(exc)
+            try:
+                repro_record = read_reproduction(repository)
+                if repro_record is not None:
+                    result["evaluation"]["issue_reproduction_baseline"] = repro_record["baseline_status"]
+                    result["evaluation"]["issue_reproduction_code"] = repro_record["code"]
+                    result["evaluation"]["issue_reproduction_baseline_output"] = repro_record.get("baseline_output", "")
+                    result["evaluation"]["issue_reproduction_sha256"] = repro_record["sha256"]
+            except Exception as exc:
+                result["evaluation"]["issue_reproduction_record_error"] = str(exc)
 
             # Patch vor dem Löschen des isolierten Worktrees sichern,
             # ausdrücklich auch bei Tokenlimit-Abbruch.
@@ -379,8 +312,8 @@ def main() -> None:
         help="Gemeinsames Tokenlimit für alle Agenten; letzter LLM-Aufruf darf überschreiten",
     )
     parser.add_argument(
-        "--instance-id", default=None,
-        help="SWE-bench-Lite-Instanz; ohne Angabe Calculator-Demo",
+        "--instance-id", required=True,
+        help="Pflichtfeld: SWE-bench-Lite-Instanz (kein lokaler Demo-Modus)",
     )
     parser.add_argument("--split", choices=("auto", "dev", "test"), default="auto")
     args = parser.parse_args()
@@ -395,25 +328,20 @@ def main() -> None:
     if root != PROJECT_ROOT:
         raise SystemExit("Projektverzeichnis ist nicht der Git-Root.")
 
-    instance = None
-    resolved_split = None
-    if args.instance_id:
-        if args.split == "auto":
-            try:
-                instance = get_instance(args.instance_id, "dev")
-                resolved_split = "dev"
-            except ValueError as exc:
-                if "Instanz nicht gefunden:" not in str(exc):
-                    raise
-                instance = get_instance(args.instance_id, "test")
-                resolved_split = "test"
-        else:
-            instance = get_instance(args.instance_id, args.split)
-            resolved_split = args.split
-        print(f"[BENCHMARK] Ermittelter Datensatz-Split: {resolved_split}")
-    base_commit = (
-        instance.base_commit if instance else get_head_commit(PROJECT_ROOT)
-    )
+    if args.split == "auto":
+        try:
+            instance = get_instance(args.instance_id, "dev")
+            resolved_split = "dev"
+        except ValueError as exc:
+            if "Instanz nicht gefunden:" not in str(exc):
+                raise
+            instance = get_instance(args.instance_id, "test")
+            resolved_split = "test"
+    else:
+        instance = get_instance(args.instance_id, args.split)
+        resolved_split = args.split
+    print(f"[BENCHMARK] Ermittelter Datensatz-Split: {resolved_split}")
+    base_commit = instance.base_commit
 
     result = run_benchmark(
         args.architecture,
