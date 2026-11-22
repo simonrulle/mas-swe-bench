@@ -125,7 +125,9 @@ def main() -> None:
     print(f"Auswahl: {report['selection_count']} Aufgabe(n), {report['repository_count']} Repositories")
     for repo, count in report["repositories"].items():
         print(f"  {repo}: {count}")
-    print(f"Interne Docker-Testkonfigurationen: {report['configured_internal_tests']}/{report['selection_count']}")
+    print(f"Manuell hinterlegte Docker-Testprofile: {report['configured_internal_tests']}/{report['selection_count']}")
+    print("Weitere Testziele werden beim Agentenlauf automatisch gesucht; "
+          "diese Zahl ist keine Voraussetzung für den Benchmark.")
     print(f"Bereits gecachte Repositories: {report['cached_repositories']}/{report['repository_count']}")
     if args.check_dataset:
         print("Im Test-Split fehlend:", report["selected_not_in_test_split"] or "keine")

@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import argparse
 import os
+import json
+import subprocess
+import sys
 import time
 import uuid
 from datetime import datetime, timezone
@@ -29,9 +32,12 @@ from benchmark.repository import (
 from core.state import AgentState
 from core.issue_reproduction import read_reproduction
 from core.model_config import model_name as get_model_name, reasoning_effort
-from core.docker_test_runner import ensure_docker_test_environment
+from core.docker_test_runner import (
+    configure_internal_tests, ensure_docker_test_environment,
+)
+from core.baseline_tests import prepare_baseline
 from benchmark.metrics import TokenLimitExceeded, collect_metrics
-from benchmark.results import save_result
+from benchmark.results import RESULTS_DIRECTORY, save_result, archive_result
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +75,10 @@ def create_initial_state(
         "tests_passed": False,
         "test_status": "not_run",
         "regression_test_status": "not_run",
+        "regression_raw_status": "not_run",
+        "regression_baseline_file": "",
+        "internal_repository_tests_available": True,
+        "regression_comparison": {},
         "issue_reproduction_baseline": "not_available",
         "issue_reproduction_code": "",
         "issue_reproduction_baseline_output": "",
@@ -128,6 +138,7 @@ def run_benchmark(
             "issue_reproduction": "analyst_generated_baseline_test",
             "max_total_tokens": max_total_tokens,
             "internal_test_environment": None,
+            "internal_test_baseline": None,
         },
         "metrics": {
             "repair_success": None,  # Nur aus offizieller SWE-bench-Evaluation.
@@ -148,6 +159,9 @@ def run_benchmark(
             "review_feedback": "",
             "test_status": "not_run",
             "regression_test_status": "not_run",
+            "regression_raw_status": "not_run",
+            "regression_comparison": None,
+            "no_new_regressions": None,
             "issue_reproduction_status": "not_available",
             "issue_reproduction_output": "",
             "test_exit_code": None,
@@ -176,15 +190,49 @@ def run_benchmark(
             result["base_commit"] = actual_commit
             print(f"[BENCHMARK] Worktree: {repository}")
 
-            # Docker-/Repository-Setup erfolgt VOR der Agenten-Zeitmessung.
-            # Offizielle SWE-bench-Testpatches und Referenzpatches bleiben verborgen.
-            test_environment = ensure_docker_test_environment(instance.instance_id)
+            # Automatisch lokales Testziel aus dem unveränderten Basis-Commit
+            # ableiten. Kein Zugriff auf offizielle SWE-bench-Bewertungstests.
+            configure_internal_tests(instance_id, repository)
+            test_environment = ensure_docker_test_environment(instance_id)
             result["configuration"]["internal_test_environment"] = test_environment
-            print("[BENCHMARK] Interne Repository-Tests:", test_environment["tests"])
             print("[BENCHMARK] Docker-Image:", test_environment["image"])
+            baseline_path = None
+            if test_environment.get("tests"):
+                print("[BENCHMARK] Interne Repository-Tests:", test_environment["tests"])
+                try:
+                    baseline_path, baseline_data = prepare_baseline(
+                        repository, instance_id, actual_commit, test_environment,
+                    )
+                    result["configuration"]["internal_test_baseline"] = {
+                        "status": "available",
+                        "path": str(baseline_path),
+                        "fingerprint": baseline_data["fingerprint"],
+                        "test_count": baseline_data["count"],
+                        "preexisting_failures": baseline_data["failed_count"],
+                    }
+                except (OSError, RuntimeError, ValueError) as exc:
+                    # Historische Tests sind manchmal nicht mit dem offiziellen
+                    # Image ausführbar. Das ist kein Agentenfehler und darf die
+                    # Reparatur nicht vollständig verhindern.
+                    reason = f"{type(exc).__name__}: {exc}"
+                    result["configuration"]["internal_test_baseline"] = {
+                        "status": "unavailable", "reason": reason[-1500:],
+                    }
+                    print("[BENCHMARK] Repository-Tests eingeschränkt:", reason[-350:])
+            else:
+                result["configuration"]["internal_test_baseline"] = {
+                    "status": "unavailable",
+                    "reason": "Kein konventionelles pytest-Testverzeichnis gefunden",
+                }
+                print("[BENCHMARK] Keine geeigneten Repository-Tests gefunden; "
+                      "eigene Issue-Reproduktion bleibt möglich.")
 
             graph = build_graph(architecture)
             initial_state = create_initial_state(repository, instance=instance)
+            initial_state["regression_baseline_file"] = (
+                str(baseline_path) if baseline_path is not None else ""
+            )
+            initial_state["internal_repository_tests_available"] = baseline_path is not None
 
             final_state: AgentState | None = None
             with collect_metrics(max_total_tokens=max_total_tokens) as collector:
@@ -243,12 +291,21 @@ def run_benchmark(
                     "supervisor_steps", 0
                 )
                 result["evaluation"].update({
-                    "local_tests_passed": final_state.get("tests_passed", False),
+                    # True nur wenn die rohen Repository-Tests wirklich grün sind.
+                    # "tests_passed" im Graph steht bei vorhandenen Baseline-
+                    # Fehlern für "keine neuen Regressionen" plus Issue-Test.
+                    "local_tests_passed": (
+                        final_state.get("regression_raw_status", "not_run") == "passed"
+                        and final_state.get("tests_passed", False)
+                    ),
                     "patch_applicable": final_state.get("patch_applicable"),
                     "review_status": final_state.get("review_status", "not_run"),
                     "review_feedback": final_state.get("review_feedback", ""),
                     "test_status": final_state.get("test_status", "not_run"),
                     "regression_test_status": final_state.get("regression_test_status", "not_run"),
+                    "regression_raw_status": final_state.get("regression_raw_status", "not_run"),
+                    "regression_comparison": final_state.get("regression_comparison"),
+                    "no_new_regressions": (final_state.get("regression_comparison") or {}).get("no_new_regressions"),
                     "issue_reproduction_status": final_state.get("issue_reproduction_status", "not_available"),
                     "issue_reproduction_output": final_state.get("issue_reproduction_output", ""),
                     "test_exit_code": final_state.get("test_exit_code"),
@@ -316,6 +373,10 @@ def main() -> None:
         help="Pflichtfeld: SWE-bench-Lite-Instanz (kein lokaler Demo-Modus)",
     )
     parser.add_argument("--split", choices=("auto", "dev", "test"), default="auto")
+    parser.add_argument(
+        "--no-official-evaluation", action="store_true",
+        help="Nur für Entwicklung: offizielle SWE-bench-Bewertung nicht starten",
+    )
     args = parser.parse_args()
 
     if args.max_total_tokens is not None and args.max_total_tokens < 1:
@@ -351,6 +412,32 @@ def main() -> None:
         max_total_tokens=args.max_total_tokens,
     )
 
+    # Nur nach vollständig beendetem Agentenlauf: offizieller Harness.
+    # Seine Ausgaben dürfen niemals in den Agenten-Graphen zurückfließen.
+    result_path = RESULTS_DIRECTORY / (
+        f"{args.architecture}__{args.instance_id}__{result['run_id']}.json"
+    )
+    official_evaluation_failed = False
+    if (result["run_status"] == "completed" and result.get("patch", "").strip()
+            and not args.no_official_evaluation):
+        print("\n[BENCHMARK] Starte unabhängige offizielle Abschlussbewertung.", flush=True)
+        command = [
+            sys.executable, "-m", "benchmark.evaluate_patch",
+            "--instance-id", args.instance_id,
+            "--architecture", args.architecture,
+            "--result-json", str(result_path),
+        ]
+        completed = subprocess.run(command, cwd=PROJECT_ROOT, check=False)
+        if completed.returncode != 0:
+            official_evaluation_failed = True
+            print("[BENCHMARK] Offizielle Evaluation fehlgeschlagen oder unvollständig. "
+                  "Die gespeicherte Agenten-JSON bleibt für eine spätere Wiederholung erhalten.")
+        else:
+            # Same JSON updated by the independent evaluator, not a new run.
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+    elif not result.get("patch", "").strip():
+        print("[BENCHMARK] Kein Patch vorhanden; offizielle Evaluation entfällt.")
+
     print("\n=== Benchmark-Zusammenfassung ===")
     metrics = result["metrics"]
     print(
@@ -358,7 +445,7 @@ def main() -> None:
         f"Architektur={result['architecture']} "
         f"Status={result['run_status']} "
         f"Grund={result['termination_reason']} "
-        f"Reparaturerfolg={metrics['repair_success']} "
+        f"Reparaturerfolg={result['evaluation']['swe_bench_resolved']} "
         f"Modellaufrufe={metrics['model_calls']} "
         f"Tokens={metrics['total_tokens']} "
         f"CPU-Zeit={metrics['agent_duration_seconds']}s "
@@ -371,8 +458,17 @@ def main() -> None:
             "[BENCHMARK] Letzter Werkzeugfehler: "
             f"{last_error['name']}: {last_error['message'][:500]}"
         )
+    # Erst nach dem unabhängigen Harness-Update verschieben: die JSON im
+    # Archiv enthält damit auch den offiziellen SWE-bench-Reparaturerfolg.
+    # Bei einem Abbruch bleibt die unvollständige JSON mit Status erhalten.
+    archived_path = archive_result(result_path)
+    print(f"[ARCHIV] Ergebnisdatei: {archived_path}")
+
     if result["run_status"] != "completed":
         raise SystemExit(2)
+    if official_evaluation_failed:
+        # Das Agentenergebnis ist gespeichert; eine Nachbewertung bleibt möglich.
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":

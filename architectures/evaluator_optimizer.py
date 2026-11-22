@@ -45,6 +45,10 @@ Ein weiterhin fehlgeschlagener Reproduktionsfall erfordert Ueberarbeitung.
 Fehlt die Reproduktion, kann eine plausible Loesung trotzdem akzeptiert
 werden; benenne dann die verbleibende Unsicherheit.
 
+Bei limited sind reguläre Repository-Tests NICHT verfügbar gewesen.
+Bewerte den Patch und ggf. die eigene Reproduktion; benenne die Unsicherheit,
+behaupte niemals, die Regressionstests seien bestanden.
+
 Die Aussage 'lokale Tests bestanden' ist KEIN Nachweis einer gelösten
 SWE-bench-Aufgabe. Entscheide aufgrund der sichtbaren Codeänderung und
 der Issue-Anforderungen, ob ein konkreter Überarbeitungsbedarf besteht.

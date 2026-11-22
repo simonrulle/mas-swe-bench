@@ -11,9 +11,14 @@ import re
 import shlex
 import uuid
 import subprocess
+import tempfile
+from xml.etree.ElementTree import ParseError
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
+
+from core.internal_test_service import internal_test_service
+from core.baseline_tests import case_results, compare_cases, format_comparison
 
 TestStatus = Literal["passed", "failed", "invalid_patch", "infrastructure_error"]
 
@@ -24,6 +29,17 @@ TEST_CONFIGS: dict[str, dict[str, str]] = {
     "sqlfluff__sqlfluff-1625": {
         "image": "swebench/sweb.eval.x86_64.sqlfluff_1776_sqlfluff-1625:latest",
         "tests": "test/cli/commands_test.py",
+    },
+    # Bereits im Entwicklungs-Preflight auf dem Basis-Commit erfasst.
+    "psf__requests-2317": {
+        "image": "swebench/sweb.eval.x86_64.psf_1776_requests-2317:latest",
+        "tests": "test_requests.py",
+        "service": "httpbin",
+    },
+    "psf__requests-863": {
+        "image": "swebench/sweb.eval.x86_64.psf_1776_requests-863:latest",
+        "tests": "tests",
+        "service": "httpbin",
     },
 }
 
@@ -41,6 +57,9 @@ class DockerTestResult:
     status: TestStatus
     exit_code: int | None
     output: str
+    test_cases: dict[str, dict[str, str]] | None = None
+    raw_status: TestStatus | None = None
+    comparison: dict | None = None
 
     @property
     def passed(self) -> bool:
@@ -67,11 +86,64 @@ def get_test_config(instance_id: str) -> dict[str, str] | None:
     }
 
 
+
+def detect_repository_tests(repository: Path | str) -> str | None:
+    """Choose one conventional *existing* pytest target from the base commit.
+
+    This intentionally does not inspect SWE-bench test_patch, reference patches or
+    expected evaluation tests. No implicit selection of arbitrary package roots.
+    If nothing plausible exists, the repository test is optional, NOT passed.
+    """
+    repository = Path(repository).resolve()
+    for name in ("tests", "test", "testing", "test_requests.py"):
+        candidate = repository / name
+        # Never follow test-directory symlinks pointing outside the worktree.
+        if not candidate.resolve().is_relative_to(repository):
+            continue
+        if candidate.is_dir():
+            # Ignore directories containing no Python tests.
+            if next(candidate.rglob("test_*.py"), None) is not None:
+                return name
+        elif candidate.is_file() and candidate.suffix == ".py":
+            return name
+    files = sorted(repository.glob("test_*.py"))
+    if len(files) == 1:
+        return files[0].name
+    return None
+
+
+def configure_internal_tests(instance_id: str, repository: Path | str) -> dict[str, str]:
+    """Register one reproducible per-instance test setup for this process.
+
+    Explicitly configured instances retain their profiles. For new instances,
+    detect a conventional repository test target, or fall back to issue-only
+    checking. The official SWE-bench evaluation is never accessed here.
+    """
+    existing = get_test_config(instance_id)
+    if existing is not None:
+        return existing
+    if not _INSTANCE_ID.fullmatch(instance_id):
+        raise ValueError(f"Ungültige SWE-bench-Instanz-ID: {instance_id!r}")
+    target = detect_repository_tests(repository)
+    image_id = instance_id.replace("__", "_1776_").lower()
+    config: dict[str, str] = {
+        "image": f"swebench/sweb.eval.x86_64.{image_id}:latest",
+        "tests": target or "",
+    }
+    # Historical Requests tests expect a local HTTP service; only an internal
+    # Docker bridge is used, never general outbound Internet connectivity.
+    if instance_id.startswith("psf__requests-"):
+        config["service"] = "httpbin"
+    TEST_CONFIGS[instance_id] = config
+    return dict(config)
+
+
 def ensure_docker_test_environment(instance_id: str, *, pull_timeout: int = 1800) -> dict[str, str]:
     """Prüft/lädt das benötigte Image VOR Beginn der Agenten-Zeitmessung.
 
     Baut keine Evaluation auf und startet keine offiziellen SWE-bench-Tests.
-    Wirft bei fehlender oder nicht geprüfter lokaler Testkonfiguration einen Fehler.
+    Die Registrierung einer automatisch erkannten Testkonfiguration erfolgt
+    vorher durch configure_internal_tests().
     """
     config = get_test_config(instance_id)
     if config is None:
@@ -120,6 +192,7 @@ def run_docker_tests(
     repository: Path | str,
     instance_id: str,
     timeout: int = 300,
+    baseline_record: dict | None = None,
 ) -> DockerTestResult:
     config = get_test_config(instance_id)
     if config is None:
@@ -154,39 +227,83 @@ print(f"Syntaxprüfung bestanden: {len(files)} geänderte Python-Datei(en).", fl
         "rm -f .git\n"
         "export PYTHONPATH=/tmp/agent-worktree/src:/tmp/agent-worktree\n"
         f"python -c {shlex.quote(syntax_check)} {shlex.quote(json.dumps(changed_files))}\n"
-        f"python -m pytest -q --maxfail=1 {shlex.quote(config['tests'])}\n"
+        # Alle Testfälle sammeln, auch wenn auf der Baseline bereits ein Test
+        # fehlschlägt. JUnit-XML wird in einem isolierten temporären Volume
+        # gespeichert (nicht in den vom Agenten bearbeiteten Quellcode).
+        f"python -m pytest -q -p no:cacheprovider -o junit_family=xunit2 "
+        f"--junitxml=/agent-metadata/junit.xml {shlex.quote(config['tests'])}\n"
     )
     container_name = f"mas-local-test-{uuid.uuid4().hex[:12]}"
-    command = [
-        "docker", "run", "--rm", "--name", container_name, "--network", "none", "--memory", "4g",
-        "--cpus", "2", "--pids-limit", "256", "--security-opt", "no-new-privileges",
-        "--mount", f"type=bind,src={repository},dst=/agent-source,readonly",
-        "--workdir", "/agent-source", "--entrypoint", "/bin/bash",
-        config["image"], "-lc", script,
-    ]
-    try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
-    except subprocess.TimeoutExpired:
-        # Docker-CLI-Timeout stoppt Container nicht zwingend. Gezielt aufräumen.
+    with tempfile.TemporaryDirectory(prefix="mas-test-metadata-") as directory:
+        metadata_path = Path(directory)
+        # Docker-Images können Nicht-Root-Benutzer verwenden. Zugriff ist auf
+        # das temporäre JUnit-Volume begrenzt; keinerlei Host-Quellcode schreibbar.
+        metadata_path.chmod(0o777)
         try:
-            subprocess.run(["docker", "rm", "-f", container_name],
-                           capture_output=True, timeout=30, check=False)
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-        return DockerTestResult(
-            "infrastructure_error", None,
-            f"Docker-Testlauf nach {timeout} Sekunden abgebrochen.",
-        )
-    except OSError as exc:
-        return DockerTestResult("infrastructure_error", None, str(exc))
+            with internal_test_service(config) as service:
+                command = [
+                    "docker", "run", "--rm", "--name", container_name,
+                    *service.docker_args,
+                    "--memory", "4g", "--cpus", "2", "--pids-limit", "256",
+                    "--security-opt", "no-new-privileges",
+                    "--mount", f"type=bind,src={repository},dst=/agent-source,readonly",
+                    "--mount", f"type=bind,src={metadata_path},dst=/agent-metadata",
+                    "--workdir", "/agent-source", "--entrypoint", "/bin/bash",
+                    config["image"], "-lc", service.ready_script + script,
+                ]
+                try:
+                    result = subprocess.run(
+                        command, capture_output=True, text=True,
+                        timeout=timeout, check=False,
+                    )
+                except subprocess.TimeoutExpired:
+                    # CLI-Timeout beendet den Container nicht immer automatisch.
+                    try:
+                        subprocess.run(["docker", "rm", "-f", container_name],
+                                       capture_output=True, timeout=30, check=False)
+                    except (OSError, subprocess.TimeoutExpired):
+                        pass
+                    return DockerTestResult(
+                        "infrastructure_error", None,
+                        f"Docker-Testlauf nach {timeout} Sekunden abgebrochen.",
+                    )
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+            return DockerTestResult("infrastructure_error", None, f"Testdienst-/Docker-Fehler: {exc}")
 
-    output = (result.stdout + "\n" + result.stderr).strip()[-20000:]
-    if result.returncode == 42 and "INVALID_PATCH:" in output:
-        status: TestStatus = "invalid_patch"
-    elif result.returncode == 0:
-        status = "passed"
-    elif result.returncode == 1:
-        status = "failed"
-    else:
-        status = "infrastructure_error"
-    return DockerTestResult(status, result.returncode, output)
+        output = (result.stdout + "\n" + result.stderr).strip()[-20000:]
+        if result.returncode == 70 and "INFRA_HTTPBIN_NOT_READY" in output:
+            return DockerTestResult("infrastructure_error", result.returncode, output)
+        if result.returncode == 42 and "INVALID_PATCH:" in output:
+            return DockerTestResult("invalid_patch", result.returncode, output)
+        # Ohne vollständiges JUnit-XML kein sicherer Vergleich. Das umfasst
+        # Collectionfehler, fehlende Testziele und abgebrochene pytest-Läufe.
+        junit_path = metadata_path / "junit.xml"
+        if not junit_path.is_file():
+            return DockerTestResult(
+                "infrastructure_error", result.returncode,
+                output + "\nINFRA: Kein JUnit-Bericht vorhanden."
+            )
+        try:
+            cases = case_results(junit_path.read_bytes())
+        except (OSError, ValueError, ParseError) as exc:
+            return DockerTestResult(
+                "infrastructure_error", result.returncode,
+                output + f"\nINFRA: JUnit-Bericht unvollständig/ungültig: {exc}"
+            )
+
+    if result.returncode not in (0, 1):
+        return DockerTestResult(
+            "infrastructure_error", result.returncode,
+            output + f"\nINFRA: pytest Exit-Code {result.returncode} ist nicht auswertbar.", cases,
+        )
+
+    raw_status: TestStatus = "failed" if any(c["status"] == "failed" for c in cases.values()) else "passed"
+    if baseline_record is None:
+        return DockerTestResult(raw_status, result.returncode, output, cases, raw_status)
+    try:
+        comparison = compare_cases(baseline_record["cases"], cases)
+    except (KeyError, TypeError, ValueError) as exc:
+        return DockerTestResult("infrastructure_error", result.returncode, f"Baseline-Vergleich nicht möglich: {exc}", cases, raw_status)
+    status: TestStatus = "passed" if comparison["no_new_regressions"] else "failed"
+    summary = format_comparison(comparison)
+    return DockerTestResult(status, result.returncode, output + "\n\n" + summary, cases, raw_status, comparison)

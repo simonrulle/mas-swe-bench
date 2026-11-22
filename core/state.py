@@ -40,6 +40,10 @@ class AgentState(TypedDict, total=False):
     issue_reproduction_status: str  # passed | failed | infrastructure_error | not_available
     issue_reproduction_output: str
     regression_test_status: str
+    regression_raw_status: str  # Rohstatus: können historische Fehler enthalten
+    regression_baseline_file: str  # vor Agentenlauf eingefrorene Baseline
+    internal_repository_tests_available: bool  # False -> begrenzte Prüfung
+    regression_comparison: dict  # neue/geänderte/verschwundene Testfälle
 
     # Offizieller Benchmark-Status (separat vom lokalen Test)
     is_resolved: bool
@@ -66,4 +70,5 @@ class AgentState(TypedDict, total=False):
     "failed",
     "invalid_patch",
     "infrastructure_error",
+    "limited",
     ]

@@ -1,7 +1,8 @@
-"""Persist one result JSON in results/, archive every older run without data loss.
+"""Store each run JSON safely; move it into Archiv after final evaluation.
 
-The latest *agent run* stays in results/. Earlier runs move into results/Archiv/.
-An official SWE-bench evaluation later updates the same JSON; it is not a new run.
+During a run the JSON remains in results/ so the independent SWE-bench
+evaluator can update that exact file. After it finishes, the runner archives
+it with no overwrites. Older legacy JSON files are still archived on save.
 
 One-off migration (dry run first):
     python -m benchmark.results
@@ -85,6 +86,24 @@ def save_result(result: dict[str, Any]) -> Path:
         operations = _archive_older_than(destination)
         if operations:
             print(f"[ARCHIV] {len(operations)} ältere Ergebnisdatei(en) verschoben nach {ARCHIVE_DIRECTORY}")
+    return destination
+
+
+
+def archive_result(path: Path) -> Path:
+    """Archive one result JSON after evaluation (including unresolved runs).
+
+    Never overwrite another run and never archive an arbitrary path outside
+    the top-level results directory. The original result stays put on error.
+    """
+    source = Path(path).resolve(strict=True)
+    if source.parent != RESULTS_DIRECTORY.resolve() or source.suffix != ".json":
+        raise ValueError(f"Ergebnisdatei liegt nicht direkt in results/: {source}")
+    with _archive_lock():
+        destination = ARCHIVE_DIRECTORY / source.name
+        if destination.exists():
+            raise FileExistsError(f"Archiv-Zieldatei existiert bereits: {destination}")
+        source.rename(destination)
     return destination
 
 

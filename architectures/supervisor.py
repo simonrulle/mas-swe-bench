@@ -60,6 +60,10 @@ Regeln:
   gegen die Issue-Beschreibung. Wenn du einen konkreten Fehler oder eine
   fehlende Anforderung erkennst, wähle coder zur Überarbeitung.
 - Bei failed sind lokale Tests fehlgeschlagen; fordere eine Korrektur an.
+- Bei limited waren vorhandene Repository-Tests nicht zuverlässig verfügbar.
+  Beurteile Issue-Reproduktion und Patch selbst; stelle limited NIE als
+  bestandene Regressionstests dar. FINISH ist nach sorgfältiger Codeprüfung
+  trotzdem erlaubt.
 - Verwende keine offiziellen SWE-bench-Tests oder Referenzlösungen.
 - Wähle FINISH, wenn der getestete Patch nach sichtbarer Prüfung
   plausibel ist. Behaupte nie, das Issue sei offiziell erfolgreich gelöst.
@@ -188,8 +192,9 @@ def build_supervisor_graph():
                 choice = "coder"
                 reason = "Aktueller Patch bereits getestet; Coder muss zuerst ändern."
 
-            if choice == "FINISH" and not state.get(
-                "tests_passed", False
+            if (choice == "FINISH"
+                and test_status != "limited"
+                and not state.get("tests_passed", False)
             ):
                 choice = "coder"
                 reason = "Tests noch nicht bestanden; weiterer Reparaturversuch."

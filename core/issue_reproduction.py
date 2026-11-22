@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from core.docker_test_runner import get_test_config
+from core.internal_test_service import internal_test_service
 from benchmark.metrics import record_test
 
 MAX_SCRIPT_CHARS = 12_000
@@ -81,31 +82,36 @@ def _run_container(
         "python /agent-reproduction.py\n"
     )
     name = f"mas-reproduction-{uuid.uuid4().hex[:12]}"
-    cmd = [
-        "docker", "run", "--rm", "--name", name, "--network", "none",
-        "--memory", "4g", "--cpus", "2", "--pids-limit", "256",
-        "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
-        "--mount", f"type=bind,src={repository},dst=/agent-source,readonly",
-        "--mount", f"type=bind,src={script_path},dst=/agent-reproduction.py,readonly",
-        "--workdir", "/agent-source", "--entrypoint", "/bin/bash",
-        config["image"], "-lc", script,
-    ]
     record_test()
     try:
-        cp = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
-    except subprocess.TimeoutExpired:
-        try:
-            subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=30, check=False)
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-        return ReproductionOutcome("infrastructure_error", None, f"Reproduktionslauf nach {timeout}s beendet")
-    except OSError as exc:
-        return ReproductionOutcome("infrastructure_error", None, f"Docker-Fehler: {exc}")
+        with internal_test_service(config) as service:
+            cmd = [
+                "docker", "run", "--rm", "--name", name,
+                *service.docker_args,
+                "--memory", "4g", "--cpus", "2", "--pids-limit", "256",
+                "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
+                "--mount", f"type=bind,src={repository},dst=/agent-source,readonly",
+                "--mount", f"type=bind,src={script_path},dst=/agent-reproduction.py,readonly",
+                "--workdir", "/agent-source", "--entrypoint", "/bin/bash",
+                config["image"], "-lc", service.ready_script + script,
+            ]
+            try:
+                cp = subprocess.run(cmd, capture_output=True, text=True,
+                                    timeout=timeout, check=False)
+            except subprocess.TimeoutExpired:
+                try:
+                    subprocess.run(["docker", "rm", "-f", name],
+                                   capture_output=True, timeout=30, check=False)
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
+                return ReproductionOutcome("infrastructure_error", None, f"Reproduktionslauf nach {timeout}s beendet")
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        return ReproductionOutcome("infrastructure_error", None, f"Testdienst-/Docker-Fehler: {exc}")
 
     output = (cp.stdout + "\n" + cp.stderr).strip()[-6500:]
     if cp.returncode == 0:
         return ReproductionOutcome("passed", 0, output)
-    if cp.returncode in (125, 126, 127, 137):
+    if cp.returncode in (70, 125, 126, 127, 137):
         return ReproductionOutcome("infrastructure_error", cp.returncode, output)
     return ReproductionOutcome("failed", cp.returncode, output)
 

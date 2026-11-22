@@ -135,6 +135,7 @@ def main() -> int:
         return 2
 
     result.setdefault("evaluation", {})["swe_bench_resolved"] = resolved
+    result.setdefault("metrics", {})["repair_success"] = resolved
     result["evaluation"]["status"] = "evaluated"
     result["evaluation"]["official_run_id"] = evaluation_id
     result["evaluation"]["official_report_path"] = str(report_path.relative_to(project_root))
