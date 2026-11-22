@@ -1,0 +1,43 @@
+"""Gemeinsamer einfacher Modellclient fuer alle lokalen LangGraph-Rollen.
+
+OpenAI liefert pro API-Anfrage eine Modellantwort. Alle Agenten und Werkzeuge
+werden ausschliesslich vom eigenen Python-/LangGraph-Prozess orchestriert.
+Keine OpenAI Agents API, keine gehosteten Werkzeuge, keine Subagent-Delegation.
+"""
+from __future__ import annotations
+
+import os
+from langchain_openai import ChatOpenAI
+
+DEFAULT_MODEL = "gpt-6.2-sol"
+DEFAULT_REASONING_EFFORT = "medium"
+_ALLOWED_EFFORT = {"low", "medium", "high", "xhigh", "max"}
+
+
+def model_name() -> str:
+    return os.getenv("MODEL_NAME", DEFAULT_MODEL)
+
+
+def reasoning_effort() -> str:
+    value = os.getenv("MODEL_REASONING_EFFORT", DEFAULT_REASONING_EFFORT)
+    if value not in _ALLOWED_EFFORT:
+        raise ValueError(
+            f"Ungültiger MODEL_REASONING_EFFORT: {value!r}; "
+            f"erlaubt: {', '.join(sorted(_ALLOWED_EFFORT))}"
+        )
+    return value
+
+
+def make_chat_model() -> ChatOpenAI:
+    """Normaler Modellaufruf; Function-Calling wird lokal verarbeitet.
+
+    Die Responses API ist die API fuer EINE Modellantwort, NICHT die
+    OpenAI Agents API. Built-in tools werden hier NICHT hinzugefuegt.
+    """
+    return ChatOpenAI(
+        model=model_name(),
+        use_responses_api=True,
+        reasoning={"effort": reasoning_effort()},
+        timeout=90,
+        max_retries=2,
+    )

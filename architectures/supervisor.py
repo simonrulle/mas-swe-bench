@@ -3,15 +3,13 @@
 
 from __future__ import annotations
 
-import os
 from typing import Literal
 
-from langchain_core.messages import AIMessage, HumanMessage
-from langchain_openai import ChatOpenAI
+from langchain_core.messages import AIMessage
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
-from core.agents import analyst_node, coder_node
+from core.agents import analyst_node, coder_node, make_model
 from core.state import AgentState
 from core.test_runner import tester_node
 
@@ -49,33 +47,33 @@ Wähle anhand des Zustands den sinnvollsten nächsten Schritt.
 Regeln:
 - Ein Problem sollte zunächst analysiert werden.
 - Nach einer Codeänderung muss getestet werden.
-- Wenn Tests fehlschlagen, kann der Coder erneut arbeiten.
-- Bei fehlgeschlagenen Tests kann eine erneute Analyse
-  hilfreich sein, sofern sie noch nicht stattgefunden hat.
-- Wähle FINISH, wenn die Tests bestanden wurden oder
-  kein weiterer sinnvoller Reparaturversuch möglich ist.
-- Halte dich an die vorgegebenen Limits.
+- Bei invalid_patch ist der Patch technisch ungültig oder fehlt:
+  wähle coder zur Korrektur.
+- Bei infrastructure_error liegt ein Problem der Testausführung vor:
+  wähle FINISH und verbrauche keine weiteren Coder-Versuche.
+- Ein eigenstaendiger Issue-Reproduktionsfall kann vom Analysten vor der
+  Reparatur erstellt werden. Pruefe seinen Code auf fachliche Plausibilitaet.
+  Schlaegt er nach dem Patch weiterhin fehl, fordere eine Ueberarbeitung an.
+  Fehlt er, darf ein plausibler Patch trotzdem akzeptiert werden.
+- Bei passed sind NUR die lokalen Regressionstests bestanden, nicht
+  automatisch die Issue-Anforderungen. Prüfe deshalb selbst den Git-Patch
+  gegen die Issue-Beschreibung. Wenn du einen konkreten Fehler oder eine
+  fehlende Anforderung erkennst, wähle coder zur Überarbeitung.
+- Bei failed sind lokale Tests fehlgeschlagen; fordere eine Korrektur an.
+- Verwende keine offiziellen SWE-bench-Tests oder Referenzlösungen.
+- Wähle FINISH, wenn der getestete Patch nach sichtbarer Prüfung
+  plausibel ist. Behaupte nie, das Issue sei offiziell erfolgreich gelöst.
+- Es gibt keine Iterations- oder Supervisor-Schritt-Limits. Das zentrale
+  Tokenbudget gilt für sämtliche LLM-Aufrufe und wird extern überwacht.
 
 Antworte ausschließlich im geforderten strukturierten Format.
 """
 
 
-def build_supervisor_graph(
-    max_supervisor_steps: int = 12,
-):
-    """Erstellt den hierarchischen LangGraph."""
+def build_supervisor_graph():
+    """Erstellt den hierarchischen LangGraph ohne Supervisor-Schrittlimit."""
 
-    if max_supervisor_steps < 1:
-        raise ValueError(
-            "max_supervisor_steps muss mindestens 1 sein"
-        )
-
-    llm = ChatOpenAI(
-        model=os.getenv("MODEL_NAME", "gpt-4o"),
-        temperature=0,
-        timeout=90,
-        max_retries=2,
-    )
+    llm = make_model()
 
     router = llm.with_structured_output(
         SupervisorDecision,
@@ -84,11 +82,12 @@ def build_supervisor_graph(
 
     def supervisor_node(state: AgentState) -> dict:
         attempts = state.get("iteration_count", 0)
-        maximum = state.get("max_iterations", 3)
         steps = state.get("supervisor_steps", 0)
         last_tested = state.get("last_tested_iteration", 0)
+        test_status = state.get("test_status", "not_run")
 
         next_steps = steps + 1
+        raw = None
 
         # Verbindliche Sicherheitsregeln des lokalen Harness.
         # Der Supervisor kann sie nicht durch Modellantworten umgehen.
@@ -97,30 +96,41 @@ def build_supervisor_graph(
             choice: AgentChoice = "tester"
             reason = "Der letzte Coder-Versuch muss getestet werden."
 
-        elif state.get("tests_passed", False):
+        elif test_status == "infrastructure_error":
             choice = "FINISH"
-            reason = "Lokale Tests bestanden."
+            reason = "Testinfrastrukturfehler; keine weiteren Coder-Versuche."
 
-        elif attempts >= maximum:
-            choice = "FINISH"
-            reason = "Maximale Anzahl an Coder-Versuchen erreicht."
-
-        elif next_steps >= max_supervisor_steps:
-            choice = "FINISH"
-            reason = "Maximale Anzahl an Supervisor-Schritten erreicht."
+        elif test_status in ("invalid_patch", "failed"):
+            choice = "coder"
+            reason = (
+                "Git-Patch/Syntax ungültig; Coder soll Fehler korrigieren."
+                if test_status == "invalid_patch" else
+                "Lokale Tests fehlgeschlagen; Coder soll Testfehler analysieren."
+            )
 
         else:
             status = (
                 f"Issue:\n{state['issue_description']}\n\n"
                 f"Analyst bereits ausgeführt: "
                 f"{state.get('analyst_completed', False)}\n"
-                f"Coder-Versuche: {attempts}/{maximum}\n"
-                f"Supervisor-Schritte: {steps}/{max_supervisor_steps}\n"
+                f"Bisherige Coder-Versuche: {attempts}\n"
+                f"Bisherige Supervisor-Schritte: {steps}\n"
+                f"Teststatus: {test_status}\n"
+                f"Eigene Issue-Reproduktion vor Patch: "
+                f"{state.get('issue_reproduction_baseline', 'not_available')}\n"
+                f"Eigene Issue-Reproduktion nach Patch: "
+                f"{state.get('issue_reproduction_status', 'not_available')}\n"
+                f"Reproduktionsskript:\n"
+                f"{str(state.get('issue_reproduction_code') or '(keines)')[:6000]}\n"
                 f"Letzter Test erfolgreich: "
                 f"{state.get('tests_passed', False)}\n"
-                f"Letztes Testfeedback:\n"
+                f"Aktueller Git-Patch:\n"
+                f"{str(state.get('current_patch') or '(kein Patch)')[:18000]}\n\n"
+                f"Letztes Testfeedback (nur reguläre Tests):\n"
                 f"{str(state.get('test_output') or '(keines)')[-5000:]}\n\n"
-                "Wähle den nächsten Agenten."
+                "Beurteile anhand des Diffs selbst, ob das Issue plausibel "
+                "behoben wurde. Bei konkreter Lücke wähle coder, "
+                "sonst FINISH (keine offizielle Erfolgsbestätigung)."
             )
 
             response = router.invoke(
@@ -132,6 +142,15 @@ def build_supervisor_graph(
 
             parsed = response.get("parsed")
             raw = response.get("raw")
+            # Ohne Token-Metadaten wäre das einzige Ressourcenlimit unwirksam.
+            if not isinstance(raw, AIMessage):
+                raise RuntimeError("Supervisor-Antwort ohne zählbare LLM-Nutzungsdaten")
+            usage = raw.usage_metadata or {}
+            record_tokens(
+                "supervisor",
+                int(usage.get("input_tokens", 0)),
+                int(usage.get("output_tokens", 0)),
+            )
 
             if parsed is None:
                 raise RuntimeError(
@@ -165,11 +184,15 @@ def build_supervisor_graph(
                 )
                 reason = "Mindestens ein Reparaturversuch erforderlich."
 
+            if choice == "tester" and attempts <= last_tested:
+                choice = "coder"
+                reason = "Aktueller Patch bereits getestet; Coder muss zuerst ändern."
+
             if choice == "FINISH" and not state.get(
                 "tests_passed", False
             ):
                 choice = "coder"
-                reason = "Tests noch fehlgeschlagen; weiterer Versuch."
+                reason = "Tests noch nicht bestanden; weiterer Reparaturversuch."
 
         print(f"[SUPERVISOR] {choice}: {reason}")
 
@@ -177,22 +200,23 @@ def build_supervisor_graph(
             "next_agent": choice,
             "supervisor_steps": next_steps,
         }
+        # Das Supervisor-Urteil fließt in den nächsten Coding-Aufruf ein.
+        if attempts > 0 and attempts == last_tested and test_status != "infrastructure_error":
+            if test_status in ("failed", "invalid_patch") or "Überarbeitungsbedarf" in reason:
+                update["review_status"] = "needs_revision"
+            else:
+                update["review_status"] = (
+                    "needs_revision" if choice != "FINISH" else "accepted"
+                )
+            update["review_feedback"] = reason
 
-        # Tokenverbrauch des Supervisor-Modells erfassen.
-        if "raw" in locals() and isinstance(raw, AIMessage):
+        if raw is not None:
             usage = raw.usage_metadata or {}
-            record_tokens(
-                "supervisor",
-                int(usage.get("input_tokens", 0)),
-                int(usage.get("output_tokens", 0)),
-            )
             update["prompt_tokens"] = (
-                state.get("prompt_tokens", 0)
-                + int(usage.get("input_tokens", 0))
+                state.get("prompt_tokens", 0) + int(usage.get("input_tokens", 0))
             )
             update["completion_tokens"] = (
-                state.get("completion_tokens", 0)
-                + int(usage.get("output_tokens", 0))
+                state.get("completion_tokens", 0) + int(usage.get("output_tokens", 0))
             )
 
         return update

@@ -1,0 +1,122 @@
+"""Isolierte, interne SWE-bench-Tests; keine offizielle SWE-bench-Evaluation."""
+
+from __future__ import annotations
+
+import json
+import shlex
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Literal
+
+TestStatus = Literal["passed", "failed", "invalid_patch", "infrastructure_error"]
+
+TEST_CONFIGS = {
+    "sqlfluff__sqlfluff-1625": {
+        "image": "swebench/sweb.eval.x86_64.sqlfluff_1776_sqlfluff-1625:latest",
+        "tests": "test/cli/commands_test.py",
+    },
+}
+
+
+@dataclass(frozen=True)
+class DockerTestResult:
+    status: TestStatus
+    exit_code: int | None
+    output: str
+
+    @property
+    def passed(self) -> bool:
+        return self.status == "passed"
+
+
+def _changed_python_files(repository: Path) -> list[str]:
+    """Erfasst modifizierte versionierte Python-Dateien im Agenten-Worktree."""
+    result = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=ACMRT", "-z", "HEAD", "--"],
+        cwd=repository,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode("utf-8", errors="replace"))
+    return [
+        name.decode("utf-8", errors="surrogateescape")
+        for name in result.stdout.split(b"\0")
+        if name and name.endswith(b".py")
+    ]
+
+
+def run_docker_tests(
+    repository: Path | str,
+    instance_id: str,
+    timeout: int = 300,
+) -> DockerTestResult:
+    config = TEST_CONFIGS.get(instance_id)
+    if config is None:
+        return DockerTestResult(
+            "infrastructure_error", None,
+            f"Keine interne Docker-Testkonfiguration für {instance_id!r} vorhanden.",
+        )
+
+    repository = Path(repository).resolve()
+    try:
+        changed_files = _changed_python_files(repository)
+    except (OSError, RuntimeError) as exc:
+        return DockerTestResult("infrastructure_error", None, str(exc))
+
+    # Der Quellcode wird ausschließlich im Container kompiliert, nie auf dem Host.
+    # compile() prüft die Syntax, ohne Python-Code auszuführen.
+    syntax_check = '''import pathlib, sys
+files = __import__("json").loads(sys.argv[1])
+for filename in files:
+    path = pathlib.Path(filename)
+    try:
+        compile(path.read_bytes(), str(path), "exec")
+    except (SyntaxError, UnicodeError, OSError) as exc:
+        print(f"INVALID_PATCH: {filename}: {type(exc).__name__}: {exc}", flush=True)
+        sys.exit(42)
+print(f"Syntaxprüfung bestanden: {len(files)} geänderte Python-Datei(en).", flush=True)
+'''
+    script = (
+        "set -e\n"
+        "mkdir -p /tmp/agent-worktree\n"
+        "cp -a /agent-source/. /tmp/agent-worktree/\n"
+        "cd /tmp/agent-worktree\n"
+        "rm -f .git\n"
+        "export PYTHONPATH=/tmp/agent-worktree/src:/tmp/agent-worktree\n"
+        f"python -c {shlex.quote(syntax_check)} {shlex.quote(json.dumps(changed_files))}\n"
+    )
+    script += f"python -m pytest -q {shlex.quote(config['tests'])}\n"
+
+    command = [
+        "docker", "run", "--rm", "--network", "none",
+        "--memory", "4g", "--cpus", "2", "--pids-limit", "256",
+        "--security-opt", "no-new-privileges",
+        "--mount", f"type=bind,src={repository},dst=/agent-source,readonly",
+        "--workdir", "/agent-source", "--entrypoint", "/bin/bash",
+        config["image"], "-lc", script,
+    ]
+    try:
+        result = subprocess.run(
+            command, capture_output=True, text=True,
+            timeout=timeout, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return DockerTestResult(
+            "infrastructure_error", None,
+            f"Docker-Testlauf nach {timeout} Sekunden abgebrochen.",
+        )
+    except OSError as exc:
+        return DockerTestResult("infrastructure_error", None, str(exc))
+
+    output = (result.stdout + "\n" + result.stderr).strip()[-20000:]
+    if result.returncode == 42 and "INVALID_PATCH:" in output:
+        status: TestStatus = "invalid_patch"
+    elif result.returncode == 0:
+        status = "passed"
+    elif result.returncode == 1:
+        status = "failed"
+    else:
+        status = "infrastructure_error"
+    return DockerTestResult(status, result.returncode, output)

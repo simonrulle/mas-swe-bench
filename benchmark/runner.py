@@ -30,7 +30,10 @@ from benchmark.repository import (
     isolated_worktree,
 )
 from core.state import AgentState
-from benchmark.metrics import collect_metrics
+from core.issue_reproduction import read_reproduction
+from core.model_config import model_name as get_model_name, reasoning_effort
+from core.docker_test_runner import ensure_docker_test_environment
+from benchmark.metrics import TokenLimitExceeded, collect_metrics
 from benchmark.results import save_result
 
 
@@ -46,10 +49,7 @@ CALCULATOR_ISSUE = (
 )
 
 
-def build_graph(
-    architecture: str,
-    max_supervisor_steps: int,
-):
+def build_graph(architecture: str):
     if architecture == "sequential":
         return build_sequential_graph()
 
@@ -57,9 +57,7 @@ def build_graph(
         return build_evaluator_optimizer_graph()
 
     if architecture == "supervisor":
-        return build_supervisor_graph(
-            max_supervisor_steps=max_supervisor_steps
-        )
+        return build_supervisor_graph()
 
     raise ValueError(
         f"Unbekannte Architektur: {architecture}"
@@ -115,15 +113,8 @@ def check_calculator_fixture(repository: Path) -> None:
 
 def create_initial_state(
     repository: Path,
-    architecture: str,
-    max_iterations: int,
     instance: SWEBenchInstance | None = None,
 ) -> AgentState:
-    effective_maximum = (
-        1 if architecture == "sequential"
-        else max_iterations
-    )
-
     return {
         "messages": [],
         "issue_description": (
@@ -132,12 +123,21 @@ def create_initial_state(
         "repo_path": str(repository),
         "instance_id": (instance.instance_id if instance else "local-calculator"),
         "iteration_count": 0,
-        "max_iterations": effective_maximum,
         "current_patch": "",
         "test_output": "",
         "test_exit_code": None,
         "tests_passed": False,
+        "test_status": "not_run",
+        "regression_test_status": "not_run",
+        "issue_reproduction_baseline": "not_available",
+        "issue_reproduction_code": "",
+        "issue_reproduction_baseline_output": "",
+        "issue_reproduction_status": "not_available",
+        "issue_reproduction_output": "",
         "last_tested_iteration": 0,
+        "patch_applicable": False,
+        "review_status": "not_run",
+        "review_feedback": "",
         "is_resolved": False,
         "prompt_tokens": 0,
         "completion_tokens": 0,
@@ -154,246 +154,297 @@ def run_benchmark(
     base_commit: str,
     instance: SWEBenchInstance | None = None,
     split: str | None = None,
-    max_iterations: int = 3,
-    max_supervisor_steps: int = 12,
+    max_total_tokens: int = 500_000,
 ) -> dict[str, Any]:
+    """Führt genau eine Architektur aus und persistiert auch Abbrüche/Fehler."""
+    if max_total_tokens < 1:
+        raise ValueError("max_total_tokens muss mindestens 1 sein")
+
     run_id = (
         datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         + "_"
         + uuid.uuid4().hex[:8]
     )
+    instance_id = instance.instance_id if instance else "local-calculator"
+    model_name = get_model_name()
 
-    print(
-        f"\n[BENCHMARK] Architektur: {architecture}"
-    )
-    print(
-        f"[BENCHMARK] Basis-Commit: {base_commit[:12]}"
-    )
+    # Ergebnisobjekt früh initialisieren: Auch abgebrochene Läufe benötigen
+    # Kennzahlen, vollständige Konfiguration und einen persistierten Status.
+    result: dict[str, Any] = {
+        "run_id": run_id,
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "architecture": architecture,
+        "instance_id": instance_id,
+        "benchmark_type": "swe-bench-lite" if instance else "calculator",
+        "split": split if instance else None,
+        "repository": instance.repo if instance else None,
+        "base_commit": base_commit,
+        "model": model_name,
+        "configuration": {
+            "model": model_name,
+            "reasoning_effort": reasoning_effort(),
+            "api_endpoint": "responses",
+            "orchestration": "local_langgraph",
+            "issue_reproduction": "analyst_generated_baseline_test",
+            "max_total_tokens": max_total_tokens,
+            "internal_test_environment": None,
+        },
+        "metrics": {
+            "repair_success": None,  # Nur aus offizieller SWE-bench-Evaluation.
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "model_calls": 0,
+            "duration_seconds": None,  # Verstrichene Graph-Zeit inklusive Wartezeiten.
+            "agent_duration_seconds": None,  # Näherung: reine Python-Prozess-CPU-Zeit.
+            "agent_duration_measurement": "python_process_cpu_time",
+            "coder_attempts": 0,
+            "supervisor_steps": 0,
+        },
+        "evaluation": {
+            "local_tests_passed": None,
+            "patch_applicable": None,
+            "review_status": "not_run",
+            "review_feedback": "",
+            "test_status": "not_run",
+            "regression_test_status": "not_run",
+            "issue_reproduction_status": "not_available",
+            "issue_reproduction_output": "",
+            "test_exit_code": None,
+            "test_output": "",
+            "swe_bench_resolved": None,
+            "status": "not_evaluated" if instance else "local_tests_only",
+        },
+        "run_status": "completed",
+        "termination_reason": None,
+        "error": None,
+        "patch": "",
+    }
 
-    source_repository = PROJECT_ROOT
-    if instance is not None:
-        source_repository = ensure_repository_cached(instance.repo, CACHE_ROOT)
-        base_commit = verify_base_commit(source_repository, instance.base_commit)
+    print(f"\n[BENCHMARK] Architektur: {architecture}")
+    print(f"[BENCHMARK] Instanz: {instance_id}")
+    print(f"[BENCHMARK] Basis-Commit: {base_commit[:12]}")
 
-    with isolated_worktree(
-        source_repository,
-        commit=base_commit,
-    ) as (repository, actual_commit):
+    try:
+        source_repository = PROJECT_ROOT
+        if instance is not None:
+            source_repository = ensure_repository_cached(instance.repo, CACHE_ROOT)
+            base_commit = verify_base_commit(source_repository, instance.base_commit)
 
-        print(
-            f"[BENCHMARK] Worktree: {repository}"
-        )
+        with isolated_worktree(
+            source_repository,
+            commit=base_commit,
+        ) as (repository, actual_commit):
+            result["base_commit"] = actual_commit
+            print(f"[BENCHMARK] Worktree: {repository}")
 
-        if instance is None:
-            check_calculator_fixture(repository)
-        else:
-            print("[BENCHMARK] SWE-bench: Tests deaktiviert (Docker-Harness folgt).")
+            if instance is None:
+                check_calculator_fixture(repository)
+            else:
+                # Bild/Setup erfolgen VOR der gemessenen Agenten-Ausführung.
+                # Es werden hier weder SWE-bench-Bewertungstests ausgeführt
+                # noch Testpatches oder Referenzpatches an Agenten gegeben.
+                test_environment = ensure_docker_test_environment(instance.instance_id)
+                result["configuration"]["internal_test_environment"] = test_environment
+                print("[BENCHMARK] Interne Repository-Tests:", test_environment["tests"])
+                print("[BENCHMARK] Docker-Image:", test_environment["image"])
 
-        graph = build_graph(
-            architecture,
-            max_supervisor_steps,
-        )
+            graph = build_graph(architecture)
+            initial_state = create_initial_state(repository, instance=instance)
 
-        initial_state = create_initial_state(
-            repository,
-            architecture,
-            max_iterations,
-            instance=instance,
-        )
-
-        with collect_metrics() as collector:
-            started = time.perf_counter()
-
-            final_state = graph.invoke(
-                initial_state,
-                config={
-                    "recursion_limit": max(
-                        30,
-                        3 * max_supervisor_steps + 10,
-                        4 * max_iterations + 10,
+            final_state: AgentState | None = None
+            with collect_metrics(max_total_tokens=max_total_tokens) as collector:
+                wall_started = time.perf_counter()
+                cpu_started = time.process_time()
+                try:
+                    # LangGraph hat einen eigenen technischen Rekursionszähler.
+                    # Sehr hoch setzen, damit keine praktisch relevante
+                    # zusätzliche Schrittobergrenze entsteht. Das Tokenlimit
+                    # stoppt nach der letzten gezählten Modellantwort.
+                    # values-Streaming erhält bereits abgeschlossene Zustände
+                    # auch bei einem anschließenden Tokenlimit-Abbruch.
+                    for state_snapshot in graph.stream(
+                        initial_state,
+                        stream_mode="values",
+                        config={"recursion_limit": 2_147_483_647},
+                    ):
+                        final_state = state_snapshot
+                except TokenLimitExceeded as exc:
+                    # Tokenverbrauch der letzten Antwort ist bereits registriert.
+                    # Es werden keine weiteren LangGraph-Knoten ausgeführt.
+                    result["run_status"] = "aborted"
+                    result["termination_reason"] = "token_limit_reached"
+                    result["error"] = str(exc)
+                except KeyboardInterrupt:
+                    result["run_status"] = "aborted"
+                    result["termination_reason"] = "user_interrupt"
+                except Exception as exc:
+                    result["run_status"] = "error"
+                    result["termination_reason"] = "graph_error"
+                    result["error"] = f"{type(exc).__name__}: {exc}"
+                finally:
+                    result["metrics"].update(collector.snapshot())
+                    # Auch ein während des Tool-Dialogs abgebrochener
+                    # Coder-Aufruf zählt als begonnener Reparaturversuch.
+                    result["metrics"]["coder_attempts"] = max(
+                        result["metrics"].get("coder_attempts", 0),
+                        collector.agent_invocations_started.get("coder", 0),
                     )
-                },
-            )
+                    result["metrics"]["duration_seconds"] = round(
+                        time.perf_counter() - wall_started, 3
+                    )
+                    result["metrics"]["agent_duration_seconds"] = round(
+                        time.process_time() - cpu_started, 3
+                    )
 
-            duration = time.perf_counter() - started
-            detailed_metrics = collector.snapshot()
+            if final_state is not None:
+                result["metrics"]["coder_attempts"] = max(
+                    result["metrics"].get("coder_attempts", 0),
+                    final_state.get("iteration_count", 0),
+                )
+                result["metrics"]["coder_attempts_completed"] = final_state.get(
+                    "iteration_count", 0
+                )
+                result["metrics"]["supervisor_steps"] = final_state.get(
+                    "supervisor_steps", 0
+                )
+                result["evaluation"].update({
+                    "local_tests_passed": final_state.get("tests_passed", False),
+                    "patch_applicable": final_state.get("patch_applicable"),
+                    "review_status": final_state.get("review_status", "not_run"),
+                    "review_feedback": final_state.get("review_feedback", ""),
+                    "test_status": final_state.get("test_status", "not_run"),
+                    "regression_test_status": final_state.get("regression_test_status", "not_run"),
+                    "issue_reproduction_status": final_state.get("issue_reproduction_status", "not_available"),
+                    "issue_reproduction_output": final_state.get("issue_reproduction_output", ""),
+                    "test_exit_code": final_state.get("test_exit_code"),
+                    "test_output": final_state.get("test_output", ""),
+                })
+                if final_state.get("test_status") == "infrastructure_error":
+                    result["run_status"] = "error"
+                    result["termination_reason"] = "test_infrastructure_error"
 
-        # Patch muss vor dem Entfernen des Worktrees gesichert werden.
-        patch = get_patch(repository, actual_commit)
+            # Reproduktion und ihr Baseline-Fehlschlag ausserhalb des Git-Patches
+            # sichern. Dies gilt auch bei einem Tokenlimit-Abbruch.
+            if instance is not None:
+                try:
+                    repro_record = read_reproduction(repository)
+                    if repro_record is not None:
+                        result["evaluation"]["issue_reproduction_baseline"] = repro_record["baseline_status"]
+                        result["evaluation"]["issue_reproduction_code"] = repro_record["code"]
+                        result["evaluation"]["issue_reproduction_baseline_output"] = repro_record.get("baseline_output", "")
+                        result["evaluation"]["issue_reproduction_sha256"] = repro_record["sha256"]
+                except Exception as exc:
+                    result["evaluation"]["issue_reproduction_record_error"] = str(exc)
 
-        result: dict[str, Any] = {
-            "run_id": run_id,
-            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-            "architecture": architecture,
-            "instance_id": instance.instance_id if instance else "local-calculator",
-            "benchmark_type": "swe-bench-lite" if instance else "calculator",
-            "split": split if instance else None,
-            "repository": instance.repo if instance else None,
-            "base_commit": actual_commit,
-            "model": os.getenv("MODEL_NAME", "gpt-4o"),
-            "configuration": {
-                "max_iterations": (
-                    1 if architecture == "sequential" else max_iterations
-                ),
-                "max_supervisor_steps": (
-                    max_supervisor_steps
-                    if architecture == "supervisor"
-                    else None
-                ),
-            },
-            "metrics": {
-                "duration_seconds": round(duration, 3),
-                "coder_attempts": final_state.get("iteration_count", 0),
-                "supervisor_steps": final_state.get("supervisor_steps", 0),
-                "input_tokens": final_state.get("prompt_tokens", 0),
-                "output_tokens": final_state.get("completion_tokens", 0),
-                "total_tokens": (
-                    final_state.get("prompt_tokens", 0)
-                    + final_state.get("completion_tokens", 0)
-                ),
-                **detailed_metrics,
-            },
-            "evaluation": {
-                "local_tests_passed": (
-                    final_state.get("tests_passed", False)
-                    if instance is None else None
-                ),
-                "test_exit_code": final_state.get("test_exit_code"),
-                "test_output": final_state.get("test_output", ""),
-                "swe_bench_resolved": None,
-                "status": "not_evaluated" if instance else "local_tests_only",
-            },
-            "patch": patch,
-        }
+            # Patch vor dem Löschen des isolierten Worktrees sichern,
+            # ausdrücklich auch bei Tokenlimit-Abbruch.
+            try:
+                result["patch"] = get_patch(repository, actual_commit)
+            except Exception as exc:
+                if result["run_status"] == "completed":
+                    result["run_status"] = "error"
+                    result["termination_reason"] = "patch_export_error"
+                result["error"] = (
+                    (str(result["error"]) + "; ") if result["error"] else ""
+                ) + f"Patch-Export: {type(exc).__name__}: {exc}"
 
+    except Exception as exc:
+        result["run_status"] = "error"
+        result["termination_reason"] = "setup_error"
+        result["error"] = f"{type(exc).__name__}: {exc}"
+
+    result["timestamp_completed_utc"] = datetime.now(timezone.utc).isoformat()
     path = save_result(result)
-
+    print(f"[BENCHMARK] Ergebnis gespeichert: {path}")
     print(
-        f"[BENCHMARK] Ergebnis gespeichert: {path}"
+        f"[BENCHMARK] Status: {result['run_status']}"
+        f" / Grund: {result['termination_reason']}"
     )
-
     return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Isolierter MAS-Benchmark"
+        description="Einzelner isolierter MAS-Benchmark-Durchlauf"
     )
-
     parser.add_argument(
         "--architecture",
-        choices=(
-            "sequential",
-            "cyclic",
-            "supervisor",
-            "all",
-        ),
-        default="all",
+        choices=("sequential", "cyclic", "supervisor"),
+        required=True,
+        help="Genau eine Architektur pro Testlauf",
     )
-
     parser.add_argument(
-        "--max-iterations",
-        type=int,
-        default=3,
+        "--max-total-tokens", type=int, default=500000,
+        help="Gemeinsames Tokenlimit für alle Agenten; letzter LLM-Aufruf darf überschreiten",
     )
-
     parser.add_argument(
-        "--max-supervisor-steps",
-        type=int,
-        default=12,
-    )
-
-    parser.add_argument(
-        "--instance-id",
-        default=None,
+        "--instance-id", default=None,
         help="SWE-bench-Lite-Instanz; ohne Angabe Calculator-Demo",
     )
-
-    parser.add_argument(
-        "--split",
-        choices=("dev", "test"),
-        default="dev",
-    )
-
+    parser.add_argument("--split", choices=("auto", "dev", "test"), default="auto")
     args = parser.parse_args()
 
-    if args.max_iterations < 1:
-        parser.error(
-            "--max-iterations muss mindestens 1 sein"
-        )
-
-    if args.max_supervisor_steps < 1:
-        parser.error(
-            "--max-supervisor-steps muss mindestens 1 sein"
-        )
-
-    if args.instance_id and args.architecture != "sequential":
-        parser.error(
-            "SWE-bench unterstützt derzeit nur sequential: "
-            "cyclic und supervisor benötigen zuerst eine echte Test-Rückmeldung."
-        )
+    if args.max_total_tokens is not None and args.max_total_tokens < 1:
+        parser.error("--max-total-tokens muss mindestens 1 sein")
 
     load_dotenv(PROJECT_ROOT / ".env")
-
     if not os.getenv("OPENAI_API_KEY"):
-        raise SystemExit(
-            "OPENAI_API_KEY fehlt."
-        )
-
+        raise SystemExit("OPENAI_API_KEY fehlt.")
     root = get_repository_root(PROJECT_ROOT)
-
     if root != PROJECT_ROOT:
-        raise SystemExit(
-            "Projektverzeichnis ist nicht der Git-Root."
-        )
+        raise SystemExit("Projektverzeichnis ist nicht der Git-Root.")
 
-    # Einmalig festlegen: alle Architekturen
-    # verwenden exakt denselben Basis-Commit.
-    instance = (
-        get_instance(args.instance_id, args.split)
-        if args.instance_id else None
-    )
+    instance = None
+    resolved_split = None
+    if args.instance_id:
+        if args.split == "auto":
+            try:
+                instance = get_instance(args.instance_id, "dev")
+                resolved_split = "dev"
+            except ValueError as exc:
+                if "Instanz nicht gefunden:" not in str(exc):
+                    raise
+                instance = get_instance(args.instance_id, "test")
+                resolved_split = "test"
+        else:
+            instance = get_instance(args.instance_id, args.split)
+            resolved_split = args.split
+        print(f"[BENCHMARK] Ermittelter Datensatz-Split: {resolved_split}")
     base_commit = (
         instance.base_commit if instance else get_head_commit(PROJECT_ROOT)
     )
 
-    architectures = (
-        ["sequential", "cyclic", "supervisor"]
-        if args.architecture == "all"
-        else [args.architecture]
+    result = run_benchmark(
+        args.architecture,
+        base_commit=base_commit,
+        instance=instance,
+        split=resolved_split,
+        max_total_tokens=args.max_total_tokens,
     )
 
-    results = []
-
-    for architecture in architectures:
-        result = run_benchmark(
-            architecture,
-            base_commit=base_commit,
-            instance=instance,
-            split=args.split if instance else None,
-            max_iterations=args.max_iterations,
-            max_supervisor_steps=args.max_supervisor_steps,
-        )
-
-        results.append(result)
-
     print("\n=== Benchmark-Zusammenfassung ===")
-
-    for result in results:
-        metrics = result["metrics"]
-        evaluation = result["evaluation"]
-
-        status = (
-            "not_evaluated" if result["benchmark_type"] == "swe-bench-lite"
-            else str(evaluation["local_tests_passed"])
-        )
+    metrics = result["metrics"]
+    print(
+        f"Instanz={result['instance_id']} "
+        f"Architektur={result['architecture']} "
+        f"Status={result['run_status']} "
+        f"Grund={result['termination_reason']} "
+        f"Reparaturerfolg={metrics['repair_success']} "
+        f"Modellaufrufe={metrics['model_calls']} "
+        f"Tokens={metrics['total_tokens']} "
+        f"CPU-Zeit={metrics['agent_duration_seconds']}s "
+        f"Gesamtzeit={metrics['duration_seconds']}s"
+    )
+    errors = metrics.get("failed_tool_samples") or []
+    if errors:
+        last_error = errors[-1]
         print(
-            f"{result['architecture']}: "
-            f"passed={status}, "
-            f"attempts={metrics['coder_attempts']}, "
-            f"tokens={metrics['total_tokens']}, "
-            f"duration={metrics['duration_seconds']}s"
+            "[BENCHMARK] Letzter Werkzeugfehler: "
+            f"{last_error['name']}: {last_error['message'][:500]}"
         )
+    if result["run_status"] != "completed":
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

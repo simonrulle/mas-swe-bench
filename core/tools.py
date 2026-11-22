@@ -59,13 +59,52 @@ class RepositoryTools:
             return "\n".join(sorted(files)) or "(keine Dateien)"
 
         @tool
-        def read_file(file_path: str) -> str:
-            """Liest eine Repository-Datei, maximal 40000 Zeichen."""
+        def read_file(
+            file_path: str,
+            start_line: int = 1,
+            max_lines: int = 120,
+        ) -> str:
+            """Liest einen nummerierten Dateiausschnitt (Standard: 120 Zeilen).
+
+            Verwende start_line für weitere Ausschnitte. Suche große Dateien
+            vorher mit search_code, statt sie vollständig einzulesen.
+            """
+            if start_line < 1 or not 1 <= max_lines <= 200:
+                return "ERROR: start_line muss >= 1 und max_lines zwischen 1 und 200 liegen"
             try:
                 path = self._path(file_path)
-                return path.read_text(encoding="utf-8")[:40000]
+                lines = path.read_text(encoding="utf-8").splitlines()
             except (OSError, ValueError, UnicodeError) as exc:
                 return f"ERROR: {exc}"
+            if start_line > len(lines):
+                return (
+                    f"DATEI: {file_path}; insgesamt {len(lines)} Zeilen. "
+                    f"start_line={start_line} liegt hinter dem Dateiende."
+                )
+            # Begrenzung einzelner Werkzeugantworten, KEIN Bearbeitungs- oder
+            # Iterationslimit. Andere Ausschnitte bleiben jederzeit abrufbar.
+            preview: list[str] = []
+            char_count = 0
+            last_line = start_line - 1
+            for i in range(start_line - 1, min(len(lines), start_line - 1 + max_lines)):
+                numbered = f"{i + 1:>5} | {lines[i]}\n"
+                if char_count + len(numbered) > 8000 and preview:
+                    break
+                preview.append(numbered[:8000] if not preview else numbered)
+                char_count += len(preview[-1])
+                last_line = i + 1
+                if char_count >= 8000:
+                    break
+            header = (
+                f"DATEI: {file_path}; Zeilen {start_line}-{last_line} "
+                f"von {len(lines)}.\n"
+            )
+            footer = (
+                f"\nWEITER: read_file(file_path={file_path!r}, "
+                f"start_line={last_line + 1})"
+                if last_line < len(lines) else "\nDATEIENDE"
+            )
+            return header + "".join(preview) + footer
 
         @tool
         def search_code(query: str) -> str:
@@ -125,8 +164,52 @@ class RepositoryTools:
                 result = subprocess.run(args, input=patch, text=True, capture_output=True,
                                         cwd=self.root, timeout=20, check=False)
                 if result.returncode != 0:
-                    return f"ERROR: git apply fehlgeschlagen: {result.stderr[:3000]}"
+                    return (
+                        f"ERROR: git apply fehlgeschlagen: {result.stderr[:2500]}\n"
+                        "Hinweis: Wenn der Diff-Kontext nicht passt, wiederhole "
+                        "nicht denselben Patch. Nutze replace_text mit exakt "
+                        "gelesenem old_text und new_text."
+                    )
             return "SUCCESS: Patch angewendet"
+
+        @tool
+        def replace_text(file_path: str, old_text: str, new_text: str) -> str:
+            """Ersetzt eine eindeutige, exakt passende Textstelle in einer Quelldatei.
+
+            Geeignet fuer lokale Aenderungen, wenn git apply wegen
+            abweichendem Diff-Kontext scheitert. old_text MUSS direkt aus
+            dem aktuellen Dateiinhalt stammen, ohne read_file-Zeilennummern.
+            """
+            if not old_text or old_text == new_text:
+                return "ERROR: old_text ist leer oder identisch mit new_text"
+            if len(old_text) > 20000 or len(new_text) > 30000:
+                return "ERROR: Textausschnitt zu groß; bitte kleinere Änderung verwenden"
+            if "\x00" in old_text or "\x00" in new_text:
+                return "ERROR: Binärdaten sind nicht erlaubt"
+            try:
+                path = self._path(file_path, writing=True)
+                if not path.is_file() or path.is_symlink():
+                    return "ERROR: Nur bestehende reguläre Dateien erlaubt"
+                # Bytes lesen/schreiben, um ursprüngliche Zeilenenden zu erhalten.
+                content = path.read_bytes().decode("utf-8")
+                occurrences = content.count(old_text)
+                if occurrences == 0:
+                    return (
+                        "ERROR: old_text nicht exakt gefunden. "
+                        "Lies den aktuellen Dateiausschnitt erneut mit read_file und "
+                        "übernimm Text, Leerzeichen und Einrückung exakt "
+                        "(ohne Zeilennummern)."
+                    )
+                if occurrences > 1:
+                    return (
+                        f"ERROR: old_text kommt {occurrences}-mal vor. "
+                        "Erweitere old_text um unverwechselbaren Kontext."
+                    )
+                updated = content.replace(old_text, new_text, 1)
+                path.write_bytes(updated.encode("utf-8"))
+                return f"SUCCESS: Eindeutige Textstelle in {file_path} ersetzt"
+            except (OSError, ValueError, UnicodeError) as exc:
+                return f"ERROR: {type(exc).__name__}: {exc}"
 
         @tool
         def get_git_diff() -> str:
@@ -135,7 +218,7 @@ class RepositoryTools:
                                     capture_output=True, text=True, timeout=20, check=False)
             return result.stdout[:100000] if result.returncode == 0 else f"ERROR: {result.stderr}"
 
-        return [list_files, read_file, search_code, apply_patch, get_git_diff]
+        return [list_files, read_file, search_code, apply_patch, replace_text, get_git_diff]
 
 
 def run_local_tests(repo_path: str | Path, test_path: str = "test_calculator.py", timeout: int = 60) -> dict:

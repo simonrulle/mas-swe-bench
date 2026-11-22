@@ -74,7 +74,7 @@ def get_patch(
     Erfasst Änderungen an versionierten Dateien, nicht neue
     unversionierte Dateien.
     """
-    return git_output(
+    result = run_git(
         repository,
         "diff",
         "--no-ext-diff",
@@ -83,6 +83,9 @@ def get_patch(
         "--",
         ".",
     )
+    if result.returncode != 0:
+        raise RuntimeError(f"Git-Diff fehlgeschlagen: {result.stderr}")
+    return result.stdout
 
 
 @contextmanager

@@ -18,9 +18,8 @@ class AgentState(TypedDict, total=False):
     repo_path: str
     instance_id: str
 
-    # Reparaturversuche
+    # Reparaturversuche (nur Zähler; keine Iterationsobergrenze)
     iteration_count: int
-    max_iterations: int
 
     # Aktueller Code-Patch
     current_patch: str
@@ -30,6 +29,17 @@ class AgentState(TypedDict, total=False):
     test_exit_code: int | None
     tests_passed: bool
     last_tested_iteration: int
+    patch_applicable: bool
+    review_status: Literal["not_run", "accepted", "needs_revision"]
+    review_feedback: str
+
+    # Vom Analysten erzeugter, auf der Baseline getesteter Reproduktionsfall
+    issue_reproduction_baseline: str
+    issue_reproduction_code: str
+    issue_reproduction_baseline_output: str
+    issue_reproduction_status: str  # passed | failed | infrastructure_error | not_available
+    issue_reproduction_output: str
+    regression_test_status: str
 
     # Offizieller Benchmark-Status (separat vom lokalen Test)
     is_resolved: bool
@@ -47,4 +57,13 @@ class AgentState(TypedDict, total=False):
         "coder",
         "tester",
         "FINISH",
+    ]
+
+    # Statusfehler Klassifizierung
+    test_status: Literal[
+    "not_run",
+    "passed",
+    "failed",
+    "invalid_patch",
+    "infrastructure_error",
     ]
