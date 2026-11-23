@@ -55,6 +55,7 @@ class AgentState(TypedDict, total=False):
 
     # Hierarchische Architektur
     supervisor_steps: int
+    supervisor_reason: str  # Protokoll; keine Steuerungswirkung
     analyst_completed: bool
     next_agent: Literal[
         "analyst",

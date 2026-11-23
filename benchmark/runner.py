@@ -37,7 +37,9 @@ from core.docker_test_runner import (
 )
 from core.baseline_tests import prepare_baseline
 from benchmark.metrics import TokenLimitExceeded, collect_metrics
-from benchmark.results import RESULTS_DIRECTORY, save_result, archive_result
+from benchmark.results import RESULTS_DIRECTORY, ARCHIVE_DIRECTORY, save_result, archive_result
+from benchmark.communication import event_from_update, official_result_complete
+from benchmark.test_preflight import load_selection
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -173,6 +175,11 @@ def run_benchmark(
         "termination_reason": None,
         "error": None,
         "patch": "",
+        "communication_log": {
+            "format": "langgraph_node_updates_v1",
+            "description": "Agentenwechsel, verkürzte Antworten, Testfeedback und Entscheidungen; keine vollständigen Prompts",
+            "events": [],
+        },
     }
 
     print(f"\n[BENCHMARK] Architektur: {architecture}")
@@ -243,14 +250,27 @@ def run_benchmark(
                     # Sehr hoch setzen, damit keine praktisch relevante
                     # zusätzliche Schrittobergrenze entsteht. Das Tokenlimit
                     # stoppt nach der letzten gezählten Modellantwort.
-                    # values-Streaming erhält bereits abgeschlossene Zustände
-                    # auch bei einem anschließenden Tokenlimit-Abbruch.
-                    for state_snapshot in graph.stream(
+                    # values-Streaming erhält abgeschlossene Zustände;
+                    # updates liefert dieselben Knotenentscheidungen fürs Log.
+                    for mode, payload in graph.stream(
                         initial_state,
-                        stream_mode="values",
+                        stream_mode=["updates", "values"],
                         config={"recursion_limit": 2_147_483_647},
                     ):
-                        final_state = state_snapshot
+                        if mode == "values":
+                            final_state = payload
+                        elif mode == "updates" and isinstance(payload, dict):
+                            # Graph-Knotenausgaben passiv erfassen; keine
+                            # Nachrichten oder Entscheidungen verändern.
+                            for node, update in payload.items():
+                                if not isinstance(update, dict):
+                                    continue
+                                events = result["communication_log"]["events"]
+                                events.append(event_from_update(
+                                    node, update,
+                                    sequence=len(events) + 1,
+                                    elapsed_seconds=time.perf_counter() - wall_started,
+                                ))
                 except TokenLimitExceeded as exc:
                     # Tokenverbrauch der letzten Antwort ist bereits registriert.
                     # Es werden keine weiteren LangGraph-Knoten ausgeführt.
@@ -354,6 +374,31 @@ def run_benchmark(
     return result
 
 
+def validate_new_main_run(instance_id: str, architecture: str, split: str) -> None:
+    """Schützt die 90 festgelegten Testinstanzen vor versehentlichen Doppelstarts.
+
+    Entwicklerläufe im dev-Split bleiben möglich und werden getrennt archiviert.
+    Bei einem unvollständigen Testlauf muss zuerst dessen JSON geprüft werden.
+    """
+    if split != "test":
+        return
+    if instance_id not in set(load_selection()):
+        raise ValueError(
+            f"Hauptuntersuchung: {instance_id} gehört nicht zu den 90 ausgewählten Aufgaben"
+        )
+    pattern = f"{architecture}__{instance_id}__*.json"
+    for directory in (RESULTS_DIRECTORY, ARCHIVE_DIRECTORY):
+        for previous in sorted(directory.glob(pattern)):
+            # Auch nicht vollständig evaluierte Versuche sind kein Freibrief
+            # für einen unbemerkten zweiten kostenpflichtigen Durchlauf.
+            data = json.loads(previous.read_text(encoding="utf-8"))
+            if data.get("split") == "test":
+                raise FileExistsError(
+                    f"Kombination bereits ausgeführt oder begonnen: {previous}. "
+                    "Vor einer Wiederholung den vorhandenen Versuch prüfen."
+                )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Einzelner isolierter MAS-Benchmark-Durchlauf"
@@ -402,6 +447,8 @@ def main() -> None:
         instance = get_instance(args.instance_id, args.split)
         resolved_split = args.split
     print(f"[BENCHMARK] Ermittelter Datensatz-Split: {resolved_split}")
+    # Prüfen, bevor ein kostenpflichtiger Agentenlauf gestartet wird.
+    validate_new_main_run(args.instance_id, args.architecture, resolved_split)
     base_commit = instance.base_commit
 
     result = run_benchmark(
@@ -458,17 +505,24 @@ def main() -> None:
             "[BENCHMARK] Letzter Werkzeugfehler: "
             f"{last_error['name']}: {last_error['message'][:500]}"
         )
-    # Erst nach dem unabhängigen Harness-Update verschieben: die JSON im
-    # Archiv enthält damit auch den offiziellen SWE-bench-Reparaturerfolg.
-    # Bei einem Abbruch bleibt die unvollständige JSON mit Status erhalten.
-    archived_path = archive_result(result_path)
-    print(f"[ARCHIV] Ergebnisdatei: {archived_path}")
+    # Nur ein gültiges offizielles Ergebnis (True ODER False) wird für die
+    # Hauptuntersuchung archiviert. Null ist ein unvollständiger Versuch.
+    officially_evaluated = official_result_complete(result)
+    if officially_evaluated:
+        archived_path = archive_result(result_path, dev=(resolved_split == "dev"))
+        print(f"[ARCHIV] Ergebnisdatei: {archived_path}")
+    else:
+        print(f"[ARCHIV] Unvollständiger Lauf bleibt zur Prüfung in: {result_path}")
 
     if result["run_status"] != "completed":
         raise SystemExit(2)
     if official_evaluation_failed:
         # Das Agentenergebnis ist gespeichert; eine Nachbewertung bleibt möglich.
         raise SystemExit(3)
+    if resolved_split == "test" and not officially_evaluated:
+        # Auch ohne Patch oder mit --no-official-evaluation nicht als
+        # vollständigen Haupterhebungs-Durchlauf melden.
+        raise SystemExit(4)
 
 
 if __name__ == "__main__":

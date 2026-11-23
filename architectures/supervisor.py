@@ -204,6 +204,8 @@ def build_supervisor_graph():
         update = {
             "next_agent": choice,
             "supervisor_steps": next_steps,
+            # Nur für das passive Ausführungsprotokoll, nicht für Agentenprompts.
+            "supervisor_reason": reason,
         }
         # Das Supervisor-Urteil fließt in den nächsten Coding-Aufruf ein.
         if attempts > 0 and attempts == last_tested and test_status != "infrastructure_error":

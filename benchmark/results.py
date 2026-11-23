@@ -1,8 +1,8 @@
-"""Store each run JSON safely; move it into Archiv after final evaluation.
+"""Store each run JSON safely; archive only after completed evaluation.
 
 During a run the JSON remains in results/ so the independent SWE-bench
-evaluator can update that exact file. After it finishes, the runner archives
-it with no overwrites. Older legacy JSON files are still archived on save.
+evaluator can update that exact file. Incomplete runs stay there. Valid dev
+runs are archived separately under Archiv/Vorstudie/.
 
 One-off migration (dry run first):
     python -m benchmark.results
@@ -58,7 +58,7 @@ def _archive_older_than(keep: Path, *, dry_run: bool = False) -> list[tuple[Path
 
 
 def save_result(result: dict[str, Any]) -> Path:
-    """Write one atomic JSON, then archive all older run JSON files."""
+    """Write one atomic JSON without moving older or incomplete results."""
     architecture = result["architecture"]
     instance_id = result["instance_id"]
     run_id = result["run_id"]
@@ -73,8 +73,6 @@ def save_result(result: dict[str, Any]) -> Path:
     with _archive_lock():
         if destination.exists():
             raise FileExistsError(f"Lauf wurde bereits gespeichert: {destination}")
-        # Validate destination collisions BEFORE changing a run's archive state.
-        _archive_older_than(destination, dry_run=True)
         try:
             temporary.write_text(
                 json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n",
@@ -83,24 +81,23 @@ def save_result(result: dict[str, Any]) -> Path:
             temporary.replace(destination)
         finally:
             temporary.unlink(missing_ok=True)
-        operations = _archive_older_than(destination)
-        if operations:
-            print(f"[ARCHIV] {len(operations)} ältere Ergebnisdatei(en) verschoben nach {ARCHIVE_DIRECTORY}")
     return destination
 
 
 
-def archive_result(path: Path) -> Path:
-    """Archive one result JSON after evaluation (including unresolved runs).
+def archive_result(path: Path, *, dev: bool = False) -> Path:
+    """Archive one successfully evaluated result, optionally in Vorstudie/.
 
-    Never overwrite another run and never archive an arbitrary path outside
-    the top-level results directory. The original result stays put on error.
+    Never overwrite or archive arbitrary paths outside the results directory.
+    The calling runner checks evaluation completeness before invoking this.
     """
     source = Path(path).resolve(strict=True)
     if source.parent != RESULTS_DIRECTORY.resolve() or source.suffix != ".json":
         raise ValueError(f"Ergebnisdatei liegt nicht direkt in results/: {source}")
     with _archive_lock():
-        destination = ARCHIVE_DIRECTORY / source.name
+        target_dir = ARCHIVE_DIRECTORY / "Vorstudie" if dev else ARCHIVE_DIRECTORY
+        target_dir.mkdir(parents=True, exist_ok=True)
+        destination = target_dir / source.name
         if destination.exists():
             raise FileExistsError(f"Archiv-Zieldatei existiert bereits: {destination}")
         source.rename(destination)
