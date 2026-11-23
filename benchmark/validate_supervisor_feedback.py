@@ -161,7 +161,7 @@ def run_scenario(scenario: Scenario, *, max_total_tokens: int = 500_000):
 def main() -> int:
     scenarios = (
         Scenario(
-            name="Negatives Supervisor-Urteil trotz bestandener Tests: zweite Coding-Runde",
+            name="Negatives Review nach bestandenen Tests: zweite Coding-Runde",
             test_statuses=("passed", "passed"),
             decisions=("analyst", "coder", "coder", "FINISH"),
             expected_events=("analyst", "coder", "tester", "coder", "tester"),
@@ -169,23 +169,47 @@ def main() -> int:
             expected_model_calls=4,
         ),
         Scenario(
-            name="Lokale Tests fehlgeschlagen: erzwungene Revision trotz FINISH-Absicht",
+            name="Fehlgeschlagene Tests: Supervisor fordert erneute Analyse an",
             test_statuses=("failed", "passed"),
-            decisions=("analyst", "coder", "FINISH"),
-            expected_events=("analyst", "coder", "tester", "coder", "tester"),
+            decisions=("analyst", "coder", "analyst", "coder", "FINISH"),
+            expected_events=("analyst", "coder", "tester", "analyst", "coder", "tester"),
             expected_review="accepted",
-            expected_model_calls=3,
+            expected_model_calls=5,
         ),
         Scenario(
-            name="Ungueltiger Patch: erneuter Coder ohne vorzeitigen Abschluss",
+            name="Ungueltiger Patch: erneut Analyst statt erzwungener Coder",
             test_statuses=("invalid_patch", "passed"),
-            decisions=("analyst", "coder", "FINISH"),
-            expected_events=("analyst", "coder", "tester", "coder", "tester"),
+            decisions=("analyst", "coder", "analyst", "coder", "FINISH"),
+            expected_events=("analyst", "coder", "tester", "analyst", "coder", "tester"),
             expected_review="accepted",
-            expected_model_calls=3,
+            expected_model_calls=5,
         ),
         Scenario(
-            name="Infrastrukturfehler: kontrollierter Abschluss ohne Coder-Endlosschleife",
+            name="Auch nach erfolgreichen Tests darf der Analyst erneut arbeiten",
+            test_statuses=("passed", "passed"),
+            decisions=("analyst", "coder", "analyst", "coder", "FINISH"),
+            expected_events=("analyst", "coder", "tester", "analyst", "coder", "tester"),
+            expected_review="accepted",
+            expected_model_calls=5,
+        ),
+        Scenario(
+            name="Fehlgeschlagene Tests: vorzeitiges FINISH wird verhindert",
+            test_statuses=("failed", "passed"),
+            decisions=("analyst", "coder", "FINISH", "FINISH"),
+            expected_events=("analyst", "coder", "tester", "coder", "tester"),
+            expected_review="accepted",
+            expected_model_calls=4,
+        ),
+        Scenario(
+            name="Nach erneuter Analyse keine doppelte Testausfuehrung ohne Patch",
+            test_statuses=("failed", "passed"),
+            decisions=("analyst", "coder", "analyst", "tester", "FINISH"),
+            expected_events=("analyst", "coder", "tester", "analyst", "coder", "tester"),
+            expected_review="accepted",
+            expected_model_calls=5,
+        ),
+        Scenario(
+            name="Infrastrukturfehler: kontrollierter Abschluss",
             test_statuses=("infrastructure_error",),
             decisions=("analyst", "coder"),
             expected_events=("analyst", "coder", "tester"),
@@ -193,7 +217,7 @@ def main() -> int:
             expected_model_calls=2,
         ),
         Scenario(
-            name="Vorzeitiges FINISH und Tester vor erstem Patch werden abgefangen",
+            name="Vorzeitiges FINISH und Tester vor erstem Patch abgefangen",
             test_statuses=("passed",),
             decisions=("FINISH", "tester", "FINISH"),
             expected_events=("analyst", "coder", "tester"),
@@ -248,7 +272,7 @@ def main() -> int:
         failures += 1
         print(f"[FEHLER] Tokenlimit-Pruefung: {type(exc).__name__}: {exc}")
 
-    print(f"\nErgebnis: {6 - failures}/6 Offline-Pruefungen bestanden.")
+    print(f"\nErgebnis: {len(scenarios) + 1 - failures}/{len(scenarios) + 1} Offline-Pruefungen bestanden.")
     return 1 if failures else 0
 
 

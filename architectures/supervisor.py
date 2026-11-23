@@ -46,9 +46,14 @@ Wähle anhand des Zustands den sinnvollsten nächsten Schritt.
 
 Regeln:
 - Ein Problem sollte zunächst analysiert werden.
-- Nach einer Codeänderung muss getestet werden.
+- Du darfst den Analysten auch nach einer bereits abgeschlossenen Analyse
+  erneut wählen, etwa wenn neue Testfehler, unbekannte Randfälle oder
+  widersprüchliche Erkenntnisse eine weitere Ursachenanalyse erfordern.
+- Nach einer Codeänderung muss getestet werden; denselben unveränderten
+  Patch nicht mehrfach testen.
 - Bei invalid_patch ist der Patch technisch ungültig oder fehlt:
-  wähle coder zur Korrektur.
+  wähle analyst für eine vertiefte Ursachenanalyse oder coder zur Korrektur.
+  FINISH ist dann nicht zulässig.
 - Bei infrastructure_error liegt ein Problem der Testausführung vor:
   wähle FINISH und verbrauche keine weiteren Coder-Versuche.
 - Ein eigenstaendiger Issue-Reproduktionsfall kann vom Analysten vor der
@@ -58,8 +63,11 @@ Regeln:
 - Bei passed sind NUR die lokalen Regressionstests bestanden, nicht
   automatisch die Issue-Anforderungen. Prüfe deshalb selbst den Git-Patch
   gegen die Issue-Beschreibung. Wenn du einen konkreten Fehler oder eine
-  fehlende Anforderung erkennst, wähle coder zur Überarbeitung.
-- Bei failed sind lokale Tests fehlgeschlagen; fordere eine Korrektur an.
+  fehlende Anforderung erkennst, wähle analyst zur weiteren Analyse
+  oder coder zur Überarbeitung.
+- Bei failed sind lokale Tests fehlgeschlagen. Entscheide selbst,
+  ob zuerst der analyst die Ursache erneut untersuchen oder der coder
+  den Patch unmittelbar korrigieren sollte. FINISH ist dann unzulässig.
 - Bei limited waren vorhandene Repository-Tests nicht zuverlässig verfügbar.
   Beurteile Issue-Reproduktion und Patch selbst; stelle limited NIE als
   bestandene Regressionstests dar. FINISH ist nach sorgfältiger Codeprüfung
@@ -104,14 +112,6 @@ def build_supervisor_graph():
             choice = "FINISH"
             reason = "Testinfrastrukturfehler; keine weiteren Coder-Versuche."
 
-        elif test_status in ("invalid_patch", "failed"):
-            choice = "coder"
-            reason = (
-                "Git-Patch/Syntax ungültig; Coder soll Fehler korrigieren."
-                if test_status == "invalid_patch" else
-                "Lokale Tests fehlgeschlagen; Coder soll Testfehler analysieren."
-            )
-
         else:
             status = (
                 f"Issue:\n{state['issue_description']}\n\n"
@@ -132,9 +132,11 @@ def build_supervisor_graph():
                 f"{str(state.get('current_patch') or '(kein Patch)')[:18000]}\n\n"
                 f"Letztes Testfeedback (nur reguläre Tests):\n"
                 f"{str(state.get('test_output') or '(keines)')[-5000:]}\n\n"
-                "Beurteile anhand des Diffs selbst, ob das Issue plausibel "
-                "behoben wurde. Bei konkreter Lücke wähle coder, "
-                "sonst FINISH (keine offizielle Erfolgsbestätigung)."
+                "Entscheide eigenständig: analyst für erneute Ursachenanalyse, "
+                "coder für eine gezielte Überarbeitung oder FINISH nur bei "
+                "getestetem, plausibel korrigiertem Patch. Ein fehlgeschlagener "
+                "oder ungültiger Patch darf NICHT mit FINISH enden. "
+                "Keine offizielle Erfolgsbestätigung behaupten."
             )
 
             response = router.invoke(
@@ -165,13 +167,9 @@ def build_supervisor_graph():
             choice = parsed.next_agent
             reason = parsed.reason
 
-            # Weitere harte Routing-Bedingungen.
-            if choice == "analyst" and state.get(
-                "analyst_completed", False
-            ):
-                choice = "coder"
-                reason = "Analyse bereits abgeschlossen; Coder gewählt."
-
+            # Weitere harte Routing-Bedingungen. Wiederholte Analysen sind
+            # ausdrücklich erlaubt; nur unzulässige Test-/Finish-Wege werden
+            # korrigiert. Die Entscheidung nach Testfehlern bleibt beim LLM.
             if choice == "tester" and attempts == 0:
                 choice = (
                     "coder"

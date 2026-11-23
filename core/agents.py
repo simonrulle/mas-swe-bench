@@ -203,7 +203,9 @@ def run_agent(
 
     analyst_summary = "(noch keine Analyse)"
 
-    if role == "coder":
+    # Der erneut eingesetzte Analyst sieht ebenfalls die letzte
+    # Agentenantwort; Erstaufrufe bleiben in allen Architekturen unverändert.
+    if role == "coder" or (role == "analyst" and state.get("analyst_completed", False)):
         for prior in reversed(state.get("messages", [])):
             if (
                 isinstance(prior, AIMessage)
@@ -212,6 +214,15 @@ def run_agent(
             ):
                 analyst_summary = str(prior.content)[:6000]
                 break
+
+    followup_note = (
+        "Erneute Analyse: Verwende die letzte Agentenantwort und das "
+        "aktuelle Testfeedback zur vertieften Ursachenanalyse. "
+        "Liefere eine konkrete Strategie fuer den naechsten Coder-Versuch. "
+        "Bereits eingefrorene Issue-Reproduktionstests bleiben unveraendert.\n"
+        if role == "analyst" and state.get("analyst_completed", False)
+        else ""
+    )
 
     repro = read_reproduction(repo_path)
     repro_context = (
@@ -234,6 +245,7 @@ def run_agent(
             f"Eigenstaendige Issue-Reproduktion:\n{repro_context}\n\n"
             "Letztes Testfeedback:\n"
             f"{str(state.get('test_output') or '(noch keine Tests)')[-8000:]}\n"
+            f"{followup_note}"
             "Untersuche den aktuellen Repository-Zustand "
             "und bearbeite die Aufgabe."
         )
