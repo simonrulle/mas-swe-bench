@@ -1,0 +1,156 @@
+{
+  "run_id": "20261125T073604Z_f6b76eb2",
+  "timestamp_utc": "2026-11-25T07:36:04.205213+00:00",
+  "architecture": "cyclic",
+  "instance_id": "astropy__astropy-12907",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "astropy/astropy",
+  "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "issue_reproduction": "analyst_generated_baseline_test",
+    "max_total_tokens": 500000,
+    "internal_test_environment": {
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-12907:latest",
+      "tests": "",
+      "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f"
+    },
+    "internal_test_baseline": {
+      "status": "unavailable",
+      "reason": "Kein konventionelles pytest-Testverzeichnis gefunden"
+    }
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 30268,
+    "output_tokens": 1187,
+    "total_tokens": 31455,
+    "model_calls": 11,
+    "duration_seconds": 46.06,
+    "agent_duration_seconds": 1.4,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "tool_calls": 12,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "submit_issue_reproduction": 1,
+      "read_file": 6,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 18339,
+        "output_tokens": 855,
+        "model_calls": 6
+      },
+      "coder": {
+        "input_tokens": 10620,
+        "output_tokens": 229,
+        "model_calls": 4
+      },
+      "evaluator": {
+        "input_tokens": 1309,
+        "output_tokens": 103,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "local_tests_passed": false,
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "_cstack übernimmt nun die berechnete Abhängigkeitsmatrix des rechten Teilmodells, statt ihren gesamten Block mit Einsen zu füllen. Dadurch bleiben die unabhängigen linearen Modelle auch bei Verschachtelung getrennt. Die Reproduktion prüft alle drei Issue-Beispiele und besteht nach dem Patch. Reguläre Repository-Tests waren nicht verfügbar; mögliche weitere Regressionen bleiben ungeprüft.",
+    "test_status": "limited",
+    "regression_test_status": "unavailable",
+    "regression_raw_status": "not_run",
+    "regression_comparison": null,
+    "no_new_regressions": null,
+    "issue_reproduction_status": "passed",
+    "issue_reproduction_output": "",
+    "test_exit_code": null,
+    "test_output": "PATCH_APPLICABLE: Git-Patch ist auf dem Basis-Commit anwendbar. Keine Aussage zum Reparaturerfolg.\n=== REGULÄRE REPOSITORY-TESTS ===\nNicht zuverlässig verfügbar. Keine Aussage über Regressionen möglich. Die eigene Issue-Reproduktion und Codeprüfung bleiben nutzbar.\n=== EIGENE ISSUE-REPRODUKTION ===\nBaseline: failed | Nach Patch: passed\n",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "issue_reproduction_baseline": "failed",
+    "issue_reproduction_code": "import numpy as np\nfrom astropy.modeling import models as m\nfrom astropy.modeling.separable import separability_matrix\n\npair = m.Linear1D(10) & m.Linear1D(5)\nexpected = np.array([[True, True, False, False],\n                     [True, True, False, False],\n                     [False, False, True, False],\n                     [False, False, False, True]])\nnp.testing.assert_array_equal(separability_matrix(pair), np.eye(2, dtype=bool))\nnp.testing.assert_array_equal(\n    separability_matrix((m.Pix2Sky_TAN() & m.Linear1D(10)) & m.Linear1D(5)),\n    expected,\n)\nnp.testing.assert_array_equal(separability_matrix(m.Pix2Sky_TAN() & pair), expected)\n",
+    "issue_reproduction_baseline_output": "Traceback (most recent call last):\n  File \"/agent-reproduction.py\", line 15, in <module>\n    np.testing.assert_array_equal(separability_matrix(m.Pix2Sky_TAN() & pair), expected)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/numpy/testing/_private/utils.py\", line 920, in assert_array_equal\n    assert_array_compare(operator.__eq__, x, y, err_msg=err_msg,\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py\", line 79, in inner\n    return func(*args, **kwds)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/numpy/testing/_private/utils.py\", line 797, in assert_array_compare\n    raise AssertionError(msg)\nAssertionError: \nArrays are not equal\n\nMismatched elements: 2 / 16 (12.5%)\n x: array([[ True,  True, False, False],\n       [ True,  True, False, False],\n       [False, False,  True,  True],\n       [False, False,  True,  True]])\n y: array([[ True,  True, False, False],\n       [ True,  True, False, False],\n       [False, False,  True, False],\n       [False, False, False,  True]])",
+    "issue_reproduction_sha256": "433a391eaf7155281887dcd14851fb1a1e06d1685397661bc9f63723a2874a9a",
+    "official_run_id": "mas_eval_20261125T073651Z_fdf013cd",
+    "official_report_path": "results/Archiv/astropy__astropy-12907_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/astropy__astropy-12907_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": null,
+  "error": null,
+  "patch": "diff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py\nindex a308e27297..45bea36085 100644\n--- a/astropy/modeling/separable.py\n+++ b/astropy/modeling/separable.py\n@@ -242,7 +242,7 @@ def _cstack(left, right):\n         cright = _coord_matrix(right, 'right', noutp)\n     else:\n         cright = np.zeros((noutp, right.shape[1]))\n-        cright[-right.shape[0]:, -right.shape[1]:] = 1\n+        cright[-right.shape[0]:, -right.shape[1]:] = right\n \n     return np.hstack([cleft, cright])\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, Testfeedback und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 26.736,
+        "agent": "analyst",
+        "agent_message": "[{'type': 'text', 'text': 'Ja, das ist ein Bug. Die Klammerung von `&` ändert hier nur den Ausdrucksbaum, nicht die Abhängigkeiten zwischen Ein- und Ausgängen.\\n\\n**Reproduktion:** Ein eigenständiges Python-Skript bestätigt den Fehler auf dem Basisstand. Das lineare Teilmodell liefert wie erwartet die 2×2-Einheitsmatrix, und die links geklammerte Variante liefert die erwartete 4×4-Matrix. Nur `Pix2Sky_TAN() & cm` schlägt fehl: Im unteren rechten Block stehen zwei zusätzliche `True`-Werte außerhalb der Diagonale.\\n\\n**Ursache:** In `astropy/modeling/separable.py:304–309` berechnet `_separable` die Matrizen beider Operanden rekursiv und übergibt sie für `&` an `_cstack`. Dort wird die linke Matrix unverändert in ihren Block kopiert. Der rechte Array-Zweig füllt dagegen in Zeile 245 den gesamten Zielblock mit `1`, statt die bereits berechnete Matrix `right` zu übernehmen. So gehen die Nullen des rechten Teilmodells verloren. `separability_matrix` macht anschließend aus jedem Nichtnullwert ein `True`.\\n\\n**Reparatur:** In `astropy/modeling/separable.py:245` den rechten Block mit `right` statt mit `1` belegen:\\n\\n```python\\ncright[-right.shape[0]:, -right.shape[1]:] = right\\n```\\n\\nDamit bleiben sowohl die Abhängigkeiten innerhalb des rechten Teilmodells als auch die Nullen zwischen den beiden Blöcken erhalten. Als Regressionstest bietet sich `astropy/modeling/tests/test_separable.py` an: Beide Klammerungen sollten gegen dieselbe explizite 4×4-Erwartungsmatrix geprüft werden.\\n\\nEs wurden keine Repository-Dateien verändert.', 'annotations': [], 'id': 'msg_0995f488696dbd4c006b068ff93ad487d293d50bf1a4630c71', 'phase': 'final_answer'}]",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "submit_issue_reproduction",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file"
+        ]
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 36.609,
+        "agent": "coder",
+        "agent_message": "[{'type': 'text', 'text': 'In `astropy/modeling/separable.py` übernimmt `_cstack` jetzt die berechnete Abhängigkeitsmatrix des rechten Teilmodells, statt den gesamten Block mit Einsen zu füllen. Dadurch bleiben die beiden `Linear1D`-Modelle auch in `Pix2Sky_TAN() & cm` unabhängig, und beide Klammerungen liefern dieselbe Separabilitätsmatrix.\\n\\nDer Diff wurde geprüft. Die eingefrorene Reproduktion blieb unverändert; Tests wurden nicht ausgeführt.', 'annotations': [], 'id': 'msg_0b046e01978ccb7a006b069007b96887d2b8a37970b5e460c9', 'phase': 'final_answer'}]",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 42.328,
+        "agent": "tester",
+        "test_status": "limited",
+        "regression_test_status": "unavailable",
+        "issue_reproduction_status": "passed",
+        "test_feedback": "PATCH_APPLICABLE: Git-Patch ist auf dem Basis-Commit anwendbar. Keine Aussage zum Reparaturerfolg.\n=== REGULÄRE REPOSITORY-TESTS ===\nNicht zuverlässig verfügbar. Keine Aussage über Regressionen möglich. Die eigene Issue-Reproduktion und Codeprüfung bleiben nutzbar.\n=== EIGENE ISSUE-REPRODUKTION ===\nBaseline: failed | Nach Patch: passed\n"
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 46.06,
+        "agent": "evaluator",
+        "review_status": "accepted",
+        "review_feedback": "_cstack übernimmt nun die berechnete Abhängigkeitsmatrix des rechten Teilmodells, statt ihren gesamten Block mit Einsen zu füllen. Dadurch bleiben die unabhängigen linearen Modelle auch bei Verschachtelung getrennt. Die Reproduktion prüft alle drei Issue-Beispiele und besteht nach dem Patch. Reguläre Repository-Tests waren nicht verfügbar; mögliche weitere Regressionen bleiben ungeprüft."
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-25T07:36:51.270949+00:00"
+}
