@@ -387,16 +387,21 @@ def validate_new_main_run(instance_id: str, architecture: str, split: str) -> No
             f"Hauptuntersuchung: {instance_id} gehört nicht zu den 90 ausgewählten Aufgaben"
         )
     pattern = f"{architecture}__{instance_id}__*.json"
-    for directory in (RESULTS_DIRECTORY, ARCHIVE_DIRECTORY):
-        for previous in sorted(directory.glob(pattern)):
-            # Auch nicht vollständig evaluierte Versuche sind kein Freibrief
-            # für einen unbemerkten zweiten kostenpflichtigen Durchlauf.
-            data = json.loads(previous.read_text(encoding="utf-8"))
-            if data.get("split") == "test":
-                raise FileExistsError(
-                    f"Kombination bereits ausgeführt oder begonnen: {previous}. "
-                    "Vor einer Wiederholung den vorhandenen Versuch prüfen."
-                )
+    # Alte flache Archive und neue Unterordner werden gleichermaßen geprüft.
+    # Wichtig: Sonst wäre ein zweiter kostenpflichtiger Testlauf nach der
+    # Umstellung auf Unterordner irrtümlich wieder möglich.
+    candidates = list(RESULTS_DIRECTORY.glob(pattern))
+    if ARCHIVE_DIRECTORY.exists():
+        candidates.extend(ARCHIVE_DIRECTORY.rglob(pattern))
+    for previous in sorted(candidates):
+        # Auch nicht vollständig evaluierte Versuche sind kein Freibrief
+        # für einen unbemerkten zweiten kostenpflichtigen Durchlauf.
+        data = json.loads(previous.read_text(encoding="utf-8"))
+        if data.get("split") == "test":
+            raise FileExistsError(
+                f"Kombination bereits ausgeführt oder begonnen: {previous}. "
+                "Vor einer Wiederholung den vorhandenen Versuch prüfen."
+            )
 
 
 def main() -> None:
@@ -509,8 +514,14 @@ def main() -> None:
     # Hauptuntersuchung archiviert. Null ist ein unvollständiger Versuch.
     officially_evaluated = official_result_complete(result)
     if officially_evaluated:
-        archived_path = archive_result(result_path, dev=(resolved_split == "dev"))
-        print(f"[ARCHIV] Ergebnisdatei: {archived_path}")
+        try:
+            archived_path = archive_result(result_path, dev=(resolved_split == "dev"))
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            # Never silently lose an officially evaluated benchmark result.
+            print(f"[ARCHIV] Fehler beim Bündeln der drei JSON-Berichte: {exc}", file=sys.stderr)
+            print(f"[ARCHIV] Original-Ergebnis bleibt erhalten: {result_path}", file=sys.stderr)
+            raise SystemExit(5) from exc
+        print(f"[ARCHIV] Drei JSON-Berichte im Ordner: {archived_path.parent}")
     else:
         print(f"[ARCHIV] Unvollständiger Lauf bleibt zur Prüfung in: {result_path}")
 

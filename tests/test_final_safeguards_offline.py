@@ -70,19 +70,23 @@ class EvaluationGateOffline(unittest.TestCase):
 
 
 class ArchiveSeparationOffline(unittest.TestCase):
-    def test_dev_goes_to_subfolder_and_test_to_archive_root(self):
+    def test_dev_goes_to_vorstudie_and_main_to_archive_root(self):
+        # Import helper via tests/ on sys.path (unittest discover -s tests).
+        from test_single_run_archive_offline import create_run
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder) / "results"
+            project_root = Path(folder)
+            root = project_root / "results"
             archive = root / "Archiv"
-            root.mkdir()
             with patch.object(results, "RESULTS_DIRECTORY", root), patch.object(results, "ARCHIVE_DIRECTORY", archive):
-                for dev, filename in ((True, "dev.json"), (False, "test.json")):
-                    src = root / filename
-                    src.write_text("{}", encoding="utf-8")
-                    archived = results.archive_result(src, dev=dev)
-                    self.assertEqual(archived.parent, archive / "Vorstudie" if dev else archive)
-                self.assertEqual(len(list(archive.glob("*.json"))), 1)
-                self.assertEqual(len(list((archive / "Vorstudie").glob("*.json"))), 1)
+                for dev in (True, False):
+                    name = "pydicom__pydicom-1694" if dev else "astropy__astropy-12907"
+                    source, _, _ = create_run(project_root, instance=name, split="dev" if dev else "test")
+                    archived = results.archive_result(source, dev=dev)
+                    expected_parent = archive / "Vorstudie" if dev else archive
+                    self.assertEqual(archived.parent.parent, expected_parent)
+                    self.assertEqual(len(list(archived.parent.glob("*.json"))), 3)
+                self.assertEqual(len(list(archive.glob("*.json"))), 0)
+                self.assertEqual(len(list((archive / "Vorstudie").glob("*.json"))), 0)
 
     def test_saving_new_result_does_not_archive_incomplete_result(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -127,6 +131,16 @@ class DuplicateGateOffline(unittest.TestCase):
             validate("repo__not-selected-777", "cyclic", "dev")
             with self.assertRaises(ValueError):
                 validate("repo__not-selected-777", "cyclic", "test")
+            # Neue Archive sind eine Ebene tiefer: Dublettenprüfung darf sie
+            # nach dem Verschieben auf keinen Fall übersehen.
+            nested = archive / "repo__task-456_cyclic"
+            nested.mkdir(parents=True)
+            (nested / "cyclic__repo__task-456__new.json").write_text(
+                json.dumps({"split": "test", "instance_id": "repo__task-456"}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(FileExistsError):
+                validate("repo__task-456", "cyclic", "test")
 
 
 if __name__ == "__main__":
