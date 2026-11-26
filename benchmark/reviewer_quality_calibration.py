@@ -397,7 +397,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list", action="store_true", help="Nur 12 künstliche Aufgaben anzeigen, keine Modelle/Docker")
     parser.add_argument("--max-repos", type=int, default=12, help="Maximal N Repositories in diesem Lauf")
     parser.add_argument("--max-total-tokens", type=int, default=100000,
-                        help="Lokales Budget je Repo-Paar, NICHT Hauptbenchmark-Budget (500000)")
+                        help="Lokales Budget je Repo-Paar, NICHT Hauptbenchmark-Budget (1000000)")
     parser.add_argument("--rerun", action="store_true", help="Auch abgeschlossene Kalibrierungen erneut ausführen")
     parser.add_argument("--smoke-only", action="store_true",
                         help="Nur Docker-Paketimport mit synthetischem Patch prüfen; KEINE LLM-Aufrufe")

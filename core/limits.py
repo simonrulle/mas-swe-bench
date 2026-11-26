@@ -19,6 +19,10 @@ TOOL_RESULT_CHAR_LIMITS = {
     "replace_text": 3000,
     "default": 3500,
 }
+# Globales Standardbudget je SWE-bench-Instanz und Architektur.
+DEFAULT_BENCHMARK_TOKEN_LIMIT = 1_000_000
+
+# Separater weicher Rahmen je einzelnem Agentenaufruf (nicht das Laufbudget).
 MAX_AGENT_INVOCATION_TOKENS = 500000
 AGENT_INVOCATION_BUDGET_FRACTION = 1.0
 AGENT_FINALIZATION_RESERVE = 2000

@@ -46,6 +46,7 @@ from core.limits import (
     MAX_TOOL_HISTORY_ROUNDS, TOOL_RESULT_CHAR_LIMITS,
     MAX_AGENT_INVOCATION_TOKENS, AGENT_INVOCATION_BUDGET_FRACTION,
     AGENT_FINALIZATION_RESERVE, SUPERVISOR_ROUTING_POLICY_VERSION,
+    DEFAULT_BENCHMARK_TOKEN_LIMIT,
 )
 from benchmark.metrics import TokenLimitExceeded, collect_metrics
 from benchmark.termination_policy import resolve_termination_reason
@@ -113,7 +114,7 @@ def run_benchmark(
     base_commit: str,
     instance: SWEBenchInstance,
     split: str | None = None,
-    max_total_tokens: int = 500_000,
+    max_total_tokens: int = DEFAULT_BENCHMARK_TOKEN_LIMIT,
 ) -> dict[str, Any]:
     """Führt genau eine Architektur aus und persistiert auch Abbrüche/Fehler."""
     if max_total_tokens < 1:
@@ -385,7 +386,7 @@ def main() -> None:
         help="Genau eine Architektur pro Testlauf",
     )
     parser.add_argument(
-        "--max-total-tokens", type=int, default=500000,
+        "--max-total-tokens", type=int, default=DEFAULT_BENCHMARK_TOKEN_LIMIT,
         help="Gemeinsames Tokenlimit für alle Agenten; letzter LLM-Aufruf darf überschreiten",
     )
     parser.add_argument(
