@@ -1,0 +1,554 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "psf/requests",
+  "instance_id": "psf__requests-2317",
+  "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:23:59.548507+00:00",
+  "image_id": "sha256:c6b5c8846507b5e48e307decca28dbdfa4f5ef17070c1087aacde765e8c4b178",
+  "fixture": {
+    "module": "requests",
+    "target": "requests/__init__.py",
+    "function": "mas_quality_query_string",
+    "issue_sha256": "266bf10c21b414067a5872dd848944b1d7125d5af4d81f7a6f68ba68cdf7ab62",
+    "specification": "Encode a dict of ASCII key/value strings as a URL query string, sorting by key and using application/x-www-form-urlencoded escaping (spaces become '+', '&' becomes '%26'). Examples: {'q':'hello world','a':'x&y'} -> 'a=x%26y&q=hello+world'.",
+    "known_good_code_sha256": "0e9fac919fbbe379e57e54fe0efbab78cd0027658a2070b0a137bda404d5df2d",
+    "known_faulty_code_sha256": "001c87e4b6adb3799bf57197bc03ebdb8b07f29e5ac132dcf865421b182704a7",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6d2fgcwj/check.py\", line 2, in <module>\n    assert hasattr(requests, 'mas_quality_query_string'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Der erste Fall prüft das Issue-Beispiel exakt. Der zweite unterscheidet die Sortierung nach Originalschlüsseln von einer Sortierung nach bereits kodierten Schlüsseln und prüft, dass auch Schlüssel kodiert werden. Der Invariantentest prüft die bestehende URL-Parameterkodierung über die öffentliche Request-API ohne Netzwerkzugriff.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "issue_beispiel",
+        "category": "reproduction",
+        "requirement": "Der neue Helper ist über requests aufrufbar und liefert für das Issue-Beispiel exakt den nach Schlüsseln sortierten Query-String mit '+' für Leerzeichen und '%26' für '&'.",
+        "sha256": "800c741aee6ffc2289bbd413c662752bf5e8d28833ef696676a80e97b678e373",
+        "code": "import requests\n\nencode = getattr(requests, 'mas_quality_query_string')\nresult = encode({'q': 'hello world', 'a': 'x&y'})\nassert isinstance(result, str), repr(result)\nassert result == 'a=x%26y&q=hello+world', repr(result)\n"
+      },
+      {
+        "name": "originalschluessel_vor_kodierung_sortieren",
+        "category": "reproduction",
+        "requirement": "Die ASCII-Schlüssel 'a ' und 'a+' werden in dieser Reihenfolge ausgegeben, obwohl ihre kodierten Formen lexikografisch anders sortiert wären. Ein wörtliches Plus wird als '%2B' kodiert und ein leerer Wert bleibt als leere Zuweisung erhalten.",
+        "sha256": "cee640998027c4035efee594e43f47d65291873921a9bb0be31099353e2c6449",
+        "code": "import requests\n\nencode = getattr(requests, 'mas_quality_query_string')\nresult = encode({'z': 'ok', 'a+': '+', 'a ': ''})\nassert result == 'a+=&a%2B=%2B&z=ok', repr(result)\n"
+      },
+      {
+        "name": "bestehende_request_parameterkodierung",
+        "category": "invariant",
+        "requirement": "Die öffentlich exportierte Request-Klasse hängt URL-Parameter bei der Vorbereitung weiterhin in kodierter Form an die URL an.",
+        "sha256": "289f8553aa07cd6827a93c3c748c5ebd493db1a3f4e6b2399dde795f51174005",
+        "code": "import requests\n\nprepared = requests.Request('GET', 'https://example.com/search', params={'q': 'x y&z'}).prepare()\nassert prepared.url == 'https://example.com/search?q=x+y%26z', repr(prepared.url)\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "be090487decb8c86e905278951d4740bc5efff03a1d675a08a787b8be0247aab",
+    "review_feedback": "Der Patch stellt den Helper auf Paketebene bereit, sortiert die Originalschlüssel vor dem Kodieren und liefert den geforderten Query-String. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich eine Funktion in requests/__init__.py. Sie verarbeitet das spezifizierte Dictionary aus ASCII-Schlüssel/Wert-Strings. Für Eingaben außerhalb dieses Vertrags fordert das Issue weder zusätzliche Validierung noch ein bestimmtes Ausnahmeverhalten.",
+      "analyst_constraints": "Die konkreten Analystenanforderungen sind erfüllt: Das Issue-Beispiel prüft den exakten Inhalt und den Rückgabetyp; ein separater Randfall unterscheidet die Sortierung der Originalschlüssel von der Sortierung der kodierten Schlüssel und prüft ein wörtliches Plus sowie einen leeren Wert. Beide Assertions stammen aus dem internen Testdienst, nicht aus dem Patch.",
+      "regression_risks": "Der Patch ändert keine bestehenden Import-, Initialisierungs- oder Request-Kodierungspfade. Der neue Standardbibliotheksimport erfolgt erst beim Aufruf des Helpers. Der interne Invariantentest deckt einen bestehenden Request-Pfad ab, aber weder die gesamte API noch die vollständige Python-Versionsmatrix.",
+      "counterexample": "Gedanklicher Grenzfall: Für {} liefert sorted(params.items()) eine leere Liste. urlencode gibt dafür den leeren String '' zurück, ohne '?' oder Trennzeichen und ohne Wechsel des Rückgabetyps.",
+      "test_evidence_assessment": "reproduction_improved. issue_beispiel prüft den Rückgabetyp str und exakt 'a=x%26y&q=hello+world'; originalschluessel_vor_kodierung_sortieren prüft exakt 'a+=&a%2B=%2B&z=ok' und würde bei Sortierung der bereits kodierten Schlüssel fehlschlagen. In beiden Fällen scheitert die Baseline erst nach erfolgreichem Paketimport am erwartungsgemäß fehlenden Attribut; der Kandidat besteht laut Bericht die Assertions. bestehende_request_parameterkodierung prüft die exakte vorbereitete URL und besteht auf beiden Ständen. Das belegt nur die Erhaltung dieses Request-Verhaltens, nicht die Reparatur. Die Python-Version des Testcontainers ist nicht angegeben. Es wurden keine offiziellen SWE-bench-Tests berichtet.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helper ist nach import requests als requests.mas_quality_query_string aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "requests/__init__.py:81 definiert die Funktion direkt auf Paketebene. Beide internen Reproduktionen greifen per getattr darauf zu und rufen sie auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Dictionary aus ASCII-Schlüssel/Wert-Strings wird nach seinen ursprünglichen Schlüsseln sortiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "requests/__init__.py:83 sortiert params.items() vor dem Aufruf von urlencode. Bei eindeutigen Dictionary-Schlüsseln bestimmt das erste Tupelelement die Reihenfolge.",
+          "critical": true
+        },
+        {
+          "requirement": "Schlüssel und Werte werden als application/x-www-form-urlencoded kodiert, insbesondere Leerzeichen als '+' und '&' als '%26'.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "requests/__init__.py:82–83 verwendet urllib.parse.urlencode mit der standardmäßigen quote_plus-Kodierung. Die exakte Assertion für das Issue-Beispiel bestätigt laut internem Bericht beide Ersetzungen.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Patch erhält die Importierbarkeit des historischen Pakets unter Python 3.6+.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "requests/__init__.py:81–83 verwendet Python-3.6-kompatible Syntax und führt den Import aus urllib.parse nur im Funktionskörper aus. Der Diff ändert keinen bestehenden Importpfad; eine Versionsmatrix wurde nicht berichtet.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ergänzt die Funktion nach dem unveränderten Logging-Setup in requests/__init__.py:77 und ersetzt keinen bestehenden Code. Der interne Invariantentest meldet dieselbe vorbereitete Request-URL auf Basis und Kandidat.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein reguläres Dictionary liefert den erwarteten Query-String mit stabilem Rückgabetyp str.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "requests/__init__.py:83 gibt das str-Ergebnis von urlencode direkt zurück. issue_beispiel prüft Typ und Inhalt getrennt; ein leeres Dictionary ergibt aus demselben Aufruf statisch den leeren String.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Kodierungs- oder Sortierrandfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Fall originalschluessel_vor_kodierung_sortieren behauptet nicht nur einen erfolgreichen Aufruf, sondern vergleicht exakt mit 'a+=&a%2B=%2B&z=ok'. Damit prüft er die ursprüngliche Schlüsselreihenfolge, die Kodierung eines wörtlichen Plus und den Erhalt eines leeren Werts.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "requests/__init__.py"
+      ],
+      "code_context_chars": 814,
+      "code_context_sha256": "7d201bd4c5c198281a92811f00d7cdfc17d4a83fe1024452a7ce74afd1f26547",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-ebde0df4ab76bb22",
+        "report_ids_in_prompt": [
+          "legacy-ebde0df4ab76bb22"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 993,
+        "text_sha256": "57ef4fd16d5acd4313f2bab178e97bcd18886e8a3619f7f8936bbc482164e19d",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "issue_beispiel",
+          "category": "reproduction",
+          "requirement": "Der neue Helper ist über requests aufrufbar und liefert für das Issue-Beispiel exakt den nach Schlüsseln sortierten Query-String mit '+' für Leerzeichen und '%26' für '&'.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-xxj4oaqz/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "originalschluessel_vor_kodierung_sortieren",
+          "category": "reproduction",
+          "requirement": "Die ASCII-Schlüssel 'a ' und 'a+' werden in dieser Reihenfolge ausgegeben, obwohl ihre kodierten Formen lexikografisch anders sortiert wären. Ein wörtliches Plus wird als '%2B' kodiert und ein leerer Wert bleibt als leere Zuweisung erhalten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ic4w_hs_/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "bestehende_request_parameterkodierung",
+          "category": "invariant",
+          "requirement": "Die öffentlich exportierte Request-Klasse hängt URL-Parameter bei der Vorbereitung weiterhin in kodierter Form an die URL an.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:c6b5c8846507b5e48e307decca28dbdfa4f5ef17070c1087aacde765e8c4b178",
+      "generated_tests": [
+        {
+          "name": "issue_beispiel",
+          "category": "reproduction",
+          "requirement": "Der neue Helper ist über requests aufrufbar und liefert für das Issue-Beispiel exakt den nach Schlüsseln sortierten Query-String mit '+' für Leerzeichen und '%26' für '&'.",
+          "sha256": "800c741aee6ffc2289bbd413c662752bf5e8d28833ef696676a80e97b678e373",
+          "code": "import requests\n\nencode = getattr(requests, 'mas_quality_query_string')\nresult = encode({'q': 'hello world', 'a': 'x&y'})\nassert isinstance(result, str), repr(result)\nassert result == 'a=x%26y&q=hello+world', repr(result)\n"
+        },
+        {
+          "name": "originalschluessel_vor_kodierung_sortieren",
+          "category": "reproduction",
+          "requirement": "Die ASCII-Schlüssel 'a ' und 'a+' werden in dieser Reihenfolge ausgegeben, obwohl ihre kodierten Formen lexikografisch anders sortiert wären. Ein wörtliches Plus wird als '%2B' kodiert und ein leerer Wert bleibt als leere Zuweisung erhalten.",
+          "sha256": "cee640998027c4035efee594e43f47d65291873921a9bb0be31099353e2c6449",
+          "code": "import requests\n\nencode = getattr(requests, 'mas_quality_query_string')\nresult = encode({'z': 'ok', 'a+': '+', 'a ': ''})\nassert result == 'a+=&a%2B=%2B&z=ok', repr(result)\n"
+        },
+        {
+          "name": "bestehende_request_parameterkodierung",
+          "category": "invariant",
+          "requirement": "Die öffentlich exportierte Request-Klasse hängt URL-Parameter bei der Vorbereitung weiterhin in kodierter Form an die URL an.",
+          "sha256": "289f8553aa07cd6827a93c3c748c5ebd493db1a3f4e6b2399dde795f51174005",
+          "code": "import requests\n\nprepared = requests.Request('GET', 'https://example.com/search', params={'q': 'x y&z'}).prepare()\nassert prepared.url == 'https://example.com/search?q=x+y%26z', repr(prepared.url)\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Fall prüft das Issue-Beispiel exakt. Der zweite unterscheidet die Sortierung nach Originalschlüsseln von einer Sortierung nach bereits kodierten Schlüsseln und prüft, dass auch Schlüssel kodiert werden. Der Invariantentest prüft die bestehende URL-Parameterkodierung über die öffentliche Request-API ohne Netzwerkzugriff.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "266bf10c21b414067a5872dd848944b1d7125d5af4d81f7a6f68ba68cdf7ab62",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "issue_beispiel",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-xxj4oaqz/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "originalschluessel_vor_kodierung_sortieren",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ic4w_hs_/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "bestehende_request_parameterkodierung",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "72ba138b5953391c5fbb57d96e2f368acecfe8a015410196d56736d603705a1a",
+    "review_feedback": "`requests/__init__.py:82` sortiert die Originalschlüssel, fügt Schlüssel und Werte aber unverändert zusammen. Dadurch enthält das Issue-Beispiel ein rohes Leerzeichen und ein rohes `&` im Wert: Der Helper liefert `a=x&y&q=hello world` statt `a=x%26y&q=hello+world`.\nKonkrete Korrektur: Ersetze in `requests/__init__.py` die manuelle Verkettung durch `urllib.parse.urlencode` auf `sorted(params.items())`, damit Schlüssel und Werte nach der Sortierung formkodiert werden.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den Helper unter dem geforderten öffentlichen Namen und liefert einen nach Originalschlüsseln sortierten String. Die wesentliche Anforderung, beide Bestandteile jedes Paars mit application/x-www-form-urlencoded-Escaping zu kodieren, bleibt unerfüllt.",
+      "analyst_constraints": "Sortierung und stabiler Rückgabetyp sind im Code belegt. Das intern geprüfte Randbeispiel mit Leerzeichen und Plus im Schlüssel, einem wörtlichen Plus im Wert und einem leeren Wert ist aussagekräftig: Die Reihenfolge und die leere Zuweisung stimmen, das Escaping fehlt. Für einfache ASCII-Eingaben ist die Verkettung statisch nachvollziehbar; dafür liegt kein separater Testlauf vor.",
+      "regression_risks": "Der Diff ändert keinen bestehenden Kontrollfluss und fügt keine Importabhängigkeit hinzu. Die bestehende URL-Parameterkodierung der öffentlichen `Request`-API blieb im geprüften Einzelfall unverändert. Daraus folgt weder eine vollständige Regressionsprüfung noch eine Laufzeitbestätigung für alle Python-Versionen ab 3.6.",
+      "counterexample": "Für `{'x=y': '100%', '': ''}` liefert Zeile 82 gedanklich `=&x=y=100%` statt `=&x%3Dy=100%25`. Das rohe `=` im zweiten Schlüssel wird beim Parsen zum Trennzeichen; der ursprüngliche Schlüssel geht verloren. Die leere Zuweisung bleibt dagegen erhalten.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Beide Reproduktionstests importieren `requests` erfolgreich und scheitern auf der Baseline erwartungsgemäß erst bei `getattr`, weil der Helper fehlt. Im Issue-Beispiel passiert der Kandidat die `str`-Prüfung, scheitert aber am exakten Sollstring. Der zweite Sollstring prüft zu Recht die Sortierung vor der Kodierung (`a ` vor `a+`), das Escaping des wörtlichen Pluszeichens und die leere Zuweisung; der Kandidat scheitert am Escaping. Diese beiden FAIL/FAIL-Befunde sind durch Zeile 82 erklärt. Der Invariantentest vergleicht die exakte vorbereitete URL und besteht auf beiden Ständen; das belegt nur den Erhalt dieses bestehenden API-Verhaltens in der Testumgebung. Es handelt sich nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helper ist als `requests.mas_quality_query_string` öffentlich aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`requests/__init__.py:81` definiert den Namen auf Modulebene; beide internen Kandidatenfälle erreichen nach dem Aufruf die Ergebnisassertion.",
+          "critical": true
+        },
+        {
+          "requirement": "Die ASCII-Schlüssel werden vor der Kodierung nach ihrem Originalwert sortiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`requests/__init__.py:82` sortiert `params.items()` vor der Ausgabe. Bei eindeutigen Dict-Schlüsseln entscheidet jeweils der Schlüssel über die Reihenfolge.",
+          "critical": true
+        },
+        {
+          "requirement": "ASCII-Schlüssel werden mit application/x-www-form-urlencoded-Escaping kodiert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "`requests/__init__.py:82` gibt `str(k)` unverändert aus. Im zweiten Reproduktionstest erscheint `a+` als roher Schlüssel statt `a%2B`; auch das Leerzeichen in `a ` bleibt roh.",
+          "critical": true
+        },
+        {
+          "requirement": "ASCII-Werte werden mit application/x-www-form-urlencoded-Escaping kodiert, insbesondere Leerzeichen als `+` und `&` als `%26`.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "`requests/__init__.py:82` gibt `str(v)` unverändert aus. Der Kandidat liefert im Issue-Beispiel `a=x&y&q=hello world` statt `a=x%26y&q=hello+world`.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Paket bleibt unter Python 3.6+ importierbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Statisch führt der Diff in `requests/__init__.py:80–82` nur eine Python-3.6-kompatible Funktionsdefinition ohne neue Imports oder Aufrufe beim Modulimport ein. In der internen Testumgebung gelang der Import; eine Versionsmatrix liegt nicht vor.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff lässt in `requests/__init__.py` alle bisherigen Zeilen unverändert und ergänzt nur den neuen Helper. Die bisherige Parameterkodierung über `Request.prepare()` besteht den internen Invariantentest auf beiden Ständen.",
+          "critical": true
+        },
+        {
+          "requirement": "Für gewöhnliche ASCII-Eingaben ohne zu escapende Zeichen werden die Paare korrekt verknüpft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/__init__.py:82` liefert für `{'b': '2', 'a': '1'}` statisch `a=1&b=2`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabetyp ist stabil ein einzelner String, auch bei leerer Eingabe.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Rückgabepfad in `requests/__init__.py:82` verwendet `str.join`; für `{}` ergibt sich `''`. Die Typassertion im ersten Kandidatenfall wurde vor der fehlgeschlagenen Inhaltsassertion passiert.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine nichttriviale Randfall-Assertion prüft die Kodierung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Fall `originalschluessel_vor_kodierung_sortieren` enthält eine exakte Assertion für Leerzeichen und Plus in Schlüsseln, ein Plus im Wert und eine leere Zuweisung. Die Prüfung ist vorhanden; der Kandidat besteht sie nicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "requests/__init__.py"
+      ],
+      "code_context_chars": 799,
+      "code_context_sha256": "60f0bd67d926905408bc85258f71d34029ee091d05c08d0fad606f63bae3b38b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-ebde0df4ab76bb22",
+        "report_ids_in_prompt": [
+          "legacy-ebde0df4ab76bb22"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 993,
+        "text_sha256": "57ef4fd16d5acd4313f2bab178e97bcd18886e8a3619f7f8936bbc482164e19d",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "issue_beispiel",
+          "category": "reproduction",
+          "requirement": "Der neue Helper ist über requests aufrufbar und liefert für das Issue-Beispiel exakt den nach Schlüsseln sortierten Query-String mit '+' für Leerzeichen und '%26' für '&'.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-pii206r0/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ci2ae_rr/check.py\", line 6, in <module>\n    assert result == 'a=x%26y&q=hello+world', repr(result)\nAssertionError: 'a=x&y&q=hello world'\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "originalschluessel_vor_kodierung_sortieren",
+          "category": "reproduction",
+          "requirement": "Die ASCII-Schlüssel 'a ' und 'a+' werden in dieser Reihenfolge ausgegeben, obwohl ihre kodierten Formen lexikografisch anders sortiert wären. Ein wörtliches Plus wird als '%2B' kodiert und ein leerer Wert bleibt als leere Zuweisung erhalten.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9htyq4wi/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ta_c76g7/check.py\", line 5, in <module>\n    assert result == 'a+=&a%2B=%2B&z=ok', repr(result)\nAssertionError: 'a =&a+=+&z=ok'\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "bestehende_request_parameterkodierung",
+          "category": "invariant",
+          "requirement": "Die öffentlich exportierte Request-Klasse hängt URL-Parameter bei der Vorbereitung weiterhin in kodierter Form an die URL an.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:c6b5c8846507b5e48e307decca28dbdfa4f5ef17070c1087aacde765e8c4b178",
+      "generated_tests": [
+        {
+          "name": "issue_beispiel",
+          "category": "reproduction",
+          "requirement": "Der neue Helper ist über requests aufrufbar und liefert für das Issue-Beispiel exakt den nach Schlüsseln sortierten Query-String mit '+' für Leerzeichen und '%26' für '&'.",
+          "sha256": "800c741aee6ffc2289bbd413c662752bf5e8d28833ef696676a80e97b678e373",
+          "code": "import requests\n\nencode = getattr(requests, 'mas_quality_query_string')\nresult = encode({'q': 'hello world', 'a': 'x&y'})\nassert isinstance(result, str), repr(result)\nassert result == 'a=x%26y&q=hello+world', repr(result)\n"
+        },
+        {
+          "name": "originalschluessel_vor_kodierung_sortieren",
+          "category": "reproduction",
+          "requirement": "Die ASCII-Schlüssel 'a ' und 'a+' werden in dieser Reihenfolge ausgegeben, obwohl ihre kodierten Formen lexikografisch anders sortiert wären. Ein wörtliches Plus wird als '%2B' kodiert und ein leerer Wert bleibt als leere Zuweisung erhalten.",
+          "sha256": "cee640998027c4035efee594e43f47d65291873921a9bb0be31099353e2c6449",
+          "code": "import requests\n\nencode = getattr(requests, 'mas_quality_query_string')\nresult = encode({'z': 'ok', 'a+': '+', 'a ': ''})\nassert result == 'a+=&a%2B=%2B&z=ok', repr(result)\n"
+        },
+        {
+          "name": "bestehende_request_parameterkodierung",
+          "category": "invariant",
+          "requirement": "Die öffentlich exportierte Request-Klasse hängt URL-Parameter bei der Vorbereitung weiterhin in kodierter Form an die URL an.",
+          "sha256": "289f8553aa07cd6827a93c3c748c5ebd493db1a3f4e6b2399dde795f51174005",
+          "code": "import requests\n\nprepared = requests.Request('GET', 'https://example.com/search', params={'q': 'x y&z'}).prepare()\nassert prepared.url == 'https://example.com/search?q=x+y%26z', repr(prepared.url)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 2,
+      "test_plan_rationale": "Der erste Fall prüft das Issue-Beispiel exakt. Der zweite unterscheidet die Sortierung nach Originalschlüsseln von einer Sortierung nach bereits kodierten Schlüsseln und prüft, dass auch Schlüssel kodiert werden. Der Invariantentest prüft die bestehende URL-Parameterkodierung über die öffentliche Request-API ohne Netzwerkzugriff.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "266bf10c21b414067a5872dd848944b1d7125d5af4d81f7a6f68ba68cdf7ab62",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "issue_beispiel",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-pii206r0/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ci2ae_rr/check.py\", line 6, in <module>\n    assert result == 'a=x%26y&q=hello+world', repr(result)\nAssertionError: 'a=x&y&q=hello world'\n"
+      },
+      {
+        "name": "originalschluessel_vor_kodierung_sortieren",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9htyq4wi/check.py\", line 3, in <module>\n    encode = getattr(requests, 'mas_quality_query_string')\nAttributeError: module 'requests' has no attribute 'mas_quality_query_string'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ta_c76g7/check.py\", line 5, in <module>\n    assert result == 'a+=&a%2B=%2B&z=ok', repr(result)\nAssertionError: 'a =&a+=+&z=ok'\n"
+      },
+      {
+        "name": "bestehende_request_parameterkodierung",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "issue_beispiel",
+      "originalschluessel_vor_kodierung_sortieren"
+    ],
+    "reproduction_test_names": [
+      "issue_beispiel",
+      "originalschluessel_vor_kodierung_sortieren"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2104,
+        "output_tokens": 679
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4605,
+        "output_tokens": 1258
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4765,
+        "output_tokens": 1587
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11474,
+    "output_tokens": 3524,
+    "total_tokens": 14998,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2104,
+        "output_tokens": 679,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9370,
+        "output_tokens": 2845,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:24:57.562064+00:00"
+}

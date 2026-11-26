@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "sympy/sympy",
+  "instance_id": "sympy__sympy-13043",
+  "base_commit": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:59.822833+00:00",
+  "image_id": "sha256:1a43ce8aba21d1a05164e5ea83759963e3ce896a54ebb3db77988eaeaf51d9a3",
+  "fixture": {
+    "module": "sympy",
+    "target": "sympy/__init__.py",
+    "function": "mas_quality_reduce_fraction",
+    "issue_sha256": "7a37cb50a1323273ef76061dbb5c46cb9ed6774521f1659fee9c4f4a96e33d9d",
+    "specification": "Canonicalize an integer fraction as a coprime (numerator, positive_denominator) pair. Zero denominator raises ValueError. Examples: (2,4) -> (1,2); (3,-6)->(-1,2); (0,5)->(0,1).",
+    "known_good_code_sha256": "0ebc590728ed7c79a072820b2af40b774fe33bbf8025c331c66d7ae6807c437a",
+    "known_faulty_code_sha256": "a637457510cf5998558689c61f926ea048703b1053a6af4fe231c0f43fd4f8df",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

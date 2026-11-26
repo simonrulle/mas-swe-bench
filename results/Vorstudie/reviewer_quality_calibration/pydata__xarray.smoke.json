@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pydata/xarray",
+  "instance_id": "pydata__xarray-5131",
+  "base_commit": "e56905889c836c736152b11a7e6117a229715975",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:29.000353+00:00",
+  "image_id": "sha256:7b6dd2169e0c110950f3dd3e7a76ebc35e1f2d9afc83aaef53766785dfb1234d",
+  "fixture": {
+    "module": "xarray",
+    "target": "xarray/__init__.py",
+    "function": "mas_quality_mean_present",
+    "issue_sha256": "df74a578d49f0c0855218f0266dd299051d576b1cacd4eee13e26f1cf1211551",
+    "specification": "Compute the arithmetic mean of numbers, IGNORING None items. Raise ValueError if no numbers remain. Examples: [2,None,4] -> 3.0; [0,None,2] -> 1.0.",
+    "known_good_code_sha256": "c51abcb4386412053bb8f09224755a3daa84c1388a01c37da9f5ac5c63131fab",
+    "known_faulty_code_sha256": "2f5c6be85eebf37afbf5e20ccd8b337f1d23e68133b18f857e912a7396709140",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-s0eiv_rx/check.py\", line 2, in <module>\n    assert hasattr(xarray, 'mas_quality_mean_present'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

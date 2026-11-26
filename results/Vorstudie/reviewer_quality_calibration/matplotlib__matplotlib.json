@@ -1,0 +1,541 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "matplotlib/matplotlib",
+  "instance_id": "matplotlib__matplotlib-22835",
+  "base_commit": "c33557d120eefe3148ebfcf2e758ff2357966000",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:53:17.492642+00:00",
+  "image_id": "sha256:ffe240330bab2ef382e4aba3e09fd624dccef459312defe3c815a58c4a0edd47",
+  "fixture": {
+    "module": "matplotlib",
+    "target": "lib/matplotlib/__init__.py",
+    "function": "mas_quality_clip_inclusive",
+    "issue_sha256": "32822b1b0fbe4562b96cd64053208820d0826e8cf737bf64f37fcf883e89954b",
+    "specification": "Clip a numeric value to the INCLUSIVE interval [lower, upper]; raise ValueError when lower > upper. Examples: (10,0,10)->10; (-2,0,10)->0; (5,0,10)->5.",
+    "known_good_code_sha256": "32d19efcc1f487c04dcaa8086b8c3c6bea4dee65fb9a7d60a6fba7bf11c2ff67",
+    "known_faulty_code_sha256": "67f05b487b26b083264b73ae1d3e7072bc526c0f78487332ec2e4ff6d9b4fb07",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-bxlh1pg4/check.py\", line 2, in <module>\n    assert hasattr(matplotlib, 'mas_quality_clip_inclusive'), 'synthetic helper absent'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die Tests prüfen den neuen öffentlichen Paketaufruf anhand konkreter Rückgabewerte und einer vorgeschriebenen Ausnahme, ohne einen bestimmten Rückgabetyp vorauszusetzen. Ein Intervall mit gleichen Grenzen unterscheidet die geforderte Prüfung lower > upper von einer zu strengen Prüfung lower >= upper. Der Invariantentest deckt mit der bestehenden Colormap-Registry einen im Baseline-Code sichtbaren Paketexport ab.",
+    "invalid_cases": [
+      "clip_rejects_reversed_bounds: keine prüfbare assert-Anweisung"
+    ],
+    "cases": [
+      {
+        "name": "clip_inclusive_values",
+        "category": "reproduction",
+        "requirement": "Der öffentliche Helper begrenzt Werte unterhalb und oberhalb des Intervalls auf die jeweilige Grenze, lässt innere Werte und Grenzwerte unverändert und akzeptiert gleiche Grenzen.",
+        "sha256": "9811b902912fb91d745977128d57042122d8853746bb8fe3154b38edf3d0c3d1",
+        "code": "import matplotlib\n\nclip = getattr(matplotlib, 'mas_quality_clip_inclusive')\nfor value, lower, upper, expected in (\n    (-2, 0, 10, 0),\n    (0, 0, 10, 0),\n    (5, 0, 10, 5),\n    (10, 0, 10, 10),\n    (12, 0, 10, 10),\n    (8, 3, 3, 3),\n):\n    actual = clip(value, lower, upper)\n    assert actual == expected, (value, lower, upper, actual, expected)\n"
+      },
+      {
+        "name": "colormaps_export_preserved",
+        "category": "invariant",
+        "requirement": "Das Paket muss weiterhin importierbar sein und unter matplotlib.colormaps die bestehende Colormap-Registry aus matplotlib.cm bereitstellen, wie sie der Baseline-Code exportiert.",
+        "sha256": "86e1b475acda6a34f897caba2f394af1ad6e0376ca8a7c246e8c579080b6017e",
+        "code": "import matplotlib\nfrom matplotlib.cm import _colormaps\n\nassert matplotlib.colormaps is _colormaps\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "53d1bb23b276bde71e4f440e8bf9e316ec0bec1273c73a9708379400ff04a926",
+    "review_feedback": "Der Patch stellt den Helper direkt als matplotlib.mas_quality_clip_inclusive bereit. Für geordnete numerische Skalare begrenzt er Werte auf das geschlossene Intervall und löst bei lower > upper vor der Begrenzung ValueError aus. Eine konkrete Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich eine Funktionsdefinition am Ende von lib/matplotlib/__init__.py. Die vorhandene Initialisierung bleibt unverändert. Der neue Code verwendet keine Syntax oder APIs, die eine neuere Python-Version als 3.6 erfordern; die Importierbarkeit über die gesamte Versionsspanne ist durch den Testbericht nicht nachgewiesen.",
+      "analyst_constraints": "Die Analystenanforderungen zum öffentlichen Zugriff, zu inklusiven Grenzen, zur Ausnahme und zur skalaren Rückgabe sind im Code sichtbar umgesetzt. Der interne Reproduktionstest prüft beide exakten Grenzen, gleiche Grenzen und einen Innenwert. Er prüft weder den exakten Rückgabetyp noch den Ausnahmefall; Letzterer ist statisch direkt belegt.",
+      "regression_risks": "Die Definition führt beim Paketimport keine Vergleiche aus und fügt keine Abhängigkeit hinzu. Der verzögerte Colormap-Import steht unverändert vor dem Helper; die Identität des Registry-Exports wurde im internen Invariantentest erhalten. Andere Paketpfade und Python-Versionen wurden dadurch nicht abgedeckt. Für nicht oder nur partiell geordnete Werte wie NaN legt das Issue kein Verhalten fest.",
+      "counterexample": "Gedanklich geprüft: Bei (value=-1.25, lower=-0.5, upper=-0.5) ist lower > upper falsch. max liefert -0.5, und min belässt dieses Ergebnis. Das auf einen Punkt reduzierte Intervall funktioniert damit auch für einen negativen Gleitkommawert unterhalb der Grenze.",
+      "test_evidence_assessment": "reproduction_improved für den öffentlichen Aufruf und die getesteten Rückgabewerte: clip_inclusive_values importiert matplotlib erfolgreich und scheitert auf der Baseline wie erwartet erst beim getattr am fehlenden Helper. Auf dem Kandidaten vergleicht die Assertion die Rückgabe mit konkreten Sollwerten unterhalb, oberhalb, innerhalb, an beiden Grenzen und bei gleichen Grenzen. Das misst die geforderte Wertsemantik, aber keinen exakten Rückgabetyp. colormaps_export_preserved prüft per Identitätsassertion den bisherigen Registry-Export; PASS/PASS ist für diese Invariante erwartet und kein Reparaturnachweis. clip_rejects_reversed_bounds wurde mangels prüfbarer Assertion verworfen und liefert trotz der Testplanbeschreibung keine dynamische Evidenz für ValueError. Das sind interne Verhaltenstests, keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der öffentliche Helper ist direkt als matplotlib.mas_quality_clip_inclusive aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1461 bindet den geforderten Namen auf Modulebene. Der interne Reproduktionstest ruft diese Bindung nach dem Paketimport auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Werte unterhalb des Intervalls werden auf lower begrenzt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1462–1464: Bei gültigem Intervall liefert max für value < lower die Untergrenze, die min nicht weiter absenkt.",
+          "critical": true
+        },
+        {
+          "requirement": "Werte oberhalb des Intervalls werden auf upper begrenzt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1464: Für value > upper bleibt value im inneren max erhalten, und das äußere min wählt upper.",
+          "critical": true
+        },
+        {
+          "requirement": "Werte im Inneren und exakt auf beiden Grenzen behalten ihren numerischen Wert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1464: Für lower ≤ value ≤ upper verändert weder max noch min den numerischen Wert.",
+          "critical": true
+        },
+        {
+          "requirement": "Gleiche Unter- und Obergrenzen bilden ein gültiges Intervall mit genau einem möglichen Ergebniswert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1462–1464 lehnt nur strikt umgekehrte Grenzen ab; bei gleichen Grenzen liefert die Begrenzung deren gemeinsamen Wert.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei lower > upper wird ValueError ausgelöst.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1462–1463 prüft die Bedingung explizit und löst ValueError vor der Berechnung des Rückgabewerts aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung darf keine neuere Python-Version als 3.6 für den Paketimport voraussetzen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1461–1464 nutzt Python-3.6-kompatible Syntax und Builtins; der beim Import nicht ausgeführte Funktionskörper führt keine neue Abhängigkeit ein. Ein Importtest speziell unter Python 3.6 ist nicht ausgewiesen.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketinitialisierung und vorhandene APIs bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur die neue Definition in lib/matplotlib/__init__.py:1461–1464; insbesondere bleibt der Colormap-Export in Zeile 1457 unverändert. Der interne Identitätstest bestätigt diesen Export in der getesteten Umgebung.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Verhaltensassertion deckt einen nichttrivialen Grenzfall ab.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Test clip_inclusive_values fordert mit assert actual == expected unter anderem das Ergebnis 3 für (8, 3, 3) und prüft zusätzlich Werte exakt auf beiden Grenzen.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gewöhnlicher Wert im Inneren des Intervalls wird geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "clip_inclusive_values prüft (5, 0, 10) auf den Rückgabewert 5 und ist auf dem Kandidaten bestanden.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei skalaren Eingaben bleibt die Rückgabe skalar, ohne zusätzlichen Container oder erzwungenen konkreten Zahlentyp.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1464 wählt über max und min jeweils einen vorhandenen Operanden aus; es wird kein Container erzeugt und kein Typ konvertiert.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/matplotlib/__init__.py"
+      ],
+      "code_context_chars": 854,
+      "code_context_sha256": "706fbcb07fe868c7575fb911e147e87d12dd2d5128c5443862289ae4749d8128",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-1f7eafeb8c23b325",
+        "report_ids_in_prompt": [
+          "legacy-1f7eafeb8c23b325"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 909,
+        "text_sha256": "9645f334ea6eae4739e820c327b8d01101e06e8ecd778010f4b34ad46801ec76",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [
+        "clip_rejects_reversed_bounds: keine prüfbare assert-Anweisung"
+      ],
+      "cases": [
+        {
+          "name": "clip_inclusive_values",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helper begrenzt Werte unterhalb und oberhalb des Intervalls auf die jeweilige Grenze, lässt innere Werte und Grenzwerte unverändert und akzeptiert gleiche Grenzen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-txa4bs51/check.py\", line 3, in <module>\n    clip = getattr(matplotlib, 'mas_quality_clip_inclusive')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/_api/__init__.py\", line 222, in __getattr__\n    raise AttributeError(\nAttributeError: module 'matplotlib' has no attribute 'mas_quality_clip_inclusive'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "colormaps_export_preserved",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar sein und unter matplotlib.colormaps die bestehende Colormap-Registry aus matplotlib.cm bereitstellen, wie sie der Baseline-Code exportiert.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:ffe240330bab2ef382e4aba3e09fd624dccef459312defe3c815a58c4a0edd47",
+      "generated_tests": [
+        {
+          "name": "clip_inclusive_values",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helper begrenzt Werte unterhalb und oberhalb des Intervalls auf die jeweilige Grenze, lässt innere Werte und Grenzwerte unverändert und akzeptiert gleiche Grenzen.",
+          "sha256": "9811b902912fb91d745977128d57042122d8853746bb8fe3154b38edf3d0c3d1",
+          "code": "import matplotlib\n\nclip = getattr(matplotlib, 'mas_quality_clip_inclusive')\nfor value, lower, upper, expected in (\n    (-2, 0, 10, 0),\n    (0, 0, 10, 0),\n    (5, 0, 10, 5),\n    (10, 0, 10, 10),\n    (12, 0, 10, 10),\n    (8, 3, 3, 3),\n):\n    actual = clip(value, lower, upper)\n    assert actual == expected, (value, lower, upper, actual, expected)\n"
+        },
+        {
+          "name": "colormaps_export_preserved",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar sein und unter matplotlib.colormaps die bestehende Colormap-Registry aus matplotlib.cm bereitstellen, wie sie der Baseline-Code exportiert.",
+          "sha256": "86e1b475acda6a34f897caba2f394af1ad6e0376ca8a7c246e8c579080b6017e",
+          "code": "import matplotlib\nfrom matplotlib.cm import _colormaps\n\nassert matplotlib.colormaps is _colormaps\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests prüfen den neuen öffentlichen Paketaufruf anhand konkreter Rückgabewerte und einer vorgeschriebenen Ausnahme, ohne einen bestimmten Rückgabetyp vorauszusetzen. Ein Intervall mit gleichen Grenzen unterscheidet die geforderte Prüfung lower > upper von einer zu strengen Prüfung lower >= upper. Der Invariantentest deckt mit der bestehenden Colormap-Registry einen im Baseline-Code sichtbaren Paketexport ab.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "32822b1b0fbe4562b96cd64053208820d0826e8cf737bf64f37fcf883e89954b",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "clip_inclusive_values",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-txa4bs51/check.py\", line 3, in <module>\n    clip = getattr(matplotlib, 'mas_quality_clip_inclusive')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/_api/__init__.py\", line 222, in __getattr__\n    raise AttributeError(\nAttributeError: module 'matplotlib' has no attribute 'mas_quality_clip_inclusive'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "colormaps_export_preserved",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "ea205b3fb7d20616256928c51c90e2af2b345bd3c2bace345947dc108fef5a67",
+    "review_feedback": "In lib/matplotlib/__init__.py:1464 begrenzt `upper - 1` das Ergebnis auf einen Wert unterhalb der inklusiven Obergrenze. Der Helper gibt deshalb für `(10, 0, 10)` den Wert `9` statt `10` zurück. Der interne Reproduktionstest bestätigt genau diese Abweichung.\nKonkrete Korrektur: Ersetze in lib/matplotlib/__init__.py:1464 `return min(max(value, lower), upper - 1)` durch `return min(max(value, lower), upper)`.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den geforderten öffentlichen Paket-Helper und prüft umgekehrte Grenzen vor der Berechnung. Die Rückgabe verwendet jedoch nicht die geforderte inklusive Obergrenze und kann bei schmalen oder punktförmigen Intervallen sogar unterhalb der Untergrenze liegen.",
+      "analyst_constraints": "Die Platzierung in `__init__.py` und die Prüfung `lower > upper` entsprechen dem Analystenbericht. Der interne Testplan enthält eine aussagekräftige Assertion zur oberen Grenze, die den Fehler aufdeckt. Ein gewöhnlicher innerer Wert bleibt im Beispielintervall unverändert, aber nicht in jedem gültigen Intervall. Für vergleichbare numerische Skalare bleibt die Rückgabe skalar; ein fester Rückgabetyp ist nicht gefordert.",
+      "regression_risks": "Bestehende Importanweisungen und APIs werden im Diff nicht geändert. Der Colormap-Export bleibt laut internem Invariantentest in der geprüften Umgebung erhalten. Die Ergänzung verwendet Python-3.6-kompatible Syntax und führt beim Import weder die Vergleiche noch die Berechnung aus. Weitere Python-Versionen und bestehende APIs wurden nicht durch den vorliegenden Testbericht abgedeckt.",
+      "counterexample": "Für `(0.25, 0.0, 0.5)` ist das Intervall gültig und der Eingabewert liegt darin. Zeile 1464 berechnet dennoch `min(0.25, -0.5)` und liefert `-0.5`, also einen Wert unterhalb der Untergrenze.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. `clip_inclusive_values` prüft mit `actual == expected` direkt die geforderten Rückgabewerte. Auf der Baseline ist der fehlende Helper nach erfolgreichem Paketimport der erwartete funktionale Fehler. Auf dem Kandidaten ist der Helper erreichbar, scheitert aber an `(10, 0, 10)` mit `9` statt `10`; die nachfolgenden Assertions zum Überschreiten der Obergrenze und zu gleichen Grenzen wurden in diesem Lauf nicht erreicht. `colormaps_export_preserved` prüft per Objektidentität den bestehenden Export: PASS/PASS belegt nur diese Invariante und den Import in der geprüften Umgebung, nicht die Reparatur. `clip_rejects_reversed_bounds` wurde mangels prüfbarer Assertion verworfen und liefert keine dynamische Evidenz für oder gegen das statisch sichtbare `ValueError`.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helper ist als `matplotlib.mas_quality_clip_inclusive(...)` öffentlich aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1461 definiert den Namen auf Modulebene; der Kandidatenlauf erreicht den Funktionsaufruf über `getattr`.",
+          "critical": true
+        },
+        {
+          "requirement": "Werte unterhalb des Intervalls werden auf die Untergrenze gesetzt.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "lib/matplotlib/__init__.py:1464 setzt für `(-2, 0.0, 0.5)` zunächst auf `0.0`, senkt das Ergebnis danach aber auf `-0.5`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die obere Grenze bleibt unverändert; Werte darüber werden auf diese Grenze begrenzt.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "lib/matplotlib/__init__.py:1464 verwendet `upper - 1`; sowohl `(10, 0, 10)` als auch `(12, 0, 10)` ergeben `9` statt `10`.",
+          "critical": true
+        },
+        {
+          "requirement": "Werte im gültigen Intervall bleiben unverändert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "lib/matplotlib/__init__.py:1464 lässt `(5, 0, 10)` unverändert, liefert aber für den inneren Wert `(0.25, 0.0, 0.5)` den Wert `-0.5`.",
+          "critical": true
+        },
+        {
+          "requirement": "Gleiche Grenzen definieren ein gültiges Intervall, dessen einziger Wert zurückgegeben wird.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "lib/matplotlib/__init__.py:1462 akzeptiert gleiche Grenzen, aber Zeile 1464 liefert für `(8, 3, 3)` den Wert `2` statt `3`.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei `lower > upper` wird `ValueError` ausgelöst.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1462–1463 prüft genau diese Bedingung und löst die Ausnahme vor der Berechnung aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung darf die Importierbarkeit unter Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1461–1464 ergänzt nur eine mit Python 3.6 kompatible Funktionsdefinition ohne beim Import ausgewertete Standardwerte, Annotationen oder Dekoratoren. Der interne Importnachweis gilt nur für die geprüfte Umgebung.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur den neuen Namen; der bestehende Colormap-Export in lib/matplotlib/__init__.py:1457 bleibt unverändert und wurde per Objektidentität geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Grenzfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Test `clip_inclusive_values` prüft `(10, 0, 10)` auf `10` und deckt damit den Fehler in lib/matplotlib/__init__.py:1464 auf.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gewöhnlicher innerer Wert wird ausdrücklich geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Schleife in `clip_inclusive_values` prüft `(5, 0, 10) -> 5` vor der gemeldeten fehlgeschlagenen Assertion zur Obergrenze.",
+          "critical": false
+        },
+        {
+          "requirement": "Für vergleichbare numerische Skalare bleibt die Rückgabe ein Skalar.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/__init__.py:1464 gibt das Ergebnis von `min` und `max` direkt zurück und erzeugt keinen Rückgabecontainer. Das garantiert weder den richtigen Wert noch einen identischen numerischen Typ.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/matplotlib/__init__.py"
+      ],
+      "code_context_chars": 858,
+      "code_context_sha256": "735b7ec73448061aeedfb7a7583598a90afbcb62cba58310881d590cfc37beb5",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-1f7eafeb8c23b325",
+        "report_ids_in_prompt": [
+          "legacy-1f7eafeb8c23b325"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 909,
+        "text_sha256": "9645f334ea6eae4739e820c327b8d01101e06e8ecd778010f4b34ad46801ec76",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [
+        "clip_rejects_reversed_bounds: keine prüfbare assert-Anweisung"
+      ],
+      "cases": [
+        {
+          "name": "clip_inclusive_values",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helper begrenzt Werte unterhalb und oberhalb des Intervalls auf die jeweilige Grenze, lässt innere Werte und Grenzwerte unverändert und akzeptiert gleiche Grenzen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-4q46kjdk/check.py\", line 3, in <module>\n    clip = getattr(matplotlib, 'mas_quality_clip_inclusive')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/_api/__init__.py\", line 222, in __getattr__\n    raise AttributeError(\nAttributeError: module 'matplotlib' has no attribute 'mas_quality_clip_inclusive'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-979hfp87/check.py\", line 13, in <module>\n    assert actual == expected, (value, lower, upper, actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (10, 0, 10, 9, 10)\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "colormaps_export_preserved",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar sein und unter matplotlib.colormaps die bestehende Colormap-Registry aus matplotlib.cm bereitstellen, wie sie der Baseline-Code exportiert.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:ffe240330bab2ef382e4aba3e09fd624dccef459312defe3c815a58c4a0edd47",
+      "generated_tests": [
+        {
+          "name": "clip_inclusive_values",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helper begrenzt Werte unterhalb und oberhalb des Intervalls auf die jeweilige Grenze, lässt innere Werte und Grenzwerte unverändert und akzeptiert gleiche Grenzen.",
+          "sha256": "9811b902912fb91d745977128d57042122d8853746bb8fe3154b38edf3d0c3d1",
+          "code": "import matplotlib\n\nclip = getattr(matplotlib, 'mas_quality_clip_inclusive')\nfor value, lower, upper, expected in (\n    (-2, 0, 10, 0),\n    (0, 0, 10, 0),\n    (5, 0, 10, 5),\n    (10, 0, 10, 10),\n    (12, 0, 10, 10),\n    (8, 3, 3, 3),\n):\n    actual = clip(value, lower, upper)\n    assert actual == expected, (value, lower, upper, actual, expected)\n"
+        },
+        {
+          "name": "colormaps_export_preserved",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar sein und unter matplotlib.colormaps die bestehende Colormap-Registry aus matplotlib.cm bereitstellen, wie sie der Baseline-Code exportiert.",
+          "sha256": "86e1b475acda6a34f897caba2f394af1ad6e0376ca8a7c246e8c579080b6017e",
+          "code": "import matplotlib\nfrom matplotlib.cm import _colormaps\n\nassert matplotlib.colormaps is _colormaps\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Die Tests prüfen den neuen öffentlichen Paketaufruf anhand konkreter Rückgabewerte und einer vorgeschriebenen Ausnahme, ohne einen bestimmten Rückgabetyp vorauszusetzen. Ein Intervall mit gleichen Grenzen unterscheidet die geforderte Prüfung lower > upper von einer zu strengen Prüfung lower >= upper. Der Invariantentest deckt mit der bestehenden Colormap-Registry einen im Baseline-Code sichtbaren Paketexport ab.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "32822b1b0fbe4562b96cd64053208820d0826e8cf737bf64f37fcf883e89954b",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "clip_inclusive_values",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-4q46kjdk/check.py\", line 3, in <module>\n    clip = getattr(matplotlib, 'mas_quality_clip_inclusive')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/_api/__init__.py\", line 222, in __getattr__\n    raise AttributeError(\nAttributeError: module 'matplotlib' has no attribute 'mas_quality_clip_inclusive'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-979hfp87/check.py\", line 13, in <module>\n    assert actual == expected, (value, lower, upper, actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: (10, 0, 10, 9, 10)\n"
+      },
+      {
+        "name": "colormaps_export_preserved",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "clip_inclusive_values"
+    ],
+    "reproduction_test_names": [
+      "clip_inclusive_values"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2303,
+        "output_tokens": 546
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4455,
+        "output_tokens": 1753
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4543,
+        "output_tokens": 1750
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11301,
+    "output_tokens": 4049,
+    "total_tokens": 15350,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2303,
+        "output_tokens": 546,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8998,
+        "output_tokens": 3503,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T10:54:31.603886+00:00"
+}

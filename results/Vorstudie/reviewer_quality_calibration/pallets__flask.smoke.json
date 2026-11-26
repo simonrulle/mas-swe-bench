@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pallets/flask",
+  "instance_id": "pallets__flask-4045",
+  "base_commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:18.281882+00:00",
+  "image_id": "sha256:1425b0801ddf4b2607e552e56516cce3d389bab0a3ce06f58e6fa6a7835c703c",
+  "fixture": {
+    "module": "flask",
+    "target": "src/flask/__init__.py",
+    "function": "mas_quality_parse_switch",
+    "issue_sha256": "9446dbf8846d643920db51addad18ddcddeddad45906cee40a38a752efa11e3e",
+    "specification": "Convert ASCII configuration strings to booleans, case-insensitively after stripping. 'yes','true','1','on' mean True and 'no','false','0','off' mean False. Unknown strings must raise ValueError. Examples: ' FALSE ' -> False; 'YeS' -> True.",
+    "known_good_code_sha256": "33f4024a97b894b328baac8d6b08579b10010c3ec99d4cae455e619d3673f859",
+    "known_faulty_code_sha256": "bd5d355cf5f170fc2d12436fddb6db7b43bd8d3121d3fa621d951cfbf8747883",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-dabrckyd/check.py\", line 2, in <module>\n    assert hasattr(flask, 'mas_quality_parse_switch'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

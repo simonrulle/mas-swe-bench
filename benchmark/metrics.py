@@ -12,6 +12,8 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Iterator
 
+from core.limits import MAX_AGENT_INVOCATION_TOKENS, AGENT_INVOCATION_BUDGET_FRACTION
+
 
 class TokenLimitExceeded(RuntimeError):
     """Abbruchsignal für das vollständige Agentensystem nach einem Modellaufruf."""
@@ -33,6 +35,8 @@ class MetricsCollector:
     agent_invocations_started: Counter[str] = field(default_factory=Counter)
     failed_tool_samples: list[dict[str, str]] = field(default_factory=list)
     model_calls: int = 0
+    model_call_usage: list[dict[str, int | str]] = field(default_factory=list)
+    tool_response_chars_by_name: Counter[str] = field(default_factory=Counter)
     input_tokens: int = 0
     output_tokens: int = 0
     tokens_by_role: dict[str, dict[str, int]] = field(default_factory=dict)
@@ -51,6 +55,7 @@ class MetricsCollector:
 
     def record_tool(self, name: str, result: str) -> None:
         self.tool_calls[name] += 1
+        self.tool_response_chars_by_name[name] += len(result)
         if result.lstrip().startswith("ERROR:"):
             self.failed_tool_calls[name] += 1
             self.failed_tool_samples.append({
@@ -79,6 +84,9 @@ class MetricsCollector:
 
         # Ein Eintrag entspricht genau einer abgeschlossenen Modellantwort.
         self.model_calls += 1
+        self.model_call_usage.append({
+            "role": role, "input_tokens": input_tokens, "output_tokens": output_tokens,
+        })
         self.input_tokens += input_tokens
         self.output_tokens += output_tokens
         usage = self.tokens_by_role.setdefault(
@@ -99,6 +107,8 @@ class MetricsCollector:
     def snapshot(self) -> dict:
         return {
             "model_calls": self.model_calls,
+            "model_call_usage": list(self.model_call_usage),
+            "tool_response_chars_by_name": dict(self.tool_response_chars_by_name),
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
             "total_tokens": self.total_tokens,
@@ -167,3 +177,20 @@ def record_tokens(
     collector = _active_collector.get()
     if collector is not None:
         collector.record_tokens(role, input_tokens, output_tokens)
+
+
+def agent_invocation_token_soft_limit(
+    max_tokens: int, fraction: float = AGENT_INVOCATION_BUDGET_FRACTION,
+) -> int:
+    """Gleiche Budgetregel für Analyst und Coder aller Architekturen."""
+    if max_tokens < 1 or not 0 < fraction <= 1:
+        raise ValueError("Ungueltiges Agentenbudget")
+    return max(4000, min(MAX_AGENT_INVOCATION_TOKENS, int(max_tokens * fraction)))
+
+
+def current_agent_soft_token_limit() -> int:
+    """Weicher Tokenrahmen für EINEN lokalen Agentenaufruf."""
+    collector = _active_collector.get()
+    if collector is None or collector.max_total_tokens is None:
+        return MAX_AGENT_INVOCATION_TOKENS
+    return agent_invocation_token_soft_limit(collector.max_total_tokens)

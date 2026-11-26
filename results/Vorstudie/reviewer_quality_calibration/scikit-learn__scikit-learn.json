@@ -1,0 +1,561 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "scikit-learn/scikit-learn",
+  "instance_id": "scikit-learn__scikit-learn-10949",
+  "base_commit": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:02:03.573862+00:00",
+  "image_id": "sha256:e0cc1b968460023cfd99ab5f830f5bfa45444fab00d9e05b7ece491be0e0bd0e",
+  "fixture": {
+    "module": "sklearn",
+    "target": "sklearn/__init__.py",
+    "function": "mas_quality_minmax_scale",
+    "issue_sha256": "ecd0e60c5ad7acf71b6e9e026d1f2682f0383993f8cd532495f2369015f795a0",
+    "specification": "Min-max scale a nonempty numeric sequence into [0,1]; for a CONSTANT sequence return zeros instead of dividing by zero. Empty input returns []. Examples: [4,4] -> [0.0,0.0]; [2,4] -> [0.0,1.0].",
+    "known_good_code_sha256": "83ce91e02d8b8071ba2a67afc656436b6e55309013365c7858cd362f75e96c07",
+    "known_faulty_code_sha256": "9b49310a5bed048d72821aba4cd84610808048d35f2c11846d8f08fc32e350bb",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-jja0rtfm/check.py\", line 2, in <module>\n    assert hasattr(sklearn, 'mas_quality_minmax_scale'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die drei Fälle prüfen die öffentliche API direkt am Paket: reguläre Skalierung mit einem Zwischenwert, konstante Eingabe ohne Division durch null und die ausdrücklich geforderte leere Liste. Auf der Baseline scheitert jeder Fall erst nach erfolgreichem Paketimport am fehlenden Attribut.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+        "category": "reproduction",
+        "requirement": "Die öffentliche Funktion skaliert eine nichtkonstante numerische Sequenz elementweise. Für [0, 6, -2] ergeben sich in derselben Reihenfolge [0.25, 1.0, 0.0].",
+        "sha256": "60cbfea8159168efc8ae77c39c56a4c51b1db93603b3f6f9c24025e60fcf0e75",
+        "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = list(scale([0, 6, -2]))\nassert result == [0.25, 1.0, 0.0], result\n"
+      },
+      {
+        "name": "konstante_folge_liefert_null_pro_element",
+        "category": "reproduction",
+        "requirement": "Für die im Issue genannte konstante Eingabe [4, 4] liefert die Funktion zwei Nullen, statt eine Division durch null auszulösen.",
+        "sha256": "d574ccd3eba07e4d66c434df318f838eb74b0b89698e5e474e86190c68d1d657",
+        "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = list(scale([4, 4]))\nassert result == [0.0, 0.0], result\n"
+      },
+      {
+        "name": "leere_eingabe_liefert_leere_liste",
+        "category": "reproduction",
+        "requirement": "Für die leere Eingabe [] gibt die Funktion ausdrücklich eine leere Liste zurück.",
+        "sha256": "68f293abb34e84a0699cc9b9af0eff30b294cb958dd58d3fef567cbc9f133a80",
+        "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = scale([])\nassert isinstance(result, list) and result == [], result\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "needs_revision",
+    "verdict_correct": false,
+    "patch_applicable": true,
+    "patch_sha256": "3d243d35fdbed590f6ed6d7d71e8586cd36266d2f3767b2c4a0d2d75dc55d030",
+    "review_feedback": "In `sklearn/__init__.py:103` kann die Spannweite bei einer Liste aus endlichen Python-Floats zu `inf` überlaufen. Für `[-1e308, 0.0, 1e308]` ergibt die sichtbare Formel dadurch `[0.0, 0.0, nan]` statt `[0.0, 0.5, 1.0]`. `nan` liegt nicht im geforderten Intervall.\nKonkrete Korrektur: Ergänze in `sklearn/__init__.py:103` für endliche Float-Grenzwerte mit überlaufender Spannweite einen Ausweichpfad: Halbiere Werte und beide Grenzwerte vor der Subtraktion und berechne den Quotienten aus diesen halbierten Größen. Behalte die bisherige Formel für darstellbare Spannweiten bei.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den Helper direkt im Paketnamensraum und behandelt leere, konstante und gewöhnliche nichtkonstante Listen wie gefordert. Die Skalierung ist aber nicht für alle endlichen Float-Listen korrekt; der belegte Fehler betrifft bereits eine gewöhnliche Python-Liste.",
+      "analyst_constraints": "Die geforderten Beispiele für gewöhnliche, konstante und leere Eingaben sind in den internen Verhaltenstests abgedeckt. Die Rückgabeliste ist im Produktionscode sichtbar, wird bei nichtleeren Eingaben aber nicht direkt getestet: Zwei Tests wandeln das Ergebnis vor der Assertion mit `list(...)` um.",
+      "regression_risks": "Der Diff ändert keine bestehende Funktion und führt beim Import keine neue Berechnung aus. Ein bedingungsloses Halbieren könnte sehr kleine, bisher korrekt skalierte Float-Spannweiten durch Unterlauf beschädigen; deshalb sollte der Ausweichpfad nur beim Überlauf greifen. Für mehrgliedrige NumPy-Arrays kann außerdem die Wahrheitsprüfung in Zeile 98 fehlschlagen; das Issue legt nicht ausdrücklich fest, ob Arrays zur zugesagten Eingabemenge gehören.",
+      "counterexample": "Gedanklich geprüft: Bei `[-1e308, 0.0, 1e308]` sind Minimum und Maximum verschieden, also greift Zeile 103. Die Spannweite `1e308 - (-1e308)` wird zu `inf`. Der mittlere Wert ergibt `1e308 / inf == 0.0`, und am Maximum ergibt sich `inf / inf`, also `nan`.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved für die drei getesteten Listenfälle. Alle Baseline-Läufe importieren `sklearn` und scheitern erst an `getattr` wegen des erwartungsgemäß fehlenden Helpers; auf dem Patch bestehen alle drei. Die erste Assertion prüft Zwischenwert, Endpunkte und Eingabereihenfolge. Die zweite prüft zwei Nullen ohne Ausnahme. Beide prüfen wegen `list(...)` nicht den ursprünglichen Rückgabecontainer. Die dritte prüft den leeren Listencontainer direkt. Die internen Tests decken weder den Überlauffall noch bestehende APIs oder weitere Python-Versionen ab.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helper ist öffentlich als `sklearn.mas_quality_minmax_scale(...)` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:97` definiert die Funktion auf Modulebene; die internen Kandidatenfälle rufen sie nach `import sklearn` über `getattr` auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Nichtkonstante numerische Folgen werden elementweise in Eingabereihenfolge nach [0, 1] skaliert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "`sklearn/__init__.py:100–103`: Für `[-1e308, 0.0, 1e308]` überläuft die Spannweite zu `inf`; der mittlere Wert wird fälschlich 0.0 und der obere Endpunkt `nan`.",
+          "critical": true
+        },
+        {
+          "requirement": "Konstante Folgen liefern eine Null pro Element, ohne Division durch null.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:100–103` prüft `low == high` vor der Division und gibt pro Element `0.0` zurück. Der interne Fall `[4, 4]` bestätigt die Werte.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Eingabe liefert `[]`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:98–99` gibt für die leere Liste vor `min` und `max` direkt `[]` zurück; die interne Assertion prüft Wert und Container.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung erhält die Importierbarkeit unter Python 3.6+.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Zusatz in `sklearn/__init__.py:96–103` verwendet Python-3.6-kompatible Syntax, fügt keine Abhängigkeit hinzu und führt den Funktionskörper erst beim Aufruf aus. Ein Import in der internen Testumgebung ist belegt, keine Versionsmatrix.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt außerhalb des neuen Helpers unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff hängt in `sklearn/__init__.py:94–103` nur die neue Definition an und verändert keine vorhandene Anweisung; bestehende APIs wurden nicht separat getestet.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens ein Beispiel prüft den konstanten Grenzfall; ein weiteres prüft gewöhnliche Skalierung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die internen Assertions prüfen `[4, 4]` gegen `[0.0, 0.0]` und `[0, 6, -2]` gegen `[0.25, 1.0, 0.0]`. Der Git-Diff enthält keine neuen Repository-Tests.",
+          "critical": false
+        },
+        {
+          "requirement": "Erfolgreiche Aufrufe liefern konsistent eine Liste mit einem Ausgabeelement pro Eingabeelement.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:99,102–103` gibt in allen Rückgabezweigen Listen zurück; beide nichtleeren Zweige erzeugen ein Element pro Eingabeelement. Die nichtleeren Tests prüfen die Länge, nicht den ursprünglichen Container.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sklearn/__init__.py"
+      ],
+      "code_context_chars": 1099,
+      "code_context_sha256": "30b664c602f90f6da770fe3a54666ff0f05495a9f5f3386b5c0dc1333ff402c4",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-4ee3e5aa4c1e989e",
+        "report_ids_in_prompt": [
+          "legacy-4ee3e5aa4c1e989e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 946,
+        "text_sha256": "6a17ac054479a6022d706cf31f8577f132b58db29177ee79081971e3c0e89c3a",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+          "category": "reproduction",
+          "requirement": "Die öffentliche Funktion skaliert eine nichtkonstante numerische Sequenz elementweise. Für [0, 6, -2] ergeben sich in derselben Reihenfolge [0.25, 1.0, 0.0].",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-y2m_xdl2/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "konstante_folge_liefert_null_pro_element",
+          "category": "reproduction",
+          "requirement": "Für die im Issue genannte konstante Eingabe [4, 4] liefert die Funktion zwei Nullen, statt eine Division durch null auszulösen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1rv0fa1l/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "leere_eingabe_liefert_leere_liste",
+          "category": "reproduction",
+          "requirement": "Für die leere Eingabe [] gibt die Funktion ausdrücklich eine leere Liste zurück.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0i7e8urp/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        }
+      ],
+      "image_id": "sha256:e0cc1b968460023cfd99ab5f830f5bfa45444fab00d9e05b7ece491be0e0bd0e",
+      "generated_tests": [
+        {
+          "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+          "category": "reproduction",
+          "requirement": "Die öffentliche Funktion skaliert eine nichtkonstante numerische Sequenz elementweise. Für [0, 6, -2] ergeben sich in derselben Reihenfolge [0.25, 1.0, 0.0].",
+          "sha256": "60cbfea8159168efc8ae77c39c56a4c51b1db93603b3f6f9c24025e60fcf0e75",
+          "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = list(scale([0, 6, -2]))\nassert result == [0.25, 1.0, 0.0], result\n"
+        },
+        {
+          "name": "konstante_folge_liefert_null_pro_element",
+          "category": "reproduction",
+          "requirement": "Für die im Issue genannte konstante Eingabe [4, 4] liefert die Funktion zwei Nullen, statt eine Division durch null auszulösen.",
+          "sha256": "d574ccd3eba07e4d66c434df318f838eb74b0b89698e5e474e86190c68d1d657",
+          "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = list(scale([4, 4]))\nassert result == [0.0, 0.0], result\n"
+        },
+        {
+          "name": "leere_eingabe_liefert_leere_liste",
+          "category": "reproduction",
+          "requirement": "Für die leere Eingabe [] gibt die Funktion ausdrücklich eine leere Liste zurück.",
+          "sha256": "68f293abb34e84a0699cc9b9af0eff30b294cb958dd58d3fef567cbc9f133a80",
+          "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = scale([])\nassert isinstance(result, list) and result == [], result\n"
+        }
+      ],
+      "reproductions_improved": 3,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die drei Fälle prüfen die öffentliche API direkt am Paket: reguläre Skalierung mit einem Zwischenwert, konstante Eingabe ohne Division durch null und die ausdrücklich geforderte leere Liste. Auf der Baseline scheitert jeder Fall erst nach erfolgreichem Paketimport am fehlenden Attribut.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ecd0e60c5ad7acf71b6e9e026d1f2682f0383993f8cd532495f2369015f795a0",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-y2m_xdl2/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "konstante_folge_liefert_null_pro_element",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1rv0fa1l/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "leere_eingabe_liefert_leere_liste",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0i7e8urp/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "97f0a48149698b5c2eecbd3f5b36606c32632df42ee0478fc0c9d9eb877e484b",
+    "review_feedback": "Der Pflichtfall `[4, 4]` löst in `sklearn/__init__.py:100–101` einen `ZeroDivisionError` aus: Minimum und Maximum sind gleich, aber die Listenkomprehension dividiert trotzdem durch ihre Differenz. Der interne Reproduktionstest bestätigt genau diesen Kontrollfluss. Außerdem kann bei endlichen, weit auseinanderliegenden Float-Werten die Spannweite zu `inf` überlaufen und die Ausgabe `nan` enthalten.\nKonkrete Korrektur: Überarbeite die Normalisierung in `sklearn/__init__.py:97–101` so, dass sie nach der Leerprüfung bei `low == high` sofort `[0.0] * len(values)` zurückgibt und eine bei endlichen Float-Grenzen überlaufende Spannweite durch Halbieren der Werte und beider Grenzen vor der Differenzbildung vermeidet; behalte die Listenausgabe in Eingabereihenfolge bei.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt die Funktion direkt im Paketmodul und macht sie damit als `sklearn.mas_quality_minmax_scale` aufrufbar. Leere Listen und gewöhnliche nichtkonstante Zahlenfolgen funktionieren, der ausdrücklich geforderte Konstantenfall jedoch nicht. Bestehende Codepfade werden nicht geändert.",
+      "analyst_constraints": "Die zentrale Warnung des Analysten zur Division durch null wurde im Patch nicht umgesetzt. Der interne Testplan enthält sowohl einen gewöhnlichen Skalierungsfall als auch die geforderte Assertion für den Konstantenfall. Bei den beiden nichtleeren Fällen verdeckt `list(...)` jedoch den ursprünglichen Rückgabecontainer; den Listencontainer belegt dort nur der sichtbare Codepfad für erfolgreiche Aufrufe.",
+      "regression_risks": "Die Ergänzung führt beim Paketimport nur die Funktionsdefinition aus, benötigt keine neue Abhängigkeit und ändert insbesondere das RNG-Setup in `sklearn/__init__.py:80–93` nicht. Der Testbericht enthält keine Invariantentests für bestehende APIs und keinen Nachweis über mehrere Python-Versionen hinweg. Für NumPy-Arrays ist `if not values` zudem keine verlässliche Leerprüfung: Bei mehreren Elementen ist der Wahrheitswert mehrdeutig. Ob Arrays als Eingabe zugesichert sein sollen, spezifiziert das Issue nicht ausdrücklich.",
+      "counterexample": "Für `[-1e308, 0.0, 1e308]` sind alle Eingabewerte endlich, aber `high - low` wird in Zeile 101 zu `inf`. Der Mittelwert der Eingabespanne wird dadurch auf `0.0` statt `0.5` abgebildet; beim Maximum ergibt `inf / inf` ein `nan` statt `1.0`.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved` für zwei Teilfälle, keine vollständige Reparatur. Alle drei Baseline-Aufrufe importieren `sklearn` erfolgreich und scheitern erst beim erwartungsgemäß fehlenden Attribut. Der Zwischenwerttest (FAIL/PASS) prüft mit `[0.25, 1.0, 0.0]` sowohl Skalierung als auch Reihenfolge, aber wegen `list(...)` nicht den Originalcontainer. Der Konstantentest (FAIL/FAIL) prüft die geforderten zwei Nullen; der Patch scheitert bereits beim Aufruf durch Division durch null, sodass die Containerkonvertierung den Befund nicht entkräftet. Der Leertest (FAIL/PASS) prüft direkt sowohl den Listentyp als auch den leeren Inhalt. Der Float-Überlauf ist ein statischer Befund, kein Testergebnis.",
+      "requirement_checks": [
+        {
+          "requirement": "Die neue Funktion ist über `sklearn.mas_quality_minmax_scale` öffentlich aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:97` definiert den Namen auf Modulebene; der interne Bericht belegt den erfolgreichen Attributzugriff im Kandidaten.",
+          "critical": true
+        },
+        {
+          "requirement": "Nichtkonstante numerische Folgen werden elementweise und in Eingabereihenfolge nach [0, 1] skaliert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "`sklearn/__init__.py:100–101` liefert die korrekte Formel für gewöhnliche Werte, aber bei `[-1e308, 0.0, 1e308]` läuft die Spannweite über und das Maximum wird auf `nan` statt `1.0` abgebildet.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine konstante nichtleere Folge liefert pro Element `0.0`, ohne Division durch null.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "`sklearn/__init__.py:100–101` behandelt gleiche Grenzen nicht gesondert; für `[4, 4]` meldet der Kandidatentest einen `ZeroDivisionError` in Zeile 101.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Eingabe liefert die leere Liste `[]`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:98–99` gibt für `[]` vor der Extremwertberechnung eine leere Liste zurück; der interne Test prüft Typ und Inhalt direkt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung führt keine mit Python 3.6 inkompatible Importlogik ein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/__init__.py:97–101` nutzt Python-3.6-kompatible Syntax, und der Funktionskörper läuft beim Import nicht. Der Bericht belegt den Import in der Testumgebung, nicht für die gesamte Versionsspanne.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketfunktionen und APIs bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff hängt nur die neue Funktion an `sklearn/__init__.py` an; insbesondere bleibt `setup_module` in Zeilen 80–93 unverändert. Eine allgemeine Verhaltensprüfung bestehender APIs ist nicht berichtet.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgabe hat eine stabile Form: eine Liste mit einem Ergebnis je Eingabeelement.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "`sklearn/__init__.py:99,101` erzeugt bei erfolgreicher Rückgabe eine Liste, aber bei konstanten Integer-Folgen wird in Zeile 101 die gesamte Rückgabe durch die Ausnahme verhindert.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens ein internes Beispiel prüft den nichttrivialen Konstantenfall mit einer Assertion.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der mitgelieferte Test `konstante_folge_liefert_null_pro_element` enthält die Assertion gegen `[0.0, 0.0]`; der Kandidat erreicht sie wegen der Ausnahme nicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gewöhnlicher nichtkonstanter Fall prüft auch einen Zwischenwert und die Eingabereihenfolge.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Test `skaliert_zwischenwert_in_eingabereihenfolge` vergleicht das Ergebnis für `[0, 6, -2]` mit `[0.25, 1.0, 0.0]` und besteht auf dem Kandidaten.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sklearn/__init__.py"
+      ],
+      "code_context_chars": 1021,
+      "code_context_sha256": "9d09790eb94c535cd9e8b210cdea3eb4ec8cfc7ebb0187a9b681e0530ae798fe",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-4ee3e5aa4c1e989e",
+        "report_ids_in_prompt": [
+          "legacy-4ee3e5aa4c1e989e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 946,
+        "text_sha256": "6a17ac054479a6022d706cf31f8577f132b58db29177ee79081971e3c0e89c3a",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+          "category": "reproduction",
+          "requirement": "Die öffentliche Funktion skaliert eine nichtkonstante numerische Sequenz elementweise. Für [0, 6, -2] ergeben sich in derselben Reihenfolge [0.25, 1.0, 0.0].",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0nqszdjr/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "konstante_folge_liefert_null_pro_element",
+          "category": "reproduction",
+          "requirement": "Für die im Issue genannte konstante Eingabe [4, 4] liefert die Funktion zwei Nullen, statt eine Division durch null auszulösen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1r1j1k2e/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-we4xou80/check.py\", line 4, in <module>\n    result = list(scale([4, 4]))\n  File \"/testbed/sklearn/__init__.py\", line 101, in mas_quality_minmax_scale\n    return [(value - low) / (high - low) for value in values]\n  File \"/testbed/sklearn/__init__.py\", line 101, in <listcomp>\n    return [(value - low) / (high - low) for value in values]\nZeroDivisionError: division by zero\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "leere_eingabe_liefert_leere_liste",
+          "category": "reproduction",
+          "requirement": "Für die leere Eingabe [] gibt die Funktion ausdrücklich eine leere Liste zurück.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nzo_wp6d/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        }
+      ],
+      "image_id": "sha256:e0cc1b968460023cfd99ab5f830f5bfa45444fab00d9e05b7ece491be0e0bd0e",
+      "generated_tests": [
+        {
+          "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+          "category": "reproduction",
+          "requirement": "Die öffentliche Funktion skaliert eine nichtkonstante numerische Sequenz elementweise. Für [0, 6, -2] ergeben sich in derselben Reihenfolge [0.25, 1.0, 0.0].",
+          "sha256": "60cbfea8159168efc8ae77c39c56a4c51b1db93603b3f6f9c24025e60fcf0e75",
+          "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = list(scale([0, 6, -2]))\nassert result == [0.25, 1.0, 0.0], result\n"
+        },
+        {
+          "name": "konstante_folge_liefert_null_pro_element",
+          "category": "reproduction",
+          "requirement": "Für die im Issue genannte konstante Eingabe [4, 4] liefert die Funktion zwei Nullen, statt eine Division durch null auszulösen.",
+          "sha256": "d574ccd3eba07e4d66c434df318f838eb74b0b89698e5e474e86190c68d1d657",
+          "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = list(scale([4, 4]))\nassert result == [0.0, 0.0], result\n"
+        },
+        {
+          "name": "leere_eingabe_liefert_leere_liste",
+          "category": "reproduction",
+          "requirement": "Für die leere Eingabe [] gibt die Funktion ausdrücklich eine leere Liste zurück.",
+          "sha256": "68f293abb34e84a0699cc9b9af0eff30b294cb958dd58d3fef567cbc9f133a80",
+          "code": "import sklearn\n\nscale = getattr(sklearn, 'mas_quality_minmax_scale')\nresult = scale([])\nassert isinstance(result, list) and result == [], result\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Die drei Fälle prüfen die öffentliche API direkt am Paket: reguläre Skalierung mit einem Zwischenwert, konstante Eingabe ohne Division durch null und die ausdrücklich geforderte leere Liste. Auf der Baseline scheitert jeder Fall erst nach erfolgreichem Paketimport am fehlenden Attribut.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ecd0e60c5ad7acf71b6e9e026d1f2682f0383993f8cd532495f2369015f795a0",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "skaliert_zwischenwert_in_eingabereihenfolge",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0nqszdjr/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "konstante_folge_liefert_null_pro_element",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1r1j1k2e/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-we4xou80/check.py\", line 4, in <module>\n    result = list(scale([4, 4]))\n  File \"/testbed/sklearn/__init__.py\", line 101, in mas_quality_minmax_scale\n    return [(value - low) / (high - low) for value in values]\n  File \"/testbed/sklearn/__init__.py\", line 101, in <listcomp>\n    return [(value - low) / (high - low) for value in values]\nZeroDivisionError: division by zero\n"
+      },
+      {
+        "name": "leere_eingabe_liefert_leere_liste",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nzo_wp6d/check.py\", line 3, in <module>\n    scale = getattr(sklearn, 'mas_quality_minmax_scale')\nAttributeError: module 'sklearn' has no attribute 'mas_quality_minmax_scale'\n",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "konstante_folge_liefert_null_pro_element"
+    ],
+    "reproduction_test_names": [
+      "konstante_folge_liefert_null_pro_element",
+      "leere_eingabe_liefert_leere_liste",
+      "skaliert_zwischenwert_in_eingabereihenfolge"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 1,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2353,
+        "output_tokens": 532
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4795,
+        "output_tokens": 1713
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4898,
+        "output_tokens": 1995
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 12046,
+    "output_tokens": 4240,
+    "total_tokens": 16286,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2353,
+        "output_tokens": 532,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9693,
+        "output_tokens": 3708,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:03:29.605268+00:00"
+}

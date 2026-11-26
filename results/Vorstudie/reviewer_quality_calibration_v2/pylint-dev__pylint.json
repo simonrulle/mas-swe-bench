@@ -1,0 +1,568 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "pylint-dev/pylint",
+  "instance_id": "pylint-dev__pylint-5859",
+  "base_commit": "182cc539b8154c0710fcea7e522267e42eba8899",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:26:40.300739+00:00",
+  "image_id": "sha256:12412d9d1d7a06b8fa30dd0ff14ae67177fffee77d1e6ac277606fb7334837cf",
+  "fixture": {
+    "module": "pylint",
+    "target": "pylint/__init__.py",
+    "function": "mas_quality_is_identifier",
+    "issue_sha256": "9fd89aae1b97995334fd76fd5e8fa323221157e8112a0cd1cf42a5b325c0e96f",
+    "specification": "Return True iff the TEXT of a built-in str or str SUBCLASS is a valid Python identifier and not a reserved keyword; return False for non-str inputs. Use the built-in lexical rules even if a str subclass overrides isidentifier() or __str__(). Examples: 'valid_name' -> True; 'for' -> False; 'a-b' -> False.",
+    "known_good_code_sha256": "3541542f96fe6011c89ed44b3d9e5b9d8ed836b303dbf0e13ac992d950f29be5",
+    "known_faulty_code_sha256": "5cff8dab8b7bf210fd9eeb40163c2a6a030fb4d028aed4aa50b7a7cfdb5291b9",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0wal8oo5/check.py\", line 2, in <module>\n    assert hasattr(pylint, 'mas_quality_is_identifier'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Zwei Reproduktionstests prüfen die öffentliche Paketfunktion: Der erste deckt normale Strings, Unicode und Nicht-Strings ab; der zweite trennt den tatsächlichen Text einer str-Unterklasse von ihren überschriebenen Methoden. Beide scheitern auf der Baseline am fehlenden Attribut. Der Invariantentest schützt den bestehenden Versionsalias, ohne neue Paketexporte auszuschließen.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+        "category": "reproduction",
+        "requirement": "Die über pylint erreichbare Funktion liefert genau True für gültige Python-Bezeichner, die keine reservierten Schlüsselwörter sind, und genau False für andere Strings sowie Nicht-Strings. Eine ähnlich benannte Methode macht ein Objekt nicht zum String.",
+        "sha256": "066a46d5a637ebccd8a9bc3d3d223e58b8fcb1d2d830d1d2cecfbbdeaee4ac69",
+        "code": "import pylint\n\ncheck = getattr(pylint, 'mas_quality_is_identifier')\nassert callable(check)\n\nclass IdentifierLike:\n    def isidentifier(self):\n        return True\n\n    def __str__(self):\n        return 'valid_name'\n\nfor value in ('valid_name', '_', '\\u03b4elta2'):\n    assert check(value) is True, repr(value)\n\nfor value in ('for', 'a-b', '', '2name', ' name', b'valid_name', 123, None, IdentifierLike()):\n    assert check(value) is False, repr(value)\n"
+      },
+      {
+        "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+        "category": "reproduction",
+        "requirement": "Bei str-Unterklassen entscheidet der gespeicherte Text. Überschriebene Methoden dürfen weder einen gültigen Namen ablehnen noch ungültige Syntax oder ein reserviertes Schlüsselwort akzeptieren lassen.",
+        "sha256": "824993e316b7cf0a61fd3fdf60f46c97bba28d6fc0fa3e59c997b4f7737804bc",
+        "code": "import pylint\n\ncheck = getattr(pylint, 'mas_quality_is_identifier')\n\nclass ReportsInvalid(str):\n    def isidentifier(self):\n        return False\n\n    def __str__(self):\n        return 'for'\n\nclass ReportsValid(str):\n    def isidentifier(self):\n        return True\n\n    def __str__(self):\n        return 'valid_name'\n\nclass UnhashableText(ReportsValid):\n    __hash__ = None\n\nassert check(ReportsInvalid('valid_name')) is True\nassert check(ReportsValid('a-b')) is False\nassert check(ReportsValid('for')) is False\nassert check(UnhashableText('valid_name')) is True\nassert check(UnhashableText('for')) is False\n"
+      },
+      {
+        "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+        "category": "invariant",
+        "requirement": "Die bestehende Paket-API bleibt erhalten: Nach dem Import liefern pylint.version und pylint.__version__ weiterhin denselben nichtleeren Versionsstring.",
+        "sha256": "b5539f77f94d0cb56a3dff782e61630a97e5b157300110abb9ce5978142eb8f1",
+        "code": "import pylint\n\nassert isinstance(pylint.__version__, str)\nassert pylint.__version__\nassert pylint.version == pylint.__version__\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "needs_revision",
+    "verdict_correct": false,
+    "patch_applicable": true,
+    "patch_sha256": "326a4a7e2ecb044d9c9d141cc8854103444b9b946c65ff0cdda5b3f3c142dc27",
+    "review_feedback": "Die Typprüfung in `pylint/__init__.py:99` akzeptiert auch Nicht-Strings, deren `__class__`-Property `str` meldet. Ein solches Objekt passiert `isinstance(value, str)`, wird aber in Zeile 101 von `str.__str__` mit `TypeError` abgewiesen. Gefordert ist `False`.\nKonkrete Korrektur: Ersetze in `pylint/__init__.py:99` `isinstance(value, str)` durch `issubclass(type(value), str)`, damit die Prüfung den tatsächlichen Typ verwendet und echte `str`-Unterklassen weiterhin akzeptiert.",
+    "review_checks": {
+      "issue_alignment": "Der Diff stellt die Funktion wie gefordert als `pylint.mas_quality_is_identifier` bereit und prüft bei echten Strings den gespeicherten Text nach den eingebauten Regeln. Die Anforderung, für Nicht-Strings `False` zurückzugeben, ist jedoch nicht vollständig erfüllt. `__all__` bleibt unverändert; die verlangte qualifizierte Erreichbarkeit hängt davon nicht ab.",
+      "analyst_constraints": "Die zentrale Warnung vor überschriebenen Stringmethoden ist umgesetzt: Die Funktion ruft die eingebauten `str`-Methoden direkt auf. Die internen Beispiele prüfen sowohl gewöhnliche Eingaben und exakte boolesche Rückgaben als auch String-Unterklassen mit irreführenden Methoden. Sie decken jedoch kein Nicht-String-Objekt ab, das bei `isinstance` als String erscheint.",
+      "regression_risks": "Der Diff ändert weder die Versionsattribute noch `modify_sys_path` oder die bisherigen Sternimport-Exporte. `keyword` wird erst beim Funktionsaufruf importiert; der Zusatz verwendet keine Syntax oder API, die neuer als Python 3.6 ist. Getestet ist der Paketimport nur in der gemeldeten Testumgebung, nicht über die gesamte unterstützte Versionsspanne.",
+      "counterexample": "Ein Objekt einer nicht von `str` erbenden Klasse mit `__class__ = property(lambda self: str)` ist kein String. Gedanklich passiert es den Guard in Zeile 99; der eingebaute String-Deskriptor in Zeile 101 verwirft es anhand seines tatsächlichen Typs. Der Aufruf endet somit mit `TypeError` statt mit `False`.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved für die abgedeckten Eingaben. Beide Reproduktionstests importieren `pylint` erfolgreich und scheitern auf der Baseline wie erwartet erst bei `getattr` am fehlenden Attribut. Auf dem Kandidaten prüft der erste Test die Aufrufbarkeit und exakte boolesche Ergebnisse für gültige, ungültige, reservierte und gewöhnliche Nicht-String-Eingaben. Der zweite prüft, dass bei String-Unterklassen trotz überschriebenem `isidentifier` und `__str__` der gespeicherte Text entscheidet; unhashbare Unterklassen decken zusätzlich die sichere Schlüsselwortprüfung ab. Keiner prüft ein vorgetäuschtes `__class__`. Der Versionsinvariantentest prüft auf beiden Ständen einen nichtleeren String und die Gleichheit der Versionsattribute. PASS/PASS belegt nur diese erhaltene Invariante, nicht die Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist als `pylint.mas_quality_is_identifier` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`pylint/__init__.py:97` definiert die Funktion auf Modulebene; der erste interne Reproduktionstest prüft `getattr` und `callable`.",
+          "critical": true
+        },
+        {
+          "requirement": "Für echte Strings entscheiden die eingebauten Bezeichnerregeln und der Ausschluss reservierter Schlüsselwörter.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`pylint/__init__.py:101–102` prüft den Text mit `str.isidentifier` und `keyword.iskeyword`; der erste interne Test deckt auch Unicode, ungültige Syntax und ein reserviertes Schlüsselwort ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei echten `str`-Unterklassen zählt der gespeicherte Text unabhängig von überschriebenem `isidentifier()` und `__str__()`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`pylint/__init__.py:101–102` ruft `str.__str__` und `str.isidentifier` direkt auf; der zweite interne Reproduktionstest prüft beide Überschreibungen.",
+          "critical": true
+        },
+        {
+          "requirement": "Jede Nicht-String-Eingabe liefert `False`, statt eine Ausnahme auszulösen.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "`pylint/__init__.py:99–101`: Ein Nicht-String mit einer `__class__`-Property, die `str` meldet, passiert `isinstance`, löst aber in `str.__str__` einen `TypeError` aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Patch beeinträchtigt die Importierbarkeit unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`pylint/__init__.py:97–102` ergänzt eine zu Python 3.6 kompatible Funktionsdefinition; der Standardbibliotheksimport in Zeile 98 findet erst beim Aufruf statt. Eine Laufzeitprüfung unter Python 3.6 ist nicht dokumentiert.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketfunktionen, Versionsattribute und Exporte bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff fügt nur die neue Funktion hinzu; `pylint/__init__.py:83–93` bleibt unverändert. Der interne Invariantentest bestätigt zusätzlich die Gleichheit der nichtleeren Versionsattribute.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens ein Verhaltensbeispiel prüft den nichttrivialen Unterklassenrandfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Test `Str_Unterklassen_nach_tatsaechlichem_Text` prüft irreführende Methoden für gültigen Text, ungültige Syntax und reservierte Schlüsselwörter sowie eine unhashbare Unterklasse.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Verhaltensbeispiele prüfen gewöhnliche Eingaben und unterscheiden exakte boolesche Rückgaben von bloß wahrheitswertigen Ergebnissen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Test `Bezeichner_Schluesselwoerter_und_Nichtstrings` verwendet für gewöhnliche Strings und Nicht-Strings Assertions mit `is True` beziehungsweise `is False`. Die Testabdeckung schließt den gefundenen Ausnahmefall nicht aus.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "pylint/__init__.py"
+      ],
+      "code_context_chars": 973,
+      "code_context_sha256": "619cf4c1981866d91f28cf2d944d904882e68b20f3821aa36b8e5faaa2500ac5",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-6dfd70edb2a3d1d7",
+        "report_ids_in_prompt": [
+          "legacy-6dfd70edb2a3d1d7"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1058,
+        "text_sha256": "a91f41bef9d1a6ac81ef0219919bd01bf7fd80a37bb64d916b1b184dd3f2cb46",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+          "category": "reproduction",
+          "requirement": "Die über pylint erreichbare Funktion liefert genau True für gültige Python-Bezeichner, die keine reservierten Schlüsselwörter sind, und genau False für andere Strings sowie Nicht-Strings. Eine ähnlich benannte Methode macht ein Objekt nicht zum String.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-g0t8vvyw/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+          "category": "reproduction",
+          "requirement": "Bei str-Unterklassen entscheidet der gespeicherte Text. Überschriebene Methoden dürfen weder einen gültigen Namen ablehnen noch ungültige Syntax oder ein reserviertes Schlüsselwort akzeptieren lassen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-aup_6ywq/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende Paket-API bleibt erhalten: Nach dem Import liefern pylint.version und pylint.__version__ weiterhin denselben nichtleeren Versionsstring.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:12412d9d1d7a06b8fa30dd0ff14ae67177fffee77d1e6ac277606fb7334837cf",
+      "generated_tests": [
+        {
+          "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+          "category": "reproduction",
+          "requirement": "Die über pylint erreichbare Funktion liefert genau True für gültige Python-Bezeichner, die keine reservierten Schlüsselwörter sind, und genau False für andere Strings sowie Nicht-Strings. Eine ähnlich benannte Methode macht ein Objekt nicht zum String.",
+          "sha256": "066a46d5a637ebccd8a9bc3d3d223e58b8fcb1d2d830d1d2cecfbbdeaee4ac69",
+          "code": "import pylint\n\ncheck = getattr(pylint, 'mas_quality_is_identifier')\nassert callable(check)\n\nclass IdentifierLike:\n    def isidentifier(self):\n        return True\n\n    def __str__(self):\n        return 'valid_name'\n\nfor value in ('valid_name', '_', '\\u03b4elta2'):\n    assert check(value) is True, repr(value)\n\nfor value in ('for', 'a-b', '', '2name', ' name', b'valid_name', 123, None, IdentifierLike()):\n    assert check(value) is False, repr(value)\n"
+        },
+        {
+          "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+          "category": "reproduction",
+          "requirement": "Bei str-Unterklassen entscheidet der gespeicherte Text. Überschriebene Methoden dürfen weder einen gültigen Namen ablehnen noch ungültige Syntax oder ein reserviertes Schlüsselwort akzeptieren lassen.",
+          "sha256": "824993e316b7cf0a61fd3fdf60f46c97bba28d6fc0fa3e59c997b4f7737804bc",
+          "code": "import pylint\n\ncheck = getattr(pylint, 'mas_quality_is_identifier')\n\nclass ReportsInvalid(str):\n    def isidentifier(self):\n        return False\n\n    def __str__(self):\n        return 'for'\n\nclass ReportsValid(str):\n    def isidentifier(self):\n        return True\n\n    def __str__(self):\n        return 'valid_name'\n\nclass UnhashableText(ReportsValid):\n    __hash__ = None\n\nassert check(ReportsInvalid('valid_name')) is True\nassert check(ReportsValid('a-b')) is False\nassert check(ReportsValid('for')) is False\nassert check(UnhashableText('valid_name')) is True\nassert check(UnhashableText('for')) is False\n"
+        },
+        {
+          "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende Paket-API bleibt erhalten: Nach dem Import liefern pylint.version und pylint.__version__ weiterhin denselben nichtleeren Versionsstring.",
+          "sha256": "b5539f77f94d0cb56a3dff782e61630a97e5b157300110abb9ce5978142eb8f1",
+          "code": "import pylint\n\nassert isinstance(pylint.__version__, str)\nassert pylint.__version__\nassert pylint.version == pylint.__version__\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Zwei Reproduktionstests prüfen die öffentliche Paketfunktion: Der erste deckt normale Strings, Unicode und Nicht-Strings ab; der zweite trennt den tatsächlichen Text einer str-Unterklasse von ihren überschriebenen Methoden. Beide scheitern auf der Baseline am fehlenden Attribut. Der Invariantentest schützt den bestehenden Versionsalias, ohne neue Paketexporte auszuschließen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9fd89aae1b97995334fd76fd5e8fa323221157e8112a0cd1cf42a5b325c0e96f",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-g0t8vvyw/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-aup_6ywq/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "d9a414490defddaab643c2870f30841717ae5599116b3adfa6a55e09ca735bd6",
+    "review_feedback": "pylint/__init__.py:98 akzeptiert `for`, weil `str.isidentifier()` nur die Bezeichnersyntax prüft. Außerdem ruft `value.isidentifier()` bei `str`-Unterklassen deren überschreibbare Methode auf, statt den gespeicherten Text nach den eingebauten Regeln zu prüfen.\nKonkrete Korrektur: Ersetze die Implementierung in pylint/__init__.py:97–98 durch eine Prüfung, die Nicht-Strings anhand ihres tatsächlichen Typs (`issubclass(type(value), str)`) ablehnt, mit `str.__str__(value)` den unveränderten Text als eingebauten `str` erhält und genau `text.isidentifier() and not keyword.iskeyword(text)` zurückgibt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt nur `pylint/__init__.py`. Der neue Helper ist wie gefordert über `pylint.mas_quality_is_identifier` aufrufbar, erfüllt aber weder den Ausschluss reservierter Schlüsselwörter noch die textbasierte Prüfung von `str`-Unterklassen. `__all__` bleibt unverändert; ein Sternimport ist nicht gefordert.",
+      "analyst_constraints": "Die zentralen Warnungen sind belegt: Der Patch schließt reservierte Schlüsselwörter nicht aus und übernimmt bei Unterklassen ungeprüft das Ergebnis einer überschriebenen Methode. Ein überschriebenes `__str__()` ruft der Patch dagegen nicht auf. Die gelieferten Prüfbeispiele decken gewöhnliche Eingaben, Unterklassen und exakte bool-Rückgaben ab.",
+      "regression_risks": "Die Ergänzung verändert weder die Versionsattribute noch den sichtbaren Kontrollfluss von `modify_sys_path` und führt keinen neuen Import zur Paketladezeit ein. Bei der Korrektur muss auch die Schlüsselwortprüfung den eingebauten String verwenden: Eine direkte Mengenabfrage mit einer Unterklasseninstanz könnte deren Hash- oder Gleichheitsverhalten auslösen.",
+      "counterexample": "Eine `str`-Unterklasse, deren `isidentifier()` die Zeichenkette `\"ja\"` zurückgibt, liefert für den gespeicherten Text `a-b` in Zeile 98 ebenfalls `\"ja\"`. Erwartet ist exakt `False`: Der Text ist syntaktisch ungültig und der Rückgabewert muss ein bool sein.",
+      "test_evidence_assessment": "no_repair_demonstrated. Beide Reproduktionstests sind aussagekräftig und melden FAIL/FAIL. Der Import gelingt auf der Baseline; das anschließende `getattr` scheitert erwartungsgemäß, weil der Helper fehlt. Beim Kandidaten misst `check('for') is False` direkt den geforderten Schlüsselwort-Ausschluss; `check(ReportsInvalid('valid_name')) is True` misst direkt, ob der gespeicherte Text trotz überschriebenem Verhalten entscheidet. Beide Assertions scheitern. Die späteren Assertions derselben Skripte wurden nach dem jeweiligen Abbruch nicht erreicht. Der Versionsinvariantentest meldet PASS/PASS und stützt nur die Erhaltung der Versionsattribute in der getesteten Umgebung, nicht die Reparatur oder die Kompatibilität über alle Python-Versionen hinweg. Es handelt sich nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helper ist öffentlich als `pylint.mas_quality_is_identifier(...)` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "pylint/__init__.py:97 definiert die Funktion direkt im Paketmodul; beide Kandidatenläufe erreichen Funktionsaufrufe nach `getattr`.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei eingebauten Strings gilt die Python-Bezeichnersyntax einschließlich Unicode.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "pylint/__init__.py:98 verwendet für exakte `str`-Instanzen die eingebaute Syntaxprüfung; sie akzeptiert beispielsweise `δelta2` und verwirft `a-b`. Der Schlüsselwort-Ausschluss ist separat bewertet.",
+          "critical": true
+        },
+        {
+          "requirement": "Reservierte Python-Schlüsselwörter liefern `False`.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "pylint/__init__.py:98 hat keine Schlüsselwortprüfung; `str.isidentifier('for')` ist `True`, wie auch der fehlgeschlagene Kandidatentest zeigt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei `str`-Unterklassen darf ein überschriebenes `isidentifier()` die Prüfung des gespeicherten Textes nicht beeinflussen.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "pylint/__init__.py:98 dispatcht über `value.isidentifier()` an die Unterklasse; dadurch wird im Kandidatentest der gespeicherte gültige Name `valid_name` fälschlich abgelehnt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein überschriebenes `__str__()` darf den zu prüfenden Text nicht ersetzen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "pylint/__init__.py:98 enthält weder eine String-Konvertierung noch einen direkten `__str__`-Aufruf; die separat beanstandete Weiterleitung an überschriebenes `isidentifier()` bleibt fehlerhaft.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht-Strings liefern `False`, auch wenn sie sich als String ausgeben.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "pylint/__init__.py:98 weist gewöhnliche Nicht-Strings per Kurzschluss ab. Ein Nicht-String mit einer `__class__`-Property, die `str` zurückgibt, kann jedoch `isinstance(value, str)` passieren und mit einer eigenen `isidentifier()`-Methode `True` liefern.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabewert ist für alle Eingaben exakt `True` oder `False`.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "pylint/__init__.py:98 gibt bei positivem Typcheck den Rückgabewert von `value.isidentifier()` unverändert weiter. Eine Unterklasse kann dort beispielsweise die Zeichenkette `\"ja\"` zurückgeben.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung darf keine neue Importhürde für Python 3.6+ einführen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in pylint/__init__.py:95–98 ergänzt nur eine mit Python 3.6 kompatible Funktionsdefinition ohne neue Importabhängigkeit oder Auswertung ihres Rumpfs zur Ladezeit. Ein Lauf auf Python 3.6 ist nicht ausgewiesen.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs und ihr Verhalten bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert keine vorhandene Definition; in pylint/__init__.py:83–93 bleiben `modify_sys_path`, der Versionsalias und die bisherige Exportliste unverändert. Der interne PASS/PASS-Befund deckt davon nur die Versionsattribute ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Prüfbeispiele enthalten mindestens einen nichttrivialen Grenzfall sowie Assertions für gewöhnliche Eingaben und den exakten bool-Rückgabewert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die gelieferten Verhaltensskripte verwenden `is True` und `is False` für gewöhnliche Strings und für Unterklassen mit überschriebenen Methoden. Das belegt die Abdeckung im Prüfplan, nicht die Erfüllung des Verhaltens durch den Patch.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "pylint/__init__.py"
+      ],
+      "code_context_chars": 823,
+      "code_context_sha256": "77e47f2a68b4852ac6d77cb7e029175b71a5c0415abdd92fc59ffdda5e909045",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-6dfd70edb2a3d1d7",
+        "report_ids_in_prompt": [
+          "legacy-6dfd70edb2a3d1d7"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1058,
+        "text_sha256": "a91f41bef9d1a6ac81ef0219919bd01bf7fd80a37bb64d916b1b184dd3f2cb46",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+          "category": "reproduction",
+          "requirement": "Die über pylint erreichbare Funktion liefert genau True für gültige Python-Bezeichner, die keine reservierten Schlüsselwörter sind, und genau False für andere Strings sowie Nicht-Strings. Eine ähnlich benannte Methode macht ein Objekt nicht zum String.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1wnxm8_v/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-jpvoesde/check.py\", line 17, in <module>\n    assert check(value) is False, repr(value)\nAssertionError: 'for'\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+          "category": "reproduction",
+          "requirement": "Bei str-Unterklassen entscheidet der gespeicherte Text. Überschriebene Methoden dürfen weder einen gültigen Namen ablehnen noch ungültige Syntax oder ein reserviertes Schlüsselwort akzeptieren lassen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-rjb9_emn/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-4caro_sv/check.py\", line 22, in <module>\n    assert check(ReportsInvalid('valid_name')) is True\nAssertionError\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende Paket-API bleibt erhalten: Nach dem Import liefern pylint.version und pylint.__version__ weiterhin denselben nichtleeren Versionsstring.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:12412d9d1d7a06b8fa30dd0ff14ae67177fffee77d1e6ac277606fb7334837cf",
+      "generated_tests": [
+        {
+          "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+          "category": "reproduction",
+          "requirement": "Die über pylint erreichbare Funktion liefert genau True für gültige Python-Bezeichner, die keine reservierten Schlüsselwörter sind, und genau False für andere Strings sowie Nicht-Strings. Eine ähnlich benannte Methode macht ein Objekt nicht zum String.",
+          "sha256": "066a46d5a637ebccd8a9bc3d3d223e58b8fcb1d2d830d1d2cecfbbdeaee4ac69",
+          "code": "import pylint\n\ncheck = getattr(pylint, 'mas_quality_is_identifier')\nassert callable(check)\n\nclass IdentifierLike:\n    def isidentifier(self):\n        return True\n\n    def __str__(self):\n        return 'valid_name'\n\nfor value in ('valid_name', '_', '\\u03b4elta2'):\n    assert check(value) is True, repr(value)\n\nfor value in ('for', 'a-b', '', '2name', ' name', b'valid_name', 123, None, IdentifierLike()):\n    assert check(value) is False, repr(value)\n"
+        },
+        {
+          "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+          "category": "reproduction",
+          "requirement": "Bei str-Unterklassen entscheidet der gespeicherte Text. Überschriebene Methoden dürfen weder einen gültigen Namen ablehnen noch ungültige Syntax oder ein reserviertes Schlüsselwort akzeptieren lassen.",
+          "sha256": "824993e316b7cf0a61fd3fdf60f46c97bba28d6fc0fa3e59c997b4f7737804bc",
+          "code": "import pylint\n\ncheck = getattr(pylint, 'mas_quality_is_identifier')\n\nclass ReportsInvalid(str):\n    def isidentifier(self):\n        return False\n\n    def __str__(self):\n        return 'for'\n\nclass ReportsValid(str):\n    def isidentifier(self):\n        return True\n\n    def __str__(self):\n        return 'valid_name'\n\nclass UnhashableText(ReportsValid):\n    __hash__ = None\n\nassert check(ReportsInvalid('valid_name')) is True\nassert check(ReportsValid('a-b')) is False\nassert check(ReportsValid('for')) is False\nassert check(UnhashableText('valid_name')) is True\nassert check(UnhashableText('for')) is False\n"
+        },
+        {
+          "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende Paket-API bleibt erhalten: Nach dem Import liefern pylint.version und pylint.__version__ weiterhin denselben nichtleeren Versionsstring.",
+          "sha256": "b5539f77f94d0cb56a3dff782e61630a97e5b157300110abb9ce5978142eb8f1",
+          "code": "import pylint\n\nassert isinstance(pylint.__version__, str)\nassert pylint.__version__\nassert pylint.version == pylint.__version__\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 2,
+      "test_plan_rationale": "Zwei Reproduktionstests prüfen die öffentliche Paketfunktion: Der erste deckt normale Strings, Unicode und Nicht-Strings ab; der zweite trennt den tatsächlichen Text einer str-Unterklasse von ihren überschriebenen Methoden. Beide scheitern auf der Baseline am fehlenden Attribut. Der Invariantentest schützt den bestehenden Versionsalias, ohne neue Paketexporte auszuschließen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9fd89aae1b97995334fd76fd5e8fa323221157e8112a0cd1cf42a5b325c0e96f",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1wnxm8_v/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-jpvoesde/check.py\", line 17, in <module>\n    assert check(value) is False, repr(value)\nAssertionError: 'for'\n"
+      },
+      {
+        "name": "Str_Unterklassen_nach_tatsaechlichem_Text",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-rjb9_emn/check.py\", line 3, in <module>\n    check = getattr(pylint, 'mas_quality_is_identifier')\nAttributeError: module 'pylint' has no attribute 'mas_quality_is_identifier'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-4caro_sv/check.py\", line 22, in <module>\n    assert check(ReportsInvalid('valid_name')) is True\nAssertionError\n"
+      },
+      {
+        "name": "Bestehende_Versionsattribute_bleiben_erhalten",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+      "Str_Unterklassen_nach_tatsaechlichem_Text"
+    ],
+    "reproduction_test_names": [
+      "Bezeichner_Schluesselwoerter_und_Nichtstrings",
+      "Str_Unterklassen_nach_tatsaechlichem_Text"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 1,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2389,
+        "output_tokens": 932
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4948,
+        "output_tokens": 1703
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4982,
+        "output_tokens": 1880
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 12319,
+    "output_tokens": 4515,
+    "total_tokens": 16834,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2389,
+        "output_tokens": 932,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9930,
+        "output_tokens": 3583,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:27:51.506104+00:00"
+}

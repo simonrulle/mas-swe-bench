@@ -1,0 +1,56 @@
+{
+  "preflight_policy_version": "reviewer-repository-preflight-v1",
+  "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+  "instance_id": "django__django-11815",
+  "repository": "django/django",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "patch_type": "synthetic_ephemeral_preflight_only",
+  "model_calls": 0,
+  "status": "passed",
+  "stage": "completed",
+  "reason": "",
+  "cases": [
+    {
+      "name": "Scratch-Dateien und Subprozess funktionieren",
+      "category": "invariant",
+      "requirement": "Python-, Dateisystem- und subprocess-Zugriff sind im Docker-Scratch möglich",
+      "baseline": "passed",
+      "candidate": "passed",
+      "baseline_error": "",
+      "candidate_error": "",
+      "comparison": "preserved"
+    },
+    {
+      "name": "Repository-Pythonpaket importierbar",
+      "category": "invariant",
+      "requirement": "Das historische Pythonpaket ist in der SWE-bench-Imageumgebung importierbar",
+      "baseline": "passed",
+      "candidate": "passed",
+      "baseline_error": "",
+      "candidate_error": "",
+      "comparison": "preserved"
+    },
+    {
+      "name": "Synthetischer Git-Patch wird nur im Kandidaten sichtbar",
+      "category": "reproduction",
+      "requirement": "Künstlicher Preflight: Neue Datei fehlt im Basis-Commit und ist nach Git-Patch-Anwendung exakt lesbar. Keine Issue-Anforderung.",
+      "baseline": "failed",
+      "candidate": "passed",
+      "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-v5c18xdm/check.py\", line 3, in <module>\n    assert probe.is_file(), 'Synthetischer Probe-Patch fehlt'\nAssertionError: Synthetischer Probe-Patch fehlt\n",
+      "candidate_error": "",
+      "comparison": "improved"
+    }
+  ],
+  "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+  "image": "swebench/sweb.eval.x86_64.django_1776_django-11815:latest",
+  "image_id": "sha256:19b66392c9872e6d07b331b0ed59466c3e6c3588bc4cdd89f56f8767dc774f8a",
+  "evidence_status": "improvement_observed",
+  "evidence_level": "reproduction_improved",
+  "invalid_cases": [],
+  "invariants_ok": true,
+  "synthetic_patch_comparison_ok": true,
+  "instance_preflight_policy_version": "reviewer-90-instance-preflight-v1",
+  "implementation_fingerprint": "ddcadaa7be6dac3905e13ce70796a982c38c46ef2cb602e8bdd58facf2721267",
+  "selection_sha256": "3d93618e8539fd3e596c71232075b57bd9dcf2a6a18dbea5115371798f0a720c"
+}

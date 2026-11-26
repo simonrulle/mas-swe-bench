@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pytest-dev/pytest",
+  "instance_id": "pytest-dev__pytest-11148",
+  "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:45.918917+00:00",
+  "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+  "fixture": {
+    "module": "pytest",
+    "target": "src/pytest/__init__.py",
+    "function": "mas_quality_split_marks",
+    "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+    "specification": "Split a comma-separated list of marks: trim whitespace and DROP empty entries. Examples: 'slow, , integration,, ' -> ['slow','integration']; '' -> [].",
+    "known_good_code_sha256": "b0b08e0cee977f4ab7647b4ca75c3744caf0296c400b0f8cd0a77b0f9fcb1e17",
+    "known_faulty_code_sha256": "91a1483c1eda2e9e8935bb24f5025b21f7ab81788b8a0f9b0769a1e61ed3c557",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6iaxzhlt/check.py\", line 2, in <module>\n    assert hasattr(pytest, 'mas_quality_split_marks'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

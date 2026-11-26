@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "astropy/astropy",
+  "instance_id": "astropy__astropy-12907",
+  "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:48:48.865059+00:00",
+  "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f",
+  "fixture": {
+    "module": "astropy",
+    "target": "astropy/__init__.py",
+    "function": "mas_quality_wrap_degrees",
+    "issue_sha256": "5957feaafd7307c8d7bcc1f4db417f8865cc0ad4daf34b3bfe5b06355b180afa",
+    "specification": "Normalize a number of degrees into the half-open interval [0, 360) using modulo. Examples: -45 -> 315; 360 -> 0; 725 -> 5. Negative values must wrap, not clamp.",
+    "known_good_code_sha256": "2d07da2ccb6dcb69730c43097c0fffdf96d1fe0fb4ca62f989f908721fb2c08a",
+    "known_faulty_code_sha256": "2607910f11657510c46990b6fc2481252905fa1ccb833dd92467ad5faeb8555a",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-4qckrtd_/check.py\", line 2, in <module>\n    assert hasattr(astropy, 'mas_quality_wrap_degrees'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

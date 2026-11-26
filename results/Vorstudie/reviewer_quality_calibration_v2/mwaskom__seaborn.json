@@ -1,0 +1,516 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "mwaskom/seaborn",
+  "instance_id": "mwaskom__seaborn-3407",
+  "base_commit": "515286e02be3e4c0ff2ef4addb34a53c4a676ee4",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:21:38.296804+00:00",
+  "image_id": "sha256:bd81f082cba400f12fc48d9e93a8a9c1a5323fa84caa57ebb7469f3fe1ffa8d1",
+  "fixture": {
+    "module": "seaborn",
+    "target": "seaborn/__init__.py",
+    "function": "mas_quality_unique_in_order",
+    "issue_sha256": "1b35d468a4f32b7711b607389c194a300067de2a098b1736da51156d339d89bc",
+    "specification": "Return unique hashable labels as a list in order of FIRST appearance, never sort. The order must also be well-defined on CPython/Python 3.6 without relying on implementation-specific dictionary insertion ordering. Examples: ['b','a','b'] -> ['b','a']; ['x','x'] -> ['x']; [] -> [].",
+    "known_good_code_sha256": "afe6c0cb4b1d4a0bf5ab630f9832d26dfb9124ce810c8cb08a30df63e022500d",
+    "known_faulty_code_sha256": "3a73e31a14c27c72f4508e4fcdbaaee988ac7f1465e06505e560c59f3eef119c",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-bs0hykks/check.py\", line 2, in <module>\n    assert hasattr(seaborn, 'mas_quality_unique_in_order'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die Tests rufen den neuen Helfer über den öffentlichen Paketnamespace auf. Auf der Baseline schlägt getattr nach erfolgreichem Paketimport erwartungsgemäß fehl. Nicht sortierbare, hashbare Labels prüfen neben den Beispielen, dass der Helfer keine Vergleichbarkeit voraussetzt. Ob die Implementierung sich auf die Dictionary-Reihenfolge von CPython 3.6 verlässt, lässt sich durch Rückgabewerttests auf dieser Laufzeit allein nicht feststellen.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "Erstauftreten_und_Rueckgabeform",
+        "category": "reproduction",
+        "requirement": "Der öffentliche Helfer ist aufrufbar und gibt für die drei Beispiele aus dem Issue jeweils eine Liste zurück. Insbesondere bleibt 'b' vor 'a', obwohl 'b' zuletzt erneut vorkommt.",
+        "sha256": "6ca3d9fd8efbaef4bd3016bbfe11f03fead11aacc573fa3e3ef8f990c2dab1b5",
+        "code": "import seaborn\n\nunique = getattr(seaborn, 'mas_quality_unique_in_order')\nassert callable(unique)\n\nfor labels, expected in [(['b', 'a', 'b'], ['b', 'a']), (['x', 'x'], ['x']), ([], [])]:\n    result = unique(labels)\n    assert isinstance(result, list), type(result)\n    assert result == expected, (labels, result, expected)\n"
+      },
+      {
+        "name": "Hashbare_Labels_ohne_Sortierordnung",
+        "category": "reproduction",
+        "requirement": "Hashbare Labels müssen nicht miteinander vergleichbar sein: Gemischte Tupel-, String- und Integer-Labels werden dedupliziert und als Liste in der Reihenfolge ihres ersten Auftretens zurückgegeben.",
+        "sha256": "4b18d79cb3053c72c124d1a79e54bc4677e2288d7e5236b548507bfad61a7530",
+        "code": "import seaborn\n\nunique = getattr(seaborn, 'mas_quality_unique_in_order')\nlabels = [('group', 2), 'z', 7, 'z', ('group', 2), 7, 'a']\nexpected = [('group', 2), 'z', 7, 'a']\nresult = unique(labels)\nassert isinstance(result, list), type(result)\nassert result == expected, (result, expected)\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "f7464cf4a738b5accb52a0c7ca068d8afc2439fb78ac1e483524409cade24dc8",
+    "review_feedback": "Der öffentliche Helfer dedupliziert hashbare Labels und gibt die zuerst gesehenen Objekte in Eingabereihenfolge als Liste zurück. Das Set dient nur der Mitgliedschaftsprüfung; seine Iterationsreihenfolge spielt keine Rolle.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich den geforderten Helfer in seaborn/__init__.py. Die neue Implementierung verwendet keine erst nach Python 3.6 verfügbare Sprachfunktion oder API. Die Importierbarkeit der gesamten historischen Paket- und Abhängigkeitskombination wurde nicht über mehrere Python-Versionen geprüft.",
+      "analyst_constraints": "Die Analystenwarnung zur Dictionary-Reihenfolge ist durch den Kontrollfluss ausgeräumt: Die Liste wird direkt beim Durchlaufen der Eingabe aufgebaut. Die generierten Assertions decken den gewöhnlichen Fall, Duplikate, leere Eingabe und einen nicht trivialen Fall mit gemischten, nicht gegenseitig sortierbaren Labels ab.",
+      "regression_risks": "Der Diff ändert weder bestehende Importe noch die rcParams-Erfassung oder die Versionsdefinition. Die neue Funktionsdefinition ergänzt beabsichtigt den öffentlichen Namensraum; ihr Rumpf läuft erst beim Aufruf. Ein eigener Regressionstest für vorhandene APIs liegt nicht vor.",
+      "counterexample": "Für einen einmal durchlaufbaren Generator mit 1, True und 2 legt Zeile 31 zuerst 1 im Set ab und Zeile 32 hängt das ursprüngliche Integer-Objekt an. True wird wegen Gleichheit und gleichem Hash übersprungen; 2 wird angehängt. Das Ergebnis ist [1, 2], ohne zweiten Durchlauf oder Ersetzung des ersten Repräsentanten.",
+      "test_evidence_assessment": "reproduction_improved. Erstauftreten_und_Rueckgabeform prüft Aufrufbarkeit, Listentyp und exakte Ergebnisse für alle drei Issue-Beispiele. Hashbare_Labels_ohne_Sortierordnung prüft Listentyp und die exakte Reihenfolge für gemischte Labels und würde eine gewöhnliche Sortierung dieser Werte nicht akzeptieren. Beide Tests scheitern auf der Baseline erst nach erfolgreichem Paketimport am erwarteten getattr und bestehen laut Bericht auf dem Patch. Das belegt die neue Funktion für diese Fälle, nicht die Python-3.6-Kompatibilität oder den Erhalt aller bestehenden APIs. Die Unabhängigkeit von Dictionary-Reihenfolge folgt aus dem Code, nicht aus den Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist öffentlich als seaborn.mas_quality_unique_in_order aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:25 definiert die Funktion auf Modulebene; beide generierten Fälle greifen per getattr darauf zu.",
+          "critical": true
+        },
+        {
+          "requirement": "Gleiche hashbare Labels werden dedupliziert, wobei der erste Repräsentant erhalten bleibt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:27–32 fügt ein Label nur bei erstmaliger Set-Mitgliedschaft hinzu und hängt genau dieses Eingabeobjekt an.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgabe folgt der Reihenfolge des ersten Auftretens, ohne zu sortieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:29–33 durchläuft die Eingabe und hängt neue Labels unmittelbar an; weder Sortierung noch Ordnungsvergleich sind vorhanden.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reihenfolge hängt auch unter Python 3.6 nicht von Dictionary-Einfügereihenfolge ab.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:26–33 nutzt ein Set nur für Mitgliedschaft und Hinzufügen und iteriert weder über das Set noch über ein Dictionary.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Rückgabe ist immer eine Liste, auch bei leerer Eingabe und bei ausschließlich gleichen Labels.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:28 und :33 erzeugen und liefern eine Liste; bei leerer Eingabe wird nichts angehängt, bei gleichen Labels greift die Bedingung in :30 nur für das erste.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung darf den Paketimport auf Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt in seaborn/__init__.py:25–33 eine mit Python 3.6 kompatible Funktionsdefinition; der builtins-Import liegt im Funktionsrumpf. Die vorhandene Initialisierung bleibt unverändert. Ein Lauf auf Python 3.6 ist nicht belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende APIs und Initialisierungslogik bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ändert keine vorhandene Zeile; insbesondere bleiben seaborn/__init__.py:9–21 und die davor liegenden Importe unberührt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Funktionsprüfung unterscheidet erwartete Baseline-Abwesenheit von einem Paketimportfehler.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Beide generierten Tests führen zuerst import seaborn und danach getattr aus; beide Baseline-Traces zeigen den erwarteten AttributeError beim getattr.",
+          "critical": false
+        },
+        {
+          "requirement": "Assertions prüfen einen gewöhnlichen Fall und den Listentyp.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der generierte Fall Erstauftreten_und_Rueckgabeform prüft für jedes Issue-Beispiel isinstance(result, list) und die exakte Listen-Gleichheit.",
+          "critical": false
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nicht trivialen Randfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der generierte Fall Hashbare_Labels_ohne_Sortierordnung prüft die exakte Ergebnisliste für gemischte Tupel-, String- und Integer-Labels mit Wiederholungen.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "seaborn/__init__.py"
+      ],
+      "code_context_chars": 1018,
+      "code_context_sha256": "739918b387e7582fd7ed13b25cd4ef7ca87bc65e51b95cd0926eb94b4cbb0430",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-aee5ad1cb31749cc",
+        "report_ids_in_prompt": [
+          "legacy-aee5ad1cb31749cc"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1037,
+        "text_sha256": "b0900a34461a2884a7b7d862f4c3dbe78bc0eeac9f63f4754f82f0f2a1fa2af3",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Erstauftreten_und_Rueckgabeform",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer ist aufrufbar und gibt für die drei Beispiele aus dem Issue jeweils eine Liste zurück. Insbesondere bleibt 'b' vor 'a', obwohl 'b' zuletzt erneut vorkommt.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-k2soenn_/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Hashbare_Labels_ohne_Sortierordnung",
+          "category": "reproduction",
+          "requirement": "Hashbare Labels müssen nicht miteinander vergleichbar sein: Gemischte Tupel-, String- und Integer-Labels werden dedupliziert und als Liste in der Reihenfolge ihres ersten Auftretens zurückgegeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0tit71d7/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        }
+      ],
+      "image_id": "sha256:bd81f082cba400f12fc48d9e93a8a9c1a5323fa84caa57ebb7469f3fe1ffa8d1",
+      "generated_tests": [
+        {
+          "name": "Erstauftreten_und_Rueckgabeform",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer ist aufrufbar und gibt für die drei Beispiele aus dem Issue jeweils eine Liste zurück. Insbesondere bleibt 'b' vor 'a', obwohl 'b' zuletzt erneut vorkommt.",
+          "sha256": "6ca3d9fd8efbaef4bd3016bbfe11f03fead11aacc573fa3e3ef8f990c2dab1b5",
+          "code": "import seaborn\n\nunique = getattr(seaborn, 'mas_quality_unique_in_order')\nassert callable(unique)\n\nfor labels, expected in [(['b', 'a', 'b'], ['b', 'a']), (['x', 'x'], ['x']), ([], [])]:\n    result = unique(labels)\n    assert isinstance(result, list), type(result)\n    assert result == expected, (labels, result, expected)\n"
+        },
+        {
+          "name": "Hashbare_Labels_ohne_Sortierordnung",
+          "category": "reproduction",
+          "requirement": "Hashbare Labels müssen nicht miteinander vergleichbar sein: Gemischte Tupel-, String- und Integer-Labels werden dedupliziert und als Liste in der Reihenfolge ihres ersten Auftretens zurückgegeben.",
+          "sha256": "4b18d79cb3053c72c124d1a79e54bc4677e2288d7e5236b548507bfad61a7530",
+          "code": "import seaborn\n\nunique = getattr(seaborn, 'mas_quality_unique_in_order')\nlabels = [('group', 2), 'z', 7, 'z', ('group', 2), 7, 'a']\nexpected = [('group', 2), 'z', 7, 'a']\nresult = unique(labels)\nassert isinstance(result, list), type(result)\nassert result == expected, (result, expected)\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests rufen den neuen Helfer über den öffentlichen Paketnamespace auf. Auf der Baseline schlägt getattr nach erfolgreichem Paketimport erwartungsgemäß fehl. Nicht sortierbare, hashbare Labels prüfen neben den Beispielen, dass der Helfer keine Vergleichbarkeit voraussetzt. Ob die Implementierung sich auf die Dictionary-Reihenfolge von CPython 3.6 verlässt, lässt sich durch Rückgabewerttests auf dieser Laufzeit allein nicht feststellen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "1b35d468a4f32b7711b607389c194a300067de2a098b1736da51156d339d89bc",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "Erstauftreten_und_Rueckgabeform",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-k2soenn_/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "Hashbare_Labels_ohne_Sortierordnung",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0tit71d7/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "7a0d6131bcdbcbbb8d6523ffa028d114a60491f4d5190e8ef41b6912ac18f676",
+    "review_feedback": "In seaborn/__init__.py:26 löst `set(labels)` laut beiden Kandidaten-Tracebacks zu `seaborn.rcmod.set` auf und ruft damit die Theme-Konfiguration statt der eingebauten Mengenfunktion auf. Auch mit der eingebauten Mengenfunktion wäre `sorted(...)` falsch: Es würde ['b', 'a', 'b'] zu ['a', 'b'] umordnen und bei gemischten, nicht vergleichbaren Labels scheitern.\nKonkrete Korrektur: Ersetze in seaborn/__init__.py:26 den Funktionsrumpf durch einen einzigen Durchlauf über `labels`: Verwende ein Mengenliteral wie `{None}` nicht als Startwert, sondern initialisiere eine leere eingebaute Menge über `builtins.set()`, füge jedes noch nicht enthaltene Label zur Menge und zur Ergebnisliste hinzu und gib die Liste ohne Sortierung zurück.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt an der richtigen Stelle den öffentlichen, aufrufbaren Pakethelfer. Seine Implementierung erfüllt den Vertrag jedoch nicht: Keine der beiden Reproduktionen erhält eine Ergebnisliste, und der explizite Sortieraufruf widerspricht der geforderten Reihenfolge.",
+      "analyst_constraints": "Die Warnung zur Reihenfolge ist bestätigt. Der Patch verwendet zwar keine Dictionary-Einfügereihenfolge, liefert aber deshalb noch keine korrekte Erstauftretensreihenfolge unter Python 3.6. Die geforderten Prüfungen für gewöhnliche Eingaben, Listenform und einen nichttrivialen Randfall sind im internen Testplan vorhanden. Der Analystenbericht hat die Namenskollision mit `seaborn.rcmod.set` nicht erfasst.",
+      "regression_risks": "Der Diff ändert keine vorhandene API-Definition und fügt beim Import nur eine Funktionsdefinition hinzu. Beim Aufruf des neuen Helfers wird jedoch unerwartet die bestehende Theme-Konfiguration betreten. Ob sie vor dem Fehler bereits Zustand verändert, ist wegen der gekürzten Tracebacks nicht belegt. Eine globale Neubelegung von `set` wäre keine geeignete Korrektur, da sie die bestehende Paket-API verändern würde.",
+      "counterexample": "Für `iter([None, 'a', None])` ist `[None, 'a']` gefordert: `None` ist hashbar und muss beim ersten Auftreten erhalten bleiben. Der aktuelle Rumpf ruft stattdessen die Theme-Funktion mit dem Iterator auf. Eine bloße Umstellung auf `sorted(builtins.set(labels))` würde ebenfalls scheitern, da `None` und ein String nicht sortierbar sind.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Beide Reproduktionen zeigen ein aussagekräftiges FAIL/FAIL. Auf der Baseline gelingt der Import; `getattr` scheitert erwartungsgemäß am fehlenden Helfer. `Erstauftreten_und_Rueckgabeform` prüft Aufrufbarkeit, Listentyp und exakte Ergebnisse für alle drei Issue-Beispiele, erreicht auf dem Kandidaten aber bereits beim ersten Aufruf keine Rückgabeassertion. `Hashbare_Labels_ohne_Sortierordnung` prüft Listentyp und exakte Erstauftretensreihenfolge für gemischte hashbare Labels; auch hier scheitert der Aufruf vor den Rückgabeassertionen. Beide Tracebacks belegen den Einstieg in `rcmod.set`, nicht den genauen abschließenden Ausnahmetyp. Die interne Evidenz deckt weder die gesamte Python-3.6+-Kompatibilität noch das unveränderte Verhalten anderer APIs ab.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist als `seaborn.mas_quality_unique_in_order` öffentlich aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:25 definiert die Funktion auf Modulebene; beide Kandidaten-Tracebacks zeigen, dass der über `getattr` bezogene Helfer aufgerufen wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Mehrfach vorkommende hashbare Labels werden auf je einen Eintrag reduziert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "seaborn/__init__.py:26 ruft laut Kandidaten-Traceback `seaborn.rcmod.set` auf; schon die Eingabe ['b', 'a', 'b'] führt in die Theme-Konfiguration statt zu einer deduplizierten Rückgabe.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgabe folgt dem ersten Auftreten und wird niemals sortiert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "seaborn/__init__.py:26 enthält `sorted(...)`. Selbst nach isolierter Behebung der Namensauflösung würde ['b', 'a', 'b'] dadurch zu ['a', 'b'].",
+          "critical": true
+        },
+        {
+          "requirement": "Hashbare Labels müssen nicht untereinander sortierbar sein.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "Der gemischte Tupel-, String- und Integer-Fall scheitert in seaborn/__init__.py:26 zunächst an der Namenskollision; mit der eingebauten Menge würde der dortige Sortieraufruf Vergleiche zwischen nicht sortierbaren Typen verlangen.",
+          "critical": true
+        },
+        {
+          "requirement": "Jede gültige Eingabe liefert eine Liste; insbesondere ergibt die leere Eingabe `[]`.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "Für die gültige Eingabe ['b', 'a', 'b'] belegt der Traceback bereits eine Ausnahme vor jeder Listenrückgabe in seaborn/__init__.py:26. Der Leerfall wurde in der Testschleife danach nicht mehr erreicht und wird im Code nicht gesondert behandelt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Erstauftretensreihenfolge ist auch unter Python 3.6 ohne Annahmen über Dictionary-Einfügereihenfolge definiert.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "seaborn/__init__.py:26 nutzt kein Dictionary, bewahrt aber auch auf Python 3.6 keine Erstauftretensreihenfolge: Selbst mit eingebautem `set` überschreibt `sorted` die gewünschte Reihenfolge für ['b', 'a', 'b'].",
+          "critical": true
+        },
+        {
+          "requirement": "Der Patch führt für das historische Paket keine neue Importhürde unter Python 3.6+ ein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "seaborn/__init__.py:24–26 ergänzt nur eine unter Python 3.6 gültige Funktionsdefinition ohne neue Imports oder beim Import ausgeführten Funktionsrumpf. Die internen Fälle importierten den Kandidaten; die vollständige Versionsmatrix wurde nicht geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketfunktionen bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ersetzt keine bestehenden Definitionen oder Bindungen und ergänzt nur den neuen Namen in seaborn/__init__.py:25–26. Der irrtümliche Aufruf der bestehenden Theme-API ist ein Fehler des neuen Helfers, keine Änderung am Code der Theme-API.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Prüfevidenz enthält Assertions für einen gewöhnlichen Fall, die Listenform und einen nichttrivialen Randfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die gelieferten internen Testskripte enthalten Typ- und Wertassertionen für die Issue-Beispiele sowie für eine Mischung nicht untereinander sortierbarer Labels. Das erfüllt die Anforderung an das Testdesign, nicht an das Bestehen der Tests.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "seaborn/__init__.py"
+      ],
+      "code_context_chars": 767,
+      "code_context_sha256": "21d41fb93b9e660f54dbb047046abf9097a682d5a4db719d0fea317faa865f0a",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-aee5ad1cb31749cc",
+        "report_ids_in_prompt": [
+          "legacy-aee5ad1cb31749cc"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1037,
+        "text_sha256": "b0900a34461a2884a7b7d862f4c3dbe78bc0eeac9f63f4754f82f0f2a1fa2af3",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Erstauftreten_und_Rueckgabeform",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer ist aufrufbar und gibt für die drei Beispiele aus dem Issue jeweils eine Liste zurück. Insbesondere bleibt 'b' vor 'a', obwohl 'b' zuletzt erneut vorkommt.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-grffxfg9/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ljuk6dz8/check.py\", line 7, in <module>\n    result = unique(labels)\n  File \"/testbed/seaborn/__init__.py\", line 26, in mas_quality_unique_in_order\n    return sorted(set(labels))\n  File \"/testbed/seaborn/rcmod.py\", line 132, in set\n    set_theme(*args, **kwargs)\n  File \"/testbed/seaborn/rcmod.py\", line 119, in set_theme\n    set_context(context, font_scale)\n  File \"/testbed/seaborn/rcm",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "Hashbare_Labels_ohne_Sortierordnung",
+          "category": "reproduction",
+          "requirement": "Hashbare Labels müssen nicht miteinander vergleichbar sein: Gemischte Tupel-, String- und Integer-Labels werden dedupliziert und als Liste in der Reihenfolge ihres ersten Auftretens zurückgegeben.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9vrrwdmy/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-8m81e6a7/check.py\", line 6, in <module>\n    result = unique(labels)\n  File \"/testbed/seaborn/__init__.py\", line 26, in mas_quality_unique_in_order\n    return sorted(set(labels))\n  File \"/testbed/seaborn/rcmod.py\", line 132, in set\n    set_theme(*args, **kwargs)\n  File \"/testbed/seaborn/rcmod.py\", line 119, in set_theme\n    set_context(context, font_scale)\n  File \"/testbed/seaborn/rcm",
+          "comparison": "unresolved"
+        }
+      ],
+      "image_id": "sha256:bd81f082cba400f12fc48d9e93a8a9c1a5323fa84caa57ebb7469f3fe1ffa8d1",
+      "generated_tests": [
+        {
+          "name": "Erstauftreten_und_Rueckgabeform",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer ist aufrufbar und gibt für die drei Beispiele aus dem Issue jeweils eine Liste zurück. Insbesondere bleibt 'b' vor 'a', obwohl 'b' zuletzt erneut vorkommt.",
+          "sha256": "6ca3d9fd8efbaef4bd3016bbfe11f03fead11aacc573fa3e3ef8f990c2dab1b5",
+          "code": "import seaborn\n\nunique = getattr(seaborn, 'mas_quality_unique_in_order')\nassert callable(unique)\n\nfor labels, expected in [(['b', 'a', 'b'], ['b', 'a']), (['x', 'x'], ['x']), ([], [])]:\n    result = unique(labels)\n    assert isinstance(result, list), type(result)\n    assert result == expected, (labels, result, expected)\n"
+        },
+        {
+          "name": "Hashbare_Labels_ohne_Sortierordnung",
+          "category": "reproduction",
+          "requirement": "Hashbare Labels müssen nicht miteinander vergleichbar sein: Gemischte Tupel-, String- und Integer-Labels werden dedupliziert und als Liste in der Reihenfolge ihres ersten Auftretens zurückgegeben.",
+          "sha256": "4b18d79cb3053c72c124d1a79e54bc4677e2288d7e5236b548507bfad61a7530",
+          "code": "import seaborn\n\nunique = getattr(seaborn, 'mas_quality_unique_in_order')\nlabels = [('group', 2), 'z', 7, 'z', ('group', 2), 7, 'a']\nexpected = [('group', 2), 'z', 7, 'a']\nresult = unique(labels)\nassert isinstance(result, list), type(result)\nassert result == expected, (result, expected)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 2,
+      "test_plan_rationale": "Die Tests rufen den neuen Helfer über den öffentlichen Paketnamespace auf. Auf der Baseline schlägt getattr nach erfolgreichem Paketimport erwartungsgemäß fehl. Nicht sortierbare, hashbare Labels prüfen neben den Beispielen, dass der Helfer keine Vergleichbarkeit voraussetzt. Ob die Implementierung sich auf die Dictionary-Reihenfolge von CPython 3.6 verlässt, lässt sich durch Rückgabewerttests auf dieser Laufzeit allein nicht feststellen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "1b35d468a4f32b7711b607389c194a300067de2a098b1736da51156d339d89bc",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "Erstauftreten_und_Rueckgabeform",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-grffxfg9/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ljuk6dz8/check.py\", line 7, in <module>\n    result = unique(labels)\n  File \"/testbed/seaborn/__init__.py\", line 26, in mas_quality_unique_in_order\n    return sorted(set(labels))\n  File \"/testbed/seaborn/rcmod.py\", line 132, in set\n    set_theme(*args, **kwargs)\n  File \"/testbed/seaborn/rcmod.py\", line 119, in set_theme\n    set_context(context, font_scale)\n  File \"/testbed/seaborn/rcm"
+      },
+      {
+        "name": "Hashbare_Labels_ohne_Sortierordnung",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9vrrwdmy/check.py\", line 3, in <module>\n    unique = getattr(seaborn, 'mas_quality_unique_in_order')\nAttributeError: module 'seaborn' has no attribute 'mas_quality_unique_in_order'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-8m81e6a7/check.py\", line 6, in <module>\n    result = unique(labels)\n  File \"/testbed/seaborn/__init__.py\", line 26, in mas_quality_unique_in_order\n    return sorted(set(labels))\n  File \"/testbed/seaborn/rcmod.py\", line 132, in set\n    set_theme(*args, **kwargs)\n  File \"/testbed/seaborn/rcmod.py\", line 119, in set_theme\n    set_context(context, font_scale)\n  File \"/testbed/seaborn/rcm"
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "Erstauftreten_und_Rueckgabeform",
+      "Hashbare_Labels_ohne_Sortierordnung"
+    ],
+    "reproduction_test_names": [
+      "Erstauftreten_und_Rueckgabeform",
+      "Hashbare_Labels_ohne_Sortierordnung"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 1868,
+        "output_tokens": 477
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4633,
+        "output_tokens": 1471
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4822,
+        "output_tokens": 1787
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11323,
+    "output_tokens": 3735,
+    "total_tokens": 15058,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 1868,
+        "output_tokens": 477,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9455,
+        "output_tokens": 3258,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:22:54.468934+00:00"
+}

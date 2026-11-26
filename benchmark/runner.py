@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 import uuid
+import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,7 @@ from architectures.evaluator_optimizer import (
     build_evaluator_optimizer_graph,
 )
 from architectures.sequential import build_sequential_graph
-from architectures.supervisor import build_supervisor_graph
+from architectures.supervisor import build_supervisor_graph, SUPERVISOR_PROMPT
 from benchmark.dataset import SWEBenchInstance, get_instance
 from benchmark.repository import (
     ensure_repository_cached,
@@ -30,13 +31,24 @@ from benchmark.repository import (
     isolated_worktree,
 )
 from core.state import AgentState
-from core.issue_reproduction import read_reproduction
+from core.analysis_handoff import ANALYSIS_HANDOFF_POLICY_VERSION
+from core.review_context import REVIEW_CONTEXT_POLICY_VERSION
+from core.agents import ANALYST_PROMPT, CODER_PROMPT
+from core.reviewer import REVIEWER_PROMPT
+from core.review_test_planner import TEST_DESIGN_PROMPT
+from core.test_plan_cache import PLAN_CACHE_POLICY_VERSION
+from core.review_test_runner import POLICY_VERSION as REVIEW_TEST_POLICY_VERSION
 from core.model_config import model_name as get_model_name, reasoning_effort
-from core.docker_test_runner import (
-    configure_internal_tests, ensure_docker_test_environment,
+from core.limits import (
+    GRAPH_RECURSION_LIMIT, MAX_CODER_ATTEMPTS, MAX_ANALYST_INVOCATIONS,
+    MAX_SUPERVISOR_STEPS, MAX_MODEL_ROUNDS_PER_AGENT,
+    MAX_TOOL_CALLS_PER_AGENT, MAX_IDENTICAL_TOOL_CALLS, REVIEW_PROTOCOL_VERSION,
+    MAX_TOOL_HISTORY_ROUNDS, TOOL_RESULT_CHAR_LIMITS,
+    MAX_AGENT_INVOCATION_TOKENS, AGENT_INVOCATION_BUDGET_FRACTION,
+    AGENT_FINALIZATION_RESERVE, SUPERVISOR_ROUTING_POLICY_VERSION,
 )
-from core.baseline_tests import prepare_baseline
 from benchmark.metrics import TokenLimitExceeded, collect_metrics
+from benchmark.termination_policy import resolve_termination_reason
 from benchmark.results import RESULTS_DIRECTORY, ARCHIVE_DIRECTORY, save_result, archive_result
 from benchmark.communication import event_from_update, official_result_complete
 from benchmark.test_preflight import load_selection
@@ -68,32 +80,27 @@ def create_initial_state(
     return {
         "messages": [],
         "issue_description": instance.problem_statement,
+        "analysis_summary": "",
+        "analysis_history": [],
+        "analysis_receipt": {},
+        "supervisor_reason": "",
         "repo_path": str(repository),
         "instance_id": instance.instance_id,
         "iteration_count": 0,
         "current_patch": "",
-        "test_output": "",
-        "test_exit_code": None,
-        "tests_passed": False,
+        "stagnant_patch_count": 0,
+        "reviewed_iteration": 0,
+        "analyst_invocations": 0,
+        "last_analyzed_reviewed_iteration": 0,
+        "last_analyzed_unreviewed_iteration": 0,
+        "termination_reason": "",
         "test_status": "not_run",
-        "regression_test_status": "not_run",
-        "regression_raw_status": "not_run",
-        "regression_baseline_file": "",
-        "internal_repository_tests_available": True,
-        "regression_comparison": {},
-        "issue_reproduction_baseline": "not_available",
-        "issue_reproduction_code": "",
-        "issue_reproduction_baseline_output": "",
-        "issue_reproduction_status": "not_available",
-        "issue_reproduction_output": "",
-        "last_tested_iteration": 0,
+        "review_test_evidence": {"status": "not_run"},
+        "review_test_plan": {},
         "patch_applicable": False,
         "review_status": "not_run",
         "review_feedback": "",
-        "is_resolved": False,
-        "prompt_tokens": 0,
-        "completion_tokens": 0,
-        "total_cost_usd": 0.0,
+        "review_checks": {},
         "supervisor_steps": 0,
         "analyst_completed": False,
         "next_agent": "analyst",
@@ -137,10 +144,40 @@ def run_benchmark(
             "reasoning_effort": reasoning_effort(),
             "api_endpoint": "responses",
             "orchestration": "local_langgraph",
-            "issue_reproduction": "analyst_generated_baseline_test",
+            "internal_feedback": "generated_behavior_tests_and_llm_review",
+            "review_test_policy_version": REVIEW_TEST_POLICY_VERSION,
+            "test_plan_cache_policy_version": PLAN_CACHE_POLICY_VERSION,
+            "analysis_handoff_policy_version": ANALYSIS_HANDOFF_POLICY_VERSION,
+            "review_test_image_policy": "local_image_required_no_auto_pull",
+            "review_protocol_version": REVIEW_PROTOCOL_VERSION,
+            "supervisor_routing_policy_version": (
+                SUPERVISOR_ROUTING_POLICY_VERSION if architecture == "supervisor" else None
+            ),
+            "review_context_policy_version": REVIEW_CONTEXT_POLICY_VERSION,
+            "prompt_sha256": {
+                name: hashlib.sha256(content.encode("utf-8")).hexdigest()
+                for name, content in {
+                    "analyst": ANALYST_PROMPT,
+                    "coder": CODER_PROMPT,
+                    "reviewer": REVIEWER_PROMPT,
+                    "test_designer": TEST_DESIGN_PROMPT,
+                    "supervisor": SUPERVISOR_PROMPT,
+                }.items()
+            },
+            "agent_limits": {
+                "max_coder_attempts": MAX_CODER_ATTEMPTS,
+                "max_analyst_invocations": MAX_ANALYST_INVOCATIONS,
+                "max_supervisor_steps": MAX_SUPERVISOR_STEPS,
+                "max_model_rounds_per_agent": MAX_MODEL_ROUNDS_PER_AGENT,
+                "max_tool_calls_per_agent": MAX_TOOL_CALLS_PER_AGENT,
+                "max_identical_tool_calls": MAX_IDENTICAL_TOOL_CALLS,
+                "max_tool_history_rounds": MAX_TOOL_HISTORY_ROUNDS,
+                "tool_result_char_limits": dict(TOOL_RESULT_CHAR_LIMITS),
+                "max_agent_invocation_tokens": MAX_AGENT_INVOCATION_TOKENS,
+                "agent_invocation_budget_fraction": AGENT_INVOCATION_BUDGET_FRACTION,
+                "agent_finalization_reserve": AGENT_FINALIZATION_RESERVE,
+            },
             "max_total_tokens": max_total_tokens,
-            "internal_test_environment": None,
-            "internal_test_baseline": None,
         },
         "metrics": {
             "repair_success": None,  # Nur aus offizieller SWE-bench-Evaluation.
@@ -155,21 +192,15 @@ def run_benchmark(
             "supervisor_steps": 0,
         },
         "evaluation": {
-            "local_tests_passed": None,
             "patch_applicable": None,
             "review_status": "not_run",
             "review_feedback": "",
+            "review_checks": {},
+            "review_test_evidence": {"status": "not_run"},
             "test_status": "not_run",
-            "regression_test_status": "not_run",
-            "regression_raw_status": "not_run",
-            "regression_comparison": None,
-            "no_new_regressions": None,
-            "issue_reproduction_status": "not_available",
-            "issue_reproduction_output": "",
-            "test_exit_code": None,
-            "test_output": "",
             "swe_bench_resolved": None,
             "status": "not_evaluated",
+            "review_method": "generated_baseline_patch_tests_plus_llm_review",
         },
         "run_status": "completed",
         "termination_reason": None,
@@ -177,7 +208,7 @@ def run_benchmark(
         "patch": "",
         "communication_log": {
             "format": "langgraph_node_updates_v1",
-            "description": "Agentenwechsel, verkürzte Antworten, Testfeedback und Entscheidungen; keine vollständigen Prompts",
+            "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
             "events": [],
         },
     }
@@ -197,65 +228,23 @@ def run_benchmark(
             result["base_commit"] = actual_commit
             print(f"[BENCHMARK] Worktree: {repository}")
 
-            # Automatisch lokales Testziel aus dem unveränderten Basis-Commit
-            # ableiten. Kein Zugriff auf offizielle SWE-bench-Bewertungstests.
-            configure_internal_tests(instance_id, repository)
-            test_environment = ensure_docker_test_environment(instance_id)
-            result["configuration"]["internal_test_environment"] = test_environment
-            print("[BENCHMARK] Docker-Image:", test_environment["image"])
-            baseline_path = None
-            if test_environment.get("tests"):
-                print("[BENCHMARK] Interne Repository-Tests:", test_environment["tests"])
-                try:
-                    baseline_path, baseline_data = prepare_baseline(
-                        repository, instance_id, actual_commit, test_environment,
-                    )
-                    result["configuration"]["internal_test_baseline"] = {
-                        "status": "available",
-                        "path": str(baseline_path),
-                        "fingerprint": baseline_data["fingerprint"],
-                        "test_count": baseline_data["count"],
-                        "preexisting_failures": baseline_data["failed_count"],
-                    }
-                except (OSError, RuntimeError, ValueError) as exc:
-                    # Historische Tests sind manchmal nicht mit dem offiziellen
-                    # Image ausführbar. Das ist kein Agentenfehler und darf die
-                    # Reparatur nicht vollständig verhindern.
-                    reason = f"{type(exc).__name__}: {exc}"
-                    result["configuration"]["internal_test_baseline"] = {
-                        "status": "unavailable", "reason": reason[-1500:],
-                    }
-                    print("[BENCHMARK] Repository-Tests eingeschränkt:", reason[-350:])
-            else:
-                result["configuration"]["internal_test_baseline"] = {
-                    "status": "unavailable",
-                    "reason": "Kein konventionelles pytest-Testverzeichnis gefunden",
-                }
-                print("[BENCHMARK] Keine geeigneten Repository-Tests gefunden; "
-                      "eigene Issue-Reproduktion bleibt möglich.")
-
+            # Interne, selbst erzeugte Verhaltenstests dürfen ausschließlich
+            # im Reviewer/Tester über getrennte Docker-Container laufen.
+            # Offizielle SWE-bench-Bewertungstests erst NACH Graph-Abschluss.
             graph = build_graph(architecture)
             initial_state = create_initial_state(repository, instance=instance)
-            initial_state["regression_baseline_file"] = (
-                str(baseline_path) if baseline_path is not None else ""
-            )
-            initial_state["internal_repository_tests_available"] = baseline_path is not None
 
             final_state: AgentState | None = None
             with collect_metrics(max_total_tokens=max_total_tokens) as collector:
                 wall_started = time.perf_counter()
                 cpu_started = time.process_time()
                 try:
-                    # LangGraph hat einen eigenen technischen Rekursionszähler.
-                    # Sehr hoch setzen, damit keine praktisch relevante
-                    # zusätzliche Schrittobergrenze entsteht. Das Tokenlimit
-                    # stoppt nach der letzten gezählten Modellantwort.
-                    # values-Streaming erhält abgeschlossene Zustände;
-                    # updates liefert dieselben Knotenentscheidungen fürs Log.
+                    # Zusätzlich zum Tokenlimit begrenzen wir den Graphen hart.
+                    # Werte-Streaming sichert abgeschlossene Zustände fürs Log.
                     for mode, payload in graph.stream(
                         initial_state,
                         stream_mode=["updates", "values"],
-                        config={"recursion_limit": 2_147_483_647},
+                        config={"recursion_limit": GRAPH_RECURSION_LIMIT},
                     ):
                         if mode == "values":
                             final_state = payload
@@ -311,41 +300,22 @@ def run_benchmark(
                     "supervisor_steps", 0
                 )
                 result["evaluation"].update({
-                    # True nur wenn die rohen Repository-Tests wirklich grün sind.
-                    # "tests_passed" im Graph steht bei vorhandenen Baseline-
-                    # Fehlern für "keine neuen Regressionen" plus Issue-Test.
-                    "local_tests_passed": (
-                        final_state.get("regression_raw_status", "not_run") == "passed"
-                        and final_state.get("tests_passed", False)
-                    ),
                     "patch_applicable": final_state.get("patch_applicable"),
                     "review_status": final_state.get("review_status", "not_run"),
                     "review_feedback": final_state.get("review_feedback", ""),
+                    "review_checks": final_state.get("review_checks", {}),
+                    "review_test_evidence": final_state.get("review_test_evidence", {"status": "not_run"}),
+                    "review_test_plan_cache": {
+                        "policy_version": final_state.get("review_test_plan", {}).get("policy_version", ""),
+                        "status": final_state.get("review_test_plan", {}).get("status", "not_run"),
+                        "case_count": len(final_state.get("review_test_plan", {}).get("cases", [])),
+                    },
                     "test_status": final_state.get("test_status", "not_run"),
-                    "regression_test_status": final_state.get("regression_test_status", "not_run"),
-                    "regression_raw_status": final_state.get("regression_raw_status", "not_run"),
-                    "regression_comparison": final_state.get("regression_comparison"),
-                    "no_new_regressions": (final_state.get("regression_comparison") or {}).get("no_new_regressions"),
-                    "issue_reproduction_status": final_state.get("issue_reproduction_status", "not_available"),
-                    "issue_reproduction_output": final_state.get("issue_reproduction_output", ""),
-                    "test_exit_code": final_state.get("test_exit_code"),
-                    "test_output": final_state.get("test_output", ""),
                 })
-                if final_state.get("test_status") == "infrastructure_error":
-                    result["run_status"] = "error"
-                    result["termination_reason"] = "test_infrastructure_error"
-
-            # Reproduktion und ihr Baseline-Fehlschlag ausserhalb des Git-Patches
-            # sichern. Dies gilt auch bei einem Tokenlimit-Abbruch.
-            try:
-                repro_record = read_reproduction(repository)
-                if repro_record is not None:
-                    result["evaluation"]["issue_reproduction_baseline"] = repro_record["baseline_status"]
-                    result["evaluation"]["issue_reproduction_code"] = repro_record["code"]
-                    result["evaluation"]["issue_reproduction_baseline_output"] = repro_record.get("baseline_output", "")
-                    result["evaluation"]["issue_reproduction_sha256"] = repro_record["sha256"]
-            except Exception as exc:
-                result["evaluation"]["issue_reproduction_record_error"] = str(exc)
+                result["termination_reason"] = resolve_termination_reason(
+                    result["run_status"], result["termination_reason"],
+                    final_state, architecture, MAX_CODER_ATTEMPTS,
+                )
 
             # Patch vor dem Löschen des isolierten Worktrees sichern,
             # ausdrücklich auch bei Tokenlimit-Abbruch.
@@ -427,6 +397,11 @@ def main() -> None:
         "--no-official-evaluation", action="store_true",
         help="Nur für Entwicklung: offizielle SWE-bench-Bewertung nicht starten",
     )
+    parser.add_argument(
+        "--require-review-image", action="store_true",
+        help="Vor dem Agentenstart ein lokales Docker-Testimage verlangen; "
+             "sonst bei fehlendem Image nur statisch prüfen",
+    )
     args = parser.parse_args()
 
     if args.max_total_tokens is not None and args.max_total_tokens < 1:
@@ -454,6 +429,13 @@ def main() -> None:
     print(f"[BENCHMARK] Ermittelter Datensatz-Split: {resolved_split}")
     # Prüfen, bevor ein kostenpflichtiger Agentenlauf gestartet wird.
     validate_new_main_run(args.instance_id, args.architecture, resolved_split)
+    from core.review_test_runner import check_image
+    local_image, image_reason = check_image(args.instance_id)
+    if args.require_review_image and local_image is None:
+        raise SystemExit("Interne Testumgebung fehlt: " + image_reason)
+    if local_image is None:
+        print("[REVIEWER-TEST] Kein lokales Testimage: " + image_reason
+              + " (Fallback auf statischen Reviewer; im JSON als 'unavailable' erfasst)")
     base_commit = instance.base_commit
 
     result = run_benchmark(

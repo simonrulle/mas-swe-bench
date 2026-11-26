@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "sphinx-doc/sphinx",
+  "instance_id": "sphinx-doc__sphinx-10451",
+  "base_commit": "195e911f1dab04b8ddeacbe04b7d214aaf81bb0b",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:55.714856+00:00",
+  "image_id": "sha256:244c5794ef548982322d967e0c3d9f15e311d27b980636645f41a58b0f2f92c4",
+  "fixture": {
+    "module": "sphinx",
+    "target": "sphinx/__init__.py",
+    "function": "mas_quality_slug",
+    "issue_sha256": "0c9ab66e525622ead041fe2ad4cac213fe3149cfa046b314df8f6627b2c10474",
+    "specification": "Generate a lowercase slug by stripping outer whitespace and replacing each RUN of whitespace (spaces, tabs, newlines) with ONE hyphen. Examples: '  Hello   World ' -> 'hello-world'; 'A\\tB' -> 'a-b'.",
+    "known_good_code_sha256": "4d97496d9f89f4f0347533708ebcb9f117bc6c060dc8053dbde84f675f29d4d2",
+    "known_faulty_code_sha256": "af68b068751a03e3354b5591a9a34189b20102840d3eecb9e53be9c90a71500e",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-0mzb64tj/check.py\", line 2, in <module>\n    assert hasattr(sphinx, 'mas_quality_slug'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

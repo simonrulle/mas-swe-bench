@@ -1,0 +1,53 @@
+{
+  "preflight_policy_version": "reviewer-repository-preflight-v1",
+  "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+  "instance_id": "psf__requests-2317",
+  "repository": "psf/requests",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "patch_type": "synthetic_ephemeral_preflight_only",
+  "model_calls": 0,
+  "status": "passed",
+  "stage": "completed",
+  "reason": "",
+  "cases": [
+    {
+      "name": "Scratch-Dateien und Subprozess funktionieren",
+      "category": "invariant",
+      "requirement": "Python-, Dateisystem- und subprocess-Zugriff sind im Docker-Scratch möglich",
+      "baseline": "passed",
+      "candidate": "passed",
+      "baseline_error": "",
+      "candidate_error": "",
+      "comparison": "preserved"
+    },
+    {
+      "name": "Repository-Pythonpaket importierbar",
+      "category": "invariant",
+      "requirement": "Das historische Pythonpaket ist in der SWE-bench-Imageumgebung importierbar",
+      "baseline": "passed",
+      "candidate": "passed",
+      "baseline_error": "",
+      "candidate_error": "",
+      "comparison": "preserved"
+    },
+    {
+      "name": "Synthetischer Git-Patch wird nur im Kandidaten sichtbar",
+      "category": "reproduction",
+      "requirement": "Künstlicher Preflight: Neue Datei fehlt im Basis-Commit und ist nach Git-Patch-Anwendung exakt lesbar. Keine Issue-Anforderung.",
+      "baseline": "failed",
+      "candidate": "passed",
+      "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6gkrouc7/check.py\", line 3, in <module>\n    assert probe.is_file(), 'Synthetischer Probe-Patch fehlt'\nAssertionError: Synthetischer Probe-Patch fehlt\n",
+      "candidate_error": "",
+      "comparison": "improved"
+    }
+  ],
+  "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+  "image": "swebench/sweb.eval.x86_64.psf_1776_requests-2317:latest",
+  "image_id": "sha256:c6b5c8846507b5e48e307decca28dbdfa4f5ef17070c1087aacde765e8c4b178",
+  "evidence_status": "improvement_observed",
+  "evidence_level": "reproduction_improved",
+  "invalid_cases": [],
+  "invariants_ok": true,
+  "synthetic_patch_comparison_ok": true
+}

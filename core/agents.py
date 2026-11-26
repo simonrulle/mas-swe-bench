@@ -17,98 +17,90 @@ from langchain_core.tools import BaseTool, tool
 from langchain_openai import ChatOpenAI
 
 from core.state import AgentState
+from core.analysis_handoff import (
+    append_analyst_report, format_analysis_handoff, extract_visible_text,
+)
 from core.model_config import make_chat_model
 from core.tools import RepositoryTools
-from core.issue_reproduction import submit_reproduction, read_reproduction
+from core.limits import (
+    MAX_MODEL_ROUNDS_PER_AGENT, MAX_TOOL_CALLS_PER_AGENT, MAX_IDENTICAL_TOOL_CALLS,
+    MAX_TOOL_HISTORY_ROUNDS, TOOL_RESULT_CHAR_LIMITS, AGENT_FINALIZATION_RESERVE,
+)
+from core.context_window import bounded_tool_result, recent_round_messages
 
-from benchmark.metrics import record_agent_start, record_tool, record_tokens
+from benchmark.metrics import (
+    record_agent_start, record_tool, record_tokens, current_agent_soft_token_limit,
+)
 
 
 Role = Literal["analyst", "coder"]
 
 
-ANALYST_PROMPT = """
-Du analysierst einen Python-Fehler in einem Repository.
+ANALYST_PROMPT = """Du bist der Analyst einer Python-Code-Reparatur.
 
-Untersuche relevante Dateien mit deinen Lesewerkzeugen.
-Du darfst nichts verändern.
+ZIEL: Benenne wahrscheinliche Fehlerursache, betroffene Produktionsdateien,
+konkreten Reparaturplan und die aus der Issue-Beschreibung ableitbaren Randfälle.
+Nutze ausschließlich lesende Repository-Tools und tatsächliche Codebelege.
+Erfinde keine Dateiinhalte. Keine Tests, Docker-Kommandos oder
+SWE-bench-Referenzlösungen anfordern oder ausführen.
 
-Erkläre:
-- die wahrscheinliche Fehlerursache,
-- die betroffenen Dateien,
-- eine konkrete Reparaturstrategie.
+VORGEHEN: Mit search_code eingrenzen; nur notwendige Ausschnitte mit
+read_file(file_path, start_line, max_lines) lesen (start_line >= 1,
+max_lines 1 bis 200; bevorzugt max_lines=60). Jede Suche mit einer
+neuen Hypothese begründen. Wiederhole identische Toolaufrufe nicht.
+Nutze maximal wenige gezielte Recherche-Runden. Gib eine reparaturfaehige
+Analyse aus, statt breit immer mehr Code zu durchsuchen.
+Bei einer NACHANALYSE sind die VORHERIGEN BERICHTE und die aktuelle
+SUPERVISOR-FRAGE im Auftrag enthalten. Beantworte die neue Frage gezielt,
+nenne uebernommene Befunde und begruendete Korrekturen; keine Vollanalyse
+wiederholen, wenn die bisherigen Codebelege ausreichend sind.
 
-Stütze dich auf den tatsächlichen Code.
-Erfinde keine Dateiinhalte.
-
-Wenn Informationen fehlen, nutze die bereitgestellten Tools.
-Versuche vor der Reparatur die Issue-Anforderung durch ein kleines selbst
-entworfenes Python-Skript zu reproduzieren. Nutze submit_issue_reproduction
-mit ausfuehrbarem Python-Code, der die erwartete Funktionalitaet prueft
-(z. B. mit assert oder einem klaren Exception-Check). Ein hilfreicher
-Test soll vor der Reparatur fehlschlagen und nach einer Korrektur bestehen.
-Du darfst dabei weder vorhandene Tests veraendern noch SWE-bench-Testpatches
-oder Referenzloesungen benutzen. Wenn sich das Issue nicht verlaesslich
-reproduzieren laesst, benenne diese Unsicherheit; erzwinge keinen beliebigen
-Fehlschlag durch absichtlich falsche Assertions.
-
-Lokalisiere relevante Stellen zunächst mit search_code. Lies danach
-gezielte Ausschnitte mit read_file(file_path, start_line, max_lines),
-statt große Dateien vollständig oder mehrfach einzulesen.
-
-WICHTIGE PFADREGELN:
-- Alle Dateipfade sind relativ zum Repository-Root.
-- Verwende niemals absolute Pfade.
-- Für das Wurzelverzeichnis verwende subdirectory=".".
+ABSCHLUSS: Gib spätestens nach den erforderlichen Codebelegen ein knappes
+Ergebnis mit Datei/Funktion, Ursache, Reparaturvorschlag und Unsicherheiten.
+Nicht mehr als 20 Modellrunden; der Harness begrenzt Tools zusätzlich.
+Alle Toolpfade relativ zum Repository-Root, nie absolute Pfade.
 """
 
+CODER_PROMPT = """Du bist der Coder einer Python-Code-Reparatur.
 
-CODER_PROMPT = """
-Du reparierst einen Fehler in einem Python-Repository.
+ZIEL: Behebe das konkrete Issue mit der kleinsten nachvollziehbaren Änderung.
+Berücksichtige Analyse, aktuellen Repository-Code und die LETZTE konkrete
+LLM-Reviewer-Anweisung, falls vorhanden. Der Reviewer kann selbst erzeugte Verhaltenstests in Docker ausführen,
+aber hat keinen Zugriff auf offizielle SWE-bench-Bewertungstests.
 
-Lies nur relevante Ausschnitte der Quelldateien. Nutze search_code
-und read_file(file_path, start_line, max_lines) gezielt, um bereits
-gelesene lange Abschnitte nicht unnötig erneut zu übertragen.
-Berücksichtige die Analyse, einen etwaigen eingefrorenen Issue-
-Reproduktionsfall und das jüngste Testfeedback. Ist die eigenstaendige
-Reproduktion nach dem Patch weiterhin fehlgeschlagen, untersuche die
-konkrete Abweichung. Die Reproduktion darf NICHT vom Coder geaendert werden.
+VORGEHEN:
+- Falls eine Analystenstrategie vorliegt, nutze sie als Ausgangspunkt und
+  prüfe vor allem die genannte Produktionsdatei. Falls der Supervisor dich
+  ohne vorherige Analyse beauftragt, grenze die Ursache selbst gezielt ein.
+  Beginne keine unnötige wiederholte Vollanalyse.
+- Übernimm auch die WARNUNGEN, GÜLTIGKEITSGRENZEN und Randfälle des Analysten.
+  Vergleiche vor dem Editieren Plan und mögliche Auswirkungen auf andere
+  Funktionen, Konfigurationen und bisheriges Verhalten. Wenn der vorgeschlagene
+  Eingriff über den Issue-Geltungsbereich hinausgeht, engere ihn ein.
+- Überprüfe vor dem Abschluss den gesamten tatsächlichen Diff gegen alle
+  konkreten Analysten-Einschränkungen. Wenn du bewusst abweichst, begründe
+  die Abweichung mit Codebeleg; ignoriere Warnungen nicht stillschweigend.
+- Prüfe den Vorschlag durch hoechstens zwei gezielte Lese-/Suchrunden
+  (start_line >= 1, max_lines bevorzugt 60), dann implementiere den Patch.
+  Weitere Suche nur bei belegtem Widerspruch.
+- Relevante Stellen mit search_code und read_file gezielt finden; keine
+  unveränderten großen Dateien wiederholt lesen.
+- Nur notwendigen Produktionscode ändern, keine Tests/Testkonfiguration.
+- Für kleine Änderungen replace_text mit exakt einmal vorhandenem old_text;
+  für größere Änderungen apply_patch als gültigen Unified Diff verwenden.
+- Nach einem fehlerhaften Patch-Toolaufruf aktuelle Stelle erneut lesen.
+  Gleichen fehlerhaften Diff nicht wiederholt einreichen.
+- Am Ende get_git_diff prüfen; keine weiteren Tools ohne konkreten Grund.
 
-Ändere ausschließlich notwendigen Produktionscode.
-Für kleine, lokalisierte Änderungen nutze vorzugsweise
-replace_text(file_path, old_text, new_text). old_text muss EXAKT einmal
-im aktuellen Dateiinhalt vorkommen. Uebernimm ihn ohne Zeilennummern,
-aber mit der richtigen Einrückung aus einem aktuellen read_file-Ausschnitt.
-Für umfangreichere Änderungen kannst du apply_patch (Unified Diff) nutzen.
+ABSCHLUSS: Berichte geänderte Dateien und kurz den Zusammenhang zum Issue.
+Keine Behauptung, Laufzeittests oder SWE-bench seien bestanden.
+Du darfst selbst KEINE Tests ausführen; nach deiner Antwort prüft ein
+Reviewer/Tester den Patch anhand von Code und selbst erzeugten Prüffällen.
 
-Bearbeite keine Tests, keine Testkonfiguration
-und keine geschützten Dateien.
-
-Prüfe deine Änderungen mit get_git_diff.
-
-Wenn apply_patch fehlschlägt, wiederhole NICHT denselben oder nahezu
-identischen Diff. Lies den aktuellen relevanten Dateiinhalt erneut und
-nutze fuer die betroffene Stelle replace_text. Bei replace_text-Fehlern
-korrigiere old_text anhand des aktuellen Quellcodes statt zu raten.
-
-Führe selbst keine Tests aus.
-Der lokale LangGraph-Harness startet sie nach deinem Reparaturversuch.
-
-Beschreibe zum Schluss kurz, was du geändert hast.
-
-Behaupte niemals, Tests seien bestanden,
-solange kein echtes Testergebnis vorliegt.
-
-WICHTIGE PFADREGELN:
-- Alle Dateipfade sind relativ zum Repository-Root.
-- Verwende niemals absolute Pfade.
-- Für das Wurzelverzeichnis verwende subdirectory=".".
-
-WICHTIGE PATCHREGEL:
-Bei Unified Diffs benötigen unveränderte Kontextzeilen
-ein führendes Leerzeichen.
-Die von read_file angezeigten Zeilennummern und Trennstriche
-sind NICHT Teil des Dateiinhalts und dürfen nicht im Patch stehen.
+WICHTIG: Alle Toolpfade relativ zum Repository-Root, keine absoluten Pfade.
+Bei Unified Diff benötigen Kontextzeilen führende Leerzeichen;
+read_file-Zeilennummern gehören nicht zum Quelltext.
+Maximal 20 Modellrunden; der Harness beendet wiederholte Tools zusätzlich.
 """
 
 
@@ -134,20 +126,6 @@ def _tools_for_role(repo_path: str, role: Role, instance_id: str) -> list[BaseTo
         }
 
     selected = [entry for entry in tools if entry.name in allowed]
-    if role == "analyst":
-        @tool
-        def submit_issue_reproduction(code: str) -> str:
-            """Pruefe ein eigenes Python-Issue-Beispiel auf dem Basis-Commit.
-
-            code ist ein vollstaendiges Python-Skript mit Assertions ueber das
-            erwartete Verhalten aus dem Issue. Es wird nur in isoliertem Docker
-            ausgefuehrt und nie Teil des Patches. Der erste auf der Baseline
-            fehlgeschlagene Test wird fuer alle spaeteren Iterationen eingefroren.
-            """
-            return submit_reproduction(repo_path, instance_id, code)
-
-        # Instanzkennzeichen wird von run_agent beim Aufbau uebergeben.
-        selected.append(submit_issue_reproduction)
     return selected
 
 
@@ -166,7 +144,7 @@ def _tool_result(
 ) -> str:
     try:
         result = tool.invoke(arguments)
-        return str(result)[:16000]
+        return bounded_tool_result(tool.name, str(result), TOOL_RESULT_CHAR_LIMITS)
 
     except Exception as exc:
         return f"ERROR: {type(exc).__name__}: {exc}"
@@ -178,7 +156,7 @@ def run_agent(
     *,
     model: ChatOpenAI | None = None,
 ) -> dict[str, Any]:
-    """Modell-Tool-Schleife ohne Rundenlimit; das zentrale Tokenbudget begrenzt sie."""
+    """Strikt begrenzte lokale Modell-/Tool-Schleife pro Agentenaufruf."""
 
     repo_path = str(
         Path(state["repo_path"]).resolve(strict=True)
@@ -191,7 +169,8 @@ def run_agent(
         for tool in tools
     }
 
-    llm = (model or make_model()).bind_tools(tools)
+    base_model = model or make_model()
+    llm = base_model.bind_tools(tools)
 
     system = SystemMessage(
         content=(
@@ -201,35 +180,26 @@ def run_agent(
         )
     )
 
-    analyst_summary = "(noch keine Analyse)"
-
-    # Der erneut eingesetzte Analyst sieht ebenfalls die letzte
-    # Agentenantwort; Erstaufrufe bleiben in allen Architekturen unverändert.
-    if role == "coder" or (role == "analyst" and state.get("analyst_completed", False)):
-        for prior in reversed(state.get("messages", [])):
-            if (
-                isinstance(prior, AIMessage)
-                and not prior.tool_calls
-                and prior.content
-            ):
-                analyst_summary = str(prior.content)[:6000]
-                break
+    # Nur abgeschlossene, rollen-echte Analystenberichte verwenden.
+    # Niemals eine beliebige letzte AIMessage (z.B. Reviewer/Coder) als
+    # Analystenbericht interpretieren. Aeltere Befunde bleiben erhalten.
+    handoff = format_analysis_handoff(state, max_chars=14000)
+    analyst_summary = handoff.text
+    supervisor_assignment = str(state.get("supervisor_reason") or "").strip()[:2500]
+    if supervisor_assignment:
+        supervisor_assignment = (
+            "AKTUELLER AUFTRAG DES SUPERVISORS "
+            "(Begründung für DIESEN Agentenaufruf):\n"
+            + supervisor_assignment
+        )
+    else:
+        supervisor_assignment = "Kein spezifischer Supervisor-Auftrag (regulaerer Workflow)."
 
     followup_note = (
-        "Erneute Analyse: Verwende die letzte Agentenantwort und das "
-        "aktuelle Testfeedback zur vertieften Ursachenanalyse. "
-        "Liefere eine konkrete Strategie fuer den naechsten Coder-Versuch. "
-        "Bereits eingefrorene Issue-Reproduktionstests bleiben unveraendert.\n"
+        "Erneute Analyse nur mit einer neuen, klar benannten Frage. "
+        "Liefere eine konkrete Strategie anhand des sichtbaren Codes.\n"
         if role == "analyst" and state.get("analyst_completed", False)
         else ""
-    )
-
-    repro = read_reproduction(repo_path)
-    repro_context = (
-        f"Eigener eingefrorener Issue-Test (auf Basis-Commit fehlgeschlagen):\n"
-        f"{repro['code'][:5000]}\n"
-        f"Ausgabe auf Basis-Commit:\n{str(repro.get('baseline_output', ''))[:1800]}"
-        if repro else "(noch keine eigenstaendige Reproduktion vorhanden)"
     )
 
     task = HumanMessage(
@@ -238,65 +208,91 @@ def run_agent(
             "Alle Dateipfade für Tools sind RELATIV "
             "zum Repository-Root.\n"
             f"Repository: {repo_path}\n\n"
-            "Bisherige Analyse bzw. letzte Agentenantwort:\n"
+            "EXPLIZITE ANALYSTENBERICHTE UND DEREN HERKUNFT:\n"
             f"{analyst_summary}\n\n"
+            f"{supervisor_assignment}\n\n"
             "Letztes Bewertungsfeedback zur Issue-Erfüllung:\n"
             f"{str(state.get('review_feedback') or '(noch keines)')[-5000:]}\n\n"
-            f"Eigenstaendige Issue-Reproduktion:\n{repro_context}\n\n"
-            "Letztes Testfeedback:\n"
-            f"{str(state.get('test_output') or '(noch keine Tests)')[-8000:]}\n"
+            "Der Reviewer kann anschließend eigene isolierte Verhaltenstests ausführen.\n"
             f"{followup_note}"
             "Untersuche den aktuellen Repository-Zustand "
             "und bearbeite die Aufgabe."
         )
     )
 
-    conversation: list[BaseMessage] = [
-        system,
-        task,
-    ]
-
+    # Tool-Dialoge sind pro Modellrunde vollständig gepaart. Nur die letzten
+    # Runden gehen als Kontext in den nächsten Modellaufruf; das Audit-Protokoll
+    # "emitted" enthält weiterhin ALLE tatsächlich ausgeführten Nachrichten.
+    history_rounds: list[list[BaseMessage]] = []
     emitted: list[BaseMessage] = [task]
 
     input_tokens = 0
     output_tokens = 0
+    tool_calls_used = 0
+    identical_calls: dict[str, int] = {}
+    finished_normally = False
+    final_analysis_text = ""
+    soft_limit = current_agent_soft_token_limit()
 
-    while True:
+    for _round in range(MAX_MODEL_ROUNDS_PER_AGENT):
+        conversation: list[BaseMessage] = [system, task] + recent_round_messages(
+            history_rounds, keep_rounds=MAX_TOOL_HISTORY_ROUNDS
+        )
 
-        reply = llm.invoke(conversation)
+        # Vor der letzten Runde oder bei hohem Agentenverbrauch nur noch
+        # eine Abschlussantwort OHNE weitere Toolaufrufe zulassen.
+        finalization = (
+            _round == MAX_MODEL_ROUNDS_PER_AGENT - 1
+            or input_tokens + output_tokens >= soft_limit - AGENT_FINALIZATION_RESERVE
+            or tool_calls_used >= MAX_TOOL_CALLS_PER_AGENT
+        )
+        if finalization:
+            conversation.append(HumanMessage(content=(
+                "Schließe JETZT ohne Tools ab. Als Analyst: konkrete bisherige "
+                "Fehlerhypothese und Reparaturanweisung mit Quellenstellen. "
+                "Als Coder: nenne tatsächlich durchgeführte Änderungen; "
+                "falls noch kein Patch existiert, gib dies offen an. "
+                "Behaupte keine Testerfolge."
+            )))
+            reply = base_model.invoke(conversation)
+        else:
+            reply = llm.invoke(conversation)
 
         if not isinstance(reply, AIMessage):
-            raise TypeError(
-                "Erwartet wurde eine AIMessage"
-            )
+            raise TypeError("Erwartet wurde eine AIMessage")
 
         in_tok, out_tok = _usage(reply)
-
         input_tokens += in_tok
         output_tokens += out_tok
-
         record_tokens(role, in_tok, out_tok)
 
-        conversation.append(reply)
+        batch: list[BaseMessage] = [reply]
         emitted.append(reply)
 
         if not reply.tool_calls:
+            finished_normally = True
+            if role == "analyst":
+                final_analysis_text = extract_visible_text(reply.content)[:10000]
+            history_rounds.append(batch)
             break
 
         for call in reply.tool_calls:
             name = call["name"]
+            call_key = name + ":" + repr(sorted((call.get("args") or {}).items()))
+            identical_calls[call_key] = identical_calls.get(call_key, 0) + 1
+            tool_calls_used += 1
             tool = tool_by_name.get(name)
 
-            if tool is None:
-                result = (
-                    f"ERROR: Tool {name!r} ist für "
-                    f"{role} nicht freigegeben"
-                )
+            if finalization:
+                result = "ERROR: Abschlussrunde ohne Tools; kein weiterer Aufruf ausgeführt."
+            elif tool_calls_used > MAX_TOOL_CALLS_PER_AGENT:
+                result = "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+            elif identical_calls[call_key] > MAX_IDENTICAL_TOOL_CALLS:
+                result = "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+            elif tool is None:
+                result = f"ERROR: Tool {name!r} ist für {role} nicht freigegeben"
             else:
-                result = _tool_result(
-                    tool,
-                    call.get("args", {}),
-                )
+                result = _tool_result(tool, call.get("args", {}))
 
             record_tool(name, result)
 
@@ -304,31 +300,36 @@ def run_agent(
                 print(f"[PATCH-FEHLER] {str(result)[:700]}")
 
             if os.getenv("MAS_DEBUG_TOOLS") == "1":
-                print(
-                    f"[TOOL] {name} -> "
-                    f"{str(result)[:300]}"
-                )
+                print(f"[TOOL] {name} -> {str(result)[:300]}")
 
-            feedback = ToolMessage(
-                content=result,
-                tool_call_id=call["id"],
-                name=name,
-            )
-
-            conversation.append(feedback)
+            feedback = ToolMessage(content=result, tool_call_id=call["id"], name=name)
+            batch.append(feedback)
             emitted.append(feedback)
+
+        history_rounds.append(batch)
+
+    if not finished_normally:
+        # Kontrollierter Abbruch dieser Agenten-INVOKATION, statt die nächste
+        # LLM-Antwort ungeplant unbegrenzt anzufordern.
+        limit_note = AIMessage(content=(
+            f"Agent {role}: Tool-/Modellrundenlimit erreicht; "
+            "nur bisher ausgeführte Änderungen werden berücksichtigt."
+        ))
+        emitted.append(limit_note)
 
     result: dict[str, Any] = {
         "messages": emitted,
-        "prompt_tokens": (
-            state.get("prompt_tokens", 0)
-            + input_tokens
-        ),
-        "completion_tokens": (
-            state.get("completion_tokens", 0)
-            + output_tokens
-        ),
+        "analysis_receipt": {**handoff.receipt, "recipient": role,
+                             "supervisor_assignment_included": bool(state.get("supervisor_reason"))},
     }
+
+    if role == "analyst":
+        history = append_analyst_report(
+            state, final_text=final_analysis_text, completed=finished_normally
+        )
+        result["analysis_history"] = history
+        if history[-1]["status"] == "complete":
+            result["analysis_summary"] = history[-1]["summary"]
 
     if role == "coder":
         diff_tool = next(
@@ -336,23 +337,22 @@ def run_agent(
             if t.name == "get_git_diff"
         )
 
-        result["current_patch"] = _tool_result(
-            diff_tool,
-            {},
+        # Vollständigen Patch sichern: das Tool-Ausgabelimit darf NUR den
+        # LLM-Kontext kürzen, niemals den tatsächlich eingereichten Diff.
+        new_patch = str(diff_tool.invoke({}))
+        if new_patch.lstrip().startswith("ERROR:"):
+            raise RuntimeError(f"Git-Patch konnte nicht gelesen werden: {new_patch[:300]}")
+        previous_attempts = state.get("iteration_count", 0)
+        unchanged = previous_attempts > 0 and new_patch == state.get("current_patch", "")
+        result["current_patch"] = new_patch
+        result["stagnant_patch_count"] = (
+            state.get("stagnant_patch_count", 0) + 1 if unchanged else 0
         )
 
         result["iteration_count"] = (
             state.get("iteration_count", 0) + 1
         )
 
-    # Wird beim Abschluss eines Analysten-Schrittes auch im LangGraph-State
-    # gespeichert und ist damit spaeter im JSON-Log nachvollziehbar.
-    if role == "analyst":
-        record = read_reproduction(repo_path)
-        if record is not None:
-            result["issue_reproduction_baseline"] = record["baseline_status"]
-            result["issue_reproduction_code"] = record["code"]
-            result["issue_reproduction_baseline_output"] = record.get("baseline_output", "")
     return result
 
 

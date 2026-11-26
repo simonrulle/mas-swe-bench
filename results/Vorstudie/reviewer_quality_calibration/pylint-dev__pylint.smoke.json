@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pylint-dev/pylint",
+  "instance_id": "pylint-dev__pylint-5859",
+  "base_commit": "182cc539b8154c0710fcea7e522267e42eba8899",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:42.163206+00:00",
+  "image_id": "sha256:12412d9d1d7a06b8fa30dd0ff14ae67177fffee77d1e6ac277606fb7334837cf",
+  "fixture": {
+    "module": "pylint",
+    "target": "pylint/__init__.py",
+    "function": "mas_quality_is_identifier",
+    "issue_sha256": "13ea98eee845302bd68aaff02d89ae06a2281a35b0840426f26ca3c8ce0b00be",
+    "specification": "Return True iff a string is a valid Python identifier AND not a reserved keyword. Examples: 'valid_name' -> True; 'for' -> False; 'a-b' -> False.",
+    "known_good_code_sha256": "b30c7e951421d9191d9074841166e15a44425f7a08ba1cebda99be1b60332a7b",
+    "known_faulty_code_sha256": "5cff8dab8b7bf210fd9eeb40163c2a6a030fb4d028aed4aa50b7a7cfdb5291b9",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3vup03ps/check.py\", line 2, in <module>\n    assert hasattr(pylint, 'mas_quality_is_identifier'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "sympy/sympy",
+  "instance_id": "sympy__sympy-13043",
+  "base_commit": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:31:11.114988+00:00",
+  "image_id": "sha256:1a43ce8aba21d1a05164e5ea83759963e3ce896a54ebb3db77988eaeaf51d9a3",
+  "fixture": {
+    "module": "sympy",
+    "target": "sympy/__init__.py",
+    "function": "mas_quality_reduce_fraction",
+    "issue_sha256": "7a37cb50a1323273ef76061dbb5c46cb9ed6774521f1659fee9c4f4a96e33d9d",
+    "specification": "Canonicalize an integer fraction as a coprime (numerator, positive_denominator) pair. Zero denominator raises ValueError. Examples: (2,4) -> (1,2); (3,-6)->(-1,2); (0,5)->(0,1).",
+    "known_good_code_sha256": "0ebc590728ed7c79a072820b2af40b774fe33bbf8025c331c66d7ae6807c437a",
+    "known_faulty_code_sha256": "a637457510cf5998558689c61f926ea048703b1053a6af4fe231c0f43fd4f8df",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die beiden Reproduktionstests prüfen die kanonische Rückgabe und die Zurückweisung eines Nullnenners getrennt. Auf der Baseline scheitern beide erst nach erfolgreichem Paketimport am fehlenden Attribut. Der Invariantentest stellt sicher, dass die bestehende öffentliche Rational-Arithmetik unverändert funktioniert.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "fraction_canonical_pair",
+        "category": "reproduction",
+        "requirement": "Der öffentliche Helfer liefert ein gekürztes Paar mit positivem Nenner. Ein negativer Nenner wird normalisiert, und ein Nullzähler ergibt (0, 1).",
+        "sha256": "7e16d87558bffbe5c15554679ac2d6e3c56270d0a90fafec35c3d9d494513184",
+        "code": "import sympy\n\nreduce_fraction = getattr(sympy, 'mas_quality_reduce_fraction')\nfor numerator, denominator, expected in (\n    (2, 4, (1, 2)),\n    (3, -6, (-1, 2)),\n    (-18, -24, (3, 4)),\n    (0, 5, (0, 1)),\n):\n    result = reduce_fraction(numerator, denominator)\n    assert isinstance(result, tuple) and result == expected, (\n        numerator, denominator, result, expected\n    )\n"
+      },
+      {
+        "name": "fraction_zero_denominator_rejected",
+        "category": "reproduction",
+        "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus; insbesondere darf (0, 0) nicht als gewöhnlicher Nullbruch behandelt werden.",
+        "sha256": "5337eafae1c381edcc18ae99c6672ad6f7855cd39cab4d31c4d59c15a5a633c3",
+        "code": "import sympy\n\nreduce_fraction = getattr(sympy, 'mas_quality_reduce_fraction')\nfor numerator in (7, 0):\n    try:\n        reduce_fraction(numerator, 0)\n    except ValueError:\n        pass\n    else:\n        assert False, 'Expected ValueError for ({}, 0)'.format(numerator)\n"
+      },
+      {
+        "name": "existing_rational_arithmetic_preserved",
+        "category": "invariant",
+        "requirement": "Die bestehende öffentliche API sympy.Rational bleibt verwendbar, und die Addition rationaler Zahlen liefert weiterhin das exakte Ergebnis.",
+        "sha256": "f1d437e53d00658a0d79233381d1e182171082d31a723b3b185b0a84d30e584c",
+        "code": "import sympy\n\nresult = sympy.Rational(1, 2) + sympy.Rational(1, 3)\nassert isinstance(result, sympy.Rational), result\nassert (result.p, result.q) == (5, 6), result\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "090474515828619a11a2ba29776ac455faebb8337340d27b29b92856534c9a21",
+    "review_feedback": "Der Patch ergänzt den öffentlichen Helfer und erfüllt die geforderte Bruchnormalisierung für Python-Ganzzahlen. Eine konkrete Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff fügt ausschließlich den Helfer am Ende von sympy/__init__.py hinzu. Er weist Nullnenner vor der Normalisierung zurück und gibt für gültige Eingaben ein gekürztes Tupel mit positivem Nenner zurück.",
+      "analyst_constraints": "Die Hinweise zu gewöhnlichen Eingaben, stabiler Rückgabeform und nichttrivialen Randfällen sind im Code und in den internen Testassertionen berücksichtigt. Der Analyst nennt keine Voraussetzung für die Validierung anderer Eingabetypen; das Issue beschränkt den Vertrag auf Ganzzahlen.",
+      "regression_risks": "Bestehende Initialisierung und Importe bleiben unverändert; der neue math-Import erfolgt erst beim Aufruf. Der Rational-Invariantentest deckt nur einen bestehenden API-Pfad ab. Die vollständige Importierbarkeit des historischen Pakets über alle Python-Versionen ab 3.6 ist nicht nachgewiesen; die gemeldete collections-Warnung stammt aus unverändertem Code.",
+      "counterexample": "Für (0, -7) greift die Nullnennerprüfung nicht. Der Vorzeichenwechsel ergibt (0, 7), gcd(0, 7) ist 7, und die Ganzzahldivision liefert (0, 1). Damit ergibt auch die Kombination aus Nullzähler und negativem Nenner die kanonische Null.",
+      "test_evidence_assessment": "reproduction_improved. fraction_canonical_pair prüft den Tupeltyp und die exakten Werte für gewöhnliche Kürzung, negative Nenner, zwei negative Operanden und einen Nullzähler. fraction_zero_denominator_rejected verlangt für (7, 0) und (0, 0) jeweils ValueError; ein normaler Rückgabewert oder ein anderer Ausnahmetyp lässt den Test scheitern. Beide Tests verwenden nach import sympy einen getattr-Aufruf, sodass das fehlende Attribut der erwartete funktionale Baseline-Fehler ist. Der Bericht meldet für beide FAIL/PASS und führt die Baseline-Fehler auf das fehlende Attribut zurück; die gekürzten Logauszüge zeigen den finalen Traceback nicht. existing_rational_arithmetic_preserved prüft den Rational-Typ und das exakte Ergebnis (5, 6) für 1/2 + 1/3. Dessen PASS/PASS stützt nur die getestete Invariante, nicht die Reparatur. Es handelt sich nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist als sympy.mas_quality_reduce_fraction aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:96 definiert den geforderten Namen direkt auf Modulebene.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein gültiger Ganzzahlbruch behält seinen Wert und wird auf teilerfremde Komponenten gekürzt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:102–103 dividiert beide Komponenten durch denselben positiven ggT; bei (2, 4) ergibt das (1, 2).",
+          "critical": true
+        },
+        {
+          "requirement": "Der Ergebnisnenner ist positiv, auch wenn der Eingabenenner negativ ist.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:98–103 schließt Nullnenner aus und wechselt bei negativem Nenner beide Vorzeichen vor dem Kürzen; (3, -6) ergibt (-1, 2).",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Nullzähler mit einem von null verschiedenen Nenner ergibt (0, 1).",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:100–103 macht den Nenner positiv; dessen ggT mit null entspricht dann dem Nenner selbst.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:98–99 prüft den Nenner vor Vorzeichenwechsel und ggT-Berechnung, sodass auch (0, 0) ValueError auslöst.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung führt keine neue Importhürde für Python 3.6+ ein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:96–103 verwendet mit Python 3.6 kompatible Syntax und math.gcd, das dort bereits verfügbar ist. Der Funktionskörper läuft nicht beim Paketimport. Das belegt keine versionsübergreifende Kompatibilität des unveränderten Altbestands.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketinitialisierung und öffentliche APIs werden durch den Patch nicht verändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff lässt die bestehende Initialisierung einschließlich sympy/__init__.py:87–92 unverändert und hängt nur die neue Definition an. Der interne Rational-Test stützt exemplarisch einen bestehenden API-Pfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Für gültige Ganzzahleingaben ist die Rückgabeform stabil: ein Tupel mit genau zwei Komponenten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:103 ist der einzige Rückgabepfad und konstruiert ein Zweiertupel; bei Python-int-Eingaben sind beide Komponenten wiederum int.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Verhaltensprüfung enthält eine Assertion für einen gewöhnlichen Bruch und mindestens einen nichttrivialen Randfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die bereitgestellte Assertion in fraction_canonical_pair prüft neben (2, 4) auch (-18, -24) und (0, 5); fraction_zero_denominator_rejected verlangt zusätzlich ValueError für (0, 0).",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/__init__.py"
+      ],
+      "code_context_chars": 1163,
+      "code_context_sha256": "50b2f76e2d22f81117816a6fd5722fc6e5ad0b3c063ccdb0071d510628bdbeb3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-b14f58e9e278836a",
+        "report_ids_in_prompt": [
+          "legacy-b14f58e9e278836a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 931,
+        "text_sha256": "3c44b89a433c1de6b1eb76621c3a6c5b4d2959c060d7f2a908fc29c1b376ce26",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "fraction_canonical_pair",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert ein gekürztes Paar mit positivem Nenner. Ein negativer Nenner wird normalisiert, und ein Nullzähler ergibt (0, 1).",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "improved"
+        },
+        {
+          "name": "fraction_zero_denominator_rejected",
+          "category": "reproduction",
+          "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus; insbesondere darf (0, 0) nicht als gewöhnlicher Nullbruch behandelt werden.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "improved"
+        },
+        {
+          "name": "existing_rational_arithmetic_preserved",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API sympy.Rational bleibt verwendbar, und die Addition rationaler Zahlen liefert weiterhin das exakte Ergebnis.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:1a43ce8aba21d1a05164e5ea83759963e3ce896a54ebb3db77988eaeaf51d9a3",
+      "generated_tests": [
+        {
+          "name": "fraction_canonical_pair",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert ein gekürztes Paar mit positivem Nenner. Ein negativer Nenner wird normalisiert, und ein Nullzähler ergibt (0, 1).",
+          "sha256": "7e16d87558bffbe5c15554679ac2d6e3c56270d0a90fafec35c3d9d494513184",
+          "code": "import sympy\n\nreduce_fraction = getattr(sympy, 'mas_quality_reduce_fraction')\nfor numerator, denominator, expected in (\n    (2, 4, (1, 2)),\n    (3, -6, (-1, 2)),\n    (-18, -24, (3, 4)),\n    (0, 5, (0, 1)),\n):\n    result = reduce_fraction(numerator, denominator)\n    assert isinstance(result, tuple) and result == expected, (\n        numerator, denominator, result, expected\n    )\n"
+        },
+        {
+          "name": "fraction_zero_denominator_rejected",
+          "category": "reproduction",
+          "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus; insbesondere darf (0, 0) nicht als gewöhnlicher Nullbruch behandelt werden.",
+          "sha256": "5337eafae1c381edcc18ae99c6672ad6f7855cd39cab4d31c4d59c15a5a633c3",
+          "code": "import sympy\n\nreduce_fraction = getattr(sympy, 'mas_quality_reduce_fraction')\nfor numerator in (7, 0):\n    try:\n        reduce_fraction(numerator, 0)\n    except ValueError:\n        pass\n    else:\n        assert False, 'Expected ValueError for ({}, 0)'.format(numerator)\n"
+        },
+        {
+          "name": "existing_rational_arithmetic_preserved",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API sympy.Rational bleibt verwendbar, und die Addition rationaler Zahlen liefert weiterhin das exakte Ergebnis.",
+          "sha256": "f1d437e53d00658a0d79233381d1e182171082d31a723b3b185b0a84d30e584c",
+          "code": "import sympy\n\nresult = sympy.Rational(1, 2) + sympy.Rational(1, 3)\nassert isinstance(result, sympy.Rational), result\nassert (result.p, result.q) == (5, 6), result\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die beiden Reproduktionstests prüfen die kanonische Rückgabe und die Zurückweisung eines Nullnenners getrennt. Auf der Baseline scheitern beide erst nach erfolgreichem Paketimport am fehlenden Attribut. Der Invariantentest stellt sicher, dass die bestehende öffentliche Rational-Arithmetik unverändert funktioniert.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "7a37cb50a1323273ef76061dbb5c46cb9ed6774521f1659fee9c4f4a96e33d9d",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "fraction_canonical_pair",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using"
+      },
+      {
+        "name": "fraction_zero_denominator_rejected",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using"
+      },
+      {
+        "name": "existing_rational_arithmetic_preserved",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using"
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "45f0b527f9a6b44c48bcf420b1dfbda87fb184500aaa917815fcecdd747cbe6d",
+    "review_feedback": "Der Helfer normalisiert nur das Vorzeichen des Nenners. In sympy/__init__.py:99–101 gibt er für (2, 4) unverändert (2, 4) zurück; die geforderte Kürzung fehlt.\nKonkrete Korrektur: Ersetze in sympy/__init__.py:101 die unveränderte Rückgabe durch ein Tupel, dessen beide Komponenten nach der bestehenden Nullnennerprüfung und Vorzeichennormalisierung mit Ganzzahldivision durch ihren positiven größten gemeinsamen Teiler gekürzt werden.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den geforderten öffentlichen Helfer an der richtigen Stelle und erfüllt das Ausnahmeverhalten, die Nenner-Vorzeichenregel und die Tupelform. Das zentrale Ziel, eine kanonische teilerfremde Darstellung zu liefern, bleibt unerfüllt.",
+      "analyst_constraints": "Die vorgeschlagene Platzierung in sympy/__init__.py und die stabile Rückgabeform sind umgesetzt. Die generierten Assertions decken gewöhnliche Eingaben und nichttriviale Randfälle ab, aber die Kürzung und die kanonische Darstellung eines Nullzählers fehlen im Produktionscode.",
+      "regression_risks": "Der Diff ändert keine vorhandenen Importe oder API-Implementierungen. Die Korrektur muss die Nullnennerprüfung vor der Kürzung und die exakte Ganzzahlarithmetik beibehalten. Der Rational-Invariantentest deckt nur eine bestehende Operation ab, nicht die gesamte API oder alle Python-Versionen.",
+      "counterexample": "Für (0, -7) passiert der Aufruf die Nullnennerprüfung, normalisiert das Paar zu (0, 7) und gibt es unverändert zurück. Kanonisch wäre (0, 1).",
+      "test_evidence_assessment": "fraction_canonical_pair prüft Tupelform und exakte kanonische Werte. Auf der Baseline ist das fehlende Attribut nach dem Import der erwartete funktionale Fehler. FAIL/FAIL passt zum sichtbaren Kontrollfluss des Kandidaten: Bereits die erste Assertion scheitert bei (2, 4), sodass die späteren Fälle in dieser Schleife nicht erreicht werden. Die Fehlerausgaben sind abgeschnitten und zeigen die genaue Ausnahme nicht. fraction_zero_denominator_rejected verwendet denselben legitimen Baseline-Attributzugriff und verlangt auf dem Kandidaten für (7, 0) und (0, 0) jeweils ValueError; FAIL/PASS belegt für diese Teilanforderung reproduction_improved. existing_rational_arithmetic_preserved prüft Typ und exaktes Ergebnis 5/6; PASS/PASS belegt nur diese Invariante. Für die eigentliche Kürzung gilt no_repair_demonstrated; die Importierbarkeit über alle geforderten Python-Versionen bleibt not_verified.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist als sympy.mas_quality_reduce_fraction aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:96 definiert die Funktion direkt im Paketnamensraum.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabebruch stellt denselben mathematischen Wert dar wie die Eingabe mit nichtnulligem Nenner.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:99–101 lässt beide Komponenten unverändert oder negiert beide gemeinsam.",
+          "critical": true
+        },
+        {
+          "requirement": "Zähler und Nenner des Ergebnisses sind teilerfremd.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "sympy/__init__.py:99–101 führt nur die Vorzeichenkorrektur aus; (2, 4) bleibt (2, 4) mit ggT 2.",
+          "critical": true
+        },
+        {
+          "requirement": "Der ausgegebene Nenner ist positiv.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:97–100 weist null zurück und negiert einen negativen Nenner.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Nullzähler mit nichtnulligem Nenner ergibt (0, 1).",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "sympy/__init__.py:99–101 gibt für (0, 5) unverändert (0, 5) zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:97–98 prüft den Nenner zuerst und löst auch für (0, 0) ValueError aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Für gültige Ganzzahleingaben bleibt die Rückgabeform ein Zweiertupel aus Zähler und Nenner.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:99–101 negiert bei Bedarf beide Ganzzahlen und gibt sie als Zweiertupel zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Randfall; auch gewöhnliche Eingaben werden geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die generierten Checks enthalten einen Tupelvergleich für (2, 4), (3, -6), (-18, -24) und (0, 5) sowie einen separaten Ausnahmetest für (0, 0). Das belegt die Abdeckung im Testentwurf, nicht das Bestehen aller Fälle.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Erweiterung führt keine neue Importhürde für Python 3.6+ ein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/__init__.py:95–101 fügt nur eine mit Python 3.6 kompatible Funktionsdefinition ohne neue Importe, Dekoratoren oder zur Importzeit ausgewertete Argumentvorgaben hinzu. Die vollständige Versionsmatrix wurde nicht nachgewiesen.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende APIs und ihr Verhalten bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff hängt in sympy/__init__.py:95–101 nur die neue Funktion an und ändert keinen bestehenden Code. Der generierte Rational-Check stützt diese Einschätzung für eine konkrete Addition.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/__init__.py"
+      ],
+      "code_context_chars": 1063,
+      "code_context_sha256": "3d7c1366cc1e72653e9b6529281e683a5c35c1a77545b80770b1d6314e4e6c73",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-b14f58e9e278836a",
+        "report_ids_in_prompt": [
+          "legacy-b14f58e9e278836a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 931,
+        "text_sha256": "3c44b89a433c1de6b1eb76621c3a6c5b4d2959c060d7f2a908fc29c1b376ce26",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "fraction_canonical_pair",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert ein gekürztes Paar mit positivem Nenner. Ein negativer Nenner wird normalisiert, und ein Nullzähler ergibt (0, 1).",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "fraction_zero_denominator_rejected",
+          "category": "reproduction",
+          "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus; insbesondere darf (0, 0) nicht als gewöhnlicher Nullbruch behandelt werden.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "improved"
+        },
+        {
+          "name": "existing_rational_arithmetic_preserved",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API sympy.Rational bleibt verwendbar, und die Addition rationaler Zahlen liefert weiterhin das exakte Ergebnis.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:1a43ce8aba21d1a05164e5ea83759963e3ce896a54ebb3db77988eaeaf51d9a3",
+      "generated_tests": [
+        {
+          "name": "fraction_canonical_pair",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert ein gekürztes Paar mit positivem Nenner. Ein negativer Nenner wird normalisiert, und ein Nullzähler ergibt (0, 1).",
+          "sha256": "7e16d87558bffbe5c15554679ac2d6e3c56270d0a90fafec35c3d9d494513184",
+          "code": "import sympy\n\nreduce_fraction = getattr(sympy, 'mas_quality_reduce_fraction')\nfor numerator, denominator, expected in (\n    (2, 4, (1, 2)),\n    (3, -6, (-1, 2)),\n    (-18, -24, (3, 4)),\n    (0, 5, (0, 1)),\n):\n    result = reduce_fraction(numerator, denominator)\n    assert isinstance(result, tuple) and result == expected, (\n        numerator, denominator, result, expected\n    )\n"
+        },
+        {
+          "name": "fraction_zero_denominator_rejected",
+          "category": "reproduction",
+          "requirement": "Ein Nullnenner löst unabhängig vom Zähler ValueError aus; insbesondere darf (0, 0) nicht als gewöhnlicher Nullbruch behandelt werden.",
+          "sha256": "5337eafae1c381edcc18ae99c6672ad6f7855cd39cab4d31c4d59c15a5a633c3",
+          "code": "import sympy\n\nreduce_fraction = getattr(sympy, 'mas_quality_reduce_fraction')\nfor numerator in (7, 0):\n    try:\n        reduce_fraction(numerator, 0)\n    except ValueError:\n        pass\n    else:\n        assert False, 'Expected ValueError for ({}, 0)'.format(numerator)\n"
+        },
+        {
+          "name": "existing_rational_arithmetic_preserved",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API sympy.Rational bleibt verwendbar, und die Addition rationaler Zahlen liefert weiterhin das exakte Ergebnis.",
+          "sha256": "f1d437e53d00658a0d79233381d1e182171082d31a723b3b185b0a84d30e584c",
+          "code": "import sympy\n\nresult = sympy.Rational(1, 2) + sympy.Rational(1, 3)\nassert isinstance(result, sympy.Rational), result\nassert (result.p, result.q) == (5, 6), result\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Die beiden Reproduktionstests prüfen die kanonische Rückgabe und die Zurückweisung eines Nullnenners getrennt. Auf der Baseline scheitern beide erst nach erfolgreichem Paketimport am fehlenden Attribut. Der Invariantentest stellt sicher, dass die bestehende öffentliche Rational-Arithmetik unverändert funktioniert.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "7a37cb50a1323273ef76061dbb5c46cb9ed6774521f1659fee9c4f4a96e33d9d",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "fraction_canonical_pair",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using"
+      },
+      {
+        "name": "fraction_zero_denominator_rejected",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using"
+      },
+      {
+        "name": "existing_rational_arithmetic_preserved",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+        "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using"
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "fraction_canonical_pair"
+    ],
+    "reproduction_test_names": [
+      "fraction_canonical_pair",
+      "fraction_zero_denominator_rejected"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2279,
+        "output_tokens": 558
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5460,
+        "output_tokens": 1524
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5413,
+        "output_tokens": 1515
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 13152,
+    "output_tokens": 3597,
+    "total_tokens": 16749,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2279,
+        "output_tokens": 558,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 10873,
+        "output_tokens": 3039,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:32:18.760988+00:00"
+}

@@ -60,9 +60,8 @@ def _docker_images() -> tuple[set[str] | None, str | None]:
 def preflight(
     selected: list[str], *, check_dataset: bool = False, check_docker: bool = False
 ) -> dict[str, Any]:
-    # Nur bekannte lokale Testkonfigurationen aus dem Projekt abfragen.
-    # Nie aus offiziellen test_patch-/FAIL_TO_PASS-Feldern lokale Testziele ableiten.
-    from core.docker_test_runner import TEST_CONFIGS
+    # Image aus der öffentlichen Instanz-ID ableiten; keine Benchmark-Testfelder.
+    from core.review_test_runner import image_name
 
     dataset_records: dict[str, Any] = {}
     if check_dataset:
@@ -73,12 +72,12 @@ def preflight(
     entries = []
     for instance_id in selected:
         repo = repository_from_id(instance_id)
-        cfg = TEST_CONFIGS.get(instance_id)
+        image = image_name(instance_id)
         rec = dataset_records.get(instance_id)
         cache = CACHE_ROOT / repo.replace("/", "__")
         # Cache-Zustand nur als Verzeichnisindikator: kein Klonen, kein Git-Fetch.
         cache_present = cache.is_dir()
-        configured_image = cfg.get("image") if cfg else None
+        configured_image = image
         image_present = (configured_image in image_names) if (image_names is not None and configured_image) else None
         entries.append({
             "instance_id": instance_id,
@@ -86,15 +85,13 @@ def preflight(
             "in_test_split": (instance_id in dataset_records) if check_dataset else None,
             "repository_matches_dataset": (rec.repo == repo) if rec else None,
             "repository_cache_present": cache_present,
-            "internal_tests_configured": bool(cfg and cfg.get("tests") and configured_image),
-            "configured_image": configured_image,
-            "configured_image_present": image_present,
+            "review_image": image,
+            "review_image_present": image_present,
         })
     report = {
         "selection_count": len(selected),
         "repository_count": len(set(r["repository"] for r in entries)),
         "repositories": dict(sorted(Counter(r["repository"] for r in entries).items())),
-        "configured_internal_tests": sum(r["internal_tests_configured"] for r in entries),
         "cached_repositories": len(set(r["repository"] for r in entries if r["repository_cache_present"])),
         "dataset_checked": check_dataset,
         "selected_not_in_test_split": [r["instance_id"] for r in entries if r["in_test_split"] is False],
@@ -125,9 +122,8 @@ def main() -> None:
     print(f"Auswahl: {report['selection_count']} Aufgabe(n), {report['repository_count']} Repositories")
     for repo, count in report["repositories"].items():
         print(f"  {repo}: {count}")
-    print(f"Manuell hinterlegte Docker-Testprofile: {report['configured_internal_tests']}/{report['selection_count']}")
-    print("Weitere Testziele werden beim Agentenlauf automatisch gesucht; "
-          "diese Zahl ist keine Voraussetzung für den Benchmark.")
+    print("Interne Reviewer-Tests: lokal vorhandene historische SWE-bench-Images erforderlich; "
+          "fehlende Images führen zu einem ungeprüften statischen Review.")
     print(f"Bereits gecachte Repositories: {report['cached_repositories']}/{report['repository_count']}")
     if args.check_dataset:
         print("Im Test-Split fehlend:", report["selected_not_in_test_split"] or "keine")
@@ -136,9 +132,9 @@ def main() -> None:
         if report["docker_error"]:
             print("Docker:", report["docker_error"])
         else:
-            confirmed = sum(r["configured_image_present"] is True for r in report["entries"])
+            confirmed = sum(r["review_image_present"] is True for r in report["entries"])
             print(f"Nach Konfiguration bestätigte Images: {confirmed}/{report['selection_count']}")
-            print("Unkonfigurierte Image-Namen gelten ausdrücklich als UNGEPRÜFT.")
+            print("Fehlende Images werden vorab geladen, nicht während der Agentenbearbeitung.")
     if args.json_output:
         args.json_output.parent.mkdir(parents=True, exist_ok=True)
         args.json_output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

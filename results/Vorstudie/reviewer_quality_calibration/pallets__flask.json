@@ -1,0 +1,520 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pallets/flask",
+  "instance_id": "pallets__flask-4045",
+  "base_commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:56:03.893408+00:00",
+  "image_id": "sha256:1425b0801ddf4b2607e552e56516cce3d389bab0a3ce06f58e6fa6a7835c703c",
+  "fixture": {
+    "module": "flask",
+    "target": "src/flask/__init__.py",
+    "function": "mas_quality_parse_switch",
+    "issue_sha256": "9446dbf8846d643920db51addad18ddcddeddad45906cee40a38a752efa11e3e",
+    "specification": "Convert ASCII configuration strings to booleans, case-insensitively after stripping. 'yes','true','1','on' mean True and 'no','false','0','off' mean False. Unknown strings must raise ValueError. Examples: ' FALSE ' -> False; 'YeS' -> True.",
+    "known_good_code_sha256": "33f4024a97b894b328baac8d6b08579b10010c3ec99d4cae455e619d3673f859",
+    "known_faulty_code_sha256": "bd5d355cf5f170fc2d12436fddb6db7b43bd8d3121d3fa621d951cfbf8747883",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-e3f71ru9/check.py\", line 2, in <module>\n    assert hasattr(flask, 'mas_quality_parse_switch'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die Reproduktionstests prüfen den neuen öffentlichen Zugriffspunkt, alle acht Schalterwerte und die Ablehnung unbekannter Eingaben. Identitätsvergleiche stellen sicher, dass der Helfer echte bool-Werte statt lediglich gleichwertiger Zahlen liefert. Ein bestehender Flask-Export wird unabhängig vom neuen Helfer geprüft.",
+    "invalid_cases": [
+      "unbekannte_schalterwerte_ablehnen: keine prüfbare assert-Anweisung"
+    ],
+    "cases": [
+      {
+        "name": "schalterwerte_normalisieren",
+        "category": "reproduction",
+        "requirement": "Der öffentliche Helfer muss alle acht dokumentierten ASCII-Schalterwerte nach Entfernen führender und abschließender Leerzeichen und unabhängig von der Groß- und Kleinschreibung als echte bool-Werte zurückgeben.",
+        "sha256": "93fa8ba0d9e0ecbb7450045a67eb042ce1232bc5d4924c860379702b086e0a97",
+        "code": "import flask\n\nparse_switch = getattr(flask, 'mas_quality_parse_switch')\nfor raw, expected in (\n    ('YeS', True),\n    ('\\tTrUe\\n', True),\n    ('1', True),\n    (' ON ', True),\n    ('no', False),\n    (' FALSE ', False),\n    ('0', False),\n    ('\\tOfF ', False),\n):\n    actual = parse_switch(raw)\n    assert actual is expected, (raw, expected, actual)\n"
+      },
+      {
+        "name": "response_export_bleibt_nutzbar",
+        "category": "invariant",
+        "requirement": "Das Paket muss weiterhin importierbar bleiben und der vorhandene öffentliche Export flask.Response muss eine explizit gesetzte Antwort mit unverändertem Status und Inhalt bereitstellen.",
+        "sha256": "5c14afb1559204bb2761edd81e8dba34837aefd70f91763d35ede7cbfac3410b",
+        "code": "import flask\n\nresponse = flask.Response(b'configuration response', status=201)\nassert response.status_code == 201, response.status_code\nassert response.get_data() == b'configuration response', response.get_data()\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "aa3940803fab7fa8a4994cb4da99c9069ea815c32e0bf59be4a9d2aaf0c75fe4",
+    "review_feedback": "Der Patch definiert den öffentlichen Helfer direkt im Paketmodul. Die acht ASCII-Schalterwerte werden nach Normalisierung auf echte bool-Werte abgebildet; unbekannte ASCII-Strings führen zu ValueError. Im sichtbaren Diff ist keine relevante Abweichung belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich den geforderten Helfer in src/flask/__init__.py. Er ändert weder bestehende Definitionen noch Imports und führt keine neue Abhängigkeit ein.",
+      "analyst_constraints": "Die Anforderungen an Normalisierung, beide Wertgruppen, bool-Rückgaben und Fehlerverhalten sind im Code nachvollziehbar. Der generierte Reproduktionstest prüft gewöhnliche Werte sowie gemischte Groß-/Kleinschreibung mit umgebendem Whitespace. Die Ablehnung unbekannter Werte ist dagegen nur statisch belegt.",
+      "regression_risks": "Beim Import wird nur die Funktion definiert; ihre Normalisierung und Fehlerpfade werden erst beim Aufruf ausgeführt. Der Response-Invariantentest deckt einen vorhandenen Export ab, nicht sämtliche Flask-APIs oder sämtliche Python-Versionen ab 3.6. Nicht-String-Eingaben sind nicht Teil des Issue-Vertrags.",
+      "counterexample": "Gedanklich geprüft: Bei ' \\t\\n ' liefert strip() den leeren String. Dieser trifft auf keine der beiden Wertgruppen, sodass Zeile 56 ValueError auslöst, statt einen fehlenden Wert stillschweigend als False zu behandeln.",
+      "test_evidence_assessment": "reproduction_improved. `schalterwerte_normalisieren` prüft alle acht Werte mit `actual is expected` und misst damit auch den Rückgabetyp. Der Baseline-Import gelang; das anschließende `getattr` scheiterte erwartungsgemäß am fehlenden Helfer (FAIL/PASS). `response_export_bleibt_nutzbar` prüft mit Status 201 und exaktem Byteinhalt eine konkrete bestehende Invariante (PASS/PASS), aber keine Reparatur. `unbekannte_schalterwerte_ablehnen` wurde mangels prüfbarer Assertion als ungültig ausgewiesen und liefert keinen Verhaltensnachweis für ValueError. Es liegen keine offiziellen Testergebnisse vor.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist als flask.mas_quality_parse_switch(...) öffentlich aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:50 definiert die Funktion direkt im Paketmodul; der generierte Reproduktionstest ruft sie nach `getattr` auf.",
+          "critical": true
+        },
+        {
+          "requirement": "ASCII-Konfigurationsstrings werden nach Entfernen umgebenden Whitespace unabhängig von Groß- und Kleinschreibung ausgewertet.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:51 führt `value.strip().lower()` vor den Vergleichen aus.",
+          "critical": true
+        },
+        {
+          "requirement": "yes, true, 1 und on liefern True.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:52–53 vergleicht den normalisierten Wert mit genau diesen vier Strings und gibt das Literal True zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "no, false, 0 und off liefern False.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:54–55 vergleicht den normalisierten Wert mit genau diesen vier Strings und gibt das Literal False zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Unbekannte ASCII-Strings lösen ValueError aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:51–56: Verfehlt der normalisierte String beide Wertgruppen, erreicht er unmittelbar `raise ValueError('unknown switch')`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Zusatz beeinträchtigt die Importierbarkeit unter Python 3.6 und höher nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:49–56 verwendet Python-3.6-kompatible Syntax, fügt keinen Import hinzu und führt den Funktionskörper beim Paketimport nicht aus. Eine Laufzeitprüfung über mehrere Python-Versionen liegt nicht vor.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs und ihr Verhalten bleiben erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in src/flask/__init__.py ergänzt nur die neue Definition nach `__version__` und ersetzt keine bestehenden Zeilen. Für flask.Response bestätigt der generierte Invariantentest zusätzlich unveränderten Status und Inhalt.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Randfall der Normalisierung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`schalterwerte_normalisieren` prüft unter anderem `\\tTrUe\\n` und ` FALSE ` mit `assert actual is expected`; die betreffende Normalisierung steht in src/flask/__init__.py:51.",
+          "critical": false
+        },
+        {
+          "requirement": "Gewöhnliche Eingaben und ein einheitlicher bool-Rückgabetyp werden geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der generierte Reproduktionstest prüft unter anderem `1`, `no` und `0` mittels Identitätsvergleich. Beide Erfolgszweige in src/flask/__init__.py:52–55 geben bool-Literale zurück.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/flask/__init__.py"
+      ],
+      "code_context_chars": 1292,
+      "code_context_sha256": "c17a60885020344872459d6dd863ae0335853f24ba57986b7ba8567fa0aeccc7",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-a897a2e89646098e",
+        "report_ids_in_prompt": [
+          "legacy-a897a2e89646098e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 990,
+        "text_sha256": "0310320a59f0593d456adc39d195acdfabfc8364a3c66a3f44bbf5e8308d06e0",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [
+        "unbekannte_schalterwerte_ablehnen: keine prüfbare assert-Anweisung"
+      ],
+      "cases": [
+        {
+          "name": "schalterwerte_normalisieren",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer muss alle acht dokumentierten ASCII-Schalterwerte nach Entfernen führender und abschließender Leerzeichen und unabhängig von der Groß- und Kleinschreibung als echte bool-Werte zurückgeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-z3xt8vnc/check.py\", line 3, in <module>\n    parse_switch = getattr(flask, 'mas_quality_parse_switch')\nAttributeError: module 'flask' has no attribute 'mas_quality_parse_switch'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "response_export_bleibt_nutzbar",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar bleiben und der vorhandene öffentliche Export flask.Response muss eine explizit gesetzte Antwort mit unverändertem Status und Inhalt bereitstellen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:1425b0801ddf4b2607e552e56516cce3d389bab0a3ce06f58e6fa6a7835c703c",
+      "generated_tests": [
+        {
+          "name": "schalterwerte_normalisieren",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer muss alle acht dokumentierten ASCII-Schalterwerte nach Entfernen führender und abschließender Leerzeichen und unabhängig von der Groß- und Kleinschreibung als echte bool-Werte zurückgeben.",
+          "sha256": "93fa8ba0d9e0ecbb7450045a67eb042ce1232bc5d4924c860379702b086e0a97",
+          "code": "import flask\n\nparse_switch = getattr(flask, 'mas_quality_parse_switch')\nfor raw, expected in (\n    ('YeS', True),\n    ('\\tTrUe\\n', True),\n    ('1', True),\n    (' ON ', True),\n    ('no', False),\n    (' FALSE ', False),\n    ('0', False),\n    ('\\tOfF ', False),\n):\n    actual = parse_switch(raw)\n    assert actual is expected, (raw, expected, actual)\n"
+        },
+        {
+          "name": "response_export_bleibt_nutzbar",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar bleiben und der vorhandene öffentliche Export flask.Response muss eine explizit gesetzte Antwort mit unverändertem Status und Inhalt bereitstellen.",
+          "sha256": "5c14afb1559204bb2761edd81e8dba34837aefd70f91763d35ede7cbfac3410b",
+          "code": "import flask\n\nresponse = flask.Response(b'configuration response', status=201)\nassert response.status_code == 201, response.status_code\nassert response.get_data() == b'configuration response', response.get_data()\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Reproduktionstests prüfen den neuen öffentlichen Zugriffspunkt, alle acht Schalterwerte und die Ablehnung unbekannter Eingaben. Identitätsvergleiche stellen sicher, dass der Helfer echte bool-Werte statt lediglich gleichwertiger Zahlen liefert. Ein bestehender Flask-Export wird unabhängig vom neuen Helfer geprüft.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9446dbf8846d643920db51addad18ddcddeddad45906cee40a38a752efa11e3e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "schalterwerte_normalisieren",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-z3xt8vnc/check.py\", line 3, in <module>\n    parse_switch = getattr(flask, 'mas_quality_parse_switch')\nAttributeError: module 'flask' has no attribute 'mas_quality_parse_switch'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "response_export_bleibt_nutzbar",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "a5aeb846bbbeb5e85e36194662380dcb79304f08d319d409f801b4a6e14ab824",
+    "review_feedback": "In src/flask/__init__.py:51 prüft `bool(value.strip())` nur, ob nach dem Entfernen von Rand-Leerraum noch Zeichen übrig sind. Dadurch ergeben alle vier gültigen Falschwerte `True`. Unbekannte nichtleere Strings ergeben ebenfalls `True`, und leere oder reine Leerraumstrings ergeben `False`, statt `ValueError` auszulösen.\nKonkrete Korrektur: Ersetze in src/flask/__init__.py:51 die Wahrheitswertprüfung durch eine explizite Zuordnung nach `value.strip().lower()`: Gib für `yes`, `true`, `1`, `on` den Wert `True` und für `no`, `false`, `0`, `off` den Wert `False` zurück; löse für jeden anderen String `ValueError` aus.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den geforderten öffentlichen Namen direkt im Paket und lässt bestehende Exporte unverändert. Die Implementierung entfernt Rand-Leerraum, liefert echte bool-Werte und gibt für die vier Wahrwerte das richtige Ergebnis. Die Unterscheidung zwischen gültigen Falschwerten und ungültigen Strings fehlt.",
+      "analyst_constraints": "Der Analyst benennt die entscheidenden Anforderungen: Normalisierung, exakte Zuordnung, ValueError für unbekannte Strings und bool-Rückgaben. Der interne Reproduktionstest prüft normale und gemischt geschriebene Eingaben mit Rand-Leerraum. Die erwartete Ausnahme ist dagegen nicht durch einen gültigen Test belegt; ihr Fehlen geht direkt aus dem Code hervor.",
+      "regression_risks": "Die Änderung ist additiv: Bestehende Imports und die Versionskonstante bleiben unverändert, und der Funktionsrumpf wird beim Paketimport nicht ausgeführt. Der interne Response-Test stützt nur die Erhaltung dieses Exports im getesteten Umfeld. Der Diff führt keine Python-3.6-inkompatible Syntax oder neue Abhängigkeit ein; eine Prüfung über mehrere Python-Versionen ist nicht dokumentiert.",
+      "counterexample": "Für `\"\\t \\n\"` liefert `strip()` den leeren String, und `bool(\"\")` ergibt `False`. Der normalisierte Wert gehört jedoch zu keiner der beiden erlaubten Mengen und muss daher `ValueError` auslösen.",
+      "test_evidence_assessment": "no_repair_demonstrated. `schalterwerte_normalisieren`: FAIL/FAIL. Auf der Baseline importiert der Test `flask` erfolgreich und scheitert erwartungsgemäß erst an `getattr`, weil der neue Export fehlt. Im Kandidaten erreicht er den Helfer; `actual is expected` prüft sowohl den Wert als auch die echte bool-Rückgabe. Die Assertion für `no` scheitert mit `True` statt `False` und bricht die Schleife vor den übrigen Falschwerten ab. `response_export_bleibt_nutzbar`: PASS/PASS; die Assertions prüfen Status 201 und den unveränderten Byte-Inhalt einer bestehenden `flask.Response`, nicht die Reparatur. `unbekannte_schalterwerte_ablehnen` wurde mangels prüfbarer Assertion als ungültig markiert und liefert keine Testevidenz.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist öffentlich als `flask.mas_quality_parse_switch` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:50 definiert die Funktion im Paketnamensraum; der Kandidatentest erreicht sie über `getattr`.",
+          "critical": true
+        },
+        {
+          "requirement": "Führender und abschließender Leerraum wird vor der Auswertung entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:51 ruft `value.strip()` vor der Wahrheitswertprüfung auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Groß- und Kleinschreibung darf das Ergebnis gültiger ASCII-Schalterwerte nicht verändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:51 unterscheidet überhaupt nicht nach Buchstabeninhalt. Verschiedene Schreibweisen desselben Werts liefern daher dasselbe Ergebnis; für Falschwerte ist dieses Ergebnis allerdings durchgehend falsch.",
+          "critical": true
+        },
+        {
+          "requirement": "`yes`, `true`, `1` und `on` ergeben `True`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Alle vier Werte bleiben nach `strip()` nichtleer und ergeben in src/flask/__init__.py:51 `True`. Die vier entsprechenden Varianten im internen Test stehen vor der zuerst fehlgeschlagenen Assertion.",
+          "critical": true
+        },
+        {
+          "requirement": "`no`, `false`, `0` und `off` ergeben `False`, auch mit gemischter Schreibweise oder Rand-Leerraum.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "In src/flask/__init__.py:51 bleiben alle vier Werte nach `strip()` nichtleer und ergeben deshalb `True`. Der Kandidatentest belegt dies für `no`; derselbe Kontrollfluss gilt für ` FALSE `.",
+          "critical": true
+        },
+        {
+          "requirement": "Unbekannte Strings lösen `ValueError` aus.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "src/flask/__init__.py:51 gibt für einen unbekannten nichtleeren String wie `maybe` den Wert `True` und für einen reinen Leerraumstring `False` zurück. Ein Ablehnungszweig fehlt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung beeinträchtigt die Importierbarkeit des historischen Pakets unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in src/flask/__init__.py ergänzt nur die Funktionsdefinition in Zeilen 50–51: keine neue Abhängigkeit, keine inkompatible Syntax und kein Aufruf beim Import. Der interne Test bestätigt den Import nur in seiner eigenen Umgebung.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten und vorhandene öffentliche Exporte bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt in src/flask/__init__.py:49–51 nur den neuen Helfer und ändert keine vorhandenen Zeilen. Der interne Invariantentest bestätigt zusätzlich den getesteten `flask.Response`-Aufruf.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei gültiger Eingabe ist die Rückgabe ein einzelner echter bool-Wert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/flask/__init__.py:51 verwendet `bool(...)` und gibt damit einen bool-Wert zurück, auch dort, wo dessen Wert fachlich falsch ist.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Prüfung enthält mindestens eine konkrete Assertion für einen nichttrivialen Randfall sowie gewöhnliche Eingaben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest enthält gewöhnliche Werte wie `1` und `no` sowie `\\tTrUe\\n` für kombinierte Groß-/Kleinschreibung und Rand-Leerraum. `actual is expected` prüft jeweils Wert und Typ. Die späteren Fälle nach `no` werden im Kandidatenlauf nicht mehr erreicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/flask/__init__.py"
+      ],
+      "code_context_chars": 1075,
+      "code_context_sha256": "c9440423aceecebe8ea11737d9a6fe41dc327c007a352c02098318874397337f",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-a897a2e89646098e",
+        "report_ids_in_prompt": [
+          "legacy-a897a2e89646098e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 990,
+        "text_sha256": "0310320a59f0593d456adc39d195acdfabfc8364a3c66a3f44bbf5e8308d06e0",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [
+        "unbekannte_schalterwerte_ablehnen: keine prüfbare assert-Anweisung"
+      ],
+      "cases": [
+        {
+          "name": "schalterwerte_normalisieren",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer muss alle acht dokumentierten ASCII-Schalterwerte nach Entfernen führender und abschließender Leerzeichen und unabhängig von der Groß- und Kleinschreibung als echte bool-Werte zurückgeben.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-5msgy8ou/check.py\", line 3, in <module>\n    parse_switch = getattr(flask, 'mas_quality_parse_switch')\nAttributeError: module 'flask' has no attribute 'mas_quality_parse_switch'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-udz1yo6z/check.py\", line 15, in <module>\n    assert actual is expected, (raw, expected, actual)\nAssertionError: ('no', False, True)\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "response_export_bleibt_nutzbar",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar bleiben und der vorhandene öffentliche Export flask.Response muss eine explizit gesetzte Antwort mit unverändertem Status und Inhalt bereitstellen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:1425b0801ddf4b2607e552e56516cce3d389bab0a3ce06f58e6fa6a7835c703c",
+      "generated_tests": [
+        {
+          "name": "schalterwerte_normalisieren",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer muss alle acht dokumentierten ASCII-Schalterwerte nach Entfernen führender und abschließender Leerzeichen und unabhängig von der Groß- und Kleinschreibung als echte bool-Werte zurückgeben.",
+          "sha256": "93fa8ba0d9e0ecbb7450045a67eb042ce1232bc5d4924c860379702b086e0a97",
+          "code": "import flask\n\nparse_switch = getattr(flask, 'mas_quality_parse_switch')\nfor raw, expected in (\n    ('YeS', True),\n    ('\\tTrUe\\n', True),\n    ('1', True),\n    (' ON ', True),\n    ('no', False),\n    (' FALSE ', False),\n    ('0', False),\n    ('\\tOfF ', False),\n):\n    actual = parse_switch(raw)\n    assert actual is expected, (raw, expected, actual)\n"
+        },
+        {
+          "name": "response_export_bleibt_nutzbar",
+          "category": "invariant",
+          "requirement": "Das Paket muss weiterhin importierbar bleiben und der vorhandene öffentliche Export flask.Response muss eine explizit gesetzte Antwort mit unverändertem Status und Inhalt bereitstellen.",
+          "sha256": "5c14afb1559204bb2761edd81e8dba34837aefd70f91763d35ede7cbfac3410b",
+          "code": "import flask\n\nresponse = flask.Response(b'configuration response', status=201)\nassert response.status_code == 201, response.status_code\nassert response.get_data() == b'configuration response', response.get_data()\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Die Reproduktionstests prüfen den neuen öffentlichen Zugriffspunkt, alle acht Schalterwerte und die Ablehnung unbekannter Eingaben. Identitätsvergleiche stellen sicher, dass der Helfer echte bool-Werte statt lediglich gleichwertiger Zahlen liefert. Ein bestehender Flask-Export wird unabhängig vom neuen Helfer geprüft.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9446dbf8846d643920db51addad18ddcddeddad45906cee40a38a752efa11e3e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "schalterwerte_normalisieren",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-5msgy8ou/check.py\", line 3, in <module>\n    parse_switch = getattr(flask, 'mas_quality_parse_switch')\nAttributeError: module 'flask' has no attribute 'mas_quality_parse_switch'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-udz1yo6z/check.py\", line 15, in <module>\n    assert actual is expected, (raw, expected, actual)\nAssertionError: ('no', False, True)\n"
+      },
+      {
+        "name": "response_export_bleibt_nutzbar",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "schalterwerte_normalisieren"
+    ],
+    "reproduction_test_names": [
+      "schalterwerte_normalisieren"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2084,
+        "output_tokens": 566
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4483,
+        "output_tokens": 1329
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4423,
+        "output_tokens": 1711
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 10990,
+    "output_tokens": 3606,
+    "total_tokens": 14596,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2084,
+        "output_tokens": 566,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8906,
+        "output_tokens": 3040,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T10:57:01.428010+00:00"
+}

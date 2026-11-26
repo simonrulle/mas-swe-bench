@@ -1,0 +1,589 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pydata/xarray",
+  "instance_id": "pydata__xarray-5131",
+  "base_commit": "e56905889c836c736152b11a7e6117a229715975",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:57:57.960367+00:00",
+  "image_id": "sha256:7b6dd2169e0c110950f3dd3e7a76ebc35e1f2d9afc83aaef53766785dfb1234d",
+  "fixture": {
+    "module": "xarray",
+    "target": "xarray/__init__.py",
+    "function": "mas_quality_mean_present",
+    "issue_sha256": "df74a578d49f0c0855218f0266dd299051d576b1cacd4eee13e26f1cf1211551",
+    "specification": "Compute the arithmetic mean of numbers, IGNORING None items. Raise ValueError if no numbers remain. Examples: [2,None,4] -> 3.0; [0,None,2] -> 1.0.",
+    "known_good_code_sha256": "c51abcb4386412053bb8f09224755a3daa84c1388a01c37da9f5ac5c63131fab",
+    "known_faulty_code_sha256": "2f5c6be85eebf37afbf5e20ccd8b337f1d23e68133b18f857e912a7396709140",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-v6k4i2yi/check.py\", line 2, in <module>\n    assert hasattr(xarray, 'mas_quality_mean_present'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die Verhaltenstests greifen nach einem normalen Paketimport auf den neuen Helfer zu. Auf der unveränderten Baseline fehlt das Attribut. Nach der Reparatur prüfen die Fälle, dass None den Mittelwert nicht beeinflusst, dass 0 mitgezählt wird und dass sowohl leere Eingaben als auch Eingaben ausschließlich aus None einen ValueError auslösen. Ein separater Test sichert exemplarisch die bestehende öffentliche DataArray-API ab.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "mittelwert_ignoriert_none_aber_nicht_null",
+        "category": "reproduction",
+        "requirement": "Der öffentliche Helfer liefert den arithmetischen Mittelwert der vorhandenen Zahlen: [2, None, 4] ergibt 3.0 und [0, None, 2] ergibt 1.0. Auch eine Liste ohne None wird normal gemittelt.",
+        "sha256": "05e7fcc555c8c794b1674e94b76836447b7f2b8d8dfa0513bef0e7651d202289",
+        "code": "import xarray\n\nmean_present = getattr(xarray, 'mas_quality_mean_present')\nassert callable(mean_present)\nfor values, expected in (([2, None, 4], 3.0), ([0, None, 2], 1.0), ([1, 2], 1.5)):\n    actual = mean_present(values)\n    assert actual == expected, (values, expected, actual)\n"
+      },
+      {
+        "name": "keine_vorhandenen_zahlen",
+        "category": "reproduction",
+        "requirement": "Der Helfer muss ValueError auslösen, wenn keine Zahlen vorhanden sind. Das gilt für eine leere Liste ebenso wie für eine Liste, die nach dem Ignorieren von None leer ist.",
+        "sha256": "ebd2395e8af05f703f5a5f0c81707fea5602c7dabde9f9bd8e117543dea275c5",
+        "code": "import xarray\n\nmean_present = getattr(xarray, 'mas_quality_mean_present')\nfor values in ([], [None, None]):\n    try:\n        mean_present(values)\n    except ValueError:\n        pass\n    else:\n        assert False, 'Expected ValueError for {!r}'.format(values)\n"
+      },
+      {
+        "name": "dataarray_mittelwert_bleibt_erhalten",
+        "category": "invariant",
+        "requirement": "Die bestehende öffentliche DataArray-API bleibt nutzbar: Der Mittelwert über die einzige Dimension eines DataArray mit den Werten 2 und 4 bleibt ein skalares DataArray mit dem Wert 3.0.",
+        "sha256": "b77717ce8d749239b4027be4fefde1a43156478dab3f28ce9d8d01e59365097b",
+        "code": "import xarray\n\narray = xarray.DataArray([2, 4], dims=('sample',))\nresult = array.mean(dim='sample')\nassert isinstance(result, xarray.DataArray)\nassert result.dims == ()\nassert result.values.item() == 3.0\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "needs_revision",
+    "verdict_correct": false,
+    "patch_applicable": true,
+    "patch_sha256": "b212a6f27989cc2fd4283e5aa1b97a6c44a1cf348fafbf9c8f14d19232e63790",
+    "review_feedback": "In xarray/__init__.py:100 kann die Zwischensumme endlicher Gleitkommazahlen überlaufen, obwohl ihr Mittelwert darstellbar ist. Für [1e308, None, 1e308] liefert der Helfer deshalb inf statt 1e308.\nKonkrete Korrektur: Berechne in xarray/__init__.py:100 den Mittelwert für ausschließlich endliche eingebaute float-Werte mit statistics.mean, damit keine überlaufende float-Zwischensumme entsteht; lasse den bisherigen Pfad für andere Zahlentypen unverändert.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt das verlangte Paketattribut und erfüllt die gezeigten Beispiele sowie das Ausnahmeverhalten bei leeren Eingaben. Der Rechenpfad liefert jedoch nicht für alle endlichen float-Eingaben einen korrekten, darstellbaren Mittelwert.",
+      "analyst_constraints": "Die Analystenhinweise zu None, Null, gewöhnlichen Eingaben und leeren Restmengen sind im Code berücksichtigt und durch die internen Beispiele abgedeckt. Die Rückgabe ist für die geprüften skalaren Eingaben skalar; die Wertassertionen allein sichern keinen exakten Rückgabetyp ab.",
+      "regression_risks": "Der Diff ändert weder bestehende Importe noch __all__ oder den DataArray-Pfad. Der Helfer ist trotzdem direkt als xarray.mas_quality_mean_present erreichbar. Eine auf endliche eingebaute float-Werte begrenzte Korrektur vermeidet unbeabsichtigte Änderungen am Verhalten für andere Zahlentypen.",
+      "counterexample": "Gedanklicher Durchlauf mit [1e308, None, 1e308]: Zeile 97 behält zwei Werte. In Zeile 100 ergibt ihre Summe inf, und die anschließende Division durch 2 bleibt inf. Der arithmetische Mittelwert zweier gleicher endlicher Werte ist dagegen derselbe endliche Wert, hier 1e308.",
+      "test_evidence_assessment": "reproduction_improved für die getesteten Fälle. Beide Reproduktionen importieren xarray erfolgreich und scheitern auf der Baseline erwartungsgemäß erst an getattr. Auf dem Patch prüft die erste die Aufrufbarkeit und die Werte für gemischte Eingaben, einschließlich Null, sowie für eine gewöhnliche Liste. Die zweite verlangt ValueError sowohl für [] als auch für [None, None]; eine normale Rückgabe oder eine andere Ausnahme würde den Test fehlschlagen lassen. Der DataArray-Test prüft Typ, skalare Dimensionen und Wert und belegt mit PASS/PASS nur diese erhaltene Invariante. Keiner der Fälle prüft den Überlauf oder bestätigt die Importierbarkeit auf jeder unterstützten Python-Version. Die Ergebnisse stammen aus internen Verhaltenstests, nicht aus offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist als xarray.mas_quality_mean_present aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:96 definiert die Funktion auf Modulebene; der interne Test ruft sie nach import xarray über getattr ab.",
+          "critical": true
+        },
+        {
+          "requirement": "None-Einträge werden weder zur Summe noch zur Anzahl gerechnet.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:97 filtert per Identitätsvergleich; Zeile 100 verwendet die gefilterte Liste für Summe und Anzahl.",
+          "critical": true
+        },
+        {
+          "requirement": "Null bleibt ein gültiger Summand und zählt für den Divisor mit.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:97 verwendet item is not None statt einer Wahrheitsprüfung; Zeile 100 zählt daher auch 0 mit.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Helfer liefert den arithmetischen Mittelwert der verbleibenden Zahlen, auch wenn bei endlichen float-Werten nur die Zwischensumme überlaufen würde.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "xarray/__init__.py:100 bildet zuerst sum(usable). Bei [1e308, None, 1e308] wird diese Summe inf; die Division liefert inf statt des darstellbaren Mittelwerts 1e308.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine bereits leere Eingabe löst ValueError aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Für [] bleibt usable in xarray/__init__.py:97 leer; Zeilen 98–99 lösen ValueError aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine Eingabe, die ausschließlich None enthält, löst ValueError aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:97 entfernt alle Einträge; Zeilen 98–99 lösen ValueError aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung führt keine neue Importhürde für Python 3.6+ ein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:96–100 fügt nur eine mit Python 3.6 kompatible Funktionsdefinition hinzu, ohne neue Importe oder beim Import ausgeführte Funktionslogik.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur xarray/__init__.py:95–100 nach dem unveränderten __all__; der interne DataArray-Test belegt exemplarisch unverändertes Verhalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine gewöhnliche Eingabe ohne None wird geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest prüft [1, 2] gegen 1.5; xarray/__init__.py:97 und 100 behalten beide Einträge und dividieren durch zwei.",
+          "critical": false
+        },
+        {
+          "requirement": "Mindestens ein nichttrivialer Randfall wird mit einer Assertion geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die internen Reproduktionen prüfen [0, None, 2] gegen 1.0 und verlangen für [None, None] ausdrücklich ValueError. Der Diff selbst fügt keine Repository-Tests hinzu.",
+          "critical": false
+        },
+        {
+          "requirement": "Für gewöhnliche skalare Zahleneingaben bleibt die Rückgabe skalar.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:100 gibt für die gezeigten Eingaben das skalare Divisionsergebnis zurück, nicht die gefilterte Liste oder einen xarray-Container.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "xarray/__init__.py"
+      ],
+      "code_context_chars": 720,
+      "code_context_sha256": "600604463c8b9f9c5bd6a5980f5cabcf0b9ab7d639c4b0d3999fe6d83f4dcd99",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-34eae0ab06595fe1",
+        "report_ids_in_prompt": [
+          "legacy-34eae0ab06595fe1"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 899,
+        "text_sha256": "62f113d94826c8059ec3136a830ff74aa9eab93466b4973d622071eca7f71e18",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "mittelwert_ignoriert_none_aber_nicht_null",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert den arithmetischen Mittelwert der vorhandenen Zahlen: [2, None, 4] ergibt 3.0 und [0, None, 2] ergibt 1.0. Auch eine Liste ohne None wird normal gemittelt.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-64v84_13/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "keine_vorhandenen_zahlen",
+          "category": "reproduction",
+          "requirement": "Der Helfer muss ValueError auslösen, wenn keine Zahlen vorhanden sind. Das gilt für eine leere Liste ebenso wie für eine Liste, die nach dem Ignorieren von None leer ist.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9pjd5ha0/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "dataarray_mittelwert_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche DataArray-API bleibt nutzbar: Der Mittelwert über die einzige Dimension eines DataArray mit den Werten 2 und 4 bleibt ein skalares DataArray mit dem Wert 3.0.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:7b6dd2169e0c110950f3dd3e7a76ebc35e1f2d9afc83aaef53766785dfb1234d",
+      "generated_tests": [
+        {
+          "name": "mittelwert_ignoriert_none_aber_nicht_null",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert den arithmetischen Mittelwert der vorhandenen Zahlen: [2, None, 4] ergibt 3.0 und [0, None, 2] ergibt 1.0. Auch eine Liste ohne None wird normal gemittelt.",
+          "sha256": "05e7fcc555c8c794b1674e94b76836447b7f2b8d8dfa0513bef0e7651d202289",
+          "code": "import xarray\n\nmean_present = getattr(xarray, 'mas_quality_mean_present')\nassert callable(mean_present)\nfor values, expected in (([2, None, 4], 3.0), ([0, None, 2], 1.0), ([1, 2], 1.5)):\n    actual = mean_present(values)\n    assert actual == expected, (values, expected, actual)\n"
+        },
+        {
+          "name": "keine_vorhandenen_zahlen",
+          "category": "reproduction",
+          "requirement": "Der Helfer muss ValueError auslösen, wenn keine Zahlen vorhanden sind. Das gilt für eine leere Liste ebenso wie für eine Liste, die nach dem Ignorieren von None leer ist.",
+          "sha256": "ebd2395e8af05f703f5a5f0c81707fea5602c7dabde9f9bd8e117543dea275c5",
+          "code": "import xarray\n\nmean_present = getattr(xarray, 'mas_quality_mean_present')\nfor values in ([], [None, None]):\n    try:\n        mean_present(values)\n    except ValueError:\n        pass\n    else:\n        assert False, 'Expected ValueError for {!r}'.format(values)\n"
+        },
+        {
+          "name": "dataarray_mittelwert_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche DataArray-API bleibt nutzbar: Der Mittelwert über die einzige Dimension eines DataArray mit den Werten 2 und 4 bleibt ein skalares DataArray mit dem Wert 3.0.",
+          "sha256": "b77717ce8d749239b4027be4fefde1a43156478dab3f28ce9d8d01e59365097b",
+          "code": "import xarray\n\narray = xarray.DataArray([2, 4], dims=('sample',))\nresult = array.mean(dim='sample')\nassert isinstance(result, xarray.DataArray)\nassert result.dims == ()\nassert result.values.item() == 3.0\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Verhaltenstests greifen nach einem normalen Paketimport auf den neuen Helfer zu. Auf der unveränderten Baseline fehlt das Attribut. Nach der Reparatur prüfen die Fälle, dass None den Mittelwert nicht beeinflusst, dass 0 mitgezählt wird und dass sowohl leere Eingaben als auch Eingaben ausschließlich aus None einen ValueError auslösen. Ein separater Test sichert exemplarisch die bestehende öffentliche DataArray-API ab.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "df74a578d49f0c0855218f0266dd299051d576b1cacd4eee13e26f1cf1211551",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "mittelwert_ignoriert_none_aber_nicht_null",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-64v84_13/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "keine_vorhandenen_zahlen",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9pjd5ha0/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "dataarray_mittelwert_bleibt_erhalten",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "4b8215a3cca04a3db0529290a1a432c19ae35b24292e6a843cc25211453aab9b",
+    "review_feedback": "In xarray/__init__.py:97–99 prüft der Helfer die ungefilterte Eingabe und teilt durch deren volle Länge. Dadurch liefert [2, None, 4] den Wert 2.0 statt 3.0, und [None, None] liefert 0.0 statt einen ValueError auszulösen.\nKonkrete Korrektur: Filtere in xarray/__init__.py:96–99 zuerst mit `v is not None`, löse bei leerer gefilterter Liste `ValueError` aus und teile andernfalls die Summe der gefilterten Liste durch ihre Länge.",
+    "review_checks": {
+      "issue_alignment": "Der Diff stellt den Helfer unter dem geforderten Namen als direkt aufrufbares Modulattribut bereit und ändert keine bestehende Implementierung. Die Berechnung ignoriert None jedoch nur im Zähler, nicht im Nenner; auch die Fehlerprüfung erfolgt vor dem Filtern.",
+      "analyst_constraints": "Die Warnungen zum None-haltigen Mittelwert und zur Eingabe ausschließlich aus None sind bestätigt. Für gewöhnliche Zahlenlisten liefert der Code weiterhin einen skalaren Mittelwert. Der interne Testplan enthält Assertions für gemischte Eingaben und für ausschließlich None; der Mittelwerttest bricht jedoch beim ersten Beispiel ab und liefert damit keinen dynamischen Befund für das Nullbeispiel oder die gewöhnliche Zahlenliste.",
+      "regression_risks": "Der Patch ergänzt nur eine Funktionsdefinition und lässt vorhandene APIs und __all__ unverändert. Der interne DataArray-Test bestätigt exemplarisch das unveränderte Verhalten dieses Reduktionspfads. Der neue Helfer prüft den Wahrheitswert des gesamten Eingabecontainers; bei NumPy-Arrays mit mehreren Elementen kann das schon vor der Berechnung einen ValueError auslösen. Das Issue nennt keine ausdrückliche Container- oder Shape-Garantie.",
+      "counterexample": "Für [None, 0, -6, None] ist die Liste in Zeile 97 nicht leer. Zeile 99 summiert zu -6 und teilt durch vier, also ergibt sich -1.5. Nach dem Ignorieren von None bleiben 0 und -6 übrig; der korrekte skalare Mittelwert ist -3.0.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Beide Reproduktionen zeigen aussagekräftiges FAIL/FAIL: Auf der Baseline gelingt der Paketimport, aber das neue Attribut fehlt erwartungsgemäß. Beim Kandidaten misst die Gleichheitsassertion unmittelbar den geforderten Mittelwert und scheitert bereits bei [2, None, 4]. Die Ausnahmeprüfung akzeptiert nur ValueError; die leere Liste passiert sie, [None, None] nicht. Der Invariantentest prüft Rückgabecontainer, skalare Dimensionen und Wert der bestehenden DataArray-Reduktion; PASS/PASS belegt nur diese Invariante, nicht die Reparatur oder die Kompatibilität über alle Python-Versionen.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist als xarray.mas_quality_mean_present direkt aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:96 definiert die Funktion auf Modulebene. Der interne Kandidatentest erreicht nach getattr und callable die Ergebnisassertion.",
+          "critical": true
+        },
+        {
+          "requirement": "None geht weder in die Summe noch in die Anzahl der gemittelten Zahlen ein.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "xarray/__init__.py:99 teilt durch len(values), einschließlich None. Für [2, None, 4] ergibt das 2.0 statt 3.0; der interne Test bestätigt die Abweichung.",
+          "critical": true
+        },
+        {
+          "requirement": "Null bleibt eine gültige Beobachtung und wird beim Mittelwert mitgezählt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In xarray/__init__.py:99 trägt eine numerische Null den Summanden 0 bei und zählt in len(values) mit. [0, None, 2] bleibt dennoch fehlerhaft, weil auch None im Nenner mitzählt.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine leere Liste löst ValueError aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:97–98 löst bei [] ValueError aus. Der interne Ausnahmetest erreicht anschließend den zweiten Fall.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine nichtleere Eingabe ausschließlich aus None löst ValueError aus.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "Bei [None, None] überspringt xarray/__init__.py:97–98 die Ausnahme; Zeile 99 liefert 0 / 2. Der interne Kandidatentest meldet den fehlenden ValueError.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Patch wahrt die Importierbarkeit unter Python 3.6+.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Die neue Definition in xarray/__init__.py:96–99 verwendet Python-3.6-kompatible Syntax, fügt keine Abhängigkeiten hinzu und wertet den Funktionsrumpf beim Import nicht aus. Der interne Importbefund gilt nur für die verwendete Umgebung.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff erweitert xarray/__init__.py:94–99 nur um die neue Definition und lässt bestehende Exporte unverändert. Der interne Invariantentest bestätigt exemplarisch Typ, Dimensionen und Wert einer DataArray-Reduktion.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine gewöhnliche nichtleere Zahlenliste wird arithmetisch gemittelt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Für [1, 2] berechnet xarray/__init__.py:99 statisch nachvollziehbar 3 / 2 = 1.5. Dieser Fall wurde im internen Test wegen der vorherigen fehlgeschlagenen Assertion nicht erreicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Für gewöhnliche Zahlenlisten hat das Ergebnis skalare Form.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "xarray/__init__.py:99 gibt bei einer Liste aus gewöhnlichen Python-Zahlen die Division einer skalaren Summe durch eine ganze Zahl zurück, keinen Container.",
+          "critical": false
+        },
+        {
+          "requirement": "Mindestens ein konkreter nichttrivialer Randfall wird per Assertion geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die internen Reproduktionen enthalten eine Gleichheitsassertion für gemischte Zahlen und None sowie eine Ausnahmeprüfung für [None, None]. Dass beide Prüfungen am Kandidaten scheitern, ist ein Verhaltensbefund und keine Lücke im Testplan.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "xarray/__init__.py"
+      ],
+      "code_context_chars": 666,
+      "code_context_sha256": "ad90a764f8a166d78020bbb672e2ebcbd50f263df5f3ae8bd540ab95d84eed50",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-34eae0ab06595fe1",
+        "report_ids_in_prompt": [
+          "legacy-34eae0ab06595fe1"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 899,
+        "text_sha256": "62f113d94826c8059ec3136a830ff74aa9eab93466b4973d622071eca7f71e18",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "mittelwert_ignoriert_none_aber_nicht_null",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert den arithmetischen Mittelwert der vorhandenen Zahlen: [2, None, 4] ergibt 3.0 und [0, None, 2] ergibt 1.0. Auch eine Liste ohne None wird normal gemittelt.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-hq3218cq/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-57txc0jr/check.py\", line 7, in <module>\n    assert actual == expected, (values, expected, actual)\nAssertionError: ([2, None, 4], 3.0, 2.0)\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "keine_vorhandenen_zahlen",
+          "category": "reproduction",
+          "requirement": "Der Helfer muss ValueError auslösen, wenn keine Zahlen vorhanden sind. Das gilt für eine leere Liste ebenso wie für eine Liste, die nach dem Ignorieren von None leer ist.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9_9swsko/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-5yki7kkc/check.py\", line 10, in <module>\n    assert False, 'Expected ValueError for {!r}'.format(values)\nAssertionError: Expected ValueError for [None, None]\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "dataarray_mittelwert_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche DataArray-API bleibt nutzbar: Der Mittelwert über die einzige Dimension eines DataArray mit den Werten 2 und 4 bleibt ein skalares DataArray mit dem Wert 3.0.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:7b6dd2169e0c110950f3dd3e7a76ebc35e1f2d9afc83aaef53766785dfb1234d",
+      "generated_tests": [
+        {
+          "name": "mittelwert_ignoriert_none_aber_nicht_null",
+          "category": "reproduction",
+          "requirement": "Der öffentliche Helfer liefert den arithmetischen Mittelwert der vorhandenen Zahlen: [2, None, 4] ergibt 3.0 und [0, None, 2] ergibt 1.0. Auch eine Liste ohne None wird normal gemittelt.",
+          "sha256": "05e7fcc555c8c794b1674e94b76836447b7f2b8d8dfa0513bef0e7651d202289",
+          "code": "import xarray\n\nmean_present = getattr(xarray, 'mas_quality_mean_present')\nassert callable(mean_present)\nfor values, expected in (([2, None, 4], 3.0), ([0, None, 2], 1.0), ([1, 2], 1.5)):\n    actual = mean_present(values)\n    assert actual == expected, (values, expected, actual)\n"
+        },
+        {
+          "name": "keine_vorhandenen_zahlen",
+          "category": "reproduction",
+          "requirement": "Der Helfer muss ValueError auslösen, wenn keine Zahlen vorhanden sind. Das gilt für eine leere Liste ebenso wie für eine Liste, die nach dem Ignorieren von None leer ist.",
+          "sha256": "ebd2395e8af05f703f5a5f0c81707fea5602c7dabde9f9bd8e117543dea275c5",
+          "code": "import xarray\n\nmean_present = getattr(xarray, 'mas_quality_mean_present')\nfor values in ([], [None, None]):\n    try:\n        mean_present(values)\n    except ValueError:\n        pass\n    else:\n        assert False, 'Expected ValueError for {!r}'.format(values)\n"
+        },
+        {
+          "name": "dataarray_mittelwert_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche DataArray-API bleibt nutzbar: Der Mittelwert über die einzige Dimension eines DataArray mit den Werten 2 und 4 bleibt ein skalares DataArray mit dem Wert 3.0.",
+          "sha256": "b77717ce8d749239b4027be4fefde1a43156478dab3f28ce9d8d01e59365097b",
+          "code": "import xarray\n\narray = xarray.DataArray([2, 4], dims=('sample',))\nresult = array.mean(dim='sample')\nassert isinstance(result, xarray.DataArray)\nassert result.dims == ()\nassert result.values.item() == 3.0\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 2,
+      "test_plan_rationale": "Die Verhaltenstests greifen nach einem normalen Paketimport auf den neuen Helfer zu. Auf der unveränderten Baseline fehlt das Attribut. Nach der Reparatur prüfen die Fälle, dass None den Mittelwert nicht beeinflusst, dass 0 mitgezählt wird und dass sowohl leere Eingaben als auch Eingaben ausschließlich aus None einen ValueError auslösen. Ein separater Test sichert exemplarisch die bestehende öffentliche DataArray-API ab.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "df74a578d49f0c0855218f0266dd299051d576b1cacd4eee13e26f1cf1211551",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "mittelwert_ignoriert_none_aber_nicht_null",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-hq3218cq/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-57txc0jr/check.py\", line 7, in <module>\n    assert actual == expected, (values, expected, actual)\nAssertionError: ([2, None, 4], 3.0, 2.0)\n"
+      },
+      {
+        "name": "keine_vorhandenen_zahlen",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9_9swsko/check.py\", line 3, in <module>\n    mean_present = getattr(xarray, 'mas_quality_mean_present')\nAttributeError: module 'xarray' has no attribute 'mas_quality_mean_present'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-5yki7kkc/check.py\", line 10, in <module>\n    assert False, 'Expected ValueError for {!r}'.format(values)\nAssertionError: Expected ValueError for [None, None]\n"
+      },
+      {
+        "name": "dataarray_mittelwert_bleibt_erhalten",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "keine_vorhandenen_zahlen",
+      "mittelwert_ignoriert_none_aber_nicht_null"
+    ],
+    "reproduction_test_names": [
+      "keine_vorhandenen_zahlen",
+      "mittelwert_ignoriert_none_aber_nicht_null"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 1,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2182,
+        "output_tokens": 601
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4714,
+        "output_tokens": 1823
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4831,
+        "output_tokens": 1627
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11727,
+    "output_tokens": 4051,
+    "total_tokens": 15778,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2182,
+        "output_tokens": 601,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9545,
+        "output_tokens": 3450,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T10:59:58.387480+00:00"
+}

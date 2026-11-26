@@ -1,0 +1,521 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "pytest-dev/pytest",
+  "instance_id": "pytest-dev__pytest-11148",
+  "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:27:51.510215+00:00",
+  "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+  "fixture": {
+    "module": "pytest",
+    "target": "src/pytest/__init__.py",
+    "function": "mas_quality_split_marks",
+    "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+    "specification": "Split a comma-separated list of marks: trim whitespace and DROP empty entries. Examples: 'slow, , integration,, ' -> ['slow','integration']; '' -> [].",
+    "known_good_code_sha256": "b0b08e0cee977f4ab7647b4ca75c3744caf0296c400b0f8cd0a77b0f9fcb1e17",
+    "known_faulty_code_sha256": "91a1483c1eda2e9e8935bb24f5025b21f7ab81788b8a0f9b0769a1e61ed3c557",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-pdvrx7n8/check.py\", line 2, in <module>\n    assert hasattr(pytest, 'mas_quality_split_marks'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Der Reproduktionstest prüft den neuen Zugriff über das Paket und vergleicht die Ergebnisse mit konkreten Listen. Er deckt beide Issue-Beispiele sowie gewöhnliche Eingaben und das Trimmen von Tabs und Zeilenumbrüchen ab. Auf der Baseline schlägt der Attributzugriff erst nach erfolgreichem Paketimport fehl. Ein separater Invariantentest prüft die bestehende Behandlung unbekannter Paketattribute.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "public_split_marks_trims_and_drops_empty_entries",
+        "category": "reproduction",
+        "requirement": "pytest.mas_quality_split_marks ist aufrufbar und liefert die verbleibenden Markennamen in Eingabereihenfolge als Liste. Leerraum an den Rändern sowie leere und nur aus Leerraum bestehende Einträge werden entfernt; eine leere Eingabe ergibt [].",
+        "sha256": "5b1277de1812420ea3ba20377159b24bb50b1e25812fd68a78dc9413274d2cc5",
+        "code": "import pytest\n\nsplit_marks = getattr(pytest, 'mas_quality_split_marks')\nassert callable(split_marks)\n\nfor raw, expected in (\n    ('slow, , integration,, ', ['slow', 'integration']),\n    ('', []),\n    ('unit,smoke', ['unit', 'smoke']),\n    (',\\tslow\\n,\\t, integration\\t,', ['slow', 'integration']),\n):\n    actual = split_marks(raw)\n    assert isinstance(actual, list), (raw, type(actual))\n    assert actual == expected, (raw, actual, expected)\n"
+      },
+      {
+        "name": "unknown_pytest_attribute_still_raises_attribute_error",
+        "category": "invariant",
+        "requirement": "Der Paketimport bleibt möglich, und ein unbekannter Paketattributname löst wie im gezeigten Baseline-Code weiterhin AttributeError aus.",
+        "sha256": "ef5dce68801772c161114b05859e712478f80f76e18efd21351b32481ecf45c7",
+        "code": "import pytest\n\nname = 'mas_quality_unknown_attribute_for_test'\ntry:\n    getattr(pytest, name)\nexcept AttributeError:\n    pass\nelse:\n    assert False, 'Expected AttributeError for ' + name\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "a49d0bf41d0f8e9c10cb52ab4112ee4b26fcf814d3216809c3dd65445634473b",
+    "review_feedback": "Der Patch fügt den Helper direkt im Modul `pytest` hinzu. Für String-Eingaben liefert er eine Liste der getrimmten, nichtleeren Einträge in Eingabereihenfolge. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die neue Modul-Funktion in `src/pytest/__init__.py`. Sie ist wie gefordert als `pytest.mas_quality_split_marks(...)` aufrufbar. `__all__` bleibt unverändert; ein Sternimport ist nicht gefordert.",
+      "analyst_constraints": "Die kritische Warnung zu leeren und nur aus Leerraum bestehenden Feldern ist berücksichtigt: Gefiltert wird nach `strip()`. Der interne Reproduktionstest prüft den nichttrivialen Randfall, gewöhnliche Eingaben und den Listen-Rückgabetyp mit konkreten Assertions.",
+      "regression_risks": "Der Zusatz führt beim Import keine neue Abhängigkeit ein und verwendet Python-3.6-kompatible Syntax. Die vorhandenen Zweige für `Instance` und unbekannte Attribute sind unverändert. Der Testbericht belegt den Import nur in der getesteten Umgebung, nicht auf allen unterstützten Python-Versionen.",
+      "counterexample": "Gedanklich geprüft: `', fast mode , fast mode ,,'` ergibt `['fast mode', 'fast mode']`. Die Kommas trennen die Felder, `strip()` lässt den inneren Leerraum stehen, und die List-Comprehension entfernt weder Duplikate noch ändert sie die Reihenfolge.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Reproduktionstest prüft nach `import pytest` per `getattr` die Aufrufbarkeit, den Listentyp und die exakten Ergebnisse für beide Issue-Beispiele, gewöhnliche Eingaben sowie Tabs und Zeilenumbrüche. Das Baseline-FAIL ist der erwartete `AttributeError` nach erfolgreichem Import; auf dem Patch passieren die Assertions laut Bericht. Der Invariantentest prüft ausdrücklich `AttributeError` für einen unbekannten Attributnamen. Sein PASS/PASS belegt nur, dass der Import und dieses Attributverhalten in der Testumgebung erhalten bleiben. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helper ist als `pytest.mas_quality_split_marks(...)` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:177` definiert den Namen direkt auf Modulebene; der interne `getattr`- und Aufrufbarkeitstest passiert auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Kommas trennen die Markennamen; ihre Eingabereihenfolge bleibt erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` durchläuft `value.split(',')` ohne Sortierung oder Umordnung.",
+          "critical": true
+        },
+        {
+          "requirement": "Führender und nachgestellter Leerraum wird aus jedem Feld entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` gibt für jedes übernommene Feld `part.strip()` zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere und ausschließlich aus Leerraum bestehende Felder werden verworfen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` filtert mit `if part.strip()`; damit entfallen sowohl leere Felder zwischen Kommas als auch Felder, die erst durch Trimmen leer werden.",
+          "critical": true
+        },
+        {
+          "requirement": "Der leere String ergibt `[]`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In `src/pytest/__init__.py:178` wird das einzige von `''.split(',')` erzeugte leere Feld herausgefiltert. Der interne Reproduktionstest vergleicht das Ergebnis ausdrücklich mit `[]`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Zusatz darf die Importierbarkeit unter Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:177–178` ergänzt nur eine mit Python 3.6 kompatible Funktionsdefinition. Der Funktionskörper wird beim Import nicht ausgeführt und der Diff fügt keine Imports hinzu.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs und das Verhalten bei unbekannten Attributen bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur den neuen Namen; der `Instance`-Sonderfall und der abschließende `AttributeError` in `src/pytest/__init__.py:167–173` bleiben unverändert. Der interne Invariantentest bestätigt den `AttributeError` für einen weiterhin unbekannten Namen.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Reproduktionstest importiert zuerst `pytest` und prüft die Baseline-Abwesenheit per `getattr`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der gezeigte Testcode verwendet `import pytest` und danach `getattr(pytest, 'mas_quality_split_marks')`. Der Baseline-Trace zeigt den erwarteten `AttributeError` in `src/pytest/__init__.py:173`, keinen Importfehler.",
+          "critical": false
+        },
+        {
+          "requirement": "Mindestens ein nichttrivialer Randfall mit leeren und nur aus Leerraum bestehenden Feldern wird ausdrücklich geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest vergleicht das Ergebnis für `'slow, , integration,, '` mit `['slow', 'integration']` und prüft zusätzlich einen Fall mit Tabs und Zeilenumbruch.",
+          "critical": true
+        },
+        {
+          "requirement": "Gewöhnliche Eingaben ohne Leerfelder werden korrekt zerlegt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` behält jedes nichtleere Feld bei; der interne Reproduktionstest prüft konkret `'unit,smoke'` gegen `['unit', 'smoke']`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabewert ist für belegte und leere String-Eingaben stets eine Liste.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` verwendet eine List-Comprehension ohne alternativen Rückgabezweig; der interne Reproduktionstest prüft `isinstance(actual, list)` für alle Eingaben.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/pytest/__init__.py"
+      ],
+      "code_context_chars": 761,
+      "code_context_sha256": "e325dfda9522888c369fd627ced75754f979df8c16bbac7ca84d829cc026952a",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-814b27ebf57dbe9a",
+        "report_ids_in_prompt": [
+          "legacy-814b27ebf57dbe9a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 901,
+        "text_sha256": "32d9539291698ffe2d15a0f60c62b89db8b4f6d75695fac677b65055bdae5c06",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "public_split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "pytest.mas_quality_split_marks ist aufrufbar und liefert die verbleibenden Markennamen in Eingabereihenfolge als Liste. Leerraum an den Rändern sowie leere und nur aus Leerraum bestehende Einträge werden entfernt; eine leere Eingabe ergibt [].",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-31ltido0/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "unknown_pytest_attribute_still_raises_attribute_error",
+          "category": "invariant",
+          "requirement": "Der Paketimport bleibt möglich, und ein unbekannter Paketattributname löst wie im gezeigten Baseline-Code weiterhin AttributeError aus.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+      "generated_tests": [
+        {
+          "name": "public_split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "pytest.mas_quality_split_marks ist aufrufbar und liefert die verbleibenden Markennamen in Eingabereihenfolge als Liste. Leerraum an den Rändern sowie leere und nur aus Leerraum bestehende Einträge werden entfernt; eine leere Eingabe ergibt [].",
+          "sha256": "5b1277de1812420ea3ba20377159b24bb50b1e25812fd68a78dc9413274d2cc5",
+          "code": "import pytest\n\nsplit_marks = getattr(pytest, 'mas_quality_split_marks')\nassert callable(split_marks)\n\nfor raw, expected in (\n    ('slow, , integration,, ', ['slow', 'integration']),\n    ('', []),\n    ('unit,smoke', ['unit', 'smoke']),\n    (',\\tslow\\n,\\t, integration\\t,', ['slow', 'integration']),\n):\n    actual = split_marks(raw)\n    assert isinstance(actual, list), (raw, type(actual))\n    assert actual == expected, (raw, actual, expected)\n"
+        },
+        {
+          "name": "unknown_pytest_attribute_still_raises_attribute_error",
+          "category": "invariant",
+          "requirement": "Der Paketimport bleibt möglich, und ein unbekannter Paketattributname löst wie im gezeigten Baseline-Code weiterhin AttributeError aus.",
+          "sha256": "ef5dce68801772c161114b05859e712478f80f76e18efd21351b32481ecf45c7",
+          "code": "import pytest\n\nname = 'mas_quality_unknown_attribute_for_test'\ntry:\n    getattr(pytest, name)\nexcept AttributeError:\n    pass\nelse:\n    assert False, 'Expected AttributeError for ' + name\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft den neuen Zugriff über das Paket und vergleicht die Ergebnisse mit konkreten Listen. Er deckt beide Issue-Beispiele sowie gewöhnliche Eingaben und das Trimmen von Tabs und Zeilenumbrüchen ab. Auf der Baseline schlägt der Attributzugriff erst nach erfolgreichem Paketimport fehl. Ein separater Invariantentest prüft die bestehende Behandlung unbekannter Paketattribute.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "public_split_marks_trims_and_drops_empty_entries",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-31ltido0/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "unknown_pytest_attribute_still_raises_attribute_error",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "43b6d51c958484d555dc4d4576f38ad9acbd65d4461f07e5659edce1051de012",
+    "review_feedback": "Die Hilfsfunktion ist als pytest.mas_quality_split_marks aufrufbar, filtert aber keine leeren Einträge. In src/pytest/__init__.py:178 wird jedes Teilstück nach strip() in die Ergebnisliste aufgenommen. Dadurch liefert die Funktion für eine leere Eingabe [''] statt [] und behält auch Einträge, die nur aus Leerraum bestehen.\nKonkrete Korrektur: Ersetze die Listenkomprehension in src/pytest/__init__.py:178 durch eine Python-3.6-kompatible Schleife, die jedes Teilstück mit strip() trimmt und nur nichtleere Ergebnisse in Eingabereihenfolge zur Rückgabeliste hinzufügt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den geforderten öffentlichen Helfer an der richtigen Stelle. Kommatrennung, Trimmen, Reihenfolge und Listentyp stimmen, aber das geforderte Entfernen leerer Einträge fehlt. Der Diff ändert keine bestehende API.",
+      "analyst_constraints": "Die Analystenwarnung zum Entfernen leerer Einträge bestätigt sich. Gewöhnliche Eingaben und der stabile Rückgabetyp sind statisch nachvollziehbar. Der interne Reproduktionstest enthält die geforderte Assertion für den nichttrivialen Randfall und scheitert genau daran; die späteren Fälle der Schleife wurden im Kandidatenlauf nicht erreicht.",
+      "regression_risks": "Die neue Funktionsdefinition führt beim Import keine Funktionslogik aus und verwendet keine Syntax, die neuer als Python 3.6 ist. Die bestehende Behandlung von Instance und unbekannten Attributen bleibt unverändert. Der interne Test belegt den Paketimport nur in seiner Testumgebung, nicht auf allen unterstützten Python-Versionen.",
+      "counterexample": "Für '\\t,\\n' entstehen zwei Teilstücke. Beide werden zu '', und die aktuelle Komprehension liefert ['', ''] statt []. Es darf auch dann kein Eintrag übrig bleiben, wenn jedes Teilstück vor dem Trimmen nichtleer war.",
+      "test_evidence_assessment": "no_repair_demonstrated. Der Reproduktionstest ist aussagekräftig: Die Baseline importiert pytest und scheitert erwartungsgemäß erst bei getattr am fehlenden Helfer. Der Kandidat erreicht nach erfolgreicher Aufrufbarkeits- und Listenprüfung den ersten Ergebnisvergleich, der die zusätzlichen leeren Strings direkt nachweist. FAIL/FAIL zeigt damit ein ungelöstes Problem, nicht einen Import- oder Infrastrukturfehler. Der Invariantentest prüft durch den Import und den erwarteten AttributeError für einen unbekannten Namen genau diesen bestehenden Zugriffspfad; PASS/PASS belegt dessen Erhalt, nicht die Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist direkt als pytest.mas_quality_split_marks aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:177 definiert die Funktion auf Modulebene; im Kandidatenlauf wurde sie über getattr gefunden und aufgerufen.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Eingabe wird an Kommas aufgeteilt, und Rand-Leerraum wird von jedem Teilstück entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:178 verwendet value.split(',') und part.strip().",
+          "critical": true
+        },
+        {
+          "requirement": "Leere und ausschließlich aus Leerraum bestehende Einträge werden verworfen.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "src/pytest/__init__.py:178 übernimmt jedes Ergebnis von strip() ungefiltert. Für 'slow, , integration,, ' gibt der Kandidat ['slow', '', 'integration', '', ''] zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine leere Eingabe ergibt [].",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "In src/pytest/__init__.py:178 ergibt ''.split(',') die Liste ['']; das einzige Teilstück bleibt beim Trimmen unverändert und wird übernommen.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung bleibt mit dem Paketimport unter Python 3.6+ kompatibel.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in src/pytest/__init__.py:176–178 fügt nur eine gewöhnliche Funktionsdefinition ohne Abhängigkeiten oder neuere Syntax hinzu. Das ist ein statischer Befund zur Änderung, kein separater Lauf unter Python 3.6.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff fügt nur den neuen Modulnamen hinzu. Insbesondere bleiben der Instance-Sonderfall und der AttributeError für unbekannte Namen in src/pytest/__init__.py:167–173 unverändert; letzterer wurde intern auf beiden Versionen geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein nichttrivialer Randfall wird mit einer konkreten Ergebnis-Assertion geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest vergleicht die Ausgabe für 'slow, , integration,, ' mit ['slow', 'integration']; diese Assertion schlägt im Kandidatenlauf fehl.",
+          "critical": false
+        },
+        {
+          "requirement": "Gewöhnliche Eingaben behalten ihre Markennamen in Eingabereihenfolge.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Listenkomprehension in src/pytest/__init__.py:178 durchläuft die Teilstücke in Reihenfolge und lässt etwa bei 'unit,smoke' beide Namen unverändert. Der entsprechende Testfall wurde nach der vorherigen fehlgeschlagenen Assertion nicht erreicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Funktion liefert für String-Eingaben stets eine Liste von Strings.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:178 gibt eine Listenkomprehension aus den String-Ergebnissen von strip() zurück. Der falsche Listeninhalt verletzt nicht den Rückgabetyp.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/pytest/__init__.py"
+      ],
+      "code_context_chars": 745,
+      "code_context_sha256": "91b276643d436fd5dbba1b065851a7fb1c64d211ad8d239391daa8074783ce50",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-814b27ebf57dbe9a",
+        "report_ids_in_prompt": [
+          "legacy-814b27ebf57dbe9a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 901,
+        "text_sha256": "32d9539291698ffe2d15a0f60c62b89db8b4f6d75695fac677b65055bdae5c06",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "public_split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "pytest.mas_quality_split_marks ist aufrufbar und liefert die verbleibenden Markennamen in Eingabereihenfolge als Liste. Leerraum an den Rändern sowie leere und nur aus Leerraum bestehende Einträge werden entfernt; eine leere Eingabe ergibt [].",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-p5acpvrk/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-x0ydqfzd/check.py\", line 14, in <module>\n    assert actual == expected, (raw, actual, expected)\nAssertionError: ('slow, , integration,, ', ['slow', '', 'integration', '', ''], ['slow', 'integration'])\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "unknown_pytest_attribute_still_raises_attribute_error",
+          "category": "invariant",
+          "requirement": "Der Paketimport bleibt möglich, und ein unbekannter Paketattributname löst wie im gezeigten Baseline-Code weiterhin AttributeError aus.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+      "generated_tests": [
+        {
+          "name": "public_split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "pytest.mas_quality_split_marks ist aufrufbar und liefert die verbleibenden Markennamen in Eingabereihenfolge als Liste. Leerraum an den Rändern sowie leere und nur aus Leerraum bestehende Einträge werden entfernt; eine leere Eingabe ergibt [].",
+          "sha256": "5b1277de1812420ea3ba20377159b24bb50b1e25812fd68a78dc9413274d2cc5",
+          "code": "import pytest\n\nsplit_marks = getattr(pytest, 'mas_quality_split_marks')\nassert callable(split_marks)\n\nfor raw, expected in (\n    ('slow, , integration,, ', ['slow', 'integration']),\n    ('', []),\n    ('unit,smoke', ['unit', 'smoke']),\n    (',\\tslow\\n,\\t, integration\\t,', ['slow', 'integration']),\n):\n    actual = split_marks(raw)\n    assert isinstance(actual, list), (raw, type(actual))\n    assert actual == expected, (raw, actual, expected)\n"
+        },
+        {
+          "name": "unknown_pytest_attribute_still_raises_attribute_error",
+          "category": "invariant",
+          "requirement": "Der Paketimport bleibt möglich, und ein unbekannter Paketattributname löst wie im gezeigten Baseline-Code weiterhin AttributeError aus.",
+          "sha256": "ef5dce68801772c161114b05859e712478f80f76e18efd21351b32481ecf45c7",
+          "code": "import pytest\n\nname = 'mas_quality_unknown_attribute_for_test'\ntry:\n    getattr(pytest, name)\nexcept AttributeError:\n    pass\nelse:\n    assert False, 'Expected AttributeError for ' + name\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest prüft den neuen Zugriff über das Paket und vergleicht die Ergebnisse mit konkreten Listen. Er deckt beide Issue-Beispiele sowie gewöhnliche Eingaben und das Trimmen von Tabs und Zeilenumbrüchen ab. Auf der Baseline schlägt der Attributzugriff erst nach erfolgreichem Paketimport fehl. Ein separater Invariantentest prüft die bestehende Behandlung unbekannter Paketattribute.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "public_split_marks_trims_and_drops_empty_entries",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-p5acpvrk/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-x0ydqfzd/check.py\", line 14, in <module>\n    assert actual == expected, (raw, actual, expected)\nAssertionError: ('slow, , integration,, ', ['slow', '', 'integration', '', ''], ['slow', 'integration'])\n"
+      },
+      {
+        "name": "unknown_pytest_attribute_still_raises_attribute_error",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "public_split_marks_trims_and_drops_empty_entries"
+    ],
+    "reproduction_test_names": [
+      "public_split_marks_trims_and_drops_empty_entries"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2285,
+        "output_tokens": 461
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4365,
+        "output_tokens": 1582
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4440,
+        "output_tokens": 1425
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11090,
+    "output_tokens": 3468,
+    "total_tokens": 14558,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2285,
+        "output_tokens": 461,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8805,
+        "output_tokens": 3007,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:28:48.768194+00:00"
+}

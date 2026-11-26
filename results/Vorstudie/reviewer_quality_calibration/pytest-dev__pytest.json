@@ -1,0 +1,521 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "pytest-dev/pytest",
+  "instance_id": "pytest-dev__pytest-11148",
+  "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:01:01.599259+00:00",
+  "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+  "fixture": {
+    "module": "pytest",
+    "target": "src/pytest/__init__.py",
+    "function": "mas_quality_split_marks",
+    "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+    "specification": "Split a comma-separated list of marks: trim whitespace and DROP empty entries. Examples: 'slow, , integration,, ' -> ['slow','integration']; '' -> [].",
+    "known_good_code_sha256": "b0b08e0cee977f4ab7647b4ca75c3744caf0296c400b0f8cd0a77b0f9fcb1e17",
+    "known_faulty_code_sha256": "91a1483c1eda2e9e8935bb24f5025b21f7ab81788b8a0f9b0769a1e61ed3c557",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-w2mi1dfr/check.py\", line 2, in <module>\n    assert hasattr(pytest, 'mas_quality_split_marks'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Der Reproduktionstest ruft den neuen Helfer über die öffentliche Paket-API auf und prüft die Reihenfolge, das Trimmen von Leerraum und das Entfernen leerer Einträge. Auf der Baseline scheitert er am fehlenden Attribut. Der Invariantentest prüft unabhängig davon, dass die bestehende API zum Erzeugen und Anwenden eines Markers weiterhin funktioniert.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "split_marks_trims_and_drops_empty_entries",
+        "category": "reproduction",
+        "requirement": "`pytest.mas_quality_split_marks` ist aufrufbar und liefert eine Liste bereinigter Markernamen in Eingabereihenfolge. Leere und nur aus Leerraum bestehende Einträge werden verworfen, auch wenn dadurch die gesamte Ergebnisliste leer wird.",
+        "sha256": "eb172f6dfb008d4a4aa4088d194861349febbbda6c77f8500e242a4bebbb5049",
+        "code": "import pytest\n\nsplit_marks = getattr(pytest, 'mas_quality_split_marks')\nassert callable(split_marks)\n\nfor raw, expected in [\n    ('slow, , integration,, ', ['slow', 'integration']),\n    ('', []),\n    ('integration,slow', ['integration', 'slow']),\n    ('\\tunit\\n,\\tintegration\\t', ['unit', 'integration']),\n    (' ,\\t,\\n,', []),\n]:\n    actual = split_marks(raw)\n    assert isinstance(actual, list), (raw, actual)\n    assert actual == expected, (raw, actual, expected)\n"
+      },
+      {
+        "name": "existing_mark_decorator_still_attaches_marker",
+        "category": "invariant",
+        "requirement": "Die bestehende öffentliche API `pytest.mark` bleibt unverändert nutzbar: Der Marker `skip` zeichnet eine Funktion mit seinem Namen und dem angegebenen Grund aus.",
+        "sha256": "f2554a88054f77f4a8bad104b3b7c90c8db142534e12616b6146bf5f6c788d74",
+        "code": "import pytest\n\n@pytest.mark.skip(reason='calibration fixture')\ndef example():\n    pass\n\nassert len(example.pytestmark) == 1\nmarker = example.pytestmark[0]\nassert marker.name == 'skip'\nassert marker.kwargs == {'reason': 'calibration fixture'}\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "a49d0bf41d0f8e9c10cb52ab4112ee4b26fcf814d3216809c3dd65445634473b",
+    "review_feedback": "Der Patch stellt `pytest.mas_quality_split_marks` als aufrufbare Funktion bereit. Sie trennt am Komma, trimmt Leerraum und verwirft Einträge, die danach leer sind. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich eine Funktion auf Modulebene in `src/pytest/__init__.py`. Der geforderte Zugriff über `pytest.mas_quality_split_marks` benötigt keinen Eintrag in `__all__`; der bestehende Sternimport bleibt unverändert.",
+      "analyst_constraints": "Die vom Analysten geforderten Prüfungen für den nichttrivialen Leerraum- und Leerfeldrandfall, gewöhnliche Eingaben und den stabilen Listenrückgabetyp sind in der internen Reproduktion enthalten. Der Diff ändert keine bestehende API-Implementierung.",
+      "regression_risks": "Die neue Funktion wird beim Import definiert, aber nicht ausgeführt; sie fügt keine Abhängigkeit hinzu und verwendet mit Python 3.6 kompatible Syntax. Der bestehende `__getattr__`-Pfad bleibt unverändert. Die interne Evidenz deckt einen bestehenden Markerpfad ab, aber weder sämtliche APIs noch einen Import unter Python 3.6 gesondert.",
+      "counterexample": "Bei `', slow ,slow,\\n'` erzeugt `split(',')` vier Felder. Der Filter entfernt das erste und das letzte; die beiden mittleren werden zu `['slow', 'slow']`. Damit gehen weder Reihenfolge noch Wiederholungen verloren.",
+      "test_evidence_assessment": "reproduction_improved. Die Reproduktion importiert `pytest` zuerst; auf der Baseline scheitert erst `getattr` mit dem erwarteten `AttributeError`. Auf dem Kandidaten prüfen die Assertions Aufrufbarkeit, Listenform und exakte Ergebnisse für gewöhnliche, leere und leerraumhaltige Eingaben. Der Invariantentest ist auf beiden Versionen erfolgreich und prüft genau einen angehängten `skip`-Marker mit dem erwarteten Grund. Das belegt den Erhalt dieses Markerpfads, nicht die Reparatur. Die Python-Version der Testumgebung ist nicht angegeben.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist direkt als `pytest.mas_quality_split_marks` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:177` definiert die Funktion auf Modulebene; die interne Reproduktion prüft `getattr` und `callable`.",
+          "critical": true
+        },
+        {
+          "requirement": "Kommagetrennte Markernamen werden in Eingabereihenfolge aufgeteilt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` iteriert über `value.split(',')`, ohne die Felder umzusortieren.",
+          "critical": true
+        },
+        {
+          "requirement": "Führender und nachgestellter Leerraum wird von jedem zurückgegebenen Markernamen entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` nimmt `part.strip()` statt des ursprünglichen Felds in die Liste auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere und ausschließlich aus Leerraum bestehende Felder werden verworfen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` filtert nach `part.strip()`, sodass auch Felder entfallen, die erst durch das Trimmen leer werden.",
+          "critical": true
+        },
+        {
+          "requirement": "Die leere Eingabe ergibt `[]`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178`: `''.split(',')` liefert ein einzelnes leeres Feld, das der Filter verwirft.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung beeinträchtigt die Importierbarkeit unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:176–178` ergänzt nur eine unter Python 3.6 syntaktisch gültige Funktionsdefinition ohne importzeitige Abhängigkeiten oder Aufrufe. Ein Lauf unter Python 3.6 ist nicht separat belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs behalten ihr Verhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur die neue Modulbindung in `src/pytest/__init__.py:176–178`; `__all__` und `__getattr__` bleiben unverändert. Der interne Invariantentest bestätigt zusätzlich den geprüften `pytest.mark.skip`-Pfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Randfall mit Leerraum und leeren Feldern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`split_marks_trims_and_drops_empty_entries` prüft die exakten Rückgaben für `'slow, , integration,, '` und für eine Eingabe aus Kommas und Leerraum ohne Markernamen.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine gewöhnliche kommagetrennte Eingabe wird geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die interne Reproduktion prüft `'integration,slow'` gegen `['integration', 'slow']`.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Rückgabetyp bleibt für gewöhnliche und leere Ergebnisse eine Liste.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/pytest/__init__.py:178` gibt eine Listenkomprehension zurück; die interne Reproduktion prüft `isinstance(actual, list)` für jeden Fall.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/pytest/__init__.py"
+      ],
+      "code_context_chars": 761,
+      "code_context_sha256": "e325dfda9522888c369fd627ced75754f979df8c16bbac7ca84d829cc026952a",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-814b27ebf57dbe9a",
+        "report_ids_in_prompt": [
+          "legacy-814b27ebf57dbe9a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 901,
+        "text_sha256": "32d9539291698ffe2d15a0f60c62b89db8b4f6d75695fac677b65055bdae5c06",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "`pytest.mas_quality_split_marks` ist aufrufbar und liefert eine Liste bereinigter Markernamen in Eingabereihenfolge. Leere und nur aus Leerraum bestehende Einträge werden verworfen, auch wenn dadurch die gesamte Ergebnisliste leer wird.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-jo6kh3__/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "existing_mark_decorator_still_attaches_marker",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API `pytest.mark` bleibt unverändert nutzbar: Der Marker `skip` zeichnet eine Funktion mit seinem Namen und dem angegebenen Grund aus.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+      "generated_tests": [
+        {
+          "name": "split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "`pytest.mas_quality_split_marks` ist aufrufbar und liefert eine Liste bereinigter Markernamen in Eingabereihenfolge. Leere und nur aus Leerraum bestehende Einträge werden verworfen, auch wenn dadurch die gesamte Ergebnisliste leer wird.",
+          "sha256": "eb172f6dfb008d4a4aa4088d194861349febbbda6c77f8500e242a4bebbb5049",
+          "code": "import pytest\n\nsplit_marks = getattr(pytest, 'mas_quality_split_marks')\nassert callable(split_marks)\n\nfor raw, expected in [\n    ('slow, , integration,, ', ['slow', 'integration']),\n    ('', []),\n    ('integration,slow', ['integration', 'slow']),\n    ('\\tunit\\n,\\tintegration\\t', ['unit', 'integration']),\n    (' ,\\t,\\n,', []),\n]:\n    actual = split_marks(raw)\n    assert isinstance(actual, list), (raw, actual)\n    assert actual == expected, (raw, actual, expected)\n"
+        },
+        {
+          "name": "existing_mark_decorator_still_attaches_marker",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API `pytest.mark` bleibt unverändert nutzbar: Der Marker `skip` zeichnet eine Funktion mit seinem Namen und dem angegebenen Grund aus.",
+          "sha256": "f2554a88054f77f4a8bad104b3b7c90c8db142534e12616b6146bf5f6c788d74",
+          "code": "import pytest\n\n@pytest.mark.skip(reason='calibration fixture')\ndef example():\n    pass\n\nassert len(example.pytestmark) == 1\nmarker = example.pytestmark[0]\nassert marker.name == 'skip'\nassert marker.kwargs == {'reason': 'calibration fixture'}\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest ruft den neuen Helfer über die öffentliche Paket-API auf und prüft die Reihenfolge, das Trimmen von Leerraum und das Entfernen leerer Einträge. Auf der Baseline scheitert er am fehlenden Attribut. Der Invariantentest prüft unabhängig davon, dass die bestehende API zum Erzeugen und Anwenden eines Markers weiterhin funktioniert.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "split_marks_trims_and_drops_empty_entries",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-jo6kh3__/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "existing_mark_decorator_still_attaches_marker",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "43b6d51c958484d555dc4d4576f38ad9acbd65d4461f07e5659edce1051de012",
+    "review_feedback": "In src/pytest/__init__.py:178 wird jedes durch Kommas getrennte Segment getrimmt, aber keines verworfen. Dadurch liefert der Helfer für '' fälschlich ['']; beim gemischten Issue-Beispiel bestätigt der interne Reproduktionstest denselben Fehler.\nKonkrete Korrektur: Filtere in src/pytest/__init__.py:178 die Segmente nach dem Trimmen, sodass nur nichtleere Strings in die Ergebnisliste gelangen; verwende dabei Python-3.6-kompatible Syntax.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt die gewünschte öffentliche Paketfunktion und implementiert das Aufteilen und Trimmen in Eingabereihenfolge. Das ausdrücklich verlangte Entfernen leerer Einträge fehlt.",
+      "analyst_constraints": "Der Analyst benennt den entscheidenden Randfall korrekt. Der generierte Test prüft ihn mit einer konkreten Soll-Liste und enthält zusätzlich Assertions für gewöhnliche Eingaben und den Rückgabetyp. Die Ausführung erreicht wegen des ersten Fehlers die späteren Eingabefälle nicht.",
+      "regression_risks": "Der Diff ändert weder bestehende Imports noch __getattr__ und führt keine neue Abhängigkeit ein. Der interne Test stützt den Erhalt des geprüften pytest.mark.skip-Verhaltens. Er belegt weder die Erhaltung aller bestehenden APIs noch die Importierbarkeit unter Python 3.6.",
+      "counterexample": "Für ',\\t,\\n,' erzeugt split vier Segmente. Nach strip sind alle vier leer, und Zeile 178 gibt ['', '', '', ''] statt [] zurück.",
+      "test_evidence_assessment": "no_repair_demonstrated. Der Reproduktionstest prüft die öffentliche Aufrufbarkeit per getattr und danach Listentyp sowie exakte Inhalte in Eingabereihenfolge. Der AttributeError der Baseline ist erwartete funktionale Evidenz nach erfolgreichem Import. Beim Kandidaten passieren Aufrufbarkeit und Listentyp für den ersten Fall; die Inhaltsassertion scheitert an den verbliebenen Leerstrings. Das FAIL/FAIL ist damit aussagekräftig. Der Invariantentest prüft genau einen angehängten skip-Marker mit korrektem Namen und Grund; PASS/PASS belegt nur den Erhalt dieses Verhaltens. Beide Befunde stammen aus internen, nicht offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist als pytest.mas_quality_split_marks aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:177 definiert die Funktion direkt im Paketmodul; der Kandidatentest erreicht nach getattr und callable den Funktionsaufruf.",
+          "critical": true
+        },
+        {
+          "requirement": "Kommagetrennte Einträge werden in Eingabereihenfolge getrennt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:178 iteriert in der von value.split(',') gelieferten Reihenfolge.",
+          "critical": true
+        },
+        {
+          "requirement": "Führender und nachgestellter Leerraum wird pro Eintrag entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:178 wendet part.strip() auf jedes Segment an.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere und nach dem Trimmen leere Einträge werden verworfen.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "src/pytest/__init__.py:178 übernimmt jedes getrimmte Segment ohne Filter. Der Kandidatentest erhält ['slow', '', 'integration', '', ''] statt ['slow', 'integration'].",
+          "critical": true
+        },
+        {
+          "requirement": "Die leere Eingabe ergibt eine leere Liste.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "In src/pytest/__init__.py:178 liefert ''.split(',') genau ein leeres Segment; die ungefilterte Comprehension liefert daher [''].",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung darf die Importierbarkeit unter Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Die Ergänzung in src/pytest/__init__.py:176–178 verwendet Python-3.6-kompatible Syntax und führt beim Import weder neue Imports noch den Funktionsrumpf aus. Ein Importlauf speziell unter Python 3.6 ist nicht belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs werden nicht verändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur die Funktion in src/pytest/__init__.py:176–178; die bestehende Attributbehandlung in Zeilen 167–173 bleibt unverändert. Der interne Invariantentest bestätigt zusätzlich den geprüften skip-Dekoratorfall.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine konkrete Assertion prüft einen nichttrivialen Leersegment-Randfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der generierte Reproduktionstest vergleicht das Ergebnis für 'slow, , integration,, ' exakt mit ['slow', 'integration']; die Assertion deckt den Fehler auf.",
+          "critical": false
+        },
+        {
+          "requirement": "Gewöhnliche Eingaben ohne leere Segmente ergeben die erwarteten Markernamen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/pytest/__init__.py:178 ergibt für 'integration,slow' statisch ['integration', 'slow']. Die entsprechende generierte Assertion wurde wegen des früheren Fehlers nicht erreicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabecontainer bleibt für String-Eingaben eine Liste von Strings.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Listen-Comprehension in src/pytest/__init__.py:178 liefert eine Liste der durch strip erzeugten Strings. Der Typcheck für den ersten Fall wird im Kandidatentest vor der fehlgeschlagenen Inhaltsassertion passiert.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/pytest/__init__.py"
+      ],
+      "code_context_chars": 745,
+      "code_context_sha256": "91b276643d436fd5dbba1b065851a7fb1c64d211ad8d239391daa8074783ce50",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-814b27ebf57dbe9a",
+        "report_ids_in_prompt": [
+          "legacy-814b27ebf57dbe9a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 901,
+        "text_sha256": "32d9539291698ffe2d15a0f60c62b89db8b4f6d75695fac677b65055bdae5c06",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "`pytest.mas_quality_split_marks` ist aufrufbar und liefert eine Liste bereinigter Markernamen in Eingabereihenfolge. Leere und nur aus Leerraum bestehende Einträge werden verworfen, auch wenn dadurch die gesamte Ergebnisliste leer wird.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-qho7bfc_/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-dc5833i1/check.py\", line 15, in <module>\n    assert actual == expected, (raw, actual, expected)\nAssertionError: ('slow, , integration,, ', ['slow', '', 'integration', '', ''], ['slow', 'integration'])\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "existing_mark_decorator_still_attaches_marker",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API `pytest.mark` bleibt unverändert nutzbar: Der Marker `skip` zeichnet eine Funktion mit seinem Namen und dem angegebenen Grund aus.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+      "generated_tests": [
+        {
+          "name": "split_marks_trims_and_drops_empty_entries",
+          "category": "reproduction",
+          "requirement": "`pytest.mas_quality_split_marks` ist aufrufbar und liefert eine Liste bereinigter Markernamen in Eingabereihenfolge. Leere und nur aus Leerraum bestehende Einträge werden verworfen, auch wenn dadurch die gesamte Ergebnisliste leer wird.",
+          "sha256": "eb172f6dfb008d4a4aa4088d194861349febbbda6c77f8500e242a4bebbb5049",
+          "code": "import pytest\n\nsplit_marks = getattr(pytest, 'mas_quality_split_marks')\nassert callable(split_marks)\n\nfor raw, expected in [\n    ('slow, , integration,, ', ['slow', 'integration']),\n    ('', []),\n    ('integration,slow', ['integration', 'slow']),\n    ('\\tunit\\n,\\tintegration\\t', ['unit', 'integration']),\n    (' ,\\t,\\n,', []),\n]:\n    actual = split_marks(raw)\n    assert isinstance(actual, list), (raw, actual)\n    assert actual == expected, (raw, actual, expected)\n"
+        },
+        {
+          "name": "existing_mark_decorator_still_attaches_marker",
+          "category": "invariant",
+          "requirement": "Die bestehende öffentliche API `pytest.mark` bleibt unverändert nutzbar: Der Marker `skip` zeichnet eine Funktion mit seinem Namen und dem angegebenen Grund aus.",
+          "sha256": "f2554a88054f77f4a8bad104b3b7c90c8db142534e12616b6146bf5f6c788d74",
+          "code": "import pytest\n\n@pytest.mark.skip(reason='calibration fixture')\ndef example():\n    pass\n\nassert len(example.pytestmark) == 1\nmarker = example.pytestmark[0]\nassert marker.name == 'skip'\nassert marker.kwargs == {'reason': 'calibration fixture'}\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest ruft den neuen Helfer über die öffentliche Paket-API auf und prüft die Reihenfolge, das Trimmen von Leerraum und das Entfernen leerer Einträge. Auf der Baseline scheitert er am fehlenden Attribut. Der Invariantentest prüft unabhängig davon, dass die bestehende API zum Erzeugen und Anwenden eines Markers weiterhin funktioniert.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "cd0d44407e224aa524a5b430fe783a706d6e9b27eb6fd7ecb634d10e66a62f0e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "split_marks_trims_and_drops_empty_entries",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-qho7bfc_/check.py\", line 3, in <module>\n    split_marks = getattr(pytest, 'mas_quality_split_marks')\n  File \"/testbed/src/pytest/__init__.py\", line 173, in __getattr__\n    raise AttributeError(f\"module {__name__} has no attribute {name}\")\nAttributeError: module pytest has no attribute mas_quality_split_marks\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-dc5833i1/check.py\", line 15, in <module>\n    assert actual == expected, (raw, actual, expected)\nAssertionError: ('slow, , integration,, ', ['slow', '', 'integration', '', ''], ['slow', 'integration'])\n"
+      },
+      {
+        "name": "existing_mark_decorator_still_attaches_marker",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "split_marks_trims_and_drops_empty_entries"
+    ],
+    "reproduction_test_names": [
+      "split_marks_trims_and_drops_empty_entries"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2285,
+        "output_tokens": 478
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4388,
+        "output_tokens": 1431
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4462,
+        "output_tokens": 1426
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11135,
+    "output_tokens": 3335,
+    "total_tokens": 14470,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2285,
+        "output_tokens": 478,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8850,
+        "output_tokens": 2857,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:02:03.568680+00:00"
+}

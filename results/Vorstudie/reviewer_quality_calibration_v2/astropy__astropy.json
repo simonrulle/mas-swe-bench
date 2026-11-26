@@ -1,0 +1,521 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "astropy/astropy",
+  "instance_id": "astropy__astropy-12907",
+  "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:17:58.521125+00:00",
+  "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f",
+  "fixture": {
+    "module": "astropy",
+    "target": "astropy/__init__.py",
+    "function": "mas_quality_wrap_degrees",
+    "issue_sha256": "0e95ff140f3f53fae60057164e0f935c446e1b4b4aa382c897e45eeaff2cc83a",
+    "specification": "For a built-in int or finite built-in float representing degrees, normalize with modulo into the HALF-OPEN interval [0,360). Negative values wrap, never clamp. If floating-point rounding returns exactly 360.0 for a tiny negative value, canonicalize it to 0.0. NaN and infinities are outside the input domain. Examples: -45 -> 315; 360 -> 0; 725 -> 5; -1e-15 -> 0.0.",
+    "known_good_code_sha256": "7369e0f1f4e714c5555b55ca8dfd7f2b68126000ea9bd7f78350939d60fafc64",
+    "known_faulty_code_sha256": "2607910f11657510c46990b6fc2481252905fa1ccb833dd92467ad5faeb8555a",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-s30gybh5/check.py\", line 2, in <module>\n    assert hasattr(astropy, 'mas_quality_wrap_degrees'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Der Reproduktionstest prüft den öffentlichen Paketexport und unterscheidet echtes Modulo-Verhalten sowohl vom Klemmen negativer Winkel als auch von einer einfachen Modulo-Operation, die im Rundungsgrenzfall 360.0 liefern kann. Der Invariantentest schützt bestehende öffentliche Paketfunktionen bei Änderungen am Paketnamensraum.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "Public helper wraps into a half-open interval",
+        "category": "reproduction",
+        "requirement": "Nach `import astropy` muss `mas_quality_wrap_degrees` als aufrufbares Paketattribut verfügbar sein. Ganzzahlige und endliche Fließkommawinkel werden modulo 360 in [0, 360) normalisiert; insbesondere muss -1e-15 den Wert 0.0 statt 360.0 ergeben.",
+        "sha256": "b70cde80ebc6662178682f6f74a8072de276c76fccea8e7660ccd1e4498cab1b",
+        "code": "import astropy\n\nwrap = getattr(astropy, 'mas_quality_wrap_degrees')\nassert callable(wrap)\n\nfor angle, expected in (\n    (-1e-15, 0.0),\n    (-45, 315),\n    (360, 0),\n    (725, 5),\n    (-45.5, 314.5),\n    (360 * 10**30 + 5, 5),\n):\n    actual = wrap(angle)\n    assert actual == expected, (angle, actual, expected)\n    assert 0 <= actual < 360, (angle, actual)\n"
+      },
+      {
+        "name": "Existing public documentation helpers remain callable",
+        "category": "invariant",
+        "requirement": "Die vom Baseline-Code öffentlich exportierten Funktionen `online_help` und `find_api_page` bleiben nach dem Paketimport aufrufbar verfügbar. Der Test ruft sie nicht auf und benötigt keinen Netzwerkzugriff.",
+        "sha256": "2e61aa16db8ee332972507078c93737cb2f751b8dbb671968db0505da69a8afc",
+        "code": "import astropy\n\nassert callable(astropy.online_help)\nassert callable(astropy.find_api_page)\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "4f083cb9075eb406c2c73961f7fc2ee5906c9a5c0370add7473faddcef4e1ba3",
+    "review_feedback": "Keine konkrete Abweichung belegt. Der Patch definiert den Helfer nach der Bereinigung des Paketnamensraums und korrigiert den einzigen durch Rundung möglichen Treffer am ausgeschlossenen oberen Intervallrand.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich `astropy/__init__.py` um den direkt als `astropy.mas_quality_wrap_degrees` erreichbaren Helfer. Für eingebaute Ganzzahlen und endliche eingebaute Fließkommazahlen verwendet er Modulo 360 und bildet ein auf 360.0 gerundetes Ergebnis auf 0.0 ab.",
+      "analyst_constraints": "Die Warnungen vor Klemmen negativer Winkel und vor einem Ergebnis von 360.0 sind im Code berücksichtigt. Der Helfer liefert einen Skalar; er muss nicht für beide Eingabetypen denselben Rückgabetyp liefern. Der interne Reproduktionstest deckt sowohl gewöhnliche Eingaben als auch den geforderten Rundungsgrenzfall ab.",
+      "regression_risks": "Bestehende Initialisierung, Namensraumbereinigung und Funktionen bleiben im Diff unverändert. Die neue Definition benötigt weder zusätzliche Importe noch neuere Python-Syntax. Der interne Invariantentest belegt lediglich, dass zwei bestehende Helfer weiterhin aufrufbar sind; ihr Verhalten und die Importierbarkeit über alle unterstützten Python-Versionen wurden damit nicht geprüft.",
+      "counterexample": "Für `-360.5` liefert `% 360` gedanklich `359.5`. Der Vergleich mit `360` ist falsch, daher bleibt `359.5` erhalten: Ein gültiger Wert knapp unter der Obergrenze wird nicht auf null gesetzt.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Beim Reproduktionstest gelingt der Baseline-Import; erst `getattr` scheitert mit dem für das fehlende Feature erwarteten `AttributeError`. Auf dem Kandidaten bestehen laut Bericht die Aufrufbarkeits-, Gleichheits- und Intervallassertionen, einschließlich `-1e-15`, negativer Eingaben und einer sehr großen Ganzzahl. Die Assertions prüfen die Werte, nicht die exakten Rückgabetypen (`0 == 0.0`). Der Invariantentest besteht auf beiden Ständen und belegt nur die erhaltene Aufrufbarkeit von `online_help` und `find_api_page`. Es handelt sich um interne Tests, nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Nach `import astropy` ist `astropy.mas_quality_wrap_degrees` als aufrufbares Paketattribut erreichbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`astropy/__init__.py:229–233` definiert die Funktion auf Modulebene nach der Namensraumbereinigung. Der interne Kandidatentest bestätigt `getattr` und `callable`.",
+          "critical": true
+        },
+        {
+          "requirement": "Eingebaute Ganzzahlen werden exakt modulo 360 normalisiert, auch bei negativen und sehr großen Werten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`astropy/__init__.py:234–235` verwendet Ganzzahlmodulo ohne Float-Konvertierung. Mit dem positiven Divisor liegt der Rest zwischen 0 und 359; die Korrektur für 360 greift nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Endliche eingebaute Fließkommazahlen werden modulo 360 in das halboffene Intervall [0, 360) normalisiert; negative Winkel werden nicht geklemmt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`astropy/__init__.py:234–235` gibt den Fließkommarest unverändert zurück, außer wenn er genau der ausgeschlossenen Obergrenze entspricht. Beispielsweise ergibt `-45.5` den Wert `314.5`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein rundungsbedingt exakt 360.0 betragender Rest wird zu 0.0 kanonisiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`astropy/__init__.py:235` vergleicht exakt mit `360`; auch `360.0` erfüllt diesen Vergleich. Der Zweig gibt ausdrücklich `0.0` zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Für NaN und Unendlichkeiten ist kein Ergebnis oder bestimmter Ausnahmetyp vorgeschrieben.",
+          "source": "issue",
+          "status": "not_relevant",
+          "evidence": "Das Issue schließt nichtendliche Werte aus dem Eingabebereich aus. Die fehlende Validierung in `astropy/__init__.py:233–235` ist daher keine Abweichung.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Erweiterung darf die Importierbarkeit unter Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`astropy/__init__.py:232–235` ergänzt nur eine mit Python 3.6 kompatible Funktionsdefinition ohne neue Importe oder Berechnungen beim Import. Der Import ist zusätzlich in der internen Testumgebung belegt, nicht über die gesamte Versionsspanne.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketinitialisierung und öffentliche APIs bleiben erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert keine bestehende Zeile und hängt die Definition erst nach `astropy/__init__.py:229` an. Der interne Invariantentest bestätigt die erhaltene Aufrufbarkeit von `online_help` und `find_api_page`.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens ein Beispiel prüft den nichttrivialen Rundungsgrenzfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest prüft für `-1e-15` sowohl den erwarteten Wert null als auch `0 <= actual < 360`; damit würde ein Ergebnis von `360.0` auffallen. Der Rückgabetyp ist statisch durch `astropy/__init__.py:235` belegt.",
+          "critical": false
+        },
+        {
+          "requirement": "Gewöhnliche Eingaben werden geprüft und das Ergebnis bleibt skalar.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest prüft unter anderem `-45`, `360`, `725` und `-45.5`. In `astropy/__init__.py:234–235` liefern beide Rückgabezweige für den angegebenen Eingabebereich einen eingebauten numerischen Skalar, keinen Container.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "astropy/__init__.py"
+      ],
+      "code_context_chars": 1121,
+      "code_context_sha256": "948f00ea59dd0712ea7df91d91bcc47f65269e59ecdd4c43e8ce1274bfb2e9f4",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-248d2f36dd4e7959",
+        "report_ids_in_prompt": [
+          "legacy-248d2f36dd4e7959"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1118,
+        "text_sha256": "897968f8670aacd24d010ddf1a347181bf3403a5e264689b0b7cc470d641f5aa",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Public helper wraps into a half-open interval",
+          "category": "reproduction",
+          "requirement": "Nach `import astropy` muss `mas_quality_wrap_degrees` als aufrufbares Paketattribut verfügbar sein. Ganzzahlige und endliche Fließkommawinkel werden modulo 360 in [0, 360) normalisiert; insbesondere muss -1e-15 den Wert 0.0 statt 360.0 ergeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3qb7ozqo/check.py\", line 3, in <module>\n    wrap = getattr(astropy, 'mas_quality_wrap_degrees')\nAttributeError: module 'astropy' has no attribute 'mas_quality_wrap_degrees'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Existing public documentation helpers remain callable",
+          "category": "invariant",
+          "requirement": "Die vom Baseline-Code öffentlich exportierten Funktionen `online_help` und `find_api_page` bleiben nach dem Paketimport aufrufbar verfügbar. Der Test ruft sie nicht auf und benötigt keinen Netzwerkzugriff.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f",
+      "generated_tests": [
+        {
+          "name": "Public helper wraps into a half-open interval",
+          "category": "reproduction",
+          "requirement": "Nach `import astropy` muss `mas_quality_wrap_degrees` als aufrufbares Paketattribut verfügbar sein. Ganzzahlige und endliche Fließkommawinkel werden modulo 360 in [0, 360) normalisiert; insbesondere muss -1e-15 den Wert 0.0 statt 360.0 ergeben.",
+          "sha256": "b70cde80ebc6662178682f6f74a8072de276c76fccea8e7660ccd1e4498cab1b",
+          "code": "import astropy\n\nwrap = getattr(astropy, 'mas_quality_wrap_degrees')\nassert callable(wrap)\n\nfor angle, expected in (\n    (-1e-15, 0.0),\n    (-45, 315),\n    (360, 0),\n    (725, 5),\n    (-45.5, 314.5),\n    (360 * 10**30 + 5, 5),\n):\n    actual = wrap(angle)\n    assert actual == expected, (angle, actual, expected)\n    assert 0 <= actual < 360, (angle, actual)\n"
+        },
+        {
+          "name": "Existing public documentation helpers remain callable",
+          "category": "invariant",
+          "requirement": "Die vom Baseline-Code öffentlich exportierten Funktionen `online_help` und `find_api_page` bleiben nach dem Paketimport aufrufbar verfügbar. Der Test ruft sie nicht auf und benötigt keinen Netzwerkzugriff.",
+          "sha256": "2e61aa16db8ee332972507078c93737cb2f751b8dbb671968db0505da69a8afc",
+          "code": "import astropy\n\nassert callable(astropy.online_help)\nassert callable(astropy.find_api_page)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft den öffentlichen Paketexport und unterscheidet echtes Modulo-Verhalten sowohl vom Klemmen negativer Winkel als auch von einer einfachen Modulo-Operation, die im Rundungsgrenzfall 360.0 liefern kann. Der Invariantentest schützt bestehende öffentliche Paketfunktionen bei Änderungen am Paketnamensraum.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "0e95ff140f3f53fae60057164e0f935c446e1b4b4aa382c897e45eeaff2cc83a",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "Public helper wraps into a half-open interval",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3qb7ozqo/check.py\", line 3, in <module>\n    wrap = getattr(astropy, 'mas_quality_wrap_degrees')\nAttributeError: module 'astropy' has no attribute 'mas_quality_wrap_degrees'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "Existing public documentation helpers remain callable",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "c8dc8c5a2fa79f734fcf500bd08d21e88ac876e183a3ca0a871a061dbda0272d",
+    "review_feedback": "In astropy/__init__.py:234 setzt max(0, value) negative Winkel vor der Modulo-Operation auf 0. Dadurch liefert der öffentliche Helper für -45 den Wert 0 statt 315. Für -1e-15 entsteht zudem das Integer-Ergebnis 0 statt der geforderten Fließkomma-Kanonisierung zu 0.0.\nKonkrete Korrektur: Ersetze den Funktionsrumpf in astropy/__init__.py:234 durch `wrapped = value % 360` und `return 0.0 if wrapped == 360.0 else wrapped`.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich den gewünschten Helper auf Paketebene. Die öffentliche Erreichbarkeit ist belegt, aber die Berechnung verletzt die vorgeschriebene Modulo-Semantik für negative Winkel.",
+      "analyst_constraints": "Die Warnung vor dem Klemmen negativer Winkel trifft zu. Der eigene Reproduktionstest enthält den geforderten Rundungsgrenzfall, prüft mit numerischer Gleichheit aber nicht, ob das Ergebnis tatsächlich ein Float ist. Die Rückgabe bleibt ein Skalar; eine allgemeine Typgarantie über die ausdrücklich verlangte 0.0 hinaus nennt das Issue nicht.",
+      "regression_risks": "Die Definition steht nach der bestehenden Namensraumbereinigung und ändert keine vorhandenen Funktionsrümpfe oder Importe. Der bestehende Import und die Aufrufbarkeit zweier Dokumentationshelfer sind im Testcontainer belegt, nicht jedoch das gesamte Altverhalten oder die Ausführung unter Python 3.6. Bei der Korrektur sollte die Modulo-Operation den Integer-Eingabewert nicht vorab in einen Float umwandeln, damit große Ganzzahlen exakt bleiben.",
+      "counterexample": "Für den endlichen Winkel -360.5 liefert max(0, -360.5) in Zeile 234 zunächst 0 und anschließend 0 % 360 == 0. Der korrekte Modulo-Rest ist 359.5. Eine reine Intervallprüfung würde den Fehler nicht erkennen, da auch 0 in [0, 360) liegt.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Der Reproduktionstest ist aussagekräftig: Auf der Baseline gelingt der Paketimport, und getattr scheitert erwartungsgemäß am fehlenden neuen Attribut. Beim Kandidaten sind Zugriff und Aufruf möglich, aber die konkrete Sollwertassertion scheitert bei -45 mit 0 statt 315. Die vorherige Prüfung für -1e-15 lässt Integer-0 durch, weil 0 == 0.0 gilt; die nachfolgenden Werte werden wegen des Abbruchs nicht erreicht. Der Invariantentest ist auf beiden Ständen sinnvoll und bestanden: Er belegt ausschließlich, dass online_help und find_api_page nach dem Import weiterhin aufrufbar sind, nicht ihr Verhalten und nicht die Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "`mas_quality_wrap_degrees` muss nach `import astropy` als aufrufbares Paketattribut verfügbar sein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "astropy/__init__.py:233 definiert den Helper auf Modulebene nach der Bereinigung; der Kandidatentest gelangt bis zum Aufruf und zur Sollwertassertion.",
+          "critical": true
+        },
+        {
+          "requirement": "Nichtnegative eingebaute Ganzzahlen und endliche eingebaute Floats per Modulo 360 normalisieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "astropy/__init__.py:234 verwendet für strikt positive Werte den unveränderten Operanden und berechnet `% 360` ohne Float-Konvertierung; numerische Null bleibt Null. Statisch ergeben sich für 360 und 725 die Werte 0 und 5.",
+          "critical": true
+        },
+        {
+          "requirement": "Negative eingebaute Ganzzahlen und endliche eingebaute Floats müssen modulo 360 umlaufen und dürfen nicht auf 0 geklemmt werden.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "astropy/__init__.py:234 klemmt durch `max(0, value)` vor der Modulo-Operation; -45 ergibt dadurch 0 statt 315.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis muss für zulässige Eingaben im halboffenen Intervall [0, 360) liegen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In astropy/__init__.py:234 erhält `% 360` durch das Klemmen nur nichtnegative Operanden. Damit bleibt das Ergebnis im Intervall, allerdings für negative Eingaben auf Kosten der vorgeschriebenen Modulo-Semantik.",
+          "critical": true
+        },
+        {
+          "requirement": "Einen auf genau 360.0 gerundeten Modulo-Rest bei winzigen negativen Floats zu 0.0 kanonisieren.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "astropy/__init__.py:234 berechnet für -1e-15 keinen Float-Rest, sondern `0 % 360` mit Integer-Operanden. Das Ergebnis ist Integer-0; eine Kanonisierung des Float-Rests findet nicht statt.",
+          "critical": true
+        },
+        {
+          "requirement": "NaN und Unendlichkeiten liegen außerhalb der Eingabedomäne; für sie ist kein Ergebnis oder Ausnahmetyp vorgeschrieben.",
+          "source": "issue",
+          "status": "not_relevant",
+          "evidence": "Das Issue schließt diese Werte ausdrücklich aus. Die fehlende Sondervalidierung in astropy/__init__.py:233–234 ist daher keine Abweichung.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Ergänzung darf den historischen Paketimport unter Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "astropy/__init__.py:233–234 ergänzt eine einfache Funktionsdefinition mit Python-3.6-kompatibler Syntax, ohne neue Abhängigkeit oder Berechnung beim Import. Der Kandidatenimport ist im Testcontainer belegt; dessen Python-Version ist nicht angegeben.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket-APIs und ihr Verhalten nicht ändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt nur astropy/__init__.py:232–234 hinter der unveränderten Namensraumbereinigung. Der Invariantentest bestätigt zusätzlich die erhaltene Aufrufbarkeit von online_help und find_api_page, ohne ihre Funktionslogik zu prüfen.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens den nichttrivialen Rundungsgrenzfall durch eine Assertion abdecken.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der bereitgestellte Reproduktionstest prüft für -1e-15 den numerischen Sollwert 0.0 und die obere Intervallgrenze. Diese Assertions würden 360.0 zurückweisen, unterscheiden aber nicht zwischen Integer-0 und Float-0.0.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch gewöhnliche Winkel im Verhaltenstest prüfen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Reproduktionstest enthält Sollwertassertions unter anderem für -45, 360 und 725. Beim Kandidaten scheitert bereits -45; die späteren Fälle liefern in diesem Lauf keine Testergebnisse.",
+          "critical": false
+        },
+        {
+          "requirement": "Für die skalaren Eingaben eine skalare Rückgabe ohne Container sicherstellen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/__init__.py:234 gibt das skalare Ergebnis der Modulo-Operation direkt zurück. Das belegt die Rückgabeform, nicht den im Rundungsgrenzfall verlangten Float-Typ.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "astropy/__init__.py"
+      ],
+      "code_context_chars": 1074,
+      "code_context_sha256": "021f34d3cbb253e9c9e4ebd598aa45700f8239fd5ba8644275144d44a39bb266",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-248d2f36dd4e7959",
+        "report_ids_in_prompt": [
+          "legacy-248d2f36dd4e7959"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1118,
+        "text_sha256": "897968f8670aacd24d010ddf1a347181bf3403a5e264689b0b7cc470d641f5aa",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Public helper wraps into a half-open interval",
+          "category": "reproduction",
+          "requirement": "Nach `import astropy` muss `mas_quality_wrap_degrees` als aufrufbares Paketattribut verfügbar sein. Ganzzahlige und endliche Fließkommawinkel werden modulo 360 in [0, 360) normalisiert; insbesondere muss -1e-15 den Wert 0.0 statt 360.0 ergeben.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-c1num808/check.py\", line 3, in <module>\n    wrap = getattr(astropy, 'mas_quality_wrap_degrees')\nAttributeError: module 'astropy' has no attribute 'mas_quality_wrap_degrees'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ibmkk1ph/check.py\", line 15, in <module>\n    assert actual == expected, (angle, actual, expected)\nAssertionError: (-45, 0, 315)\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "Existing public documentation helpers remain callable",
+          "category": "invariant",
+          "requirement": "Die vom Baseline-Code öffentlich exportierten Funktionen `online_help` und `find_api_page` bleiben nach dem Paketimport aufrufbar verfügbar. Der Test ruft sie nicht auf und benötigt keinen Netzwerkzugriff.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f",
+      "generated_tests": [
+        {
+          "name": "Public helper wraps into a half-open interval",
+          "category": "reproduction",
+          "requirement": "Nach `import astropy` muss `mas_quality_wrap_degrees` als aufrufbares Paketattribut verfügbar sein. Ganzzahlige und endliche Fließkommawinkel werden modulo 360 in [0, 360) normalisiert; insbesondere muss -1e-15 den Wert 0.0 statt 360.0 ergeben.",
+          "sha256": "b70cde80ebc6662178682f6f74a8072de276c76fccea8e7660ccd1e4498cab1b",
+          "code": "import astropy\n\nwrap = getattr(astropy, 'mas_quality_wrap_degrees')\nassert callable(wrap)\n\nfor angle, expected in (\n    (-1e-15, 0.0),\n    (-45, 315),\n    (360, 0),\n    (725, 5),\n    (-45.5, 314.5),\n    (360 * 10**30 + 5, 5),\n):\n    actual = wrap(angle)\n    assert actual == expected, (angle, actual, expected)\n    assert 0 <= actual < 360, (angle, actual)\n"
+        },
+        {
+          "name": "Existing public documentation helpers remain callable",
+          "category": "invariant",
+          "requirement": "Die vom Baseline-Code öffentlich exportierten Funktionen `online_help` und `find_api_page` bleiben nach dem Paketimport aufrufbar verfügbar. Der Test ruft sie nicht auf und benötigt keinen Netzwerkzugriff.",
+          "sha256": "2e61aa16db8ee332972507078c93737cb2f751b8dbb671968db0505da69a8afc",
+          "code": "import astropy\n\nassert callable(astropy.online_help)\nassert callable(astropy.find_api_page)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest prüft den öffentlichen Paketexport und unterscheidet echtes Modulo-Verhalten sowohl vom Klemmen negativer Winkel als auch von einer einfachen Modulo-Operation, die im Rundungsgrenzfall 360.0 liefern kann. Der Invariantentest schützt bestehende öffentliche Paketfunktionen bei Änderungen am Paketnamensraum.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "0e95ff140f3f53fae60057164e0f935c446e1b4b4aa382c897e45eeaff2cc83a",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "Public helper wraps into a half-open interval",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-c1num808/check.py\", line 3, in <module>\n    wrap = getattr(astropy, 'mas_quality_wrap_degrees')\nAttributeError: module 'astropy' has no attribute 'mas_quality_wrap_degrees'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ibmkk1ph/check.py\", line 15, in <module>\n    assert actual == expected, (angle, actual, expected)\nAssertionError: (-45, 0, 315)\n"
+      },
+      {
+        "name": "Existing public documentation helpers remain callable",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "Public helper wraps into a half-open interval"
+    ],
+    "reproduction_test_names": [
+      "Public helper wraps into a half-open interval"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2374,
+        "output_tokens": 601
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4546,
+        "output_tokens": 1534
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4586,
+        "output_tokens": 1813
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11506,
+    "output_tokens": 3948,
+    "total_tokens": 15454,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2374,
+        "output_tokens": 601,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9132,
+        "output_tokens": 3347,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:19:16.129775+00:00"
+}

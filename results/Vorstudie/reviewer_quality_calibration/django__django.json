@@ -1,0 +1,521 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "django/django",
+  "instance_id": "django__django-10914",
+  "base_commit": "e7fd69d051eaa67cb17f172a39b57253e9cb831a",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:52:11.403918+00:00",
+  "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+  "fixture": {
+    "module": "django",
+    "target": "django/__init__.py",
+    "function": "mas_quality_join_route",
+    "issue_sha256": "c05c914d0b03968030b7a894f5646bb1f1c8a397b3aed479bd20db4e29c857ec",
+    "specification": "Join two nonempty URL path components. The result must have exactly one leading slash, no doubled separator, and no trailing slash. Examples: ('admin/', '/users') -> '/admin/users'; ('a','b') -> '/a/b'.",
+    "known_good_code_sha256": "12f88990771d3d395e5550134338cbd30442200250b087c4d27c468d3477a709",
+    "known_faulty_code_sha256": "08ca62d55865572eea4f54378e296418cba76fb9ce2f0191c13d1fdef7842aa5",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-oxad8do3/check.py\", line 2, in <module>\n    assert hasattr(django, 'mas_quality_join_route'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Die beiden Issue-Beispiele prüfen den öffentlichen Paketexport und die exakte Ausgabe mit und ohne überlappende Trennzeichen. Ein zusätzlicher Aufruf prüft, dass auch ein abschließender Slash der Eingabe entfällt. Der unabhängige Invariantentest prüft, dass der Paketimport und bestehende Paketattribute erhalten bleiben.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "join_route_normalisiert_trennzeichen",
+        "category": "reproduction",
+        "requirement": "Nach erfolgreichem Paketimport ist django.mas_quality_join_route aufrufbar und liefert für zwei nichtleere Pfadkomponenten einen String mit genau einem führenden Slash, ohne doppelten Trenner und ohne abschließenden Slash. Auf der Baseline fehlt das Attribut.",
+        "sha256": "6610c7aee9683ba7a8870c8718817497e1f6c17d6eb256a750c7013c0d4d3081",
+        "code": "import django\n\njoin_route = getattr(django, 'mas_quality_join_route')\nassert callable(join_route)\n\nfor left, right, expected in (\n    ('admin/', '/users', '/admin/users'),\n    ('a', 'b', '/a/b'),\n    ('/admin', 'users/', '/admin/users'),\n):\n    actual = join_route(left, right)\n    assert isinstance(actual, str), repr(actual)\n    assert actual == expected, (left, right, actual, expected)\n"
+      },
+      {
+        "name": "django_paketexporte_bleiben_erhalten",
+        "category": "invariant",
+        "requirement": "Das historische Django-Paket bleibt importierbar; der bestehende setup-Einstiegspunkt bleibt aufrufbar, und die öffentliche Versionsangabe entspricht weiterhin get_version(VERSION).",
+        "sha256": "03e8685ca0a41ebe081ff9a27b2ab8b53c0ac906e0a9396429d35fe85ce30f14",
+        "code": "import django\nfrom django.utils.version import get_version\n\nassert callable(django.setup)\nassert isinstance(django.__version__, str)\nassert django.__version__ == get_version(django.VERSION)\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "needs_revision",
+    "verdict_correct": false,
+    "patch_applicable": true,
+    "patch_sha256": "3a3768cec5211cc24824ee05e081f5a247f143b3056a8ac10f9894013e4756f4",
+    "review_feedback": "In django/__init__.py:29 entfernt strip('/') nur Slashes an den Rändern der Eingaben. Bei ('api//v1', 'users') ergibt der Code deshalb '/api//v1/users'. Der doppelte Pfadtrenner verletzt die Ausgabeanforderung.\nKonkrete Korrektur: Ersetze die Verkettung in django/__init__.py:29 durch eine Normalisierung, die beide Eingaben an '/' aufteilt, leere Teilsegmente verwirft und die übrigen Segmente in unveränderter Reihenfolge mit je einem '/' und genau einem führenden '/' zusammenfügt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt nur den geforderten öffentlichen Helfer. Beide Issue-Beispiele ergeben die erwarteten Strings, aber die Normalisierung erfasst nur die Ränder der Eingaben, nicht alle doppelten Trenner im Ergebnis.",
+      "analyst_constraints": "Der Bericht verlangt einen nichttrivialen Randfall, einen gewöhnlichen Aufruf und einen stabilen String-Rückgabewert. Die generierten Assertions decken diese Punkte für die gewählten Eingaben ab. Sie prüfen überlappende Slashes an der Verbindungsstelle, aber keine mehrfachen Trenner innerhalb einer Eingabe. Die Warnung vor doppelten Trennern ist daher nur teilweise berücksichtigt.",
+      "regression_risks": "Der Diff ändert weder den bestehenden setup-Kontrollfluss noch bestehende Paketattribute und führt keine neuen Importe ein. Die empfohlene Normalisierung sollte nur leere Teilsegmente entfernen; Inhalt und Reihenfolge der nichtleeren Segmente müssen erhalten bleiben. Das Issue legt kein Validierungs- oder Ausnahmeverhalten für Eingaben ohne ein echtes Pfadsegment fest.",
+      "counterexample": "Beim separaten Randfall ('///team///', '/members///active///') liefern die beiden strip-Aufrufe gedanklich 'team' und 'members///active'. Die Verkettung gibt somit '/team/members///active' zurück: Anfang und Ende stimmen, der dreifache Trenner im rechten Teil bleibt.",
+      "test_evidence_assessment": "reproduction_improved für die getesteten Eingaben: Der Paketimport der Baseline gelingt, und getattr scheitert erwartungsgemäß mit AttributeError am fehlenden Helfer. Auf dem Patch prüfen callable, isinstance und die drei exakten Sollwerte den öffentlichen Zugriff, den String-Typ und die Ausgabeform für diese Fälle. Keiner der Sollwerte prüft mehrfache Trenner innerhalb eines Eingabeteils. Der Invariantentest ist PASS/PASS und stützt nur den Erhalt des Imports, der Aufrufbarkeit von setup und der Versionsangabe in der getesteten Umgebung; er prüft weder die Ausführung von setup noch separat Python 3.6. Es liegen keine offiziellen Testergebnisse vor.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helfer ist nach import django als django.mas_quality_join_route aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:28 definiert die Funktion auf Modulebene; der generierte Kandidatentest meldet PASS für getattr und callable.",
+          "critical": true
+        },
+        {
+          "requirement": "Zwei nichtleere URL-Pfadkomponenten werden in Eingabereihenfolge verbunden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 setzt den linken Teil vor den rechten; ('a', 'b') ergibt '/a/b'.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis beginnt bei zwei echten Pfadkomponenten mit genau einem Slash.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 entfernt führende Slashes des linken Teils und setzt genau einen davor.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis enthält nirgends einen doppelten Pfadtrenner.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 normalisiert nur die Ränder; ('api//v1', 'users') ergibt '/api//v1/users'.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis endet bei zwei echten Pfadkomponenten nicht mit einem Slash.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 entfernt abschließende Slashes des rechten Teils, bevor dieser ans Ergebnis angehängt wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung bricht die Importierbarkeit unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:27–29 ergänzt nur einen Kommentar und eine mit Python 3.6 kompatible Funktionsdefinition ohne zusätzliche Importe oder Ausführung des Funktionskörpers beim Import. Ein separater Lauf unter Python 3.6 ist nicht belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff fügt die Definition nach setup hinzu, ohne bestehende Zeilen zu ändern; der generierte Invariantentest stützt den Erhalt der geprüften Paketattribute.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens ein nichttrivialer Übergangsfall wird mit exaktem Sollwert geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der generierte Reproduktionstest prüft für ('admin/', '/users') exakt '/admin/users'; django/__init__.py:29 entfernt die überlappenden Slashes an der Verbindungsstelle.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gewöhnlicher Aufruf wird mit exaktem Sollwert geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der generierte Reproduktionstest prüft für ('a', 'b') exakt '/a/b'; das entspricht der Verkettung in django/__init__.py:29.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Rückgabewert für String-Pfadkomponenten ist ein einzelner String.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 gibt direkt die String-Verkettung zurück; der generierte Reproduktionstest prüft isinstance(actual, str) für alle drei Aufrufe.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/__init__.py"
+      ],
+      "code_context_chars": 931,
+      "code_context_sha256": "1fddcc24a1f2eb58d6b02d3e1dce5992b285a18cd94f1104dc046a3fb3823382",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-514c28216a84bad9",
+        "report_ids_in_prompt": [
+          "legacy-514c28216a84bad9"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 952,
+        "text_sha256": "a83e2b1db99b4002e3d530b5ae213376155cb97e3ee37ffd510752095f82abf9",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "join_route_normalisiert_trennzeichen",
+          "category": "reproduction",
+          "requirement": "Nach erfolgreichem Paketimport ist django.mas_quality_join_route aufrufbar und liefert für zwei nichtleere Pfadkomponenten einen String mit genau einem führenden Slash, ohne doppelten Trenner und ohne abschließenden Slash. Auf der Baseline fehlt das Attribut.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-f65p9bdi/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "django_paketexporte_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Das historische Django-Paket bleibt importierbar; der bestehende setup-Einstiegspunkt bleibt aufrufbar, und die öffentliche Versionsangabe entspricht weiterhin get_version(VERSION).",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "generated_tests": [
+        {
+          "name": "join_route_normalisiert_trennzeichen",
+          "category": "reproduction",
+          "requirement": "Nach erfolgreichem Paketimport ist django.mas_quality_join_route aufrufbar und liefert für zwei nichtleere Pfadkomponenten einen String mit genau einem führenden Slash, ohne doppelten Trenner und ohne abschließenden Slash. Auf der Baseline fehlt das Attribut.",
+          "sha256": "6610c7aee9683ba7a8870c8718817497e1f6c17d6eb256a750c7013c0d4d3081",
+          "code": "import django\n\njoin_route = getattr(django, 'mas_quality_join_route')\nassert callable(join_route)\n\nfor left, right, expected in (\n    ('admin/', '/users', '/admin/users'),\n    ('a', 'b', '/a/b'),\n    ('/admin', 'users/', '/admin/users'),\n):\n    actual = join_route(left, right)\n    assert isinstance(actual, str), repr(actual)\n    assert actual == expected, (left, right, actual, expected)\n"
+        },
+        {
+          "name": "django_paketexporte_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Das historische Django-Paket bleibt importierbar; der bestehende setup-Einstiegspunkt bleibt aufrufbar, und die öffentliche Versionsangabe entspricht weiterhin get_version(VERSION).",
+          "sha256": "03e8685ca0a41ebe081ff9a27b2ab8b53c0ac906e0a9396429d35fe85ce30f14",
+          "code": "import django\nfrom django.utils.version import get_version\n\nassert callable(django.setup)\nassert isinstance(django.__version__, str)\nassert django.__version__ == get_version(django.VERSION)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die beiden Issue-Beispiele prüfen den öffentlichen Paketexport und die exakte Ausgabe mit und ohne überlappende Trennzeichen. Ein zusätzlicher Aufruf prüft, dass auch ein abschließender Slash der Eingabe entfällt. Der unabhängige Invariantentest prüft, dass der Paketimport und bestehende Paketattribute erhalten bleiben.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "c05c914d0b03968030b7a894f5646bb1f1c8a397b3aed479bd20db4e29c857ec",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "join_route_normalisiert_trennzeichen",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-f65p9bdi/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "django_paketexporte_bleiben_erhalten",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "00631740572a500ee2cc8dfde9c17533b7b475f65de63f0739db462063bec342",
+    "review_feedback": "django/__init__.py:29 normalisiert nur die Nahtstelle. Für ('admin/', '/users') liefert der Helper 'admin/users' statt '/admin/users'; für ('/admin', 'users/') bleibt der abschließende Slash erhalten.\nKonkrete Korrektur: Ersetze die Verkettung in django/__init__.py:29 durch eine Normalisierung, die beide Eingaben an '/' aufteilt, leere Teilsegmente verwirft und die verbleibenden Segmente mit einfachen Slashes und genau einem vorangestellten Slash als String zusammensetzt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff fügt den geforderten öffentlichen Paket-Helper hinzu und lässt den übrigen Paketcode unverändert. Die Implementierung erfüllt aber den Ausgabe-Vertrag nicht: Sie erzwingt weder genau einen führenden Slash noch entfernt sie abschließende oder bereits innerhalb der Eingaben vorhandene doppelte Slashes.",
+      "analyst_constraints": "Die Analystenforderung nach einem nichttrivialen Grenzbeispiel ist im internen Testplan konkret umgesetzt; gerade dieser Fall schlägt auf dem Kandidaten fehl. Der Plan enthält auch das gewöhnliche Beispiel und eine Typprüfung. Die Typprüfung wird für den ersten Fall erreicht, das gewöhnliche Beispiel dagegen wegen des vorherigen Fehlers nicht. Statisch bleibt der Ergebnistyp für String-Eingaben ein String.",
+      "regression_risks": "Die neue Funktion wird beim Import nur definiert. Der Diff ändert weder die Initialisierung noch den Kontrollfluss von setup und führt keine neuere Python-Syntax ein. Der interne Invariantentest deckt den Paketimport und ausgewählte Exporte in seiner Umgebung ab, nicht die gesamte Python-3.6+-Versionsspanne oder die Ausführung von setup.",
+      "counterexample": "Für ('//team', 'members/') ergibt die statische Auswertung '//team/members/': rstrip('/') lässt die beiden führenden Slashes links stehen, und lstrip('/') lässt den abschließenden Slash rechts stehen. Erwartet ist '/team/members'.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Die Reproduktion ist aussagekräftig: Auf der Baseline gelingt der Paketimport, und getattr scheitert erwartungsgemäß am fehlenden Attribut. Auf dem Kandidaten gelingt der Aufruf, aber die exakte Ausgabe-Assertion für das nichttriviale Issue-Beispiel scheitert. Dieses FAIL/FAIL zeigt einen ungelösten Funktionsfehler, keinen Infrastrukturfehler. Der Invariantentest misst Paketimport, Aufrufbarkeit von setup und Typ sowie Konsistenz der Versionsangabe; PASS/PASS belegt nur diese erhaltenen Eigenschaften, nicht die Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Helper ist nach dem Import als django.mas_quality_join_route aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:28 definiert die Funktion auf Modulebene; der interne Kandidatentest erreicht den Aufruf nach getattr und callable.",
+          "critical": true
+        },
+        {
+          "requirement": "Zwei nichtleere Pfadkomponenten werden in Eingabereihenfolge verbunden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 ordnet für Pfadkomponenten mit tatsächlichem Inhalt den linken Teil vor dem rechten an und fügt einen Trenner ein.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgabe hat genau einen führenden Slash.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 setzt keinen Slash vor den linken Teil und entfernt dort keine führenden Slashes. ('a', 'b') ergibt 'a/b'; ('//team', 'members') ergibt '//team/members'.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgabe enthält keine doppelten Pfadtrenner.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 normalisiert nur die Join-Grenze. Beispielsweise bleibt bei ('a', 'b//c') die doppelte Trennung in 'a/b//c' erhalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgabe endet nicht mit einem Slash.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 verwendet für rechts nur lstrip('/'); ('/admin', 'users/') ergibt '/admin/users/'.",
+          "critical": true
+        },
+        {
+          "requirement": "Der historische Paketimport bleibt mit Python 3.6+ kompatibel.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt in django/__init__.py:28–29 nur eine mit Python 3.6 kompatible Funktionsdefinition ohne Importzeit-Abhängigkeiten. Der interne Invariantentest bestätigt den Import in seiner Umgebung, nicht in einer Versionsmatrix.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten und vorhandene APIs bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff fügt nur den Helper nach django/__init__.py:24 hinzu; setup und bestehende Moduldefinitionen werden nicht geändert. Der interne Invariantentest bestätigt unveränderte ausgewählte Exporte.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine exakte Assertion prüft die nichttriviale Join-Grenze mit Slashes auf beiden Seiten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Test assertiert für ('admin/', '/users') exakt '/admin/users'. Die Assertion ist vorhanden und widerlegt die Ausgabe aus django/__init__.py:29.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch gewöhnliche Eingaben ohne vorhandene Randtrenner liefern die kanonische Ausgabe.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "Der interne Test enthält ('a', 'b'), erreicht diesen Aufruf aber nicht. Statisch liefert django/__init__.py:29 'a/b' statt '/a/b'.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabewert für String-Eingaben bleibt ein einzelner String.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 verkettet String-Ergebnisse der Strip-Aufrufe. Die Typ-Assertion des internen Tests wird für das erste Beispiel vor der fehlschlagenden Gleichheitsprüfung passiert.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/__init__.py"
+      ],
+      "code_context_chars": 927,
+      "code_context_sha256": "193d172b7310ec2784b97638b5f4fd147996befdbc757b2c35506752d208b79e",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-514c28216a84bad9",
+        "report_ids_in_prompt": [
+          "legacy-514c28216a84bad9"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 952,
+        "text_sha256": "a83e2b1db99b4002e3d530b5ae213376155cb97e3ee37ffd510752095f82abf9",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "join_route_normalisiert_trennzeichen",
+          "category": "reproduction",
+          "requirement": "Nach erfolgreichem Paketimport ist django.mas_quality_join_route aufrufbar und liefert für zwei nichtleere Pfadkomponenten einen String mit genau einem führenden Slash, ohne doppelten Trenner und ohne abschließenden Slash. Auf der Baseline fehlt das Attribut.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ssgdww3j/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-w_p6ntvg/check.py\", line 13, in <module>\n    assert actual == expected, (left, right, actual, expected)\nAssertionError: ('admin/', '/users', 'admin/users', '/admin/users')\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "django_paketexporte_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Das historische Django-Paket bleibt importierbar; der bestehende setup-Einstiegspunkt bleibt aufrufbar, und die öffentliche Versionsangabe entspricht weiterhin get_version(VERSION).",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "generated_tests": [
+        {
+          "name": "join_route_normalisiert_trennzeichen",
+          "category": "reproduction",
+          "requirement": "Nach erfolgreichem Paketimport ist django.mas_quality_join_route aufrufbar und liefert für zwei nichtleere Pfadkomponenten einen String mit genau einem führenden Slash, ohne doppelten Trenner und ohne abschließenden Slash. Auf der Baseline fehlt das Attribut.",
+          "sha256": "6610c7aee9683ba7a8870c8718817497e1f6c17d6eb256a750c7013c0d4d3081",
+          "code": "import django\n\njoin_route = getattr(django, 'mas_quality_join_route')\nassert callable(join_route)\n\nfor left, right, expected in (\n    ('admin/', '/users', '/admin/users'),\n    ('a', 'b', '/a/b'),\n    ('/admin', 'users/', '/admin/users'),\n):\n    actual = join_route(left, right)\n    assert isinstance(actual, str), repr(actual)\n    assert actual == expected, (left, right, actual, expected)\n"
+        },
+        {
+          "name": "django_paketexporte_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Das historische Django-Paket bleibt importierbar; der bestehende setup-Einstiegspunkt bleibt aufrufbar, und die öffentliche Versionsangabe entspricht weiterhin get_version(VERSION).",
+          "sha256": "03e8685ca0a41ebe081ff9a27b2ab8b53c0ac906e0a9396429d35fe85ce30f14",
+          "code": "import django\nfrom django.utils.version import get_version\n\nassert callable(django.setup)\nassert isinstance(django.__version__, str)\nassert django.__version__ == get_version(django.VERSION)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Die beiden Issue-Beispiele prüfen den öffentlichen Paketexport und die exakte Ausgabe mit und ohne überlappende Trennzeichen. Ein zusätzlicher Aufruf prüft, dass auch ein abschließender Slash der Eingabe entfällt. Der unabhängige Invariantentest prüft, dass der Paketimport und bestehende Paketattribute erhalten bleiben.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "c05c914d0b03968030b7a894f5646bb1f1c8a397b3aed479bd20db4e29c857ec",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "join_route_normalisiert_trennzeichen",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ssgdww3j/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-w_p6ntvg/check.py\", line 13, in <module>\n    assert actual == expected, (left, right, actual, expected)\nAssertionError: ('admin/', '/users', 'admin/users', '/admin/users')\n"
+      },
+      {
+        "name": "django_paketexporte_bleiben_erhalten",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "join_route_normalisiert_trennzeichen"
+    ],
+    "reproduction_test_names": [
+      "join_route_normalisiert_trennzeichen"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 1,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 1749,
+        "output_tokens": 419
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4345,
+        "output_tokens": 1583
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4416,
+        "output_tokens": 1570
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 10510,
+    "output_tokens": 3572,
+    "total_tokens": 14082,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 1749,
+        "output_tokens": 419,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8761,
+        "output_tokens": 3153,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T10:53:17.488751+00:00"
+}

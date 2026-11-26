@@ -1,0 +1,53 @@
+{
+  "preflight_policy_version": "reviewer-repository-preflight-v1",
+  "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+  "instance_id": "scikit-learn__scikit-learn-10949",
+  "repository": "scikit-learn/scikit-learn",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "patch_type": "synthetic_ephemeral_preflight_only",
+  "model_calls": 0,
+  "status": "passed",
+  "stage": "completed",
+  "reason": "",
+  "cases": [
+    {
+      "name": "Scratch-Dateien und Subprozess funktionieren",
+      "category": "invariant",
+      "requirement": "Python-, Dateisystem- und subprocess-Zugriff sind im Docker-Scratch möglich",
+      "baseline": "passed",
+      "candidate": "passed",
+      "baseline_error": "",
+      "candidate_error": "",
+      "comparison": "preserved"
+    },
+    {
+      "name": "Repository-Pythonpaket importierbar",
+      "category": "invariant",
+      "requirement": "Das historische Pythonpaket ist in der SWE-bench-Imageumgebung importierbar",
+      "baseline": "passed",
+      "candidate": "passed",
+      "baseline_error": "",
+      "candidate_error": "",
+      "comparison": "preserved"
+    },
+    {
+      "name": "Synthetischer Git-Patch wird nur im Kandidaten sichtbar",
+      "category": "reproduction",
+      "requirement": "Künstlicher Preflight: Neue Datei fehlt im Basis-Commit und ist nach Git-Patch-Anwendung exakt lesbar. Keine Issue-Anforderung.",
+      "baseline": "failed",
+      "candidate": "passed",
+      "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6abaqrou/check.py\", line 3, in <module>\n    assert probe.is_file(), 'Synthetischer Probe-Patch fehlt'\nAssertionError: Synthetischer Probe-Patch fehlt\n",
+      "candidate_error": "",
+      "comparison": "improved"
+    }
+  ],
+  "base_commit": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+  "image": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-10949:latest",
+  "image_id": "sha256:e0cc1b968460023cfd99ab5f830f5bfa45444fab00d9e05b7ece491be0e0bd0e",
+  "evidence_status": "improvement_observed",
+  "evidence_level": "reproduction_improved",
+  "invalid_cases": [],
+  "invariants_ok": true,
+  "synthetic_patch_comparison_ok": true
+}

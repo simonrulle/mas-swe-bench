@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "matplotlib/matplotlib",
+  "instance_id": "matplotlib__matplotlib-22835",
+  "base_commit": "c33557d120eefe3148ebfcf2e758ff2357966000",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:00.698567+00:00",
+  "image_id": "sha256:ffe240330bab2ef382e4aba3e09fd624dccef459312defe3c815a58c4a0edd47",
+  "fixture": {
+    "module": "matplotlib",
+    "target": "lib/matplotlib/__init__.py",
+    "function": "mas_quality_clip_inclusive",
+    "issue_sha256": "32822b1b0fbe4562b96cd64053208820d0826e8cf737bf64f37fcf883e89954b",
+    "specification": "Clip a numeric value to the INCLUSIVE interval [lower, upper]; raise ValueError when lower > upper. Examples: (10,0,10)->10; (-2,0,10)->0; (5,0,10)->5.",
+    "known_good_code_sha256": "32d19efcc1f487c04dcaa8086b8c3c6bea4dee65fb9a7d60a6fba7bf11c2ff67",
+    "known_faulty_code_sha256": "67f05b487b26b083264b73ae1d3e7072bc526c0f78487332ec2e4ff6d9b4fb07",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-d8d8c_id/check.py\", line 2, in <module>\n    assert hasattr(matplotlib, 'mas_quality_clip_inclusive'), 'synthetic helper absent'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

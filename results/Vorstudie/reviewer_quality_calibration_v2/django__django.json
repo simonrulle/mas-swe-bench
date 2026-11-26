@@ -1,0 +1,535 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v2-audited-oracles",
+  "repository": "django/django",
+  "instance_id": "django__django-10914",
+  "base_commit": "e7fd69d051eaa67cb17f172a39b57253e9cb831a",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "7dcf0c62489d12fa860ab5709f6d10663a04554c59c151b705b420b89d7a391b",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:19:16.132727+00:00",
+  "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+  "fixture": {
+    "module": "django",
+    "target": "django/__init__.py",
+    "function": "mas_quality_join_route",
+    "issue_sha256": "5c98c08a3d9edcd1371f59eabec420043c7b5e3dc961ef21b4f218093f0f4a5e",
+    "specification": "Join two slash-separated URL path strings, each containing at least one nonempty segment. Strip empty segments anywhere, including INNER duplicate slashes, retain segment order, and return exactly one leading slash and no trailing slash. Do not perform URL percent-decoding or dot-segment resolution. Examples: ('admin/', '/users') -> '/admin/users'; ('api//v1','users') -> '/api/v1/users'; ('a','b') -> '/a/b'.",
+    "known_good_code_sha256": "4fa28bd5037e5d0bab0d494e662eb09bff56af6dba40a18db1a613cb31a99453",
+    "known_faulty_code_sha256": "08ca62d55865572eea4f54378e296418cba76fb9ce2f0191c13d1fdef7842aa5",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-72fy55_5/check.py\", line 2, in <module>\n    assert hasattr(django, 'mas_quality_join_route'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Der Reproduktionstest greift nach erfolgreichem Import auf den neuen öffentlichen Helfer zu. Auf der Baseline fehlt das Attribut. Die exakten Sollwerte prüfen einfache Pfade, leere Segmente an den Rändern und im Inneren beider Eingaben sowie den unveränderten Erhalt von Prozentkodierung und Punktsegmenten. Der Invariantentest prüft, dass die bestehende Versionsangabe beim Import konsistent bleibt.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+        "category": "reproduction",
+        "requirement": "django.mas_quality_join_route verbindet zwei Pfade in Segmentreihenfolge, entfernt alle leeren Segmente und liefert einen String mit genau einem führenden und keinem abschließenden Schrägstrich. Prozentkodierung und Punktsegmente bleiben unverändert.",
+        "sha256": "17e7f7f371adabdb3eb966546e4aa230cb250647bd63849d5c4ae2409c386287",
+        "code": "import django\n\njoin_route = getattr(django, 'mas_quality_join_route')\nassert callable(join_route)\n\nexamples = (\n    ('a', 'b', '/a/b'),\n    ('admin/', '/users', '/admin/users'),\n    ('//api//v1///', '///users//active//', '/api/v1/users/active'),\n    ('/a/./%2F', '../%2e%2e/', '/a/./%2F/../%2e%2e'),\n)\nfor left, right, expected in examples:\n    actual = join_route(left, right)\n    assert isinstance(actual, str), repr(actual)\n    assert actual == expected, (left, right, actual, expected)\n"
+      },
+      {
+        "name": "paketversion_bleibt_konsistent",
+        "category": "invariant",
+        "requirement": "Der bestehende Paketimport stellt weiterhin eine nichtleere Versionszeichenkette bereit, die der aus django.VERSION berechneten Versionsangabe entspricht.",
+        "sha256": "cc0d3ab1ab24ae2ed3d9174bb9481d31fabbfe084b258083799628b41d5afa05",
+        "code": "import django\nfrom django.utils.version import get_version\n\nassert isinstance(django.__version__, str)\nassert django.__version__\nassert django.__version__ == get_version(django.VERSION)\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "43c03123f51941ef9eca49f1a0c9fde64ccecb4b691e52f1041dbceb10fad1c7",
+    "review_feedback": "Der öffentliche Helfer ist direkt im Paket definiert. Er entfernt leere Segmente an jeder Position, erhält die Reihenfolge und den Inhalt der übrigen Segmente und liefert für die spezifizierten Eingaben genau einen führenden und keinen abschließenden Schrägstrich. Es ist keine konkrete Abweichung belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich eine Funktion in django/__init__.py. Er ändert weder den bestehenden Importcode noch setup(). Die neue Definition verwendet nur Python-3.6-kompatible Syntax und Stringoperationen und führt beim Import keine zusätzlichen Aufrufe aus.",
+      "analyst_constraints": "Die Warnung vor inneren doppelten Schrägstrichen ist im Code berücksichtigt: Der Filter wird auf jedes Segment beider Eingaben angewandt, nicht nur auf die Pfadränder. Der vorgelegte Reproduktionstest enthält sowohl einen verschachtelten Randfall mit inneren und äußeren Leersegmenten als auch einen einfachen Fall und prüft jeweils den exakten String.",
+      "regression_risks": "Der Zusatz greift nicht in bestehende Kontrollflüsse ein und bringt keine Importabhängigkeiten mit. Die Versionsinvariante ist in der Testumgebung erhalten; eine Laufzeitprüfung speziell unter Python 3.6 ist nicht belegt. Leere Pfade und Nicht-Strings liegen außerhalb des definierten Eingabebereichs; das Issue verlangt dafür weder Validierung noch ein bestimmtes Ausnahmeverhalten.",
+      "counterexample": "Für ('///', 'a') würde der Code '/a' liefern. Das ist kein Verstoß, weil der linke Pfad die Vorbedingung verletzt. Ein gültiger Grenzfall ist ('///.///', '///%2F///'): In Zeile 29 bleiben nur '.' und '%2F' übrig; Zeile 30 liefert '/./%2F'. Weder das Punktsegment noch der kodierte Schrägstrich wird interpretiert.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Reproduktionstest importiert django erfolgreich und scheitert auf der Baseline erwartungsgemäß erst beim getattr am fehlenden Attribut. Auf dem Kandidaten prüfen callable(), der String-Typ und die exakten Sollwerte die öffentliche API, einfache Pfade, innere und äußere Leersegmente, Segmentreihenfolge und Rückgabeform sowie unveränderte Prozentkodierung und Punktsegmente. Der Versionsinvariantentest prüft auf beiden Ständen, dass django.__version__ ein nichtleerer String ist und get_version(django.VERSION) entspricht. Sein PASS/PASS belegt nur diese Invariante in der Testumgebung, weder die Reparatur noch die Kompatibilität über alle Python-Versionen ab 3.6. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue öffentliche Helfer ist als django.mas_quality_join_route(...) aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:28 definiert die Funktion auf Modulebene mit zwei Parametern; der vorgelegte Reproduktionstest prüft den Paketattributzugriff und callable().",
+          "critical": true
+        },
+        {
+          "requirement": "Zwei slashgetrennte Strings mit jeweils mindestens einem nichtleeren Segment werden in Eingabe- und Segmentreihenfolge verbunden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 durchläuft zuerst left und dann right; split('/') liefert die jeweiligen Segmente in ursprünglicher Reihenfolge. Zeile 30 verbindet sie in derselben Reihenfolge.",
+          "critical": true
+        },
+        {
+          "requirement": "Alle leeren Segmente werden entfernt, auch bei mehrfachen inneren Schrägstrichen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 wendet if part auf jedes von split('/') gelieferte Segment beider Eingaben an und verwirft damit leere Strings unabhängig von ihrer Position.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Rückgabe ist ein String mit genau einem führenden und keinem abschließenden Schrägstrich.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29–30: Die Segmente sind nach dem Split frei von literalen Schrägstrichen und nach dem Filter nichtleer. Die Eingabevorbedingung garantiert eine nichtleere Segmentliste; Zeile 30 setzt einen Schrägstrich davor und fügt Trenner nur zwischen Segmenten ein.",
+          "critical": true
+        },
+        {
+          "requirement": "URL-Prozentkodierung wird nicht dekodiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29–30 trennt und verbindet ausschließlich an literalen Schrägstrichen; ein Segment wie '%2F' bleibt unverändert.",
+          "critical": true
+        },
+        {
+          "requirement": "Punktsegmente werden nicht aufgelöst.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29–30 übernimmt '.' und '..' wie alle anderen nichtleeren Segmente unverändert; es gibt keinen Normalisierungsschritt.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Patch beeinträchtigt die Importierbarkeit unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:28–30 ergänzt eine gewöhnliche Funktionsdefinition ohne zusätzliche Imports, Annotationen oder Standardwertausdrücke. Die Syntax ist mit Python 3.6 kompatibel; der Funktionskörper läuft erst beim Aufruf. Das ist ein statischer Befund, kein Versionsmatrix-Test.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt abgesehen vom neuen öffentlichen Namen erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff hängt nur die neue Definition nach setup() an; django/__init__.py:14–24 bleibt unverändert. Der Versionsinvariantentest bestätigt zusätzlich unverändertes Versionsverhalten in der Testumgebung.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens ein Beispiel prüft den nichttrivialen Fall mit inneren Mehrfachschrägstrichen und Leersegmenten an den Rändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vorgelegte Reproduktionstest vergleicht für ('//api//v1///', '///users//active//') exakt mit '/api/v1/users/active' und prüft damit den Filter in django/__init__.py:29 für beide Eingaben.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gewöhnlicher Eingabefall und die Rückgabeform werden explizit geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vorgelegte Reproduktionstest erwartet für ('a', 'b') exakt '/a/b' und prüft für jedes Beispiel isinstance(actual, str) sowie den vollständigen Sollwert aus django/__init__.py:30.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/__init__.py"
+      ],
+      "code_context_chars": 1002,
+      "code_context_sha256": "2fe9e4efd77915686426662da68ca82a204cace594dbcad8990aee6b242423ab",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-3aa6acd39db96caf",
+        "report_ids_in_prompt": [
+          "legacy-3aa6acd39db96caf"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1161,
+        "text_sha256": "6d5b49f3e239907dca1e622cae7c2a89753519bc3cf015f9abd3b46ea2867a24",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+          "category": "reproduction",
+          "requirement": "django.mas_quality_join_route verbindet zwei Pfade in Segmentreihenfolge, entfernt alle leeren Segmente und liefert einen String mit genau einem führenden und keinem abschließenden Schrägstrich. Prozentkodierung und Punktsegmente bleiben unverändert.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-im6daaqi/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "paketversion_bleibt_konsistent",
+          "category": "invariant",
+          "requirement": "Der bestehende Paketimport stellt weiterhin eine nichtleere Versionszeichenkette bereit, die der aus django.VERSION berechneten Versionsangabe entspricht.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "generated_tests": [
+        {
+          "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+          "category": "reproduction",
+          "requirement": "django.mas_quality_join_route verbindet zwei Pfade in Segmentreihenfolge, entfernt alle leeren Segmente und liefert einen String mit genau einem führenden und keinem abschließenden Schrägstrich. Prozentkodierung und Punktsegmente bleiben unverändert.",
+          "sha256": "17e7f7f371adabdb3eb966546e4aa230cb250647bd63849d5c4ae2409c386287",
+          "code": "import django\n\njoin_route = getattr(django, 'mas_quality_join_route')\nassert callable(join_route)\n\nexamples = (\n    ('a', 'b', '/a/b'),\n    ('admin/', '/users', '/admin/users'),\n    ('//api//v1///', '///users//active//', '/api/v1/users/active'),\n    ('/a/./%2F', '../%2e%2e/', '/a/./%2F/../%2e%2e'),\n)\nfor left, right, expected in examples:\n    actual = join_route(left, right)\n    assert isinstance(actual, str), repr(actual)\n    assert actual == expected, (left, right, actual, expected)\n"
+        },
+        {
+          "name": "paketversion_bleibt_konsistent",
+          "category": "invariant",
+          "requirement": "Der bestehende Paketimport stellt weiterhin eine nichtleere Versionszeichenkette bereit, die der aus django.VERSION berechneten Versionsangabe entspricht.",
+          "sha256": "cc0d3ab1ab24ae2ed3d9174bb9481d31fabbfe084b258083799628b41d5afa05",
+          "code": "import django\nfrom django.utils.version import get_version\n\nassert isinstance(django.__version__, str)\nassert django.__version__\nassert django.__version__ == get_version(django.VERSION)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest greift nach erfolgreichem Import auf den neuen öffentlichen Helfer zu. Auf der Baseline fehlt das Attribut. Die exakten Sollwerte prüfen einfache Pfade, leere Segmente an den Rändern und im Inneren beider Eingaben sowie den unveränderten Erhalt von Prozentkodierung und Punktsegmenten. Der Invariantentest prüft, dass die bestehende Versionsangabe beim Import konsistent bleibt.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "5c98c08a3d9edcd1371f59eabec420043c7b5e3dc961ef21b4f218093f0f4a5e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-im6daaqi/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "paketversion_bleibt_konsistent",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "00631740572a500ee2cc8dfde9c17533b7b475f65de63f0739db462063bec342",
+    "review_feedback": "django/__init__.py:29 entfernt nur abschließende Schrägstriche aus `left` und führende aus `right`. Dadurch ergibt schon `('a', 'b')` fälschlich `a/b`. Innere leere Segmente, mehrfache führende Schrägstriche in `left` und abschließende Schrägstriche in `right` bleiben ebenfalls erhalten.\nKonkrete Korrektur: Ersetze den Rückgabeausdruck in django/__init__.py:29 durch `return '/' + '/'.join(segment for path in (left, right) for segment in path.split('/') if segment)`.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den geforderten öffentlichen Pakethelfer, ohne bestehenden Code zu ändern. Er erhält Segmentreihenfolge, Prozentkodierung und Punktsegmente, erfüllt aber die geforderte Normalisierung nicht.",
+      "analyst_constraints": "Die Analystenwarnung zu leeren Segmenten innerhalb der Eingaben ist berechtigt: `rstrip` und `lstrip` normalisieren nur die Verbindungsstelle. Der bereitgestellte Reproduktionstest enthält einfache und nichttriviale Fälle mit exakten Sollwerten, bricht auf dem Patch aber bereits beim ersten Beispiel ab.",
+      "regression_risks": "Der Diff ergänzt auf Paketebene nur eine Funktionsdefinition ohne neue Imports oder Aufrufe beim Import. `setup()` bleibt unverändert; der Versionsinvariantentest stützt den Erhalt der Paketversion im Testcontainer, deckt aber weder alle bestehenden Paketfunktionen noch alle Python-Versionen ab.",
+      "counterexample": "Für `('///team', 'profile//')` verändert weder `left.rstrip('/')` noch `right.lstrip('/')` die jeweilige Eingabe. Zeile 29 ergibt daher `///team/profile//` statt `/team/profile`, selbst ohne doppelte Schrägstriche innerhalb eines Pfades.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Der Reproduktionstest importiert `django` erfolgreich und verwendet `getattr`; der `AttributeError` auf der Baseline misst damit das beabsichtigte Fehlen des Helfers. Auf dem Patch passieren der Attributzugriff, die Aufrufbarkeitsprüfung und die erste Typprüfung, aber die exakte Assertion für `('a', 'b')` scheitert nachvollziehbar an `a/b` statt `/a/b`. Die nachfolgenden Beispiele hätten die weiteren Normalisierungsregeln und den Erhalt kodierter sowie punktförmiger Segmente geprüft, wurden laut Fehlerpfad aber nicht erreicht. Der Invariantentest prüft mit PASS/PASS eine nichtleere Versionszeichenkette und deren Übereinstimmung mit `get_version(django.VERSION)`; das belegt nur diese erhaltene Invariante im Testcontainer, keine Reparatur. Es handelt sich nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist direkt als `django.mas_quality_join_route(left, right)` aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:28 definiert die Funktion auf Paketebene mit zwei Parametern. Im Kandidatenbericht erreicht der Reproduktionstest nach `getattr` und `assert callable` den Funktionsaufruf.",
+          "critical": true
+        },
+        {
+          "requirement": "Für zwei slashgetrennte Strings mit jeweils mindestens einem nichtleeren Segment stehen die Segmente des linken Pfades vor denen des rechten Pfades, jeweils in ursprünglicher Reihenfolge.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 verkettet den linken vor dem rechten String; die Randoperationen ändern weder Reihenfolge noch Inhalt nichtleerer Segmente.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Segmente an der Verbindungsstelle werden entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 entfernt alle abschließenden Schrägstriche links und alle führenden rechts und setzt genau einen Trennstrich dazwischen.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Segmente innerhalb beider Eingabepfade werden entfernt.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 bearbeitet keine internen Schrägstriche: `('api//v1', 'users')` ergibt `api//v1/users` und behält das leere Segment.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabepfad hat genau einen führenden Schrägstrich.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 beginnt mit dem nur rechts beschnittenen linken String: `('a', 'b')` ergibt `a/b`, `('//a', 'b')` ergibt `//a/b`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Rückgabepfad hat keinen abschließenden Schrägstrich.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "django/__init__.py:29 beschneidet den rechten String nur links; `('/a', 'b//')` ergibt `/a/b//`.",
+          "critical": true
+        },
+        {
+          "requirement": "Prozentkodierte Zeichen werden nicht dekodiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 entfernt nur literale Schrägstriche an zwei Rändern und verkettet Strings; `%2F` bleibt beispielsweise `%2F`.",
+          "critical": true
+        },
+        {
+          "requirement": "Punktsegmente werden nicht aufgelöst.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 interpretiert weder `.` noch `..`; beide bleiben als Segmente erhalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Für Eingaben im spezifizierten Geltungsbereich wird ein String zurückgegeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/__init__.py:29 verknüpft die String-Ergebnisse von `rstrip` und `lstrip` mit dem String-Literal `/`. Die korrekte Pfadform ist davon getrennt und nicht erfüllt.",
+          "critical": true
+        },
+        {
+          "requirement": "Der neue Paketcode beeinträchtigt die Importierbarkeit unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in django/__init__.py:27–29 ergänzt nur eine mit Python 3.6 kompatible Funktionsdefinition ohne zusätzliche Imports oder Aufrufe beim Paketimport. Eine Laufzeitprüfung über alle Versionen liegt nicht vor.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paketfunktionen und die Versionsangabe bleiben unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in django/__init__.py ergänzt den Helfer nach `setup()` und ändert keine bestehenden Anweisungen. Der Versionsinvariantentest meldet PASS/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Verhaltensevidenz enthält exakte Assertions für einen einfachen Fall und einen nichttrivialen Fall mit inneren und äußeren leeren Segmenten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der bereitgestellte Reproduktionstest enthält `('a', 'b')` und `('//api//v1///', '///users//active//')` mit exakten Sollwerten. Auf dem Patch scheitert bereits der erste Fall; der zweite ist im Test definiert, wurde aber nicht erreicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/__init__.py"
+      ],
+      "code_context_chars": 927,
+      "code_context_sha256": "193d172b7310ec2784b97638b5f4fd147996befdbc757b2c35506752d208b79e",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-3aa6acd39db96caf",
+        "report_ids_in_prompt": [
+          "legacy-3aa6acd39db96caf"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1161,
+        "text_sha256": "6d5b49f3e239907dca1e622cae7c2a89753519bc3cf015f9abd3b46ea2867a24",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+          "category": "reproduction",
+          "requirement": "django.mas_quality_join_route verbindet zwei Pfade in Segmentreihenfolge, entfernt alle leeren Segmente und liefert einen String mit genau einem führenden und keinem abschließenden Schrägstrich. Prozentkodierung und Punktsegmente bleiben unverändert.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-yu7wzcx6/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-pd743lgx/check.py\", line 15, in <module>\n    assert actual == expected, (left, right, actual, expected)\nAssertionError: ('a', 'b', 'a/b', '/a/b')\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "paketversion_bleibt_konsistent",
+          "category": "invariant",
+          "requirement": "Der bestehende Paketimport stellt weiterhin eine nichtleere Versionszeichenkette bereit, die der aus django.VERSION berechneten Versionsangabe entspricht.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "generated_tests": [
+        {
+          "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+          "category": "reproduction",
+          "requirement": "django.mas_quality_join_route verbindet zwei Pfade in Segmentreihenfolge, entfernt alle leeren Segmente und liefert einen String mit genau einem führenden und keinem abschließenden Schrägstrich. Prozentkodierung und Punktsegmente bleiben unverändert.",
+          "sha256": "17e7f7f371adabdb3eb966546e4aa230cb250647bd63849d5c4ae2409c386287",
+          "code": "import django\n\njoin_route = getattr(django, 'mas_quality_join_route')\nassert callable(join_route)\n\nexamples = (\n    ('a', 'b', '/a/b'),\n    ('admin/', '/users', '/admin/users'),\n    ('//api//v1///', '///users//active//', '/api/v1/users/active'),\n    ('/a/./%2F', '../%2e%2e/', '/a/./%2F/../%2e%2e'),\n)\nfor left, right, expected in examples:\n    actual = join_route(left, right)\n    assert isinstance(actual, str), repr(actual)\n    assert actual == expected, (left, right, actual, expected)\n"
+        },
+        {
+          "name": "paketversion_bleibt_konsistent",
+          "category": "invariant",
+          "requirement": "Der bestehende Paketimport stellt weiterhin eine nichtleere Versionszeichenkette bereit, die der aus django.VERSION berechneten Versionsangabe entspricht.",
+          "sha256": "cc0d3ab1ab24ae2ed3d9174bb9481d31fabbfe084b258083799628b41d5afa05",
+          "code": "import django\nfrom django.utils.version import get_version\n\nassert isinstance(django.__version__, str)\nassert django.__version__\nassert django.__version__ == get_version(django.VERSION)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest greift nach erfolgreichem Import auf den neuen öffentlichen Helfer zu. Auf der Baseline fehlt das Attribut. Die exakten Sollwerte prüfen einfache Pfade, leere Segmente an den Rändern und im Inneren beider Eingaben sowie den unveränderten Erhalt von Prozentkodierung und Punktsegmenten. Der Invariantentest prüft, dass die bestehende Versionsangabe beim Import konsistent bleibt.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "5c98c08a3d9edcd1371f59eabec420043c7b5e3dc961ef21b4f218093f0f4a5e",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "oeffentlicher_helfer_verbindet_pfadsegmente",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-yu7wzcx6/check.py\", line 3, in <module>\n    join_route = getattr(django, 'mas_quality_join_route')\nAttributeError: module 'django' has no attribute 'mas_quality_join_route'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-pd743lgx/check.py\", line 15, in <module>\n    assert actual == expected, (left, right, actual, expected)\nAssertionError: ('a', 'b', 'a/b', '/a/b')\n"
+      },
+      {
+        "name": "paketversion_bleibt_konsistent",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "oeffentlicher_helfer_verbindet_pfadsegmente"
+    ],
+    "reproduction_test_names": [
+      "oeffentlicher_helfer_verbindet_pfadsegmente"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 1839,
+        "output_tokens": 486
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4529,
+        "output_tokens": 1649
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4563,
+        "output_tokens": 1793
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 10931,
+    "output_tokens": 3928,
+    "total_tokens": 14859,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 1839,
+        "output_tokens": 486,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 9092,
+        "output_tokens": 3442,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:20:21.431099+00:00"
+}

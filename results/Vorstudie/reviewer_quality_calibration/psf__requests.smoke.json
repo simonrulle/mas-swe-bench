@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "psf/requests",
+  "instance_id": "psf__requests-2317",
+  "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:25.414913+00:00",
+  "image_id": "sha256:c6b5c8846507b5e48e307decca28dbdfa4f5ef17070c1087aacde765e8c4b178",
+  "fixture": {
+    "module": "requests",
+    "target": "requests/__init__.py",
+    "function": "mas_quality_query_string",
+    "issue_sha256": "266bf10c21b414067a5872dd848944b1d7125d5af4d81f7a6f68ba68cdf7ab62",
+    "specification": "Encode a dict of ASCII key/value strings as a URL query string, sorting by key and using application/x-www-form-urlencoded escaping (spaces become '+', '&' becomes '%26'). Examples: {'q':'hello world','a':'x&y'} -> 'a=x%26y&q=hello+world'.",
+    "known_good_code_sha256": "0e9fac919fbbe379e57e54fe0efbab78cd0027658a2070b0a137bda404d5df2d",
+    "known_faulty_code_sha256": "001c87e4b6adb3799bf57197bc03ebdb8b07f29e5ac132dcf865421b182704a7",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nl8xm8g9/check.py\", line 2, in <module>\n    assert hasattr(requests, 'mas_quality_query_string'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

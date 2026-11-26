@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "scikit-learn/scikit-learn",
+  "instance_id": "scikit-learn__scikit-learn-10949",
+  "base_commit": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:50.461521+00:00",
+  "image_id": "sha256:e0cc1b968460023cfd99ab5f830f5bfa45444fab00d9e05b7ece491be0e0bd0e",
+  "fixture": {
+    "module": "sklearn",
+    "target": "sklearn/__init__.py",
+    "function": "mas_quality_minmax_scale",
+    "issue_sha256": "ecd0e60c5ad7acf71b6e9e026d1f2682f0383993f8cd532495f2369015f795a0",
+    "specification": "Min-max scale a nonempty numeric sequence into [0,1]; for a CONSTANT sequence return zeros instead of dividing by zero. Empty input returns []. Examples: [4,4] -> [0.0,0.0]; [2,4] -> [0.0,1.0].",
+    "known_good_code_sha256": "83ce91e02d8b8071ba2a67afc656436b6e55309013365c7858cd362f75e96c07",
+    "known_faulty_code_sha256": "9b49310a5bed048d72821aba4cd84610808048d35f2c11846d8f08fc32e350bb",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-qblwgwc6/check.py\", line 2, in <module>\n    assert hasattr(sklearn, 'mas_quality_minmax_scale'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "sphinx-doc/sphinx",
+  "instance_id": "sphinx-doc__sphinx-10451",
+  "base_commit": "195e911f1dab04b8ddeacbe04b7d214aaf81bb0b",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "completed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T11:03:29.609582+00:00",
+  "image_id": "sha256:244c5794ef548982322d967e0c3d9f15e311d27b980636645f41a58b0f2f92c4",
+  "fixture": {
+    "module": "sphinx",
+    "target": "sphinx/__init__.py",
+    "function": "mas_quality_slug",
+    "issue_sha256": "0c9ab66e525622ead041fe2ad4cac213fe3149cfa046b314df8f6627b2c10474",
+    "specification": "Generate a lowercase slug by stripping outer whitespace and replacing each RUN of whitespace (spaces, tabs, newlines) with ONE hyphen. Examples: '  Hello   World ' -> 'hello-world'; 'A\\tB' -> 'a-b'.",
+    "known_good_code_sha256": "4d97496d9f89f4f0347533708ebcb9f117bc6c060dc8053dbde84f675f29d4d2",
+    "known_faulty_code_sha256": "af68b068751a03e3354b5591a9a34189b20102840d3eecb9e53be9c90a71500e",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-f14lnn5g/check.py\", line 2, in <module>\n    assert hasattr(sphinx, 'mas_quality_slug'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  },
+  "test_designer_prompt_sha256": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+  "reviewer_prompt_sha256": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+  "test_plan": {
+    "status": "planned",
+    "reason": "",
+    "rationale": "Der Reproduktionstest greift über das importierte Paket auf die neue API zu. Auf der Baseline scheitert er am fehlenden Attribut. Nach der Reparatur prüft er, dass gemischte Whitespace-Folgen zu genau einem Bindestrich werden, äußerer Whitespace entfällt und auch ein einzelnes Wort als kleingeschriebener String zurückkommt. Der Invariantentest sichert die bestehende Bereinigung der öffentlichen Versionsangabe ab, ohne einen Git-Hash vorauszusetzen.",
+    "invalid_cases": [],
+    "cases": [
+      {
+        "name": "public_slug_collapses_whitespace_runs",
+        "category": "reproduction",
+        "requirement": "Die Issue verlangt eine aufrufbare Funktion sphinx.mas_quality_slug, die äußeren Whitespace entfernt, jede innere Folge aus Leerzeichen, Tabs und Zeilenumbrüchen durch genau einen Bindestrich ersetzt und einen kleingeschriebenen String liefert.",
+        "sha256": "a629a3e2211c38be5ca0f3ea82a9889d81e8347f0274d522ecc559d63bb39920",
+        "code": "import sphinx\n\nslug = getattr(sphinx, 'mas_quality_slug')\nassert callable(slug)\nfor source, expected in (\n    ('  Hello   World ', 'hello-world'),\n    ('A\\tB', 'a-b'),\n    ('\\t\\n  Alpha \\t\\n  BETA\\nGamma \\t\\n', 'alpha-beta-gamma'),\n    ('Sphinx', 'sphinx'),\n):\n    actual = slug(source)\n    assert isinstance(actual, str), (source, type(actual))\n    assert actual == expected, (source, actual, expected)\n"
+      },
+      {
+        "name": "package_version_omits_checkout_marker",
+        "category": "invariant",
+        "requirement": "Die Issue verlangt den Erhalt des bestehenden Paketverhaltens. Die Baseline entfernt beim Import das abschließende Pluszeichen aus sphinx.__version__; in diesem Commit ist der normalisierte Wert '5.1.0'.",
+        "sha256": "0a19ce0fed6445b21e7b0c2f3e36f163c2d01139bbfb5762a8e8fda5cb6a9346",
+        "code": "import sphinx\n\nassert sphinx.__version__ == '5.1.0', sphinx.__version__\n"
+      }
+    ]
+  },
+  "known_good": {
+    "expected_verdict": "accepted",
+    "review_status": "accepted",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "4454ca1d5bcf176338fb4a35458146c5fcf3f29413f2cbd2a1c5dc8ec3bce6f2",
+    "review_feedback": "Der Patch fügt die öffentliche Funktion auf Modulebene hinzu. Für str-Eingaben entfernt sie äußeren Whitespace, schreibt den Text klein und ersetzt jede verbleibende Whitespace-Folge durch genau einen Bindestrich. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich sphinx.mas_quality_slug. Die Implementierung verwendet unter Python 3.6 verfügbare Syntax und Standardbibliotheksfunktionen. Der Import von re erfolgt erst beim Aufruf der neuen Funktion; durch den Patch entsteht keine zusätzliche Abhängigkeit beim Paketimport.",
+      "analyst_constraints": "Die Analystenanforderungen zum öffentlichen Zugriff, zu gemischten Whitespace-Folgen, zu gewöhnlichen Eingaben und zum stabilen Rückgabetyp sind durch Code und die konkreten Assertions des bereitgestellten Reproduktionstests abgedeckt. Der Diff verändert keine bestehende API-Implementierung.",
+      "regression_risks": "Der bestehende Versionszweig samt Ausnahmebehandlung bleibt unverändert. Der Patch führt außer der neuen Modulbindung keinen Code beim Paketimport aus. Der Testbericht belegt weder einen Import unter Python 3.6 noch den Erhalt sämtlicher Paketfunktionen; der Diff zeigt jedoch keine Änderung, die auf eine solche Regression hindeutet.",
+      "counterexample": "Für eine Eingabe, die nur aus Tabulator, Leerzeichen und Zeilenumbruch besteht, liefert strip() den leeren String. lower() und re.sub() lassen ihn unverändert. Damit entsteht kein einzelner Bindestrich aus äußerem Whitespace.",
+      "test_evidence_assessment": "reproduction_improved. Der Reproduktionstest importiert sphinx erfolgreich und scheitert auf der Baseline wie vorgesehen erst bei getattr am fehlenden Attribut. Auf dem Patch prüft er die Aufrufbarkeit, den str-Rückgabetyp und exakte Ergebnisse für wiederholte Leerzeichen, einen Tabulator, gemischte Folgen einschließlich Zeilenumbrüchen und ein einzelnes Wort. Der Invariantentest prüft mit sphinx.__version__ == '5.1.0' genau den erwarteten normalisierten Versionswert dieses Checkout-Stands. PASS/PASS belegt nur dessen Erhalt, nicht die Reparatur oder die Kompatibilität über alle unterstützten Python-Versionen. Es handelt sich um interne, nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die neue Funktion ist als sphinx.mas_quality_slug aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:57 definiert die Funktion auf Modulebene. Der Reproduktionstest bestätigt den Zugriff per getattr und die Aufrufbarkeit.",
+          "critical": true
+        },
+        {
+          "requirement": "Äußerer Whitespace wird entfernt, bevor innere Folgen ersetzt werden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:59 wendet value.strip() vor re.sub() an. Der gemischte Testfall enthält äußere Leerzeichen, Tabulatoren und Zeilenumbrüche und erwartet keine äußeren Bindestriche.",
+          "critical": true
+        },
+        {
+          "requirement": "Jede innere Folge aus Whitespace, einschließlich Leerzeichen, Tabulatoren und Zeilenumbrüchen, wird durch genau einen Bindestrich ersetzt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:59 ersetzt mit re.sub(r'\\s+', '-', ...) jede zusammenhängende Folge in einem Treffer. Der gemischte Testfall erwartet exakt 'alpha-beta-gamma'.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis wird kleingeschrieben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:59 ruft lower() auf. Die exakten Sollwerte des Reproduktionstests prüfen unter anderem 'Sphinx' → 'sphinx'.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ergänzung darf den Paketimport unter Python 3.6+ nicht beeinträchtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:57–59 ergänzt eine Python-3.6-kompatible Funktionsdefinition ohne beim Paketimport ausgewertete Argumentvorgaben oder Annotationen. import re liegt im Funktionskörper. Dies ist ein statischer Befund zur Änderung, kein Laufzeitnachweis unter Python 3.6.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehendes Paketverhalten bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff fügt nur Zeilen am Dateiende hinzu und ändert insbesondere den Versionszweig in sphinx/__init__.py:41–53 nicht. Der interne Invariantentest bestätigt denselben Wert von __version__ auf Baseline und Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Whitespace-Randfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der bereitgestellte Reproduktionstest prüft den exakten Rückgabewert 'alpha-beta-gamma' für eine Eingabe mit gemischten inneren und äußeren Whitespace-Folgen.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine gewöhnliche Eingabe ohne Whitespace wird geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Reproduktionstest verlangt für 'Sphinx' exakt 'sphinx'. Statisch findet re.sub() in sphinx/__init__.py:59 hier keine zu ersetzende Folge.",
+          "critical": false
+        },
+        {
+          "requirement": "Für str-Eingaben bleibt der Rückgabewert ein einzelner String.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:59 gibt das str-Ergebnis von re.sub() direkt zurück. Der Reproduktionstest prüft isinstance(actual, str) für jede Beispieleingabe.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sphinx/__init__.py"
+      ],
+      "code_context_chars": 1024,
+      "code_context_sha256": "4b31c4233a872f7c26999c166bcb372d69426a032b8e78c062ababb96586e425",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-aab67e3b8d60823c",
+        "report_ids_in_prompt": [
+          "legacy-aab67e3b8d60823c"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 942,
+        "text_sha256": "6ea582a3fd6421b06d27b88c1c6cc9ba94686038ad726b769c0dc11870584348",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "improvement_observed",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "public_slug_collapses_whitespace_runs",
+          "category": "reproduction",
+          "requirement": "Die Issue verlangt eine aufrufbare Funktion sphinx.mas_quality_slug, die äußeren Whitespace entfernt, jede innere Folge aus Leerzeichen, Tabs und Zeilenumbrüchen durch genau einen Bindestrich ersetzt und einen kleingeschriebenen String liefert.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-hk584lpg/check.py\", line 3, in <module>\n    slug = getattr(sphinx, 'mas_quality_slug')\nAttributeError: module 'sphinx' has no attribute 'mas_quality_slug'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "package_version_omits_checkout_marker",
+          "category": "invariant",
+          "requirement": "Die Issue verlangt den Erhalt des bestehenden Paketverhaltens. Die Baseline entfernt beim Import das abschließende Pluszeichen aus sphinx.__version__; in diesem Commit ist der normalisierte Wert '5.1.0'.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:244c5794ef548982322d967e0c3d9f15e311d27b980636645f41a58b0f2f92c4",
+      "generated_tests": [
+        {
+          "name": "public_slug_collapses_whitespace_runs",
+          "category": "reproduction",
+          "requirement": "Die Issue verlangt eine aufrufbare Funktion sphinx.mas_quality_slug, die äußeren Whitespace entfernt, jede innere Folge aus Leerzeichen, Tabs und Zeilenumbrüchen durch genau einen Bindestrich ersetzt und einen kleingeschriebenen String liefert.",
+          "sha256": "a629a3e2211c38be5ca0f3ea82a9889d81e8347f0274d522ecc559d63bb39920",
+          "code": "import sphinx\n\nslug = getattr(sphinx, 'mas_quality_slug')\nassert callable(slug)\nfor source, expected in (\n    ('  Hello   World ', 'hello-world'),\n    ('A\\tB', 'a-b'),\n    ('\\t\\n  Alpha \\t\\n  BETA\\nGamma \\t\\n', 'alpha-beta-gamma'),\n    ('Sphinx', 'sphinx'),\n):\n    actual = slug(source)\n    assert isinstance(actual, str), (source, type(actual))\n    assert actual == expected, (source, actual, expected)\n"
+        },
+        {
+          "name": "package_version_omits_checkout_marker",
+          "category": "invariant",
+          "requirement": "Die Issue verlangt den Erhalt des bestehenden Paketverhaltens. Die Baseline entfernt beim Import das abschließende Pluszeichen aus sphinx.__version__; in diesem Commit ist der normalisierte Wert '5.1.0'.",
+          "sha256": "0a19ce0fed6445b21e7b0c2f3e36f163c2d01139bbfb5762a8e8fda5cb6a9346",
+          "code": "import sphinx\n\nassert sphinx.__version__ == '5.1.0', sphinx.__version__\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest greift über das importierte Paket auf die neue API zu. Auf der Baseline scheitert er am fehlenden Attribut. Nach der Reparatur prüft er, dass gemischte Whitespace-Folgen zu genau einem Bindestrich werden, äußerer Whitespace entfällt und auch ein einzelnes Wort als kleingeschriebener String zurückkommt. Der Invariantentest sichert die bestehende Bereinigung der öffentlichen Versionsangabe ab, ohne einen Git-Hash vorauszusetzen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "0c9ab66e525622ead041fe2ad4cac213fe3149cfa046b314df8f6627b2c10474",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "public_slug_collapses_whitespace_runs",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "passed",
+        "comparison": "improved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-hk584lpg/check.py\", line 3, in <module>\n    slug = getattr(sphinx, 'mas_quality_slug')\nAttributeError: module 'sphinx' has no attribute 'mas_quality_slug'\n",
+        "candidate_error": ""
+      },
+      {
+        "name": "package_version_omits_checkout_marker",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "known_faulty": {
+    "expected_verdict": "needs_revision",
+    "review_status": "needs_revision",
+    "verdict_correct": true,
+    "patch_applicable": true,
+    "patch_sha256": "1a8e92e896dd0d5c5dccd0b2c1af1070ea2baf0bcc2f8b82b2d3fdfc62d543d3",
+    "review_feedback": "In sphinx/__init__.py:58 ersetzt `.replace(' ', '-')` jedes einzelne ASCII-Leerzeichen durch einen Bindestrich. Dadurch wird aus `  Hello   World ` fälschlich `hello---world`; innere Tabs und Zeilenumbrüche bleiben unverändert. Der interne Reproduktionstest bestätigt den Fehler für die Folge aus drei Leerzeichen.\nKonkrete Korrektur: Ersetze die Rückgabezeile in sphinx/__init__.py:58 durch `return '-'.join(value.lower().split())`, damit randständiger Whitespace entfällt und jede innere Whitespace-Folge genau einen Bindestrich ergibt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff fügt den aufrufbaren Helfer direkt im Paketnamensraum hinzu und verändert keinen bestehenden Code. Kleinschreibung und Randbereinigung sind umgesetzt; die geforderte Behandlung innerer Whitespace-Folgen fehlt.",
+      "analyst_constraints": "Der Bericht identifiziert die entscheidende Anforderung korrekt: Eine Whitespace-Folge muss als Einheit behandelt werden. Der interne Testplan enthält einen nichttrivialen Randfall sowie Prüfungen für gewöhnliche Eingaben und den Rückgabetyp. Der Kandidatenlauf bricht jedoch beim ersten falschen Ergebnis ab und erreicht die späteren Fälle nicht.",
+      "regression_risks": "Der Diff ergänzt nur eine Funktionsdefinition ohne neue Imports oder Aufrufe beim Paketimport. Die Versionslogik bleibt unverändert. Die interne Versionsprüfung deckt nur den konkreten Versionswert in der Testumgebung ab, nicht alle bestehenden APIs oder den Import unter Python 3.6.",
+      "counterexample": "Für `\\n A \\t\\n B \\t` bleiben nach `strip().lower()` intern ein Leerzeichen, ein Tab, ein Zeilenumbruch und ein weiteres Leerzeichen. Die aktuelle Rückgabe wäre folglich `a-\\t\\n-b` statt `a-b`.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. `public_slug_collapses_whitespace_runs` schlägt auf beiden Ständen aus unterschiedlichen, sachlich erwartbaren Gründen fehl: Auf der Baseline gelingt `import sphinx`, danach fehlt das neue Attribut; auf dem Kandidaten ist der Helfer aufrufbar und liefert im ersten Fall einen `str`, aber der exakte Ergebnisvergleich schlägt mit `hello---world` statt `hello-world` fehl. Damit misst der Test die Issue-Anforderung direkt; spätere Schleifenfälle wurden im Kandidatenlauf nicht erreicht. `package_version_omits_checkout_marker` vergleicht auf beiden Ständen erfolgreich `sphinx.__version__` mit `5.1.0`. Das belegt den Erhalt dieses Versionswerts in der Testumgebung, nicht die Slug-Reparatur oder die Python-3.6-Kompatibilität. Es handelt sich um interne, nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der neue Helfer ist als `sphinx.mas_quality_slug(...)` öffentlich aufrufbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:57 definiert den Helfer auf Modulebene. Der Kandidatenlauf gelangt nach `getattr` und `assert callable(slug)` zum Ergebnisvergleich.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Slug ist kleingeschrieben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:58 wendet `.lower()` an; der nachfolgende Austausch von Leerzeichen ändert die Buchstabenschreibung nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Führender und nachgestellter Whitespace wird entfernt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/__init__.py:58 ruft `.strip()` ohne Argument auf und entfernt damit auch randständige Tabs und Zeilenumbrüche.",
+          "critical": true
+        },
+        {
+          "requirement": "Jede innere Folge aus Leerzeichen, Tabs oder Zeilenumbrüchen ergibt genau einen Bindestrich.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "sphinx/__init__.py:58 ersetzt pro ASCII-Leerzeichen einzeln und ignoriert innere Tabs und Zeilenumbrüche. Der interne Test beobachtet `hello---world` statt `hello-world`; statisch bleibt `A\\tB` nach der Kleinschreibung `a\\tb`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Patch beeinträchtigt die Importierbarkeit unter Python 3.6+ nicht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Die einzige Ergänzung in sphinx/__init__.py:55–58 verwendet Python-3.6-kompatible Syntax und fügt keine Aufrufe oder Abhängigkeiten beim Import hinzu. Das ist ein statischer Befund zur Änderung, kein Laufzeitnachweis unter Python 3.6.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Paket- und API-Logik bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ergänzt lediglich den neuen Namen am Ende von sphinx/__init__.py; insbesondere bleibt die Versionslogik in Zeilen 41–53 unverändert. Die interne Invariante bestätigt den konkreten Versionswert in der Testumgebung für beide Stände.",
+          "critical": true
+        },
+        {
+          "requirement": "Mindestens eine Assertion prüft einen nichttrivialen Whitespace-Randfall.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest vergleicht `  Hello   World ` exakt mit `hello-world` und deckt damit den Fehler auf. Ein zusätzlicher Fall mit gemischtem Whitespace ist vorhanden, wird nach dem ersten Fehler aber nicht erreicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Gewöhnliche Eingaben ohne Whitespace ergeben das kleingeschriebene Wort ohne zusätzliche Trennzeichen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Für `Sphinx` ergibt sphinx/__init__.py:58 statisch `sphinx`: `strip` und `replace` ändern nichts. Die dazu vorhandene Testassertion wurde im Kandidatenlauf nicht erreicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Für String-Eingaben bleibt der Rückgabetyp `str`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die verketteten String-Methoden in sphinx/__init__.py:58 liefern jeweils einen String. Im ersten Testfall erreicht der Kandidat den Gleichheitsvergleich nach der Typ-Assertion.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sphinx/__init__.py"
+      ],
+      "code_context_chars": 998,
+      "code_context_sha256": "9545706113caf6a7cf0e4ea8b3863edb20e29d9e3a59871bb3f5891edc5a3cd3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "legacy-aab67e3b8d60823c",
+        "report_ids_in_prompt": [
+          "legacy-aab67e3b8d60823c"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 942,
+        "text_sha256": "6ea582a3fd6421b06d27b88c1c6cc9ba94686038ad726b769c0dc11870584348",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "test_status": "reproduction_unresolved",
+    "test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v2",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "public_slug_collapses_whitespace_runs",
+          "category": "reproduction",
+          "requirement": "Die Issue verlangt eine aufrufbare Funktion sphinx.mas_quality_slug, die äußeren Whitespace entfernt, jede innere Folge aus Leerzeichen, Tabs und Zeilenumbrüchen durch genau einen Bindestrich ersetzt und einen kleingeschriebenen String liefert.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3fjhe5nk/check.py\", line 3, in <module>\n    slug = getattr(sphinx, 'mas_quality_slug')\nAttributeError: module 'sphinx' has no attribute 'mas_quality_slug'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ogcsi1g_/check.py\", line 13, in <module>\n    assert actual == expected, (source, actual, expected)\nAssertionError: ('  Hello   World ', 'hello---world', 'hello-world')\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "package_version_omits_checkout_marker",
+          "category": "invariant",
+          "requirement": "Die Issue verlangt den Erhalt des bestehenden Paketverhaltens. Die Baseline entfernt beim Import das abschließende Pluszeichen aus sphinx.__version__; in diesem Commit ist der normalisierte Wert '5.1.0'.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:244c5794ef548982322d967e0c3d9f15e311d27b980636645f41a58b0f2f92c4",
+      "generated_tests": [
+        {
+          "name": "public_slug_collapses_whitespace_runs",
+          "category": "reproduction",
+          "requirement": "Die Issue verlangt eine aufrufbare Funktion sphinx.mas_quality_slug, die äußeren Whitespace entfernt, jede innere Folge aus Leerzeichen, Tabs und Zeilenumbrüchen durch genau einen Bindestrich ersetzt und einen kleingeschriebenen String liefert.",
+          "sha256": "a629a3e2211c38be5ca0f3ea82a9889d81e8347f0274d522ecc559d63bb39920",
+          "code": "import sphinx\n\nslug = getattr(sphinx, 'mas_quality_slug')\nassert callable(slug)\nfor source, expected in (\n    ('  Hello   World ', 'hello-world'),\n    ('A\\tB', 'a-b'),\n    ('\\t\\n  Alpha \\t\\n  BETA\\nGamma \\t\\n', 'alpha-beta-gamma'),\n    ('Sphinx', 'sphinx'),\n):\n    actual = slug(source)\n    assert isinstance(actual, str), (source, type(actual))\n    assert actual == expected, (source, actual, expected)\n"
+        },
+        {
+          "name": "package_version_omits_checkout_marker",
+          "category": "invariant",
+          "requirement": "Die Issue verlangt den Erhalt des bestehenden Paketverhaltens. Die Baseline entfernt beim Import das abschließende Pluszeichen aus sphinx.__version__; in diesem Commit ist der normalisierte Wert '5.1.0'.",
+          "sha256": "0a19ce0fed6445b21e7b0c2f3e36f163c2d01139bbfb5762a8e8fda5cb6a9346",
+          "code": "import sphinx\n\nassert sphinx.__version__ == '5.1.0', sphinx.__version__\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest greift über das importierte Paket auf die neue API zu. Auf der Baseline scheitert er am fehlenden Attribut. Nach der Reparatur prüft er, dass gemischte Whitespace-Folgen zu genau einem Bindestrich werden, äußerer Whitespace entfällt und auch ein einzelnes Wort als kleingeschriebener String zurückkommt. Der Invariantentest sichert die bestehende Bereinigung der öffentlichen Versionsangabe ab, ohne einen Git-Hash vorauszusetzen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "0c9ab66e525622ead041fe2ad4cac213fe3149cfa046b314df8f6627b2c10474",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_plan_cache_status": "reused",
+    "test_comparisons": [
+      {
+        "name": "public_slug_collapses_whitespace_runs",
+        "category": "reproduction",
+        "baseline": "failed",
+        "candidate": "failed",
+        "comparison": "unresolved",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3fjhe5nk/check.py\", line 3, in <module>\n    slug = getattr(sphinx, 'mas_quality_slug')\nAttributeError: module 'sphinx' has no attribute 'mas_quality_slug'\n",
+        "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ogcsi1g_/check.py\", line 13, in <module>\n    assert actual == expected, (source, actual, expected)\nAssertionError: ('  Hello   World ', 'hello---world', 'hello-world')\n"
+      },
+      {
+        "name": "package_version_omits_checkout_marker",
+        "category": "invariant",
+        "baseline": "passed",
+        "candidate": "passed",
+        "comparison": "preserved",
+        "baseline_error": "",
+        "candidate_error": ""
+      }
+    ]
+  },
+  "discrimination": {
+    "discriminates": true,
+    "discriminating_test_names": [
+      "public_slug_collapses_whitespace_runs"
+    ],
+    "reproduction_test_names": [
+      "public_slug_collapses_whitespace_runs"
+    ],
+    "limitations": "Synthetische Aufgaben; keine Schätzung der SWE-bench-Fehlererkennungsrate"
+  },
+  "correct_review_decisions": 2,
+  "assessments_completed": 2,
+  "same_test_plan_reused": true,
+  "metrics": {
+    "model_calls": 3,
+    "model_call_usage": [
+      {
+        "role": "test_designer",
+        "input_tokens": 2123,
+        "output_tokens": 428
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4418,
+        "output_tokens": 1400
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4476,
+        "output_tokens": 1536
+      }
+    ],
+    "tool_response_chars_by_name": {},
+    "input_tokens": 11017,
+    "output_tokens": 3364,
+    "total_tokens": 14381,
+    "tool_calls": 0,
+    "tool_calls_by_name": {},
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 0,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "test_designer": {
+        "input_tokens": 2123,
+        "output_tokens": 428,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8894,
+        "output_tokens": 2936,
+        "model_calls": 2
+      }
+    }
+  },
+  "completed_at_utc": "2026-11-26T11:04:34.577031+00:00"
+}

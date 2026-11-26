@@ -26,24 +26,25 @@ class CommunicationLogOffline(unittest.TestCase):
         self.assertEqual(event["tools_called"], ["read_file"])
         self.assertNotIn("Issue", str(event))
 
-    def test_supervisor_and_evaluator_reason(self):
+    def test_supervisor_and_reviewer_reason(self):
         sup = event_from_update("supervisor", {
             "next_agent": "coder", "supervisor_reason": "Patch braucht Überarbeitung"
         }, sequence=2, elapsed_seconds=2.4)
         self.assertEqual(sup["next_agent"], "coder")
         self.assertEqual(sup["reason"], "Patch braucht Überarbeitung")
-        evaluator = event_from_update("evaluator", {
+        review = event_from_update("reviewer", {
             "review_status": "needs_revision", "review_feedback": "Test fehlt"
         }, sequence=3, elapsed_seconds=3.7)
-        self.assertEqual(evaluator["review_feedback"], "Test fehlt")
+        self.assertEqual(review["review_feedback"], "Test fehlt")
 
-    def test_testfeedback_is_not_misreported(self):
-        event = event_from_update("tester", {
-            "test_status": "limited", "test_output": "Keine Regressionstests verfügbar",
-            "issue_reproduction_status": "passed",
+    def test_review_evidence_status_is_logged(self):
+        event = event_from_update("reviewer", {
+            "review_status": "accepted", "review_feedback": "Nur statische Prüfung",
+            "test_status": "unavailable",
+            "review_test_evidence": {"status": "unavailable", "policy_version": "test-v1"},
         }, sequence=4, elapsed_seconds=5)
-        self.assertEqual(event["test_status"], "limited")
-        self.assertEqual(event["issue_reproduction_status"], "passed")
+        self.assertEqual(event["test_status"], "unavailable")
+        self.assertEqual(event["review_test_policy_version"], "test-v1")
 
 
 class EvaluationGateOffline(unittest.TestCase):

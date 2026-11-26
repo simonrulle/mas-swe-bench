@@ -1,0 +1,43 @@
+{
+  "policy_version": "synthetic-reviewer-quality-paired-v1",
+  "repository": "mwaskom/seaborn",
+  "instance_id": "mwaskom__seaborn-3407",
+  "base_commit": "515286e02be3e4c0ff2ef4addb34a53c4a676ee4",
+  "main_issue_used": false,
+  "official_test_patch_used": false,
+  "candidate_type": "synthetic_known_good_vs_deliberately_faulty",
+  "implementation_sha256": "cccc7aca200391e0de9e02cc9c6320dfb8a7bb4761339bd6071bbc4bafba0924",
+  "expected_assessments": 2,
+  "status": "smoke_passed",
+  "max_total_tokens": 100000,
+  "started_at_utc": "2026-11-26T10:49:09.630841+00:00",
+  "image_id": "sha256:bd81f082cba400f12fc48d9e93a8a9c1a5323fa84caa57ebb7469f3fe1ffa8d1",
+  "fixture": {
+    "module": "seaborn",
+    "target": "seaborn/__init__.py",
+    "function": "mas_quality_unique_in_order",
+    "issue_sha256": "45c7ba5185d17dc8eb36ca16a7b59d3f244f663e6857d37599203d9262974ae3",
+    "specification": "Return unique hashable labels in order of FIRST appearance, never sort. Examples: ['b','a','b'] -> ['b','a']; ['x','x'] -> ['x']; [] -> [].",
+    "known_good_code_sha256": "46a2a514d4e77dd8c817cc2033e454760d66a918f42c6fd1d32490e555e907f9",
+    "known_faulty_code_sha256": "3a73e31a14c27c72f4508e4fcdbaaee988ac7f1465e06505e560c59f3eef119c",
+    "oracle_validated": true
+  },
+  "synthetic_import_smoke": {
+    "passed": true,
+    "status": "improvement_observed",
+    "cases": [
+      {
+        "name": "Synthetic helper visible in patched Python package",
+        "category": "reproduction",
+        "requirement": "Paketimport enthält die temporär ergänzte Funktion nur im Kandidaten",
+        "baseline": "failed",
+        "candidate": "passed",
+        "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9u35jaig/check.py\", line 2, in <module>\n    assert hasattr(seaborn, 'mas_quality_unique_in_order'), 'synthetic helper absent'\nAssertionError: synthetic helper absent\n",
+        "candidate_error": "",
+        "comparison": "improved"
+      }
+    ],
+    "reason": "",
+    "execution_diagnostics": {}
+  }
+}
