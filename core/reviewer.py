@@ -15,6 +15,7 @@ from langchain_core.messages import AIMessage
 from pydantic import BaseModel, Field
 
 from benchmark.metrics import record_tokens, record_agent_start
+from core.console_output import direct_agent_output_enabled
 from core.agents import make_model
 from core.limits import MAX_CODER_ATTEMPTS
 from core.review_context import (
@@ -463,7 +464,8 @@ def reviewer_node(state: AgentState) -> dict:
         "analysis_receipt": {**analysis_handoff.receipt, "recipient": "reviewer"},
         "patch_truncated": patch_truncated,
     }
-    print(f"[REVIEWER] {'ÜBERARBEITEN' if verdict == 'revise' else 'AKZEPTIEREN'}: {feedback[:500]}")
+    if direct_agent_output_enabled():
+        print(f"[REVIEWER] {'ÜBERARBEITEN' if verdict == 'revise' else 'AKZEPTIEREN'}: {feedback[:500]}")
     return {
         "review_checks": checks,
         "termination_reason": (

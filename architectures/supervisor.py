@@ -13,6 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
 from benchmark.metrics import record_tokens
+from core.console_output import direct_agent_output_enabled
 from core.agents import analyst_node, coder_node, make_model
 from core.limits import (
     MAX_ANALYST_INVOCATIONS,
@@ -163,7 +164,8 @@ def build_supervisor_graph():
                 else:
                     termination_reason = "supervisor_finish_unresolved"
 
-        print(f"[SUPERVISOR] {choice} ({decision_source}): {reason}")
+        if direct_agent_output_enabled():
+            print(f"[SUPERVISOR] {choice} ({decision_source}): {reason}")
         update = {
             "next_agent": choice,
             "supervisor_steps": next_steps,

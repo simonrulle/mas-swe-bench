@@ -19,7 +19,7 @@ from typing import Literal
 
 from core.docker_patch_workspace import PATCH_TARGET, prepare_patch_workspace
 
-POLICY_VERSION = "generated-behavior-tests-baseline-patch-isolated-docker-v2"
+POLICY_VERSION = "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json"
 MAX_TEST_CASES = 3
 MAX_CASE_CHARS = 6_000
 MAX_TOTAL_CODE_CHARS = 15_000
@@ -213,7 +213,9 @@ for case in cases:
             else:
                 outcome = "failed"
         results.append({{"name":case["name"],"status":outcome,"detail":detail}})
-print("{RESULT_PREFIX}" + json.dumps(results, ensure_ascii=False), flush=True)
+# Historische Container koennen ASCII als stdout-Encoding verwenden.
+# JSON-Escapes sind verlustfrei und unabhaengig von LC_ALL/PYTHONIOENCODING.
+print("{RESULT_PREFIX}" + json.dumps(results, ensure_ascii=True), flush=True)
 '''
 
 

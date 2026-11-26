@@ -50,8 +50,11 @@ from core.limits import (
 )
 from benchmark.metrics import TokenLimitExceeded, collect_metrics
 from benchmark.termination_policy import resolve_termination_reason
+from benchmark.review_integrity import classify_review_execution, infrastructure_problem
 from benchmark.results import RESULTS_DIRECTORY, ARCHIVE_DIRECTORY, save_result, archive_result
 from benchmark.communication import event_from_update, official_result_complete
+from benchmark.terminal import terminal_lines_for_event, terminal_route_after_review
+from core.console_output import unified_console_stream
 from benchmark.test_preflight import load_selection
 
 
@@ -115,6 +118,7 @@ def run_benchmark(
     instance: SWEBenchInstance,
     split: str | None = None,
     max_total_tokens: int = DEFAULT_BENCHMARK_TOKEN_LIMIT,
+    require_review_tests: bool = False,
 ) -> dict[str, Any]:
     """Führt genau eine Architektur aus und persistiert auch Abbrüche/Fehler."""
     if max_total_tokens < 1:
@@ -150,6 +154,9 @@ def run_benchmark(
             "test_plan_cache_policy_version": PLAN_CACHE_POLICY_VERSION,
             "analysis_handoff_policy_version": ANALYSIS_HANDOFF_POLICY_VERSION,
             "review_test_image_policy": "local_image_required_no_auto_pull",
+            "review_test_execution_policy": (
+                "fail_on_unavailable" if require_review_tests else "static_fallback_allowed"
+            ),
             "review_protocol_version": REVIEW_PROTOCOL_VERSION,
             "supervisor_routing_policy_version": (
                 SUPERVISOR_ROUTING_POLICY_VERSION if architecture == "supervisor" else None
@@ -199,6 +206,7 @@ def run_benchmark(
             "review_checks": {},
             "review_test_evidence": {"status": "not_run"},
             "test_status": "not_run",
+            "review_execution_integrity": "not_run",
             "swe_bench_resolved": None,
             "status": "not_evaluated",
             "review_method": "generated_baseline_patch_tests_plus_llm_review",
@@ -242,25 +250,36 @@ def run_benchmark(
                 try:
                     # Zusätzlich zum Tokenlimit begrenzen wir den Graphen hart.
                     # Werte-Streaming sichert abgeschlossene Zustände fürs Log.
-                    for mode, payload in graph.stream(
-                        initial_state,
-                        stream_mode=["updates", "values"],
-                        config={"recursion_limit": GRAPH_RECURSION_LIMIT},
-                    ):
-                        if mode == "values":
-                            final_state = payload
-                        elif mode == "updates" and isinstance(payload, dict):
-                            # Graph-Knotenausgaben passiv erfassen; keine
-                            # Nachrichten oder Entscheidungen verändern.
-                            for node, update in payload.items():
-                                if not isinstance(update, dict):
-                                    continue
-                                events = result["communication_log"]["events"]
-                                events.append(event_from_update(
-                                    node, update,
-                                    sequence=len(events) + 1,
-                                    elapsed_seconds=time.perf_counter() - wall_started,
-                                ))
+                    pending_review_route = False
+                    with unified_console_stream():
+                        for mode, payload in graph.stream(
+                            initial_state,
+                            stream_mode=["updates", "values"],
+                            config={"recursion_limit": GRAPH_RECURSION_LIMIT},
+                        ):
+                            if mode == "values":
+                                final_state = payload
+                                if pending_review_route and isinstance(payload, dict):
+                                    for line in terminal_route_after_review(architecture, payload):
+                                        print(line, flush=True)
+                                    pending_review_route = False
+                            elif mode == "updates" and isinstance(payload, dict):
+                                # Nur abgeschlossene Knotenausgaben: keine neuen
+                                # Modellaufrufe und keine Änderung des Graph-State.
+                                for node, update in payload.items():
+                                    if not isinstance(update, dict):
+                                        continue
+                                    events = result["communication_log"]["events"]
+                                    event = event_from_update(
+                                        node, update,
+                                        sequence=len(events) + 1,
+                                        elapsed_seconds=time.perf_counter() - wall_started,
+                                    )
+                                    events.append(event)
+                                    for line in terminal_lines_for_event(event, update, architecture):
+                                        print(line, flush=True)
+                                    if node == "reviewer" and architecture in ("cyclic", "sequential"):
+                                        pending_review_route = True
                 except TokenLimitExceeded as exc:
                     # Tokenverbrauch der letzten Antwort ist bereits registriert.
                     # Es werden keine weiteren LangGraph-Knoten ausgeführt.
@@ -317,6 +336,15 @@ def run_benchmark(
                     result["run_status"], result["termination_reason"],
                     final_state, architecture, MAX_CODER_ATTEMPTS,
                 )
+                result["evaluation"]["review_execution_integrity"] = classify_review_execution(final_state)
+                # Ein Infrastrukturfehler ist kein fachlicher Patchfehler.
+                # Der Graph wird nicht erneut ausgeführt, die LLM-Review bleibt
+                # im Audit erhalten, die offizielle Bewertung wird nicht gestartet.
+                problem = infrastructure_problem(final_state, strict=require_review_tests)
+                if problem and result["run_status"] == "completed":
+                    result["run_status"] = "error"
+                    result["termination_reason"] = "review_test_infrastructure_error"
+                    result["error"] = problem
 
             # Patch vor dem Löschen des isolierten Worktrees sichern,
             # ausdrücklich auch bei Tokenlimit-Abbruch.
@@ -400,8 +428,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--require-review-image", action="store_true",
-        help="Vor dem Agentenstart ein lokales Docker-Testimage verlangen; "
-             "sonst bei fehlendem Image nur statisch prüfen",
+        help="Lokales Docker-Testimage verlangen und bei technisch nicht "
+             "auswertbaren Review-Tests den Lauf als Infrastrukturfehler "
+             "markieren; sonst statischer Fallback möglich",
     )
     args = parser.parse_args()
 
@@ -445,6 +474,7 @@ def main() -> None:
         instance=instance,
         split=resolved_split,
         max_total_tokens=args.max_total_tokens,
+        require_review_tests=args.require_review_image,
     )
 
     # Nur nach vollständig beendetem Agentenlauf: offizieller Harness.
