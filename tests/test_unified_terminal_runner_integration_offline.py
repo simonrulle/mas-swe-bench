@@ -15,6 +15,7 @@ from unittest.mock import patch
 from benchmark.dataset import SWEBenchInstance
 from benchmark.runner import run_benchmark
 from core.console_output import direct_agent_output_enabled
+from core.limits import MAX_CODER_ATTEMPTS
 
 
 def _message(text):
@@ -98,7 +99,10 @@ class UnifiedTerminalRunnerIntegrationOffline(unittest.TestCase):
 
     def test_cyclic_shows_both_real_review_routes_and_preserves_json(self):
         printed, result = self.run_fake("cyclic")
-        self.assertIn("[ROUTING] Zyklisch: needs_revision -> coder (Versuch 2/5)", printed)
+        self.assertIn(
+            f"[ROUTING] Zyklisch: needs_revision -> coder (Versuch 2/{MAX_CODER_ATTEMPTS})",
+            printed,
+        )
         self.assertIn("[ROUTING] Zyklisch: accepted -> END", printed)
         self.assertIn("[TESTER] FAIL→PASS: 1", printed)
         self.assertNotIn("ALTE AUSGABE", printed)

@@ -101,7 +101,7 @@ class ExecutionIntegrity(unittest.TestCase):
         self.assertLess(gate, before_export)
         self.assertIn('require_review_tests=args.require_review_image', source)
         self.assertIn('review_test_infrastructure_error', source)
-        self.assertIn('if (result["run_status"] == "completed" and result.get("patch", "").strip()', source)
+        self.assertIn('if can_evaluate_patch(result) and not args.no_official_evaluation:', source)
 
 
 class StoredReplay(unittest.TestCase):

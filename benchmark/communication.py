@@ -103,11 +103,36 @@ def event_from_update(
     return event
 
 
-def official_result_complete(result: dict[str, Any]) -> bool:
-    """Nur offizielle boolesche Bewertungen zählen als gültiges Ergebnis."""
-    evaluation = result.get("evaluation") or {}
+def agent_run_evaluable(result: dict[str, Any]) -> bool:
+    """Offizielle Bewertung nur nach regulärem Ende oder Tokenbudget-Abbruch.
+
+    Technische Fehler, Benutzerabbruch und andere Abbruchgründe bleiben
+    ausgeschlossen. Der ursprüngliche Abschlussstatus wird nie umgeschrieben.
+    """
     return (
         result.get("run_status") == "completed"
+        or (
+            result.get("run_status") == "aborted"
+            and result.get("termination_reason") == "token_limit_reached"
+        )
+    )
+
+
+def can_evaluate_patch(result: dict[str, Any]) -> bool:
+    """Nur einen vorhandenen final exportierten Patch an SWE-bench übergeben."""
+    patch = result.get("patch")
+    return agent_run_evaluable(result) and isinstance(patch, str) and bool(patch.strip())
+
+
+def official_result_complete(result: dict[str, Any]) -> bool:
+    """Wertung ausschließlich anhand einer tatsächlich erfolgten offiziellen Prüfung.
+
+    Ein Tokenbudget-Abbruch bleibt im run_status erhalten, auch wenn der
+    anschließend unabhängig geprüfte letzte Patch erfolgreich war.
+    """
+    evaluation = result.get("evaluation") or {}
+    return (
+        agent_run_evaluable(result)
         and evaluation.get("status") == "evaluated"
         and isinstance(evaluation.get("swe_bench_resolved"), bool)
     )

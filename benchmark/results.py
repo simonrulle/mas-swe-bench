@@ -22,6 +22,8 @@ from pathlib import Path
 import re
 from typing import Any, Iterator
 
+from benchmark.communication import official_result_complete
+
 
 RESULTS_DIRECTORY = Path(__file__).resolve().parents[1] / "results"
 ARCHIVE_DIRECTORY = RESULTS_DIRECTORY / "Archiv"
@@ -108,9 +110,7 @@ def archive_result(path: Path, *, dev: bool = False) -> Path:
         if not isinstance(component, str) or not _SAFE_COMPONENT.fullmatch(component):
             raise ValueError(f"Ungültiger Archivnamenbestandteil: {component!r}")
     evaluation = result.get("evaluation") or {}
-    if (result.get("run_status") != "completed"
-            or evaluation.get("status") != "evaluated"
-            or not isinstance(evaluation.get("swe_bench_resolved"), bool)):
+    if not official_result_complete(result):
         raise ValueError("Nur vollständig offiziell evaluierte Läufe erhalten ein Dreier-Archiv")
 
     eval_id = evaluation.get("official_run_id")

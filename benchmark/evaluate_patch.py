@@ -18,6 +18,8 @@ import tempfile
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from benchmark.communication import can_evaluate_patch, official_result_complete
+
 
 def _save_json_atomic(path: Path, data: dict) -> None:
     """Update the existing result JSON without risking a partial write."""
@@ -79,11 +81,19 @@ def main() -> int:
 
     if result.get("instance_id") != args.instance_id or result.get("architecture") != args.architecture:
         raise ValueError("Instance-ID oder Architektur stimmt nicht mit der Ergebnisdatei überein")
-    if result.get("run_status") != "completed":
-        raise ValueError("Nur regulär abgeschlossene Agentenläufe werden evaluiert")
-    patch = result.get("patch")
-    if not isinstance(patch, str) or not patch.strip():
-        raise ValueError("Ergebnisdatei enthält keinen Patch")
+    if official_result_complete(result):
+        raise ValueError("Der Lauf wurde bereits offiziell bewertet; keine zweite Evaluation starten")
+    if not can_evaluate_patch(result):
+        raise ValueError(
+            "Offizielle Bewertung nur nach regulärem Abschluss oder Tokenlimit-Abbruch "
+            "mit exportiertem Patch (nicht bei Infrastrukturfehler/Benutzerabbruch)"
+        )
+    previous_evaluation = result.get("evaluation") or {}
+    if (previous_evaluation.get("status") == "evaluated"
+            or previous_evaluation.get("official_run_id")
+            or previous_evaluation.get("swe_bench_resolved") is not None):
+        raise ValueError("Offizielle Evaluation bereits vermerkt; Bericht manuell prüfen")
+    patch = result["patch"]
 
     split = _get_split(result, args.instance_id)
     swebench_python = args.swebench_python.expanduser().absolute()
@@ -137,6 +147,12 @@ def main() -> int:
     result.setdefault("evaluation", {})["swe_bench_resolved"] = resolved
     result.setdefault("metrics", {})["repair_success"] = resolved
     result["evaluation"]["status"] = "evaluated"
+    result["evaluation"]["official_evaluation_condition"] = (
+        "last_patch_after_token_budget_abort"
+        if result.get("termination_reason") == "token_limit_reached"
+        else "regular_agent_completion"
+    )
+    # run_status='aborted' / termination_reason='token_limit_reached' bleiben erhalten.
     result["evaluation"]["official_run_id"] = evaluation_id
     result["evaluation"]["official_report_path"] = str(report_path.relative_to(project_root))
     _save_json_atomic(result_path, result)

@@ -52,7 +52,7 @@ from benchmark.metrics import TokenLimitExceeded, collect_metrics
 from benchmark.termination_policy import resolve_termination_reason
 from benchmark.review_integrity import classify_review_execution, infrastructure_problem
 from benchmark.results import RESULTS_DIRECTORY, ARCHIVE_DIRECTORY, save_result, archive_result
-from benchmark.communication import event_from_update, official_result_complete
+from benchmark.communication import event_from_update, official_result_complete, can_evaluate_patch
 from benchmark.terminal import terminal_lines_for_event, terminal_route_after_review
 from core.console_output import unified_console_stream
 from benchmark.test_preflight import load_selection
@@ -477,15 +477,19 @@ def main() -> None:
         require_review_tests=args.require_review_image,
     )
 
-    # Nur nach vollständig beendetem Agentenlauf: offizieller Harness.
+    # Erst NACH Ende des Agentengraphen: offizieller Harness.
+    # Auch nach Tokenbudget-Abbruch wird der letzte exportierte Patch bewertet.
     # Seine Ausgaben dürfen niemals in den Agenten-Graphen zurückfließen.
     result_path = RESULTS_DIRECTORY / (
         f"{args.architecture}__{args.instance_id}__{result['run_id']}.json"
     )
     official_evaluation_failed = False
-    if (result["run_status"] == "completed" and result.get("patch", "").strip()
-            and not args.no_official_evaluation):
-        print("\n[BENCHMARK] Starte unabhängige offizielle Abschlussbewertung.", flush=True)
+    if can_evaluate_patch(result) and not args.no_official_evaluation:
+        if result["termination_reason"] == "token_limit_reached":
+            print("\n[BENCHMARK] Tokenbudget erreicht; bewerte letzten Patch unabhängig "
+                  "(Agentenabbruch bleibt erhalten).", flush=True)
+        else:
+            print("\n[BENCHMARK] Starte unabhängige offizielle Abschlussbewertung.", flush=True)
         command = [
             sys.executable, "-m", "benchmark.evaluate_patch",
             "--instance-id", args.instance_id,
@@ -538,12 +542,17 @@ def main() -> None:
     else:
         print(f"[ARCHIV] Unvollständiger Lauf bleibt zur Prüfung in: {result_path}")
 
-    if result["run_status"] != "completed":
-        raise SystemExit(2)
     if official_evaluation_failed:
         # Das Agentenergebnis ist gespeichert; eine Nachbewertung bleibt möglich.
         raise SystemExit(3)
-    if resolved_split == "test" and not officially_evaluated:
+    if officially_evaluated:
+        # Exit-Code 0 bezeichnet eine erfolgreich abgeschlossene Auswertung,
+        # NICHT einen regulär abgeschlossenen Agentengraphen.
+        # Bei Tokenlimit bleiben run_status/termination_reason unverändert.
+        return
+    if result["run_status"] != "completed":
+        raise SystemExit(2)
+    if resolved_split == "test":
         # Auch ohne Patch oder mit --no-official-evaluation nicht als
         # vollständigen Haupterhebungs-Durchlauf melden.
         raise SystemExit(4)
