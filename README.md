@@ -4,22 +4,21 @@ Dieses Projekt untersucht im Rahmen einer Masterarbeit, wie sich **sequenzielle*
 
 Alle drei Architekturen bearbeiten Aufgaben aus **SWE-bench Lite**. Sie verwenden dasselbe Sprachmodell und dieselben grundlegenden Agentenwerkzeuge. Untersucht werden **Reparaturerfolg, Tokenverbrauch, Anzahl der Modellaufrufe und Bearbeitungsdauer**. Ein ergänzendes Kommunikationsprotokoll macht die Abläufe zwischen den Agenten nachvollziehbar.
 
-> **Projektstatus:** Die technische Entwicklung und die Vorstudien dienen der Vorbereitung der Hauptuntersuchung. Die Hauptuntersuchung wird bewusst **manuell mit einzelnen Durchläufen** durchgeführt; es gibt keinen automatischen Batch-Start.
+> **Projektstatus:** Die Hauptuntersuchung wird **manuell mit einzelnen Durchläufen** durchgeführt; es gibt keinen automatischen Batch-Start.
 
 ## 1. Architekturen
 
 | Architektur | Ablauf | Besonderheit |
 | --- | --- | --- |
-| **Sequenziell** (`sequential`) | Analyst → Coder → Tester | Ein festgelegter Durchlauf ohne Rücksprung zum Coder |
-| **Zyklisch** (`cyclic`) | Analyst → Coder → Tester → Evaluator | Der Evaluator kann eine weitere Überarbeitung durch den Coder verlangen |
+| **Sequenziell** (`sequential`) | Analyst → Coder → Tester-Agent | Ein festgelegter Durchlauf ohne Rücksprung zum Coder |
+| **Zyklisch** (`cyclic`) | Analyst → (Coder → Tester-Agent)* | Der Tester-Agent kann eine weitere Überarbeitung durch den Coder verlangen |
 | **Hierarchisch** (`supervisor`) | Supervisor → ausgewählter Agent → Supervisor | Ein LLM-basierter Supervisor wählt den nächsten Agenten und entscheidet über den Abschluss |
 
 Die Aufgaben der beteiligten Rollen sind:
 
-- **Analyst:** Analysiert die Issue-Beschreibung, untersucht den Quellcode und kann einen eigenen Reproduktionstest für den Fehler erstellen.
+- **Analyst:** Analysiert die Issue-Beschreibung und untersucht den Quellcode.
 - **Coder:** Erstellt und überarbeitet den Code-Patch.
-- **Tester:** Prüft den Patch mithilfe der eigenen Fehlerreproduktion und, soweit verfügbar, regulärer Repository-Tests.
-- **Evaluator (zyklisch):** Beurteilt den Patch anhand des Issues und des lokalen Feedbacks.
+- **Tester-Agent:** Generiert bis zu drei Verhaltenstests, führt diese auf dem ursprünglichen und dem modifizierten Code in Docker aus und bewertet den Patch LLM-basiert.
 - **Supervisor (hierarchisch):** Koordiniert die Bearbeitungsreihenfolge und entscheidet über weitere Schritte.
 
 Die Orchestrierung erfolgt **lokal mit Python und LangGraph**. Die OpenAI API liefert einzelne Modellantworten; sie stellt kein vorgefertigtes Multi-Agenten-System bereit.
@@ -34,7 +33,8 @@ Die Orchestrierung erfolgt **lokal mit Python und LangGraph**. Die OpenAI API li
 | Geplante Hauptdurchläufe | 90 Aufgaben × 3 Architekturen = **270 Einzelläufe** |
 | Standardmodell | `gpt-6.2-sol` |
 | Reasoning Effort | `medium` |
-| Tokenbudget | 500.000 Eingabe- und Ausgabetokens zusammen pro Durchlauf |
+| Tokenbudget | 1.000.000 Eingabe- und Ausgabetokens zusammen pro Durchlauf |
+| Ausführungsgrenzen | Max. 10 Coder-Versuche, 6 Analystenaufrufe, 48 Supervisor-Schritte; je Agentenaufruf 40 Modellrunden und 120 Werkzeugaufrufe |
 | Steuerung | Eigene LangGraph-Implementierung |
 | Offizielle Erfolgsbewertung | Unabhängiger SWE-bench-Harness **nach** dem Agentenlauf |
 
@@ -122,7 +122,7 @@ Beispiel für einen **Entwicklungslauf**, der **nicht** zur Hauptuntersuchung z�
   --split dev
 ```
 
-Für die spätere Hauptuntersuchung wird stattdessen eine ID aus `benchmark/selected_swebench_lite_instances.txt` mit `--split test` verwendet. **Dieser Aufruf sollte erst erfolgen, wenn die Versuchskonfiguration freigegeben ist**, da er OpenAI-API-Kosten und Docker-Rechenaufwand verursacht.
+Für die Hauptuntersuchung wird stattdessen eine ID aus `benchmark/selected_swebench_lite_instances.txt` mit `--split test` und `--require-review-image` verwendet. Die Durchführung verursacht OpenAI-API-Kosten und Docker-Rechenaufwand.
 
 `--split` kann auch entfallen; dann wird der Split automatisch ermittelt. Für eine eindeutig dokumentierte Datenerhebung empfiehlt sich die explizite Angabe.
 
@@ -132,13 +132,13 @@ Weitere Optionen:
 .venv-wsl/bin/python -m benchmark.runner --help
 ```
 
-Unter anderem gibt es `--max-total-tokens` (Standard: `500000`) und `--no-official-evaluation` (**nur für Entwicklung**). Ohne abschließende offizielle Bewertung gilt ein Lauf nicht als vollständig auswertbarer Hauptdurchlauf.
+Unter anderem gibt es `--max-total-tokens` (Standard: `1000000`) und `--no-official-evaluation` (**nur für Entwicklung**). Ohne abschließende offizielle Bewertung gilt ein Lauf nicht als vollständig auswertbarer Hauptdurchlauf.
 
 ### Ablauf eines Einzellaufs
 
 1. **Repository vorbereiten:** Der Runner stellt den Quellcode bereit und erstellt einen isolierten temporären Git-Worktree auf dem von SWE-bench angegebenen `base_commit`.
-2. **Interne Tests vorbereiten:** Geeignete reguläre Repository-Tests werden gesucht und gegebenenfalls eine Baseline des unveränderten Codes erfasst.
-3. **Agenten ausführen:** Die gewählte Architektur analysiert das Issue, erstellt den Patch und nutzt lokale Tests beziehungsweise eine selbst erstellte Issue-Reproduktion.
+2. **Testumgebung prüfen:** Das historische Docker-Image für die internen Verhaltenstests wird geprüft.
+3. **Agenten ausführen:** Die gewählte Architektur analysiert das Issue, erstellt den Patch und lässt den Tester-Agenten selbst generierte Verhaltenstests auf Baseline und Kandidat ausführen sowie den Patch bewerten.
 4. **Ergebnis sichern:** Der finale Patch, Metriken und das Kommunikationsprotokoll werden als JSON gespeichert.
 5. **Unabhängig bewerten:** Erst nach dem Agentenlauf prüft der offizielle SWE-bench-Harness den Patch in einer separaten Auswertungsphase.
 6. **Archivieren:** Vollständig offiziell bewertete Ergebnisse werden automatisch ins passende Archiv verschoben.
@@ -147,7 +147,7 @@ Der Agent bekommt **weder den offiziellen `test_patch` noch die offiziellen `FAI
 
 ### Warum Docker?
 
-Docker stellt isolierte Laufzeitumgebungen für die unterschiedlichen historischen Python-Projekte bereit. Dadurch müssen deren Paketversionen nicht in der lokalen Agentenumgebung installiert werden. Die internen Tests werden möglichst ohne Internetzugriff innerhalb der Testcontainer ausgeführt. Fehlende oder inkompatible Repository-Tests werden dokumentiert und **nicht** als bestanden gewertet.
+Docker stellt isolierte Laufzeitumgebungen für die unterschiedlichen historischen Python-Projekte bereit. Dadurch müssen deren Paketversionen nicht in der lokalen Agentenumgebung installiert werden. Die internen Tests werden möglichst ohne Internetzugriff innerhalb der Testcontainer ausgeführt. Ungültige generierte Tests werden von Infrastrukturfehlern unterschieden und **nicht** als bestanden gewertet.
 
 ## 5. Ergebnisse und Kommunikationsprotokoll
 
@@ -156,17 +156,19 @@ Jeder Einzellauf erzeugt eine JSON-Datei. Die Verzeichnisse haben unterschiedlic
 ```text
 results/
 ├── Archiv/
-│   ├── <architektur>__<instanz>__<lauf-id>.json  # Hauptuntersuchung (test)
-│   └── Vorstudie/
-│       └── <architektur>__<instanz>__<lauf-id>.json  # Entwicklung (dev)
+│   ├── <instanz>_<architektur>/        # Hauptuntersuchung (test)
+│   │   ├── <architektur>__<instanz>__<lauf-id>.json
+│   │   ├── swebench_instance_report.json
+│   │   └── swebench_summary.json
+│   └── Vorstudie/<instanz>_<architektur>/  # Entwicklung (dev)
 └── <architektur>__<instanz>__<lauf-id>.json  # Nicht vollständig bewerteter Lauf
 ```
 
-- **Offiziell bewertet (`True` oder `False`):** Die Datei wird ins passende Archiv verschoben. Ein offizieller Misserfolg (`False`) ist ein gültiges Versuchsergebnis.
+- **Offiziell bewertet (`True` oder `False`):** Die Ergebnisdatei wird mit zwei SWE-bench-Berichten im passenden Archivordner abgelegt. Ein offizieller Misserfolg (`False`) ist ein gültiges Versuchsergebnis.
 - **Nicht vollständig bewertet (`null`):** Die Datei verbleibt zur Klärung im Hauptordner `results/`. Sie wird nicht fälschlich als erfolgreicher oder erfolgloser Versuch gezählt.
 - **Schutz vor Duplikaten:** Vor einem Hauptdurchlauf wird geprüft, ob diese Kombination aus Instanz und Architektur bereits durchgeführt wurde oder ein ungeklärter Ergebnisstand existiert. Vorhandene Ergebnisdateien werden nicht überschrieben.
 
-Nach Abschluss der Hauptuntersuchung sollen sich direkt in `results/Archiv/` **genau 270 JSON-Ergebnisdateien** befinden, sofern alle 270 vorgesehenen Kombinationen jeweils einmal gültig bewertet wurden. Die Dateien der Vorstudie liegen separat im Unterordner `Vorstudie`.
+Nach Abschluss der Hauptuntersuchung sollen unter `results/Archiv/` **270 Laufordner mit jeweils drei JSON-Dateien** liegen, sofern alle Kombinationen einmal gültig bewertet wurden. Die Vorstudie liegt separat unter `Vorstudie/`.
 
 ### Vier zentrale Kennzahlen
 
@@ -192,13 +194,12 @@ communication_log.events
 Für jedes abgeschlossene LangGraph-Knotenereignis werden beispielsweise die Reihenfolge, ein relativer Zeitwert, die Agentenrolle und rollenabhängig folgende Informationen gespeichert:
 
 - Analyst/Coder: gekürzte Abschlussantworten, aufgerufene Werkzeuge, gegebenenfalls Reparaturversuch.
-- Tester: Status der internen Tests und der Issue-Reproduktion sowie gekürztes Testfeedback.
-- Evaluator: Annahme oder Überarbeitungsbedarf mit Begründung.
+- Tester-Agent (`reviewer`): Generierte Tests, Teststatus sowie Annahme oder Überarbeitungsbedarf mit Begründung.
 - Supervisor: Entscheidung über den nächsten Agenten und deren Begründung.
 
 Das Protokoll erfasst **keine vollständigen Modelltranskripte oder internen Gedankengänge**. Es ist passiv, benötigt keine zusätzlichen LLM-Aufrufe und dient der ergänzenden qualitativen Analyse.
 
-Die Ereignisanzahl eines einzelnen Entwicklungslaufs kann etwa bei der sequenziellen Architektur **drei** betragen (`analyst`, `coder`, `tester`); bei den anderen Architekturen können durch zusätzliche Entscheidungen und Rückkopplungen mehr Ereignisse entstehen.
+Die Ereignisanzahl eines einzelnen Entwicklungslaufs kann etwa bei der sequenziellen Architektur **drei** betragen (`analyst`, `coder`, `reviewer`); bei den anderen Architekturen können durch zusätzliche Entscheidungen und Rückkopplungen mehr Ereignisse entstehen.
 
 ## 6. Projektstruktur
 
@@ -219,10 +220,10 @@ Wichtige Einstiegspunkte:
 - `benchmark/runner.py` – einzelner vollständiger Benchmark-Durchlauf.
 - `benchmark/evaluate_patch.py` – eigenständige offizielle Abschlussbewertung.
 - `benchmark/test_preflight.py` – lesende Prüfung der Aufgabenauswahl und Infrastruktur.
-- `benchmark/communication.py` – kompaktes Kommunikationsprotokoll.
+- `benchmark/communication.py` und `benchmark/terminal.py` – Kommunikationsprotokoll und Terminalausgabe.
 - `benchmark/metrics.py` – Token-, Aufruf- und Werkzeugmetriken.
 - `core/model_config.py` – gemeinsame Modellkonfiguration.
-- `core/docker_test_runner.py` und `core/baseline_tests.py` – interne Docker-Tests und Baseline-Vergleich.
+- `core/reviewer.py`, `core/review_test_planner.py` und `core/review_test_runner.py` – Tester-Agent und interne Docker-Tests.
 
 ## 7. Wissenschaftliche Hinweise und Reproduzierbarkeit
 
