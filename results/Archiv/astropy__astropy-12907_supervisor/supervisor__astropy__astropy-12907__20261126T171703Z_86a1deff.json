@@ -1,0 +1,557 @@
+{
+  "run_id": "20261126T171703Z_86a1deff",
+  "timestamp_utc": "2026-11-26T17:17:03.595152+00:00",
+  "architecture": "supervisor",
+  "instance_id": "astropy__astropy-12907",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "astropy/astropy",
+  "base_commit": "d16bfe05a744909de4b27f5875fe0d4ed41ce607",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "e63450157fe27c673d454a395ace47cb8f43e3b35e575d59e7621d385b1a486a"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 43531,
+    "output_tokens": 4139,
+    "total_tokens": 47670,
+    "model_calls": 15,
+    "duration_seconds": 101.75,
+    "agent_duration_seconds": 1.113,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1398,
+        "output_tokens": 102
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1134,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1707,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4638,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5686,
+        "output_tokens": 532
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1917,
+        "output_tokens": 122
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2086,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2743,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3183,
+        "output_tokens": 72
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3283,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2820,
+        "output_tokens": 89
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2083,
+        "output_tokens": 108
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2523,
+        "output_tokens": 644
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5188,
+        "output_tokens": 1930
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3142,
+        "output_tokens": 159
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1576,
+      "read_file": 14970,
+      "replace_text": 71,
+      "get_git_diff": 506
+    },
+    "tool_calls": 11,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 7,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 8540,
+        "output_tokens": 491,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 13165,
+        "output_tokens": 828,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 14115,
+        "output_tokens": 246,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2523,
+        "output_tokens": 644,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5188,
+        "output_tokens": 1930,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "In `astropy/modeling/separable.py:243–245` kopiert `_cstack` die bereits berechnete rechte Teilmatrix in den Zielblock, statt ihn mit Einsen zu füllen. Damit bleiben die beiden internen Nullen des rechten Linear1D-Paars erhalten. Der interne Reproduktionstest bestätigt genau diese Änderung: Auf der Baseline erscheinen zwei zusätzliche `True`-Einträge, mit dem Patch entspricht die Matrix der Erwartung.",
+    "review_checks": {
+      "issue_alignment": "Der Einzeilen-Patch behebt den Verlust von Abhängigkeitsinformationen beim parallelen Stapeln mit `&`. Die Operandenreihenfolge, die Blockgrenzen und die Rückgabe der öffentlichen API bleiben für die überprüften Fälle erhalten. Der Patch ändert weder andere Operatoren noch die öffentliche Schnittstelle.",
+      "analyst_constraints": "Die zentrale Diagnose ist durch den Diff und den Reproduktionstest bestätigt. Der rechte Array-Block wird jetzt analog zum linken übernommen; Nullauffüllung, direkter `Model`-Zweig und horizontales Stapeln bleiben unverändert. Die empfohlenen Prüfungen beider Klammerungen liegen als interne Verhaltenstests vor, wurden aber nicht als Repository-Tests eingecheckt.",
+      "regression_risks": "Die Zielmatrix und der Slice behalten dieselben Dimensionen; bei passend dimensionierten rechteckigen Teilmatrizen wird der rechte Block ohne Vermischung mit dem linken eingebettet. Direkte `Model`-Operanden werden weiterhin über `_coord_matrix` verarbeitet. Eine Änderung der rechten Matrixwerte ist für andere Formen von `&` beabsichtigt, wenn die bisherige Zuweisung interne Nullen überschrieben hat. Der Bericht deckt keine weiteren Operator-Kombinationen ab.",
+      "counterexample": "Gedanklicher Rechteckfall: Ein linker 1×1-Block `[[1]]` und ein rechter 3×2-Block `[[1, 0], [0, 1], [1, 0]]` ergeben in `_cstack` eine 4×3-Matrix. Die erste Zeile bleibt `[1, 0, 0]`; die unteren Zeilen werden `[0, 1, 0]`, `[0, 0, 1]` und `[0, 1, 0]`. Die Baseline hätte in allen drei unteren Zeilen `[0, 1, 1]` erzeugt und damit zusätzliche Abhängigkeiten gemeldet.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Reproduktionstest prüft den booleschen Datentyp sowie per `np.array_equal` Form und sämtliche Einträge der expliziten 4×4-Sollmatrix. Das gemeldete FAIL/PASS ist aussagekräftig: Auf der Baseline scheitert erst der Matrixvergleich, und die ausgegebene Matrix weicht genau an den beiden im Issue beschriebenen Stellen ab. Der linksassoziierte Invariantentest prüft dieselben Eigenschaften für die laut Issue bereits korrekte Klammerung; PASS/PASS belegt deren Erhalt, nicht die Reparatur. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die beiden Linearmodelle bleiben in der rechts verschachtelten Kombination unabhängig.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`astropy/modeling/separable.py:243–245` übernimmt die Nullen außerhalb der Diagonale aus der rechten Teilmatrix; der interne Reproduktionstest bestätigt beide Einträge über die öffentliche API.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Kopplung der beiden TAN-Koordinaten bleibt in beiden Klammerungen erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Beide internen Tests vergleichen die vollständige Matrix einschließlich des linken oberen 2×2-Blocks aus vier `True`-Einträgen; beide bestehen auf dem Kandidaten.",
+          "critical": true
+        },
+        {
+          "requirement": "Die bereits korrekte linksassoziierte Kombination liefert weiterhin dieselbe Matrix.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der linksassoziierte interne Invariantentest meldet PASS/PASS für dieselbe explizite Sollmatrix.",
+          "critical": true
+        },
+        {
+          "requirement": "Das alleinstehende Paar `Linear1D & Linear1D` bleibt diagonal.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der geänderte Array-Zweig in `astropy/modeling/separable.py:243–245` behandelt einen rechten 1×1-Block `[[1]]` wie zuvor; für einen direkten Modelloperanden greift unverändert Zeile 242. Der Einzelaufruf wurde im internen Bericht nicht separat getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "Für die Beispiele mit TAN und zwei Linearmodellen bleibt das öffentliche Ergebnis eine boolesche 4×4-Matrix.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Beide internen Tests prüfen `actual.dtype == expected.dtype` und mittels `np.array_equal` auch die Form der 4×4-Sollmatrix.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine rechte Array-Teilmatrix wird mit ihren vorhandenen Werten statt als Einsenblock eingebettet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`astropy/modeling/separable.py:245` weist dem vorhandenen Ziel-Slice `right` statt `1` zu.",
+          "critical": true
+        },
+        {
+          "requirement": "Außerhalb der beiden Operandenblöcke bleiben die Abhängigkeiten null.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`astropy/modeling/separable.py:239–247` initialisiert beide Array-Blöcke mit Nullen, befüllt jeweils nur die vorgesehenen Zeilen und verbindet die Spalten mit `np.hstack`. Beide internen Vergleiche prüfen auch die äußeren Nullblöcke.",
+          "critical": true
+        },
+        {
+          "requirement": "Direkt übergebene `Model`-Operanden verwenden weiterhin `_coord_matrix`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die beiden `Model`-Zweige in `astropy/modeling/separable.py:236–237,241–242` sind unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Die abschließende Bool-Konvertierung bleibt unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vollständige Diff ändert nur die Blockzuweisung in `_cstack` bei `astropy/modeling/separable.py:245`, nicht die öffentliche Konvertierung. Die Datentypprüfungen bestätigen das boolesche Ergebnis für beide Klammerungen.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Regression wird für beide Klammerungen über `separability_matrix` gegen dieselbe explizite Sollmatrix geprüft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die zwei vorgelegten internen Tests rufen die öffentliche API auf und vergleichen jeweils Datentyp, Form und Werte mit derselben booleschen Sollmatrix.",
+          "critical": false
+        },
+        {
+          "requirement": "Die beiden Prüfungen werden dauerhaft in `astropy/modeling/tests/test_separable.py` aufgenommen.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Der Analyst schlägt diesen Ablageort für einen Regressionstest vor; das Issue verlangt keine Änderung der Testsuite. Der Diff enthält keine Testdatei, und die internen Prüfergebnisse sind kein eingecheckter Regressionstest.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "astropy/modeling/separable.py"
+      ],
+      "code_context_chars": 1096,
+      "code_context_sha256": "1cf1690cb8b3cb4c4b8348db430ec9d66e506e5f088cd6bc3700b0315d2caa32",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-2593a7704d8dfd74",
+        "report_ids_in_prompt": [
+          "a1-2593a7704d8dfd74"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2040,
+        "text_sha256": "44cfa4cfe8e9df114a9936299965a98615a9f314ff45e5afb9fcc7b58a7d6626",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Rechts verschachtelte lineare Modelle bleiben unabhängig",
+          "category": "reproduction",
+          "requirement": "Für `Pix2Sky_TAN() & (Linear1D(10) & Linear1D(5))` muss `separability_matrix` die im Issue für dieselben parallel kombinierten Modelle gezeigte boolesche 4×4-Matrix liefern. Insbesondere müssen die Nebendiagonaleinträge im rechten unteren 2×2-Block `False` sein.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-a44w5q6o/check.py\", line 14, in <module>\n    assert np.array_equal(actual, expected), actual\nAssertionError: [[ True  True False False]\n [ True  True False False]\n [False False  True  True]\n [False False  True  True]]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Linksassoziierte Kombination behält ihren Abhängigkeitsblock",
+          "category": "invariant",
+          "requirement": "Die bereits korrekte linksassoziierte Kombination `(Pix2Sky_TAN() & Linear1D(10)) & Linear1D(5)` muss weiterhin die im Issue gezeigte boolesche 4×4-Matrix mit gekoppeltem TAN-Block und zwei unabhängigen linearen Ausgaben liefern.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f",
+      "generated_tests": [
+        {
+          "name": "Rechts verschachtelte lineare Modelle bleiben unabhängig",
+          "category": "reproduction",
+          "requirement": "Für `Pix2Sky_TAN() & (Linear1D(10) & Linear1D(5))` muss `separability_matrix` die im Issue für dieselben parallel kombinierten Modelle gezeigte boolesche 4×4-Matrix liefern. Insbesondere müssen die Nebendiagonaleinträge im rechten unteren 2×2-Block `False` sein.",
+          "sha256": "99667fdf1c158b8beffcdbd4d94d8d91f620cf3b2f3a5facddf6a34c8b23ac16",
+          "code": "import numpy as np\nfrom astropy.modeling import models as m\nfrom astropy.modeling.separable import separability_matrix\n\nlinear_pair = m.Linear1D(10) & m.Linear1D(5)\nactual = separability_matrix(m.Pix2Sky_TAN() & linear_pair)\nexpected = np.array([\n    [True, True, False, False],\n    [True, True, False, False],\n    [False, False, True, False],\n    [False, False, False, True],\n], dtype=bool)\nassert actual.dtype == expected.dtype, actual.dtype\nassert np.array_equal(actual, expected), actual\n"
+        },
+        {
+          "name": "Linksassoziierte Kombination behält ihren Abhängigkeitsblock",
+          "category": "invariant",
+          "requirement": "Die bereits korrekte linksassoziierte Kombination `(Pix2Sky_TAN() & Linear1D(10)) & Linear1D(5)` muss weiterhin die im Issue gezeigte boolesche 4×4-Matrix mit gekoppeltem TAN-Block und zwei unabhängigen linearen Ausgaben liefern.",
+          "sha256": "bf6572a6c4248714d3bc32a02e7534de1aac113ae665057fa2116d896e8c3513",
+          "code": "import numpy as np\nfrom astropy.modeling import models as m\nfrom astropy.modeling.separable import separability_matrix\n\nmodel = (m.Pix2Sky_TAN() & m.Linear1D(10)) & m.Linear1D(5)\nactual = separability_matrix(model)\nexpected = np.array([\n    [True, True, False, False],\n    [True, True, False, False],\n    [False, False, True, False],\n    [False, False, False, True],\n], dtype=bool)\nassert actual.dtype == expected.dtype, actual.dtype\nassert np.array_equal(actual, expected), actual\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "In beiden Klammerungen kombiniert `&` dieselben Modelle parallel und in derselben Reihenfolge. Deshalb müssen die TAN-Koordinaten gekoppelt bleiben, während jede lineare Ausgabe nur von ihrer eigenen Eingabe abhängt. Der Baseline-Code füllt den rechten Teilblock einer bereits berechneten Matrix pauschal mit Einsen. Der Reproduktionstest erkennt dadurch die zwei zusätzlichen Abhängigkeiten; der Invariantentest sichert die laut Issue bereits korrekte linksassoziierte Form separat ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "c01334ec1b21a089c650cf2e7b96ab974469076bf1260d23885799e1f0a7551f",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_run_id": "mas_eval_20261126T171846Z_62ff6859",
+    "official_report_path": "results/Archiv/astropy__astropy-12907_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/astropy__astropy-12907_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py\nindex a308e27297..45bea36085 100644\n--- a/astropy/modeling/separable.py\n+++ b/astropy/modeling/separable.py\n@@ -242,7 +242,7 @@ def _cstack(left, right):\n         cright = _coord_matrix(right, 'right', noutp)\n     else:\n         cright = np.zeros((noutp, right.shape[1]))\n-        cright[-right.shape[0]:, -right.shape[1]:] = 1\n+        cright[-right.shape[0]:, -right.shape[1]:] = right\n \n     return np.hstack([cleft, cright])\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 4.73,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Die fehlerhaften zusätzlichen Abhängigkeiten treten nur auf, wenn der rechte Operand von `&` selbst ein CompoundModel ist. Da noch kein Ursachenbefund vorliegt, soll der Analyst klären, an welcher Stelle beim rekursiven Zusammensetzen der Separabilitätsmatrix die internen Nullen des rechten Teilmodells verloren gehen und welcher Regressionstest diesen Unterschied zuverlässig erfasst.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 25.446,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `astropy/modeling/separable.py:245` überschreibt `_cstack` die bereits berechnete Matrix des rechten Operanden mit Einsen. `_separable` berechnet beide Teilmatrizen rekursiv und übergibt sie für `&` an `_cstack` (Zeilen 304–317). Dort wird die linke Matrix unverändert in ihren Block kopiert, der rechte Block aber pauschal mit `1` gefüllt. So wird aus der Diagonalmatrix von `cm` ein voller 2×2-Block. Der Fehler wird sichtbar, sobald die rechte Teilmatrix interne Nullen hat; ein rechter 1×1-Block mit einer Eins verdeckt ihn.\n\n**Reparatur:** In `_cstack` den rechten Array-Block analog zum linken unverändert übernehmen:\n\n```python\ncright[-right.shape[0]:, -right.shape[1]:] = right\n```\n\nDie Nullauffüllung außerhalb der beiden Blöcke, der direkte `Model`-Zweig und die abschließende Bool-Konvertierung bleiben unverändert.\n\n**Regressionstest:** In `astropy/modeling/tests/test_separable.py` über die öffentliche API sowohl `tan & (linear1 & linear2)` als auch `(tan & linear1) & linear2` gegen dieselbe explizite Bool-Matrix prüfen:\n\n```text\n[[ True,  True, False, False],\n [ True,  True, False, False],\n [False, False,  True, False],\n [False, False, False,  True]]\n```\n\nDamit prüft der Test, dass die TAN-Kopplung erhalten bleibt, die beiden linearen Modelle unabhängig bleiben und die Klammerung nichts ändert. Vor der Reparatur scheitert nur die rechts verschachtelte Variante an den zwei zusätzlichen `True`-Einträgen. Die vorhandenen direkten `_cstack`-Tests (Zeilen 98–113) übergeben dagegen nur Modellobjekte und erfassen die fehlerhafte Array-Zuweisung nicht. Die Diagnose beruht auf Codeinspektion; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-2593a7704d8dfd74",
+          "status": "complete",
+          "summary_chars": 1661
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 29.002,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-2593a7704d8dfd74] identifiziert die konkrete Ursache: `_cstack` füllt den rechten Array-Block mit Einsen und verliert dadurch die internen Nullen der rekursiv berechneten Separabilitätsmatrix. Da noch kein Patch vorliegt, soll der Coder die rechte Teilmatrix unverändert übernehmen und beide Klammerungen über `separability_matrix` gegen dieselbe explizite Erwartungsmatrix testen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2593a7704d8dfd74",
+          "report_ids_in_prompt": [
+            "a1-2593a7704d8dfd74"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2040,
+          "text_sha256": "44cfa4cfe8e9df114a9936299965a98615a9f314ff45e5afb9fcc7b58a7d6626",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 40.877,
+        "agent": "coder",
+        "agent_message": "Fixed `astropy/modeling/separable.py`: `_cstack` now copies the right operand’s separability matrix into its block instead of filling it with ones. This preserves the zeros that mark independent inputs and outputs, so `tan & (linear1 & linear2)` produces the same separability matrix as `(tan & linear1) & linear2`.\n\nOnly production code was changed. No tests were added or run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2593a7704d8dfd74",
+          "report_ids_in_prompt": [
+            "a1-2593a7704d8dfd74"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2040,
+          "text_sha256": "44cfa4cfe8e9df114a9936299965a98615a9f314ff45e5afb9fcc7b58a7d6626",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 45.567,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch behebt die in [a1-2593a7704d8dfd74] identifizierte Ursache: `_cstack` übernimmt die rechte Teilmatrix, statt ihren Block mit Einsen zu füllen. Da der Diff keinen Regressionstest enthält, soll der Reviewer beide Klammerungen über `separability_matrix` gegen dieselbe erwartete Matrix prüfen und relevante bestehende Tests ausführen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2593a7704d8dfd74",
+          "report_ids_in_prompt": [
+            "a1-2593a7704d8dfd74"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2040,
+          "text_sha256": "44cfa4cfe8e9df114a9936299965a98615a9f314ff45e5afb9fcc7b58a7d6626",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 97.189,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "In `astropy/modeling/separable.py:243–245` kopiert `_cstack` die bereits berechnete rechte Teilmatrix in den Zielblock, statt ihn mit Einsen zu füllen. Damit bleiben die beiden internen Nullen des rechten Linear1D-Paars erhalten. Der interne Reproduktionstest bestätigt genau diese Änderung: Auf der Baseline erscheinen zwei zusätzliche `True`-Einträge, mit dem Patch entspricht die Matrix der Erwartung.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2593a7704d8dfd74",
+          "report_ids_in_prompt": [
+            "a1-2593a7704d8dfd74"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2040,
+          "text_sha256": "44cfa4cfe8e9df114a9936299965a98615a9f314ff45e5afb9fcc7b58a7d6626",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 101.75,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der geprüfte Patch behebt die in [a1-2593a7704d8dfd74] identifizierte Ursache: `_cstack` übernimmt die rechte Teilmatrix unverändert, statt ihre internen Nullen mit Einsen zu überschreiben. Der unabhängige Reproduktionstest scheitert auf der Baseline und bestätigt mit dem Patch die erwartete boolesche 4×4-Matrix. Der linksassoziierte Fall bleibt unverändert korrekt. Das Review ist akzeptiert; ein dauerhaft eingecheckter Regressionstest ist keine Anforderung des Issues.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2593a7704d8dfd74",
+          "report_ids_in_prompt": [
+            "a1-2593a7704d8dfd74"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2040,
+          "text_sha256": "44cfa4cfe8e9df114a9936299965a98615a9f314ff45e5afb9fcc7b58a7d6626",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-26T17:18:46.891368+00:00"
+}

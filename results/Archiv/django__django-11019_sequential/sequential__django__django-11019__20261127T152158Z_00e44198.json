@@ -1,0 +1,775 @@
+{
+  "run_id": "20261127T152158Z_00e44198",
+  "timestamp_utc": "2026-11-27T15:21:58.792429+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-11019",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "93e892bb645b16ebaf287beb5fe7f3ffe8d10408",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 224134,
+    "output_tokens": 16154,
+    "total_tokens": 240288,
+    "model_calls": 46,
+    "duration_seconds": 346.7,
+    "agent_duration_seconds": 7.841,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1114,
+        "output_tokens": 53
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1835,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4468,
+        "output_tokens": 125
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4727,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6023,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4308,
+        "output_tokens": 32
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5122,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4606,
+        "output_tokens": 135
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5205,
+        "output_tokens": 308
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4505,
+        "output_tokens": 32
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4009,
+        "output_tokens": 32
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3460,
+        "output_tokens": 71
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3379,
+        "output_tokens": 122
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3663,
+        "output_tokens": 32
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3695,
+        "output_tokens": 66
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4526,
+        "output_tokens": 781
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2266,
+        "output_tokens": 122
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4821,
+        "output_tokens": 99
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6999,
+        "output_tokens": 1671
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8730,
+        "output_tokens": 76
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7153,
+        "output_tokens": 185
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5620,
+        "output_tokens": 293
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4207,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3335,
+        "output_tokens": 595
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3345,
+        "output_tokens": 106
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5176,
+        "output_tokens": 32
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5666,
+        "output_tokens": 739
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5803,
+        "output_tokens": 32
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4181,
+        "output_tokens": 135
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5073,
+        "output_tokens": 32
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4746,
+        "output_tokens": 841
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5135,
+        "output_tokens": 32
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4304,
+        "output_tokens": 106
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5308,
+        "output_tokens": 61
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5527,
+        "output_tokens": 802
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5732,
+        "output_tokens": 32
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4907,
+        "output_tokens": 603
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4400,
+        "output_tokens": 556
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4154,
+        "output_tokens": 106
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5462,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5914,
+        "output_tokens": 118
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5441,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3536,
+        "output_tokens": 110
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3224,
+        "output_tokens": 1642
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8719,
+        "output_tokens": 2201
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 10605,
+        "output_tokens": 2486
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 6704,
+      "read_file": 103929,
+      "apply_patch": 1095,
+      "replace_text": 492,
+      "get_git_diff": 6925
+    },
+    "tool_calls": 78,
+    "tool_calls_by_name": {
+      "search_code": 17,
+      "read_file": 47,
+      "apply_patch": 5,
+      "replace_text": 6,
+      "get_git_diff": 3
+    },
+    "failed_tool_calls": 8,
+    "failed_tool_calls_by_name": {
+      "search_code": 1,
+      "apply_patch": 5,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "patch_attempts": 11,
+    "failed_patch_attempts": 6,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 41\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 56\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text nicht exakt gefunden. Lies den aktuellen Dateiausschnitt erneut mit read_file und übernimm Text, Leerzeichen und Einrückung exakt (ohne Zeilennummern)."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: django/forms/widgets.py:114\nerror: django/forms/widgets.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 70\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 19\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 64645,
+        "output_tokens": 2230,
+        "model_calls": 16
+      },
+      "coder": {
+        "input_tokens": 136941,
+        "output_tokens": 7595,
+        "model_calls": 27
+      },
+      "test_designer": {
+        "input_tokens": 3224,
+        "output_tokens": 1642,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 19324,
+        "output_tokens": 4687,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Fehler: Erst beim Zugriff auf die Medien werden die ursprünglichen Deklarationen gemeinsam sortiert. Die zufällige Reihenfolge eines Zwischenergebnisses wird nicht mehr zur Abhängigkeit. Die Nachlese bestätigt, dass auch selektive Vererbung die Quelllisten erhält und dass der Sortierer bei einem echten Zyklus abbricht.",
+    "review_checks": {
+      "issue_alignment": "Die Formularschleife in `django/forms/forms.py:454–460` bleibt unverändert. Der Fix liegt in `Media`: Die drei Deklarationen aus dem Issue ergeben nur die Kette `text-editor.js` → `text-editor-extras.js` → `color-picker.js`. Die beiden Einzellisten führen keine zusätzliche Kante ein. Dieselbe Regel gilt für CSS, getrennt nach Medientyp.",
+      "analyst_constraints": "Die zentralen Warnungen des Analysten sind im Code berücksichtigt: keine Abhängigkeiten über Quelllistengrenzen hinweg, keine vorzeitige Sortierung bei selektivem `Media.extend` und keine aus einem Zwischenergebnis abgeleiteten Konfliktpaare. Die nachgelesene Sortierung verwendet das Erstauftreten innerhalb jeder Schicht als Tie-Breaker, nicht als globale Reihenfolgevorgabe.",
+      "regression_risks": "Unabhängige Dateien können gegenüber dem alten paarweisen Merge anders angeordnet werden; das Issue schreibt für sie keine Reihenfolge vor. Anders als bisher durchläuft auch eine einzelne Deklaration den Merge und wird dadurch dedupliziert. Eine nicht unmittelbar wiederholte Datei in `[a, b, a]` erzeugt dabei einen Zyklus: Die deklarierte Reihenfolge ist nicht mit genau einem Vorkommen je Pfad vereinbar. Dieser Fall ist nicht dynamisch abgedeckt; er belegt keine künstliche Abhängigkeit zwischen Deklarationen.",
+      "counterexample": "Gedanklicher Gegenfall: Die JS-Quellen `[solo.js]`, `[a.js, b.js]`, `[b.js, c.js]` und `[c.js, a.js]` ergeben zuerst eine Schicht mit `solo.js`. Danach bleibt der Dreierzyklus ohne sortierbaren Knoten, sodass der Helfer `CyclicDependencyError` auslöst. `Media.merge()` warnt und gibt `[solo.js, a.js, b.js, c.js]` aus dem vollständigen Knotensatz zurück, nicht nur die bereits sortierte Teilliste.",
+      "test_evidence_assessment": "`reproduction_improved`: Der interne Formulartest vergleicht die vollständige gerenderte Skriptreihenfolge und verlangt eine leere Liste von Konfliktwarnungen. FAIL auf der Basis zeigt genau die falsche Reihenfolge samt Warnung aus dem Issue; PASS auf dem Patch stützt die Reparatur. Der interne CSS-Test prüft dieselben beiden Eigenschaften anhand der gerenderten `(media, href)`-Paare für `screen`; sein FAIL/PASS stützt die Reparatur innerhalb eines Medientyps, nicht die Trennung mehrerer Medientypen. Der Invariantentest verlangt bei zwei ausdrücklich gegensätzlichen Deklarationen mindestens eine `MediaOrderConflictWarning` und zählt jede Datei genau einmal. PASS/PASS belegt nur diese erhaltene Invariante, nicht die Reparatur oder die genaue Fallback-Reihenfolge. Selektives `extend` und der Dreierzyklus wurden statisch geprüft, aber nicht durch die vorgelegten Verhaltenstests abgedeckt.",
+      "requirement_checks": [
+        {
+          "requirement": "Das Formular aus dem Issue liefert `text-editor.js`, `text-editor-extras.js` und `color-picker.js` in dieser Reihenfolge ohne `MediaOrderConflictWarning`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/forms/forms.py:454–460` sammelt die Widget-Medien. `django/forms/widgets.py:70–72` löst alle JS-Quellen mit einem Merge auf; nur die dritte Deklaration erzeugt Kanten. Die interne Formularreproduktion zeigt FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Beim Addieren unabhängiger Medien entstehen keine neuen Reihenfolgevorgaben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/forms/widgets.py:146–148` konkateniert die Quelllisten. Der Merge-Diff ab Zeile 116 setzt `previous` pro Quellliste zurück und leitet Kanten nur aus aufeinanderfolgenden Pfaden derselben Liste ab.",
+          "critical": true
+        },
+        {
+          "requirement": "CSS-Listen werden pro Medientyp gemeinsam und ohne medientypübergreifende Abhängigkeiten sortiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/widgets.py:62–68` gruppiert die Pfadlisten nach Medientyp und ruft `merge()` für jede Gruppe separat auf. Der interne CSS-Test stützt die gemeinsame Sortierung innerhalb von `screen`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Auswahl eines Asset-Typs gibt ein `Media` mit den ursprünglichen Quellen dieses Typs zurück, ohne sie vorzeitig zu sortieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/widgets.py:106–112` erzeugt ein neues `Media` und kopiert nur den äußeren Quelllistencontainer des ausgewählten Typs. `_js` und `_css` werden dabei nicht ausgewertet.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein unbekannter Asset-Typ löst weiterhin `KeyError` aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/widgets.py:108–113` behält die Prüfung gegen `MEDIA_TYPES` und den `KeyError` für unbekannte Typen bei.",
+          "critical": false
+        },
+        {
+          "requirement": "Selektives `Media.extend` übernimmt die gewählten Basismedien ohne eine sortierte Zwischenliste als neue Deklaration festzuschreiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/widgets.py:163–173` addiert bei selektiver Vererbung `base[medium]` und anschließend die neue Deklaration. Die Auswahl erhält die Quellen (`106–112`), und die Addition konkateniert sie (`146–148`). Vollständige Vererbung und `extend=False` behalten ihre bisherigen Zweige.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Quelllisten tragen keine Dateien oder Kanten bei.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Im Merge-Diff ab `django/forms/widgets.py:116` fügt nur die Schleife über `paths` Knoten oder Kanten ein; für eine leere Liste wird sie nicht betreten.",
+          "critical": false
+        },
+        {
+          "requirement": "Einzeldateien bleiben auch ohne Vorgänger erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Merge-Diff ab `django/forms/widgets.py:116` registriert jeden Pfad mit `setdefault()` vor der Prüfung auf einen Vorgänger.",
+          "critical": false
+        },
+        {
+          "requirement": "Unmittelbar wiederholte Pfade erzeugen keine Selbstkante.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Bedingung `previous != path` im Merge-Diff ab `django/forms/widgets.py:116` verhindert die Selbstkante; `setdefault()` behält einen Knoten pro Pfad.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Konfliktwarnung bleibt echten Zyklen vorbehalten und erfasst auch Zyklen über drei Deklarationen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Merge-Diff ab `django/forms/widgets.py:116` warnt nur bei `CyclicDependencyError`. `django/utils/topological_sort.py:18–27` löst diese Ausnahme aus, wenn verbleibende Knoten keine nächste Schicht bilden. Das gilt für `a → b → c → a` ebenso wie für den intern getesteten Zweierzyklus.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einem Zyklus nennt die Warnung die nichtleeren Originaldeklarationen statt eines vermeintlichen Konfliktpaars aus einem Zwischenergebnis.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Ausnahmezweig im Merge-Diff ab `django/forms/widgets.py:116` übernimmt `repr(paths)` für jede nichtleere Quellliste in die `MediaOrderConflictWarning`.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Konfliktfallback liefert jeden Pfad genau einmal in der Reihenfolge seines ersten Auftretens.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Merge-Diff ab `django/forms/widgets.py:116` registriert Pfade mit `OrderedDict.setdefault()` in Erstauftretensreihenfolge und gibt im Ausnahmezweig `list(dependencies)` zurück.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/forms/widgets.py",
+        "django/forms/forms.py"
+      ],
+      "code_context_chars": 6261,
+      "code_context_sha256": "d700a133d75b1ae80f2f51f6fd6db65477a047041700931bd0e8a2b82de6d6f6",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/utils/topological_sort.py",
+        "django/forms/widgets.py"
+      ],
+      "requested_code_chars": 2300,
+      "requested_code_sha256": "c090e55a2e4e49eefd4ee3a274f2cd0a2f892831fbb2037a860d61942d41cb97",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/utils/topological_sort.py",
+          "line": 30,
+          "reason": "Prüfen, wie der Sortierer bei verbleibenden zyklischen Knoten abbricht und in welchem Container und welcher Reihenfolge er die Sortierschichten zurückgibt."
+        },
+        {
+          "path": "django/forms/widgets.py",
+          "line": 167,
+          "reason": "Prüfen, ob selektives `Media.extend` die Basismedien über `__getitem__()` übernimmt und ohne zwischenzeitliche Auflösung addiert."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-86f46a232bb42a43",
+        "report_ids_in_prompt": [
+          "a1-86f46a232bb42a43"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 3168,
+        "text_sha256": "186d623eb5e0e9f9933ad73042851afc4b90dc1b697ebf7b15423684b3568f1b",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "formularmedien_ohne_kuenstlichen_js_konflikt",
+          "category": "reproduction",
+          "requirement": "Die drei Widget-Deklarationen aus dem Issue müssen im Formular genau die Skripte text-editor.js, text-editor-extras.js und color-picker.js in dieser Reihenfolge ausgeben, ohne MediaOrderConflictWarning.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-e_lsq1i8/check.py\", line 55, in <module>\n    assert (parser.sources, conflicts) == (expected, []), (parser.sources, conflicts)\nAssertionError: (['/static/text-editor-extras.js', '/static/color-picker.js', '/static/text-editor.js'], ['Detected duplicate Media files in an opposite order:\\ntext-editor-extras.js\\ntext-editor.js'])\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "css_eines_medientyps_ohne_kuenstlichen_konflikt",
+          "category": "reproduction",
+          "requirement": "Die im Issue beschriebene Regel gilt laut Analystenbefund auch für CSS-Listen desselben Medientyps: Zwei Einzellisten erzwingen keine Reihenfolge. Für screen ist daher die vollständige Reihenfolge der dritten Deklaration ohne Konfliktwarnung zu rendern.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-adz85f0n/check.py\", line 33, in <module>\n    assert (parser.links, conflicts) == (expected, []), (parser.links, conflicts)\nAssertionError: ([('screen', '/extras.css'), ('screen', '/picker.css'), ('screen', '/editor.css')], ['Detected duplicate Media files in an opposite order:\\n/extras.css\\n/editor.css', 'Detected duplicate Media files in an opposite order:\\n/extras.css\\n/editor.css'",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "echter_js_reihenfolgekonflikt_warnt_weiterhin",
+          "category": "invariant",
+          "requirement": "Wenn zwei Media-Deklarationen dieselben Skripte ausdrücklich in entgegengesetzter Reihenfolge verlangen, muss beim Rendern weiterhin eine MediaOrderConflictWarning erscheinen. Beide Skripte bleiben jeweils einmal in der Ausgabe; ihre Reihenfolge ist bei diesem Widerspruch nicht vorgegeben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:507a4ada244710df906c65194d1ef67e55348d1eefb79b48ed6eb86a42c05d18",
+      "generated_tests": [
+        {
+          "name": "formularmedien_ohne_kuenstlichen_js_konflikt",
+          "category": "reproduction",
+          "requirement": "Die drei Widget-Deklarationen aus dem Issue müssen im Formular genau die Skripte text-editor.js, text-editor-extras.js und color-picker.js in dieser Reihenfolge ausgeben, ohne MediaOrderConflictWarning.",
+          "sha256": "42b46679bc50f6760b4f4d62840360b3f927f904461669c5482e37119a957a2d",
+          "code": "import warnings\nfrom html.parser import HTMLParser\n\nimport django\nfrom django import forms\nfrom django.conf import settings\nfrom django.forms.widgets import MediaOrderConflictWarning\n\nsettings.configure(USE_I18N=False, STATIC_URL='/static/')\ndjango.setup()\n\n\nclass ColorPicker(forms.Widget):\n    class Media:\n        js = ['color-picker.js']\n\n\nclass SimpleTextWidget(forms.Widget):\n    class Media:\n        js = ['text-editor.js']\n\n\nclass FancyTextWidget(forms.Widget):\n    class Media:\n        js = ['text-editor.js', 'text-editor-extras.js', 'color-picker.js']\n\n\nclass MyForm(forms.Form):\n    background_color = forms.CharField(widget=ColorPicker())\n    intro = forms.CharField(widget=SimpleTextWidget())\n    body = forms.CharField(widget=FancyTextWidget())\n\n\nclass Scripts(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.sources = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag == 'script':\n            self.sources.append(dict(attrs).get('src'))\n\n\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always', MediaOrderConflictWarning)\n    html = str(MyForm().media)\n\nparser = Scripts()\nparser.feed(html)\nparser.close()\nconflicts = [str(w.message) for w in caught\n             if issubclass(w.category, MediaOrderConflictWarning)]\nexpected = ['/static/text-editor.js', '/static/text-editor-extras.js',\n            '/static/color-picker.js']\nassert (parser.sources, conflicts) == (expected, []), (parser.sources, conflicts)\n"
+        },
+        {
+          "name": "css_eines_medientyps_ohne_kuenstlichen_konflikt",
+          "category": "reproduction",
+          "requirement": "Die im Issue beschriebene Regel gilt laut Analystenbefund auch für CSS-Listen desselben Medientyps: Zwei Einzellisten erzwingen keine Reihenfolge. Für screen ist daher die vollständige Reihenfolge der dritten Deklaration ohne Konfliktwarnung zu rendern.",
+          "sha256": "dab33fad0c89682b4ff75c33e0cfae7ae18f8cf67928f410a5d0c9113fe302dd",
+          "code": "import warnings\nfrom html.parser import HTMLParser\n\nfrom django.forms import Media\nfrom django.forms.widgets import MediaOrderConflictWarning\n\n\nclass Stylesheets(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.links = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag == 'link':\n            attributes = dict(attrs)\n            self.links.append((attributes.get('media'), attributes.get('href')))\n\n\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always', MediaOrderConflictWarning)\n    media = (Media(css={'screen': ['/picker.css']})\n             + Media(css={'screen': ['/editor.css']})\n             + Media(css={'screen': ['/editor.css', '/extras.css', '/picker.css']}))\n    html = str(media)\n\nparser = Stylesheets()\nparser.feed(html)\nparser.close()\nconflicts = [str(w.message) for w in caught\n             if issubclass(w.category, MediaOrderConflictWarning)]\nexpected = [('screen', '/editor.css'), ('screen', '/extras.css'),\n            ('screen', '/picker.css')]\nassert (parser.links, conflicts) == (expected, []), (parser.links, conflicts)\n"
+        },
+        {
+          "name": "echter_js_reihenfolgekonflikt_warnt_weiterhin",
+          "category": "invariant",
+          "requirement": "Wenn zwei Media-Deklarationen dieselben Skripte ausdrücklich in entgegengesetzter Reihenfolge verlangen, muss beim Rendern weiterhin eine MediaOrderConflictWarning erscheinen. Beide Skripte bleiben jeweils einmal in der Ausgabe; ihre Reihenfolge ist bei diesem Widerspruch nicht vorgegeben.",
+          "sha256": "db85815c9b7433fdd93fc368de7b82383f9c6f35d1e7ffe022154b4503f3a621",
+          "code": "import warnings\nfrom collections import Counter\nfrom html.parser import HTMLParser\n\nfrom django.forms import Media\nfrom django.forms.widgets import MediaOrderConflictWarning\n\n\nclass Scripts(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.sources = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag == 'script':\n            self.sources.append(dict(attrs).get('src'))\n\n\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always', MediaOrderConflictWarning)\n    html = str(Media(js=['/a.js', '/b.js']) + Media(js=['/b.js', '/a.js']))\n\nassert any(issubclass(w.category, MediaOrderConflictWarning) for w in caught), caught\nparser = Scripts()\nparser.feed(html)\nparser.close()\nassert Counter(parser.sources) == Counter(['/a.js', '/b.js']), parser.sources\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Formulartest übernimmt das Issue-Beispiel und prüft die tatsächlich gerenderte Skriptreihenfolge. Die dritte Deklaration gibt die vollständige Reihenfolge vor; aus den beiden einzelnen Dateien darf keine gegenteilige Vorgabe entstehen. Der CSS-Test prüft denselben Fehler innerhalb eines Medientyps. Der Invariantentest stellt sicher, dass ein echter Widerspruch weiterhin gemeldet und keine Datei ausgelassen oder doppelt ausgegeben wird. Keiner der Tests legt den Sortieralgorithmus, den Warnungstext oder die Reihenfolge bei einem echten Konflikt fest.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "6c115c1a1ddb2009474173bcadad5c119e71f74b84dac03ffff0652f856185e3",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_run_id": "mas_eval_20261127T152747Z_165b8a7b",
+    "official_report_path": "results/Archiv/django__django-11019_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-11019_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/forms/widgets.py b/django/forms/widgets.py\nindex 02aa32b207..f88dffff55 100644\n--- a/django/forms/widgets.py\n+++ b/django/forms/widgets.py\n@@ -6,6 +6,7 @@ import copy\n import datetime\n import re\n import warnings\n+from collections import OrderedDict\n from itertools import chain\n \n from django.conf import settings\n@@ -16,6 +17,7 @@ from django.utils.dates import MONTHS\n from django.utils.formats import get_format\n from django.utils.html import format_html, html_safe\n from django.utils.safestring import mark_safe\n+from django.utils.topological_sort import CyclicDependencyError, stable_topological_sort\n from django.utils.translation import gettext_lazy as _\n \n from .renderers import get_default_renderer\n@@ -59,22 +61,15 @@ class Media:\n \n     @property\n     def _css(self):\n-        css = self._css_lists[0]\n-        # filter(None, ...) avoids calling merge with empty dicts.\n-        for obj in filter(None, self._css_lists[1:]):\n-            css = {\n-                medium: self.merge(css.get(medium, []), obj.get(medium, []))\n-                for medium in css.keys() | obj.keys()\n-            }\n-        return css\n+        css = {}\n+        for obj in self._css_lists:\n+            for medium, paths in obj.items():\n+                css.setdefault(medium, []).append(paths)\n+        return {medium: self.merge(*lists) for medium, lists in css.items()}\n \n     @property\n     def _js(self):\n-        js = self._js_lists[0]\n-        # filter(None, ...) avoids calling merge() with empty lists.\n-        for obj in filter(None, self._js_lists[1:]):\n-            js = self.merge(js, obj)\n-        return js\n+        return self.merge(*self._js_lists)\n \n     def render(self):\n         return mark_safe('\\n'.join(chain.from_iterable(getattr(self, 'render_' + name)() for name in MEDIA_TYPES)))\n@@ -111,43 +106,40 @@ class Media:\n     def __getitem__(self, name):\n         \"\"\"Return a Media object that only contains media of the given type.\"\"\"\n         if name in MEDIA_TYPES:\n-            return Media(**{str(name): getattr(self, '_' + name)})\n+            media = Media()\n+            attr = '_%s_lists' % name\n+            setattr(media, attr, getattr(self, attr)[:])\n+            return media\n         raise KeyError('Unknown media type \"%s\"' % name)\n \n     @staticmethod\n-    def merge(list_1, list_2):\n+    def merge(*lists):\n         \"\"\"\n-        Merge two lists while trying to keep the relative order of the elements.\n-        Warn if the lists have the same two elements in a different relative\n-        order.\n+        Merge lists while preserving the relative order of each list's elements.\n+        Warn if their order constraints cannot all be satisfied.\n \n         For static assets it can be important to have them included in the DOM\n         in a certain order. In JavaScript you may not be able to reference a\n         global or in CSS you might want to override a style.\n         \"\"\"\n-        # Start with a copy of list_1.\n-        combined_list = list(list_1)\n-        last_insert_index = len(list_1)\n-        # Walk list_2 in reverse, inserting each element into combined_list if\n-        # it doesn't already exist.\n-        for path in reversed(list_2):\n-            try:\n-                # Does path already exist in the list?\n-                index = combined_list.index(path)\n-            except ValueError:\n-                # Add path to combined_list since it doesn't exist.\n-                combined_list.insert(last_insert_index, path)\n-            else:\n-                if index > last_insert_index:\n-                    warnings.warn(\n-                        'Detected duplicate Media files in an opposite order:\\n'\n-                        '%s\\n%s' % (combined_list[last_insert_index], combined_list[index]),\n-                        MediaOrderConflictWarning,\n-                    )\n-                # path already exists in the list. Update last_insert_index so\n-                # that the following elements are inserted in front of this one.\n-                last_insert_index = index\n-        return combined_list\n+        dependencies = OrderedDict()\n+        for paths in lists:\n+            previous = None\n+            for path in paths:\n+                path_dependencies = dependencies.setdefault(path, set())\n+                if previous is not None and previous != path:\n+                    path_dependencies.add(previous)\n+                previous = path\n+\n+        try:\n+            return stable_topological_sort(dependencies, dependencies)\n+        except CyclicDependencyError:\n+            warnings.warn(\n+                'Detected duplicate Media files in an opposite order:\\n%s' %\n+                '\\n'.join(repr(paths) for paths in lists if paths),\n+                MediaOrderConflictWarning,\n+            )\n+            return list(dependencies)\n \n     def __add__(self, other):\n         combined = Media()\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 82.86,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `Media.__add__()` bewahrt die ursprünglichen Deklarationen bereits in `_js_lists` und `_css_lists` auf (`django/forms/widgets.py:152–156`). Aber die Properties `_js` und `_css` führen sie paarweise zusammen (`:60–77`). Dabei behandelt der nächste Merge das Zwischenergebnis wie eine deklarierte Reihenfolge. Im Beispiel wird so aus zwei unabhängigen Einträgen die künstliche Vorgabe `color-picker.js` vor `text-editor.js`. Erst diese Vorgabe widerspricht der Liste von `FancyTextWidget`. Dass die Warnung `text-editor-extras.js` nennt, liegt daran, dass `merge()` die Dateinamen anhand von Positionen in der bereits veränderten Ergebnisliste auswählt (`:128–149`), nicht anhand der ursprünglichen Vorgaben.\n\n**Reparaturplan:** Die Änderung gehört in `django/forms/widgets.py`, nicht in `BaseForm.media`: Dessen Additionsschleife (`django/forms/forms.py:454–460`) bewahrt dank `__add__()` bereits alle Quellen auf.\n\n1. `Media.merge()` auf beliebig viele Quelllisten erweitern. Jede Datei als Knoten aufnehmen und nur aus aufeinanderfolgenden Einträgen **derselben** Quellliste Abhängigkeiten ableiten. Den Graphen einmal mit der vorhandenen `stable_topological_sort()` aus `django/utils/topological_sort.py:30–36` sortieren; als Tie-Breaker innerhalb einer Schicht dient die Reihenfolge des ersten Auftretens.\n2. `_js` einmal über alle JS-Quelllisten auflösen. `_css` entsprechend einmal **pro CSS-Medientyp** über dessen Quelllisten auflösen. `__getitem__()` sollte die ursprünglichen Listen des gewählten Asset-Typs übernehmen, statt das Ergebnis vorzeitig zu materialisieren (`widgets.py:111–115`); sonst kann selektive Vererbung über `Media.extend` (`:171–179`) dieselben künstlichen Vorgaben wieder einführen.\n3. Nur bei `CyclicDependencyError` eine `MediaOrderConflictWarning` ausgeben. Die ursprünglichen Listen in der Diagnose angeben, statt ein vermeintliches Konfliktpaar aus dem Merge-Zwischenstand abzuleiten. Als Fallback alle Dateien einmal in der Reihenfolge ihres ersten Auftretens ausgeben.\n\n**Randfälle:** Das Issue-Beispiel muss ohne Warnung `text-editor.js`, `text-editor-extras.js`, `color-picker.js` liefern. Leere Listen dürfen nichts beitragen, Einzeldateien dürfen nicht verloren gehen, und unmittelbar wiederholte Pfade dürfen keine Selbstkante erzeugen. Ein echter Zyklus kann auch erst über drei Deklarationen entstehen (`a → b`, `b → c`, `c → a`) und muss weiterhin warnen. Dieselben Regeln gelten innerhalb eines CSS-Medientyps, aber nicht medientypübergreif … [gekürzt, 2789 Zeichen insgesamt]",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-86f46a232bb42a43",
+          "status": "complete",
+          "summary_chars": 2789
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 250.977,
+        "agent": "coder",
+        "agent_message": "In `django/forms/widgets.py` habe ich den fehlenden `OrderedDict`-Import ergänzt. Damit kann die bereits im Arbeitsstand enthaltene Reparatur die Reihenfolgevorgaben aller Media-Deklarationen gemeinsam auswerten, ohne aus Zwischenergebnissen zusätzliche Abhängigkeiten abzuleiten. Das Beispiel mit den drei Widgets sollte dadurch die gewünschte JavaScript-Reihenfolge ohne Warnung liefern; echte Zyklen lösen weiterhin eine `MediaOrderConflictWarning` aus.\n\nIch habe keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-86f46a232bb42a43",
+          "report_ids_in_prompt": [
+            "a1-86f46a232bb42a43"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3168,
+          "text_sha256": "186d623eb5e0e9f9933ad73042851afc4b90dc1b697ebf7b15423684b3568f1b",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 346.699,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Fehler: Erst beim Zugriff auf die Medien werden die ursprünglichen Deklarationen gemeinsam sortiert. Die zufällige Reihenfolge eines Zwischenergebnisses wird nicht mehr zur Abhängigkeit. Die Nachlese bestätigt, dass auch selektive Vererbung die Quelllisten erhält und dass der Sortierer bei einem echten Zyklus abbricht.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-86f46a232bb42a43",
+          "report_ids_in_prompt": [
+            "a1-86f46a232bb42a43"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3168,
+          "text_sha256": "186d623eb5e0e9f9933ad73042851afc4b90dc1b697ebf7b15423684b3568f1b",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T15:27:46.935906+00:00"
+}

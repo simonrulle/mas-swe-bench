@@ -1,0 +1,496 @@
+{
+  "run_id": "20261127T143502Z_2aa4d693",
+  "timestamp_utc": "2026-11-27T14:35:02.890927+00:00",
+  "architecture": "cyclic",
+  "instance_id": "astropy__astropy-7746",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "astropy/astropy",
+  "base_commit": "d5bd3f68bb6d5ce3a61bdce9883ee750d1afade5",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 48724,
+    "output_tokens": 7191,
+    "total_tokens": 55915,
+    "model_calls": 12,
+    "duration_seconds": 140.422,
+    "agent_duration_seconds": 1.381,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1304,
+        "output_tokens": 102
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1678,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2704,
+        "output_tokens": 204
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4741,
+        "output_tokens": 539
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2272,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3297,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4287,
+        "output_tokens": 570
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4885,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4230,
+        "output_tokens": 190
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3501,
+        "output_tokens": 928
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6692,
+        "output_tokens": 2177
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9133,
+        "output_tokens": 2358
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 830,
+      "read_file": 17032,
+      "replace_text": 60,
+      "get_git_diff": 1229
+    },
+    "tool_calls": 11,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 6,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 10427,
+        "output_tokens": 881,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 18971,
+        "output_tokens": 847,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 3501,
+        "output_tokens": 928,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 15825,
+        "output_tokens": 4535,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Beide Eingabeformen umgehen bei null Koordinatenzeilen den Transformationscallback, ohne die vorgelagerte Broadcast- oder Spaltenprüfung zu überspringen. Die Nachlese bestätigt auch den Dispatch für eine leere 1D-Eingabe bei einer 1D-WCS. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff behebt den gemeldeten Fehler im gemeinsamen Python-Konverter und deckt sowohl getrennte Achsen als auch gültige Koordinatenmatrizen ab. WCSLIB und die öffentlichen Aufrufer bleiben unverändert. Andere Transformationen profitieren, soweit sie mit gültigen Eingaben dieselben Konverterzweige erreichen.",
+      "analyst_constraints": "Die Warnungen zu 1D-Dispatch, Broadcast-Form, Spaltenvalidierung und Rückgabecontainern sind im Code adressiert. Die RA/DEC-Helfer bleiben eingebunden: Beide gültigen 2D-Ausgabeordnungen sind für null Zeilen nachvollziehbar. Der Anfang der Denormalisierung und das Ende des höherdimensionalen Normalisierungszweigs fehlen im Ausschnitt; diese Pfade sind daher nicht vollständig verifiziert.",
+      "regression_risks": "Für nichtleere Eingaben bleiben Callback und Ergebnisformatierung unverändert. Argumentkonvertierung, Broadcasting und Spaltenprüfung laufen weiterhin vor der Leerbehandlung. Für leere Eingaben entfallen bewusst Prüfungen, die ausschließlich im Callback stattfinden; der interne Bericht deckt nicht alle öffentlichen Aufrufer oder RA/DEC-Varianten ab.",
+      "counterexample": "Für eine 2D-WCS mit getrennter Achseneingabe der Formen (0, 1, 3) und (1, 4, 1) ergibt das Broadcasting die gemeinsame Form (0, 4, 3). Die abgeflachten Achsen ergeben eine Matrix der Form (0, 2). Ohne RA/DEC-Umsortierung formatiert der Konverter die beiden leeren Spalten wieder zu zwei Arrays der Form (0, 4, 3). Das prüft gedanklich, dass der Leerpfad nicht bloß Arrays der Form (0,) zurückgibt.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der interne Achsentest prüft den gemeldeten Aufruf an einer lokal konfigurierten TAN-WCS und verlangt eine Liste mit zwei ndarrays der Form (0,); FAIL/PASS passt dazu, dass die Baseline den Callback mit null Zeilen aufruft. Der Matrixtest verlangt für (0, 2) ein ndarray derselben Form; auch hier ist FAIL/PASS aussagekräftig, weil die Eingabe die gültige Spaltenzahl hat und die Baseline trotzdem den Callback aufruft. Der Invariantentest verlangt für (0, 3) bei einer 2D-WCS einen ValueError; PASS/PASS bestätigt nur, dass die bestehende Spaltenvalidierung erhalten bleibt. Das sind keine offiziellen SWE-bench-Tests. 1D-, Broadcast-, RA/DEC- und inverse Varianten sind durch diesen Bericht nicht dynamisch verifiziert.",
+      "requirement_checks": [
+        {
+          "requirement": "wcs_pix2world([], [], 0) gibt eine Liste mit zwei leeren Arrays der Form (0,) zurück, statt eine Ausnahme auszulösen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1216–1232 erzeugt eine Matrix der Form (0, 2), überspringt den Callback und formatiert beide Spalten als Liste leerer Achsenarrays. Der interne Reproduktionstest meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine gültige leere Koordinatenmatrix der Form (0, naxis) liefert bei Standardreihenfolge ein ndarray derselben Form ohne Callback-Aufruf.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1234–1247 prüft zuerst die Spaltenzahl und gibt dann für eine Matrix mit null Zeilen np.empty(xy.shape) zurück. Der interne Matrixtest meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein leeres eindimensionales Array wird bei einer 1D-WCS als Achseneingabe verarbeitet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1249–1260 leitet ein Array der Form (0,) bei self.naxis == 1 an _return_list_of_arrays weiter; Zeilen 1221–1232 ergeben eine Liste mit einem Array der Form (0,).",
+          "critical": true
+        },
+        {
+          "requirement": "Höherdimensionale Achseneingaben mit einer Nullachse behalten ihre gemeinsame Broadcast-Form.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1216–1232 flacht die bereits gebroadcasteten Achsen zur Koordinatenmatrix ab und stellt bei der Rückgabe die Form axes[0].shape wieder her.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht broadcastbare Achsen lösen weiterhin ValueError aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1215–1219 behandelt den Broadcastfehler vor der Leerprüfung in Zeile 1226.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine leere Matrix mit falscher Spaltenzahl löst weiterhin ValueError aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1235–1238 prüft die Spaltenzahl vor der Leerbehandlung in Zeile 1241. Der interne Invariantentest für (0, 3) bei zwei Achsen meldet PASS/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein einzelnes [] wird bei mehrdimensionaler WCS nicht neu als gültige Koordinatenmatrix interpretiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1252–1260 leitet die Form (0,) bei mehr als einer Achse in den Matrixzweig; dort scheitert sie an der Prüfung in Zeilen 1235–1238.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Konvertierung des Origins und die Behandlung falscher Argumentzahlen bleiben erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1249–1278 konvertiert den Origin vor dem Aufruf der Hilfsfunktionen per int(origin), behandelt Konvertierungsfehler weiterhin als TypeError und weist falsche Argumentzahlen weiterhin ab.",
+          "critical": false
+        },
+        {
+          "requirement": "Gültige leere 2D-RA/DEC-Ausgaben behalten die Normalisierung und bei getrennten Achsen den Tupelcontainer.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "astropy/wcs/wcs.py:1180–1197 gibt bei gültiger Achsenbelegung die Matrix unverändert oder mit umgekehrten Spalten zurück; beides erhält (0, 2). Zeilen 1227–1230 geben ein Tupel zurück, Zeilen 1245–1247 ein Array.",
+          "critical": true
+        },
+        {
+          "requirement": "Die RA/DEC-Normalisierung für höherdimensionale WCS bleibt bei null Zeilen funktionsfähig.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "astropy/wcs/wcs.py:1227–1230 und 1245–1247 rufen den Helfer weiterhin auf. Der Ausschnitt endet in dessen höherdimensionalem Zweig bei Zeile 1202, vor der abschließenden Spaltenextraktion.",
+          "critical": false
+        },
+        {
+          "requirement": "Die RA/DEC-Denormalisierung verarbeitet gültige Eingaben mit null Zeilen und bleibt vor dem Leerpfad erhalten.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "astropy/wcs/wcs.py:1223–1226 und 1239–1244 erhalten die Aufrufreihenfolge. Die sichtbaren Zuweisungen in Zeilen 1174–1177 sind mit null Zeilen vereinbar; die davor liegenden Prüfungen und Rückgabezweige sind nicht vollständig gezeigt.",
+          "critical": false
+        },
+        {
+          "requirement": "Inverse und weitere Transformationen profitieren, soweit sie dieselben Konverterzweige nutzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Leerprüfungen in astropy/wcs/wcs.py:1226 und 1241–1244 hängen von der Koordinatenform ab, nicht von der Identität des Callbacks. Das belegt die Wirkung im gemeinsamen Konverter, nicht die Vorbedingungen jedes öffentlichen Aufrufers.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "astropy/wcs/wcs.py"
+      ],
+      "code_context_chars": 3127,
+      "code_context_sha256": "76689e863e5721976670d39f54b63e71aa959c3794a8ffd26b8b46b0f2d8ca9d",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "astropy/wcs/wcs.py"
+      ],
+      "requested_code_chars": 3864,
+      "requested_code_sha256": "5ac8e5c976844b2697f63eade72d1c55c4f1c83e34b3713235435fe1ccfb1050",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "astropy/wcs/wcs.py",
+          "line": 1260,
+          "reason": "Den Dispatch nach np.asarray prüfen: Wird eine Eingabe der Form (0,) bei naxis=1 an den Achsenzweig weitergeleitet?"
+        },
+        {
+          "path": "astropy/wcs/wcs.py",
+          "line": 1184,
+          "reason": "Die unmittelbar vor _array_converter liegenden RA/DEC-Helfer prüfen: Verarbeiten ihre Achsenoperationen Matrizen mit null Zeilen, ohne die für die Rückgabe erforderliche Spaltenform zu verlieren?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-43f965da611c3c09",
+        "report_ids_in_prompt": [
+          "a1-43f965da611c3c09"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2243,
+        "text_sha256": "7c9755b4a66e623bece558a123c928d8c7b8c8d94a69b235db8e4715fb0eccb6",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "leere_achsen_pix2world",
+          "category": "reproduction",
+          "requirement": "Der im Issue gezeigte Aufruf wcs_pix2world([], [], 0) darf keine Ausnahme auslösen. Die vorhandene Ausgabeform für getrennte Achsen bleibt erhalten: eine Liste mit je einem leeren Array der Form (0,) pro Weltachse.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-p1oy6ekv/check.py\", line 11, in <module>\n    result = wcs.wcs_pix2world([], [], 0)\n  File \"/testbed/astropy/wcs/wcs.py\", line 1354, in wcs_pix2world\n    'output', *args, **kwargs)\n  File \"/testbed/astropy/wcs/wcs.py\", line 1269, in _array_converter\n    return _return_list_of_arrays(axes, origin)\n  File \"/testbed/astropy/wcs/wcs.py\", line 1225, in _return_list_of_arrays\n    output = f",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "leere_koordinatenmatrix_pix2world",
+          "category": "reproduction",
+          "requirement": "Die Issue-Erwartung für leere Arrays gilt auch für die unterstützte Matrix-Eingabe: Bei einer 2D-WCS ist (0, 2) eine gültige Form ohne Koordinatenzeilen, und die Ausgabe bleibt ein Array der Form (0, 2).",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-hf9myo4m/check.py\", line 11, in <module>\n    result = wcs.wcs_pix2world(np.empty((0, 2)), 0)\n  File \"/testbed/astropy/wcs/wcs.py\", line 1354, in wcs_pix2world\n    'output', *args, **kwargs)\n  File \"/testbed/astropy/wcs/wcs.py\", line 1256, in _array_converter\n    return _return_single_array(xy, origin)\n  File \"/testbed/astropy/wcs/wcs.py\", line 1240, in _return_single_array\n    result",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "leere_matrix_mit_falscher_spaltenzahl",
+          "category": "invariant",
+          "requirement": "Die gezeigte Spaltenprüfung verlangt für eine 2D-WCS genau zwei Spalten. Eine Matrix der Form (0, 3) muss trotz null Koordinatenzeilen weiterhin einen ValueError auslösen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:8b0a5d3e7a868fb494f1bf1f4d82f7ecca662a5fe9094de4950de921163138fb",
+      "generated_tests": [
+        {
+          "name": "leere_achsen_pix2world",
+          "category": "reproduction",
+          "requirement": "Der im Issue gezeigte Aufruf wcs_pix2world([], [], 0) darf keine Ausnahme auslösen. Die vorhandene Ausgabeform für getrennte Achsen bleibt erhalten: eine Liste mit je einem leeren Array der Form (0,) pro Weltachse.",
+          "sha256": "4b26d016ebfa1ddfa315be3a958cf0c1b06ff89cc64961839b97255b13c45db0",
+          "code": "import numpy as np\nfrom astropy.wcs import WCS\n\nwcs = WCS(naxis=2)\nwcs.wcs.ctype = ['RA---TAN', 'DEC--TAN']\nwcs.wcs.crpix = [1.0, 1.0]\nwcs.wcs.crval = [30.0, 45.0]\nwcs.wcs.cdelt = [-0.01, 0.01]\nwcs.wcs.set()\n\nresult = wcs.wcs_pix2world([], [], 0)\nassert isinstance(result, list), type(result)\nassert len(result) == 2, result\nfor axis in result:\n    assert isinstance(axis, np.ndarray), type(axis)\n    assert axis.shape == (0,), axis.shape\n"
+        },
+        {
+          "name": "leere_koordinatenmatrix_pix2world",
+          "category": "reproduction",
+          "requirement": "Die Issue-Erwartung für leere Arrays gilt auch für die unterstützte Matrix-Eingabe: Bei einer 2D-WCS ist (0, 2) eine gültige Form ohne Koordinatenzeilen, und die Ausgabe bleibt ein Array der Form (0, 2).",
+          "sha256": "e80736a1a0ea2123f1d9e50b6880e8b6a1f0eae69ed07743111a1b324778f233",
+          "code": "import numpy as np\nfrom astropy.wcs import WCS\n\nwcs = WCS(naxis=2)\nwcs.wcs.ctype = ['RA---TAN', 'DEC--TAN']\nwcs.wcs.crpix = [1.0, 1.0]\nwcs.wcs.crval = [30.0, 45.0]\nwcs.wcs.cdelt = [-0.01, 0.01]\nwcs.wcs.set()\n\nresult = wcs.wcs_pix2world(np.empty((0, 2)), 0)\nassert isinstance(result, np.ndarray), type(result)\nassert result.shape == (0, 2), result.shape\n"
+        },
+        {
+          "name": "leere_matrix_mit_falscher_spaltenzahl",
+          "category": "invariant",
+          "requirement": "Die gezeigte Spaltenprüfung verlangt für eine 2D-WCS genau zwei Spalten. Eine Matrix der Form (0, 3) muss trotz null Koordinatenzeilen weiterhin einen ValueError auslösen.",
+          "sha256": "6099c9621aa75afc279752b11200e8b437be857df6da818d20b53a843cbec9e0",
+          "code": "import numpy as np\nfrom astropy.wcs import WCS\n\nwcs = WCS(naxis=2)\ntry:\n    wcs.wcs_pix2world(np.empty((0, 3)), 0)\nexcept ValueError:\n    pass\nelse:\n    assert False, 'A two-axis WCS must reject a coordinate matrix with three columns'\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die beiden Reproduktionstests prüfen denselben Fehler über die zwei öffentlichen Eingabeformen: getrennte Achsen und eine Koordinatenmatrix. Eine lokal definierte Himmels-WCS ersetzt die FITS-Datei aus dem Issue. Der Invariantentest grenzt eine gültige leere Matrix von einer leeren Matrix mit falscher Spaltenzahl ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "65500435e2c305c609eb50b62da1a776f71a6888d5762b283d4ec5dfe8572090",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_run_id": "mas_eval_20261127T143724Z_00ad29bd",
+    "official_report_path": "results/Archiv/astropy__astropy-7746_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/astropy__astropy-7746_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/astropy/wcs/wcs.py b/astropy/wcs/wcs.py\nindex d3a06f2b31..b0421b4343 100644\n--- a/astropy/wcs/wcs.py\n+++ b/astropy/wcs/wcs.py\n@@ -1222,7 +1222,8 @@ reduce these to 2 dimensions using the naxis kwarg.\n \n             if ra_dec_order and sky == 'input':\n                 xy = self._denormalize_sky(xy)\n-            output = func(xy, origin)\n+            # WCSLIB rejects transforms with zero coordinate rows.\n+            output = np.empty(xy.shape) if xy.shape[0] == 0 else func(xy, origin)\n             if ra_dec_order and sky == 'output':\n                 output = self._normalize_sky(output)\n                 return (output[:, 0].reshape(axes[0].shape),\n@@ -1237,7 +1238,10 @@ reduce these to 2 dimensions using the naxis kwarg.\n                     \"of shape (N, {0})\".format(self.naxis))\n             if ra_dec_order and sky == 'input':\n                 xy = self._denormalize_sky(xy)\n-            result = func(xy, origin)\n+            if xy.ndim == 2 and xy.shape[0] == 0:\n+                result = np.empty(xy.shape)\n+            else:\n+                result = func(xy, origin)\n             if ra_dec_order and sky == 'output':\n                 result = self._normalize_sky(result)\n             return result\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 27.448,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `astropy/wcs/wcs.py`, `WCS._array_converter` (Z. 1208–1269), werden die beiden leeren Achsenarrays aus `wcs_pix2world([], [], 0)` erfolgreich gebroadcastet und zu einer Koordinatenmatrix der Form `(0, 2)` zusammengesetzt. Der Konverter ruft trotzdem `func(xy, origin)` auf (Z. 1225). `wcs_pix2world` delegiert dort an `self.wcs.p2s` (Z. 1352–1354); laut Issue-Traceback weist WCSLIB den Aufruf ohne Koordinaten zurück. Auch der Zweig für eine einzelne Koordinatenmatrix ruft `func` ohne Leerprüfung auf (Z. 1233–1243).\n\n**Reparatur:** Nur `astropy/wcs/wcs.py` ändern. In beiden Zweigen von `_array_converter` bei **null Koordinatenzeilen** ein passend geformtes leeres Ergebnis erzeugen, statt den Transformations-Callback aufzurufen. Die Prüfung gehört nach dem Broadcasting beziehungsweise nach der Prüfung der Spaltenzahl. Die vorhandene RA/DEC-Normalisierung und Ausgabeformatierung weiterverwenden: So liefert der Achsenaufruf eine Liste leerer Arrays in der gemeinsamen Broadcast-Form (bei RA/DEC-Ausgabe wie bisher ein Tupel), während eine gültige leere Koordinatenmatrix ein leeres Array liefert. Der gemeinsame Fix deckt auch die inversen und die weiteren über `_array_converter` geführten Transformationen ab; eine Änderung an WCSLIB ist dafür nicht nötig.\n\n**Randfälle:** Neben `([], [], 0)` sind eine Matrix der Form `(0, naxis)`, eine leere eindimensionale Eingabe bei 1D-WCS und höherdimensionale Broadcast-Formen mit einer Nullachse abzudecken. Nicht broadcastbare Achsen und Matrizen mit falscher Spaltenzahl sollen weiterhin abgewiesen werden. Ein einzelnes `[]` bei einer mehrdimensionalen WCS legt keine Spaltenzahl fest; die Issue verlangt nicht, diese Eingabe zusätzlich als gültig zu akzeptieren.\n\nDie Analyse beruht auf dem gelesenen Code und dem Issue-Traceback; es wurden keine Änderungen vorgenommen oder Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-43f965da611c3c09",
+          "status": "complete",
+          "summary_chars": 1864
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 51.945,
+        "agent": "coder",
+        "agent_message": "Updated `astropy/wcs/wcs.py` so WCS transformations return correctly shaped empty arrays instead of calling WCSLIB with zero coordinate rows. The fix handles both separate axis arrays and a single coordinate matrix, while preserving broadcasting, shape validation, and RA/DEC output formatting.\n\nNo tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-43f965da611c3c09",
+          "report_ids_in_prompt": [
+            "a1-43f965da611c3c09"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2243,
+          "text_sha256": "7c9755b4a66e623bece558a123c928d8c7b8c8d94a69b235db8e4715fb0eccb6",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 140.421,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Beide Eingabeformen umgehen bei null Koordinatenzeilen den Transformationscallback, ohne die vorgelagerte Broadcast- oder Spaltenprüfung zu überspringen. Die Nachlese bestätigt auch den Dispatch für eine leere 1D-Eingabe bei einer 1D-WCS. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-43f965da611c3c09",
+          "report_ids_in_prompt": [
+            "a1-43f965da611c3c09"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2243,
+          "text_sha256": "7c9755b4a66e623bece558a123c928d8c7b8c8d94a69b235db8e4715fb0eccb6",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T14:37:24.600457+00:00"
+}

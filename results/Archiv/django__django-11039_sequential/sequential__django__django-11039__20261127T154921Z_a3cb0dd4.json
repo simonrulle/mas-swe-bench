@@ -1,0 +1,549 @@
+{
+  "run_id": "20261127T154921Z_a3cb0dd4",
+  "timestamp_utc": "2026-11-27T15:49:21.029746+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-11039",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "d5276398046ce4a102776a1e67dcac2884d80dfe",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 74158,
+    "output_tokens": 6626,
+    "total_tokens": 80784,
+    "model_calls": 21,
+    "duration_seconds": 142.28,
+    "agent_duration_seconds": 7.402,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 899,
+        "output_tokens": 62
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1165,
+        "output_tokens": 167
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2774,
+        "output_tokens": 197
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4306,
+        "output_tokens": 81
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5291,
+        "output_tokens": 172
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4316,
+        "output_tokens": 59
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3340,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2683,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2829,
+        "output_tokens": 218
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4353,
+        "output_tokens": 206
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5260,
+        "output_tokens": 55
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4624,
+        "output_tokens": 114
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4382,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3707,
+        "output_tokens": 79
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4245,
+        "output_tokens": 416
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1786,
+        "output_tokens": 103
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2891,
+        "output_tokens": 97
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3019,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3241,
+        "output_tokens": 96
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2277,
+        "output_tokens": 2233
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6770,
+        "output_tokens": 1980
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 4061,
+      "read_file": 48316,
+      "replace_text": 87,
+      "get_git_diff": 834
+    },
+    "tool_calls": 44,
+    "tool_calls_by_name": {
+      "search_code": 18,
+      "read_file": 24,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 54174,
+        "output_tokens": 2102,
+        "model_calls": 15
+      },
+      "coder": {
+        "input_tokens": 10937,
+        "output_tokens": 311,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2277,
+        "output_tokens": 2233,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6770,
+        "output_tokens": 1980,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "needs_revision",
+    "review_feedback": "Die Produktionsänderung korrigiert die Bedingung für die äußere Transaktionsklammer. Der Git-Diff enthält aber nicht den im Issue ausdrücklich verlangten Regressionstest in `tests/migrations/test_commands.py`. Der separat erzeugte Verhaltenstest weist die Verbesserung nach, ist jedoch nicht Teil des Patches.\nKonkrete Korrektur: Ergänze in `tests/migrations/test_commands.py` nach dem Vorbild des bestehenden Tests für nicht-atomare Migrationen einen Regressionstest, der die reguläre atomare Migration `0001` verwendet, `connection.features.can_rollback_ddl` auf `False` mockt und prüft, dass weiterhin DDL ausgegeben wird, aber weder ein nichtleerer backend-spezifischer Transaktionsstart noch das Transaktionsende als eigene Ausgabezeile erscheint.",
+    "review_checks": {
+      "issue_alignment": "`django/core/management/commands/sqlmigrate.py:60` verlangt jetzt sowohl rückrollbare DDL als auch eine atomare Migration. Damit entspricht das Flag der Bedingung des Schema-Editors. Die Zuweisung erfolgt vor der Richtungswahl und betrifft daher Vorwärts- und Rückwärtsausgabe. Die SQL-Erzeugung bleibt unverändert; die geforderte Absicherung im Repository fehlt.",
+      "analyst_constraints": "Die Warnungen zur gemeinsamen Bedingung, zu beiden Ausgaberichtungen und zur unveränderten SQL-Erzeugung sind im Produktionsdiff berücksichtigt. Die empfohlene Testabdeckung fehlt im Patch. Ob bestehende Vorwärts- und Rückwärtstests die Transaktionsklammer tatsächlich bedingungslos erwarten, lässt sich ohne deren Assertions nicht belegen.",
+      "regression_risks": "Der Diff ändert weder die gezeigten Fehlerpfade bei der Migrationsauflösung noch den Aufruf von `collect_sql()` oder den Rückgabetyp. Falls bestehende Tests die Klammer unabhängig vom Backend erwarten, würden sie auf Backends ohne rückrollbare DDL nun das beabsichtigte Verhalten beanstanden. Der interne Bericht prüft weder diese Suite noch einen alternativen Datenbankalias.",
+      "counterexample": "Wird dieselbe Command-Instanz nach einer atomaren Migration mit rückrollbarer DDL erneut für eine nicht-atomare Migration auf demselben Backend verwendet, wird das zuvor wahre Flag in Zeile 60 neu auf `False` gesetzt. Der alte Wert kann die zweite Ausgabe daher nicht irrtümlich einklammern; der Aufruf zur SQL-Erzeugung in Zeile 65 bleibt erreichbar.",
+      "test_evidence_assessment": "`reproduction_improved`: Der interne Reproduktionstest prüft über `call_command()` die tatsächliche Ausgabe. Mit atomarer Migration und gemocktem `can_rollback_ddl=False` scheitert die Baseline vorwärts an den vorhandenen `BEGIN;`- und `COMMIT;`-Zeilen, wie bei der alten, allein von `migration.atomic` abhängigen Zuweisung zu erwarten. Der Patch besteht für beide Richtungen: Das jeweilige CREATE/DROP bleibt sichtbar, beide Transaktionszeilen fehlen. Die Baseline erreicht nach dem ersten Fehler den Rückwärtsfall nicht. Der atomare SQLite-Invariantentest prüft Start und Ende an den Ausgabegrenzen sowie CREATE dazwischen; PASS/PASS belegt den Erhalt der Klammer bei rückrollbarer DDL. Der nicht-atomare SQLite-Invariantentest prüft sichtbares CREATE und das Fehlen beider Transaktionszeilen; PASS/PASS belegt, dass die Backend-Fähigkeit allein weiterhin nicht genügt. Beide Invariantentests belegen keine Reparatur. Der Bericht enthält keine offiziellen Tests und ersetzt keinen eingecheckten Regressionstest.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine atomare Migration erhält ohne rückrollbare DDL keine äußere Transaktionsklammer.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/core/management/commands/sqlmigrate.py:60` setzt das Flag bei `can_rollback_ddl=False` auf `False`; der interne Ausgabetest bestätigt die fehlenden Transaktionszeilen.",
+          "critical": true
+        },
+        {
+          "requirement": "Für atomare Migrationen mit rückrollbarer DDL bleibt die äußere Transaktionsklammer erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Sind beide Operanden wahr, bleibt das Flag in `django/core/management/commands/sqlmigrate.py:60` wahr. Der SQLite-Invariantentest bestätigt die erhaltene Klammer.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht-atomare Migrationen bleiben unabhängig von der Backend-Fähigkeit ohne äußere Transaktionsklammer.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Bei `migration.atomic=False` kann die Konjunktion in `django/core/management/commands/sqlmigrate.py:60` für keinen der beiden Feature-Werte wahr werden.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Bedingung gilt gleichermaßen für Vorwärts- und Rückwärtsausgabe.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/management/commands/sqlmigrate.py:60–65` setzt das Flag vor der Verwendung von `options['backwards']`; der interne Patchlauf prüft beide Richtungen.",
+          "critical": true
+        },
+        {
+          "requirement": "Die SQL-Erzeugung und der Rückgabewert als durch Zeilenumbrüche verbundener String bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/management/commands/sqlmigrate.py:64–66` behält Planbildung, `executor.collect_sql(plan)` und `join` unverändert bei. Der interne Reproduktionstest prüft, dass CREATE bzw. DROP weiterhin ausgegeben wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Maßgeblich ist das Feature der über `--database` gewählten Verbindung, nicht pauschal das der Default-Verbindung.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`django/core/management/commands/sqlmigrate.py:60` liest das Feature von der lokalen Variable `connection`. Deren unveränderte Initialisierung liegt vor dem gezeigten Ausschnitt; die internen Tests verwenden nur `default`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Änderung bleibt auf die Ausgabe von `sqlmigrate` beschränkt und übernimmt die Transaktionsbedingung des Schema-Editors.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur `django/core/management/commands/sqlmigrate.py:58–60`. `django/db/migrations/executor.py:221` übergibt `migration.atomic` an den Schema-Editor, der in `django/db/backends/base/schema.py:97` dieselbe Konjunktion verwendet.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Regressionstest in `tests/migrations/test_commands.py` prüft eine reguläre atomare Migration mit gemocktem `can_rollback_ddl=False`, statt auf eine nicht-atomare Migration umzuschalten.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "Der vollständige Git-Diff zeigt nur die Änderung in `django/core/management/commands/sqlmigrate.py`; `tests/migrations/test_commands.py` fehlt im Patch. Der externe Verhaltenstest ändert daran nichts.",
+          "critical": false
+        },
+        {
+          "requirement": "Der eingecheckte Regressionstest prüft weiterhin ausgegebenes DDL und das Fehlen der backend-spezifischen Transaktionszeilen.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "Der Kandidat ergänzt keine Testassertions. Die passenden Assertions sind nur im separat erzeugten Verhaltenstest enthalten.",
+          "critical": false
+        },
+        {
+          "requirement": "Bestehende Vorwärts- und Rückwärtstests berücksichtigen bei Transaktionsassertions das Backend-Feature und prüfen weiterhin die SQL-Reihenfolge.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Patch ändert keine bestehenden Tests. Ihre Assertions liegen nicht vor; der Bericht bestätigt daher weder die behauptete bedingungslose Erwartung noch eine konkrete Regression in der Testsuite.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/core/management/commands/sqlmigrate.py",
+        "django/db/migrations/executor.py",
+        "django/db/backends/base/schema.py"
+      ],
+      "code_context_chars": 3311,
+      "code_context_sha256": "36a2f7bbc72320177c4e612b76ec8f1fe128065ee8da6f0d84b83d2b2d7bb705",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-f308e442d85718a0",
+        "report_ids_in_prompt": [
+          "a1-f308e442d85718a0"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2108,
+        "text_sha256": "6451b6fc6c9af6b5a290df31ce9c1695e0f2d7d288b24434430f41cab3eabc18",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Atomare Migration ohne rückrollbare DDL",
+          "category": "reproduction",
+          "requirement": "Laut Issue darf `sqlmigrate` eine atomare Migration nicht in `BEGIN` und `COMMIT` einschließen, wenn die ausgewählte Verbindung DDL nicht zurückrollen kann. Vorwärts muss weiterhin `CREATE TABLE`, rückwärts `DROP TABLE` ausgegeben werden. Die Baseline setzt die Klammer allein aufgrund von `migration.atomic`.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-toxzgfv1/check.py\", line 47, in <module>\n    assert begin not in lines and end not in lines, (backwards, lines)\nAssertionError: (False, ['BEGIN;', '--', '-- Create model Entry', '--', 'CREATE TABLE \"sqlmigrate_probe_entry\" (\"id\" integer NOT NULL PRIMARY KEY AUTOINCREMENT);', 'COMMIT;'])\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Atomare Migration mit rückrollbarer DDL",
+          "category": "invariant",
+          "requirement": "Ist die Migration atomar und kann die Verbindung DDL zurückrollen, bleibt die vorhandene äußere Transaktionsklammer erhalten: Die SQLite-Ausgabe beginnt mit dem Transaktionsstart, enthält das `CREATE TABLE` und endet mit dem Commit.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "Nicht-atomare Migration mit rückrollbarer DDL",
+          "category": "invariant",
+          "requirement": "Eine ausdrücklich nicht-atomare Migration erhält auch auf SQLite mit rückrollbarer DDL keine äußere Transaktionsklammer. Das `CREATE TABLE` bleibt sichtbar. Damit genügt die Backend-Fähigkeit allein nicht als Bedingung für die Klammer.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:895cb9b96a9ba3a7236514c6c6ecc21814b68c3ede142d2bb10df31a3645d496",
+      "generated_tests": [
+        {
+          "name": "Atomare Migration ohne rückrollbare DDL",
+          "category": "reproduction",
+          "requirement": "Laut Issue darf `sqlmigrate` eine atomare Migration nicht in `BEGIN` und `COMMIT` einschließen, wenn die ausgewählte Verbindung DDL nicht zurückrollen kann. Vorwärts muss weiterhin `CREATE TABLE`, rückwärts `DROP TABLE` ausgegeben werden. Die Baseline setzt die Klammer allein aufgrund von `migration.atomic`.",
+          "sha256": "170eb3dce834280bf9983e312d11f6ce8fe4a20e5d91d2794045ffa6cebe7a40",
+          "code": "import io\nimport sys\nimport tempfile\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nimport django\nfrom django.conf import settings\nfrom django.core.management import call_command\nfrom django.db import connection\n\nwith tempfile.TemporaryDirectory() as root:\n    package = Path(root) / 'sqlmigrate_probe'\n    migrations = package / 'migrations'\n    migrations.mkdir(parents=True)\n    (package / '__init__.py').write_text('', encoding='ascii')\n    (migrations / '__init__.py').write_text('', encoding='ascii')\n    (migrations / '0001_initial.py').write_text(\n        'from django.db import migrations, models\\n'\n        'class Migration(migrations.Migration):\\n'\n        '    atomic = True\\n'\n        '    dependencies = []\\n'\n        '    operations = [migrations.CreateModel(name=\"Entry\", fields=[\\n'\n        '        (\"id\", models.AutoField(primary_key=True)),\\n'\n        '    ])]\\n', encoding='ascii')\n    sys.path.insert(0, root)\n    settings.configure(\n        SECRET_KEY='test',\n        INSTALLED_APPS=['sqlmigrate_probe'],\n        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n    )\n    django.setup()\n\n    begin = connection.ops.start_transaction_sql().strip()\n    end = connection.ops.end_transaction_sql().strip()\n    assert begin and end\n    with patch.object(connection.features, 'can_rollback_ddl', False):\n        for backwards, ddl in (\n            (False, 'CREATE TABLE \"sqlmigrate_probe_entry\"'),\n            (True, 'DROP TABLE \"sqlmigrate_probe_entry\"'),\n        ):\n            output = io.StringIO()\n            call_command('sqlmigrate', 'sqlmigrate_probe', '0001',\n                         backwards=backwards, stdout=output)\n            lines = [line.strip() for line in output.getvalue().splitlines()]\n            assert any(line.startswith(ddl) for line in lines), (backwards, lines)\n            assert begin not in lines and end not in lines, (backwards, lines)\n"
+        },
+        {
+          "name": "Atomare Migration mit rückrollbarer DDL",
+          "category": "invariant",
+          "requirement": "Ist die Migration atomar und kann die Verbindung DDL zurückrollen, bleibt die vorhandene äußere Transaktionsklammer erhalten: Die SQLite-Ausgabe beginnt mit dem Transaktionsstart, enthält das `CREATE TABLE` und endet mit dem Commit.",
+          "sha256": "2c137366b27d393378c447e4de5cc634c141c3d69c7ab29e1ce8a487bc6f62f7",
+          "code": "import io\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nimport django\nfrom django.conf import settings\nfrom django.core.management import call_command\nfrom django.db import connection\n\nwith tempfile.TemporaryDirectory() as root:\n    package = Path(root) / 'sqlmigrate_probe'\n    migrations = package / 'migrations'\n    migrations.mkdir(parents=True)\n    (package / '__init__.py').write_text('', encoding='ascii')\n    (migrations / '__init__.py').write_text('', encoding='ascii')\n    (migrations / '0001_initial.py').write_text(\n        'from django.db import migrations, models\\n'\n        'class Migration(migrations.Migration):\\n'\n        '    atomic = True\\n'\n        '    dependencies = []\\n'\n        '    operations = [migrations.CreateModel(name=\"Entry\", fields=[\\n'\n        '        (\"id\", models.AutoField(primary_key=True)),\\n'\n        '    ])]\\n', encoding='ascii')\n    sys.path.insert(0, root)\n    settings.configure(\n        SECRET_KEY='test',\n        INSTALLED_APPS=['sqlmigrate_probe'],\n        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n    )\n    django.setup()\n\n    assert connection.features.can_rollback_ddl\n    output = io.StringIO()\n    call_command('sqlmigrate', 'sqlmigrate_probe', '0001', stdout=output)\n    lines = [line.strip() for line in output.getvalue().splitlines() if line.strip()]\n    assert any(line.startswith('CREATE TABLE \"sqlmigrate_probe_entry\"')\n               for line in lines[1:-1]), lines\n    assert lines[0] == connection.ops.start_transaction_sql().strip(), lines\n    assert lines[-1] == connection.ops.end_transaction_sql().strip(), lines\n"
+        },
+        {
+          "name": "Nicht-atomare Migration mit rückrollbarer DDL",
+          "category": "invariant",
+          "requirement": "Eine ausdrücklich nicht-atomare Migration erhält auch auf SQLite mit rückrollbarer DDL keine äußere Transaktionsklammer. Das `CREATE TABLE` bleibt sichtbar. Damit genügt die Backend-Fähigkeit allein nicht als Bedingung für die Klammer.",
+          "sha256": "1e29810cf000e1b25ee8a8bbdd116cfc5c380f9fc846ca291f3cf45e6735e41b",
+          "code": "import io\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nimport django\nfrom django.conf import settings\nfrom django.core.management import call_command\nfrom django.db import connection\n\nwith tempfile.TemporaryDirectory() as root:\n    package = Path(root) / 'sqlmigrate_probe'\n    migrations = package / 'migrations'\n    migrations.mkdir(parents=True)\n    (package / '__init__.py').write_text('', encoding='ascii')\n    (migrations / '__init__.py').write_text('', encoding='ascii')\n    (migrations / '0001_initial.py').write_text(\n        'from django.db import migrations, models\\n'\n        'class Migration(migrations.Migration):\\n'\n        '    atomic = False\\n'\n        '    dependencies = []\\n'\n        '    operations = [migrations.CreateModel(name=\"Entry\", fields=[\\n'\n        '        (\"id\", models.AutoField(primary_key=True)),\\n'\n        '    ])]\\n', encoding='ascii')\n    sys.path.insert(0, root)\n    settings.configure(\n        SECRET_KEY='test',\n        INSTALLED_APPS=['sqlmigrate_probe'],\n        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n    )\n    django.setup()\n\n    assert connection.features.can_rollback_ddl\n    output = io.StringIO()\n    call_command('sqlmigrate', 'sqlmigrate_probe', '0001', stdout=output)\n    lines = [line.strip() for line in output.getvalue().splitlines()]\n    assert any(line.startswith('CREATE TABLE \"sqlmigrate_probe_entry\"')\n               for line in lines), lines\n    assert connection.ops.start_transaction_sql().strip() not in lines, lines\n    assert connection.ops.end_transaction_sql().strip() not in lines, lines\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests führen `sqlmigrate` mit einer selbst erzeugten Migration über die öffentliche Kommando-API aus und prüfen die ausgegebene SQL statt interner Flags. Bei einer atomaren Migration ohne rückrollbare DDL muss die Vorwärts- wie die Rückwärtsausgabe weiterhin das jeweilige DDL enthalten, aber ohne äußere Transaktionsklammer. Zwei Baseline-Invarianten sichern ab, dass die Klammer bei atomaren Migrationen mit rückrollbarer DDL erhalten bleibt und bei nicht-atomaren Migrationen weiterhin fehlt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8de56ce0d0b350fe90ab1d8b140ef87bb16394cf14b83d96726fec788b9efaa0",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_run_id": "mas_eval_20261127T155144Z_cb55270d",
+    "official_report_path": "results/Archiv/django__django-11039_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-11039_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": null,
+  "error": null,
+  "patch": "diff --git a/django/core/management/commands/sqlmigrate.py b/django/core/management/commands/sqlmigrate.py\nindex f0b663222a..6acd75d6c5 100644\n--- a/django/core/management/commands/sqlmigrate.py\n+++ b/django/core/management/commands/sqlmigrate.py\n@@ -55,8 +55,9 @@ class Command(BaseCommand):\n                 migration_name, app_label))\n         targets = [(app_label, migration.name)]\n \n-        # Show begin/end around output only for atomic migrations\n-        self.output_transaction = migration.atomic\n+        # Wrap the output in a transaction only if the migration is atomic\n+        # and the database supports rolling back DDL.\n+        self.output_transaction = connection.features.can_rollback_ddl and migration.atomic\n \n         # Make a plan that represents just the requested migrations and show SQL\n         # for it\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 64.027,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `Command.handle()` in `django/core/management/commands/sqlmigrate.py:58–59` setzt `self.output_transaction` allein anhand von `migration.atomic`. `BaseCommand.execute()` verwendet dieses Flag für die äußere Transaktionsklammer. Der Migrationsexecutor übergibt dagegen `migration.atomic` an den Schema-Editor (`django/db/migrations/executor.py:221,244,268`), und dieser aktiviert die Migrationstransaktion nur, wenn auch `can_rollback_ddl` gesetzt ist (`django/db/backends/base/schema.py:97`).\n\n**Reparatur:** In `sqlmigrate.py` die Zuweisung samt Kommentar an die Bedingung des Schema-Editors angleichen:\n\n```python\nself.output_transaction = connection.features.can_rollback_ddl and migration.atomic\n```\n\n`connection` ist bereits die über `--database` gewählte Verbindung. Die Bedingung gilt für Vorwärts- und Rückwärtsausgabe; `BaseCommand`, Executor und Schema-Editor müssen nicht geändert werden.\n\n**Regression und Randfälle:** In `tests/migrations/test_commands.py` den Test bei Zeile 606 als Vorlage nehmen, aber die reguläre atomare Migration `0001` verwenden und nur `connection.features.can_rollback_ddl` auf `False` mocken. Prüfen, dass weiterhin DDL ausgegeben wird, aber weder der backend-spezifische Transaktionsstart (sofern nicht leer) noch das Transaktionsende als eigene Zeile erscheint. Nicht-atomare Migrationen bleiben unabhängig vom Backend ohne Klammer. Atomare Migrationen behalten sie nur bei rückrollbarer DDL. Die bestehenden Vorwärts- und Rückwärtstests erwarten die Klammer derzeit bedingungslos; ihre Transaktionsassertionen sollten vom Backend-Feature abhängen, ohne die Prüfungen der SQL-Reihenfolge zu überspringen.\n\nNur lesend analysiert; keine Dateien geändert oder Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-f308e442d85718a0",
+          "status": "complete",
+          "summary_chars": 1729
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 75.697,
+        "agent": "coder",
+        "agent_message": "In `django/core/management/commands/sqlmigrate.py` ergänzt `sqlmigrate` die Ausgabe jetzt nur dann um `BEGIN` und `COMMIT`, wenn die Migration atomar ist und das gewählte Datenbank-Backend DDL zurückrollen kann. Das entspricht dem Verhalten des Schema-Editors und gilt für Vorwärts- und Rückwärtsmigrationen. Das erzeugte Migrations-SQL bleibt unverändert.\n\nTests wurden weder geändert noch ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f308e442d85718a0",
+          "report_ids_in_prompt": [
+            "a1-f308e442d85718a0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2108,
+          "text_sha256": "6451b6fc6c9af6b5a290df31ce9c1695e0f2d7d288b24434430f41cab3eabc18",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 142.279,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Die Produktionsänderung korrigiert die Bedingung für die äußere Transaktionsklammer. Der Git-Diff enthält aber nicht den im Issue ausdrücklich verlangten Regressionstest in `tests/migrations/test_commands.py`. Der separat erzeugte Verhaltenstest weist die Verbesserung nach, ist jedoch nicht Teil des Patches.\nKonkrete Korrektur: Ergänze in `tests/migrations/test_commands.py` nach dem Vorbild des bestehenden Tests für nicht-atomare Migrationen einen Regressionstest, der die reguläre atomare Migration `0001` verwendet, `connection.features.can_rollback_ddl` auf `False` mockt und prüft, dass weiterhin DDL ausgegeben wird, aber weder ein nichtleerer backend-spezifischer Transaktionsstart noch das Transaktionsende als eigene Ausgabezeile erscheint.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f308e442d85718a0",
+          "report_ids_in_prompt": [
+            "a1-f308e442d85718a0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2108,
+          "text_sha256": "6451b6fc6c9af6b5a290df31ce9c1695e0f2d7d288b24434430f41cab3eabc18",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T15:51:44.681194+00:00"
+}

@@ -1,0 +1,468 @@
+{
+  "run_id": "20261127T173219Z_a4a95a4d",
+  "timestamp_utc": "2026-11-27T17:32:19.773292+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-11815",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 39081,
+    "output_tokens": 5049,
+    "total_tokens": 44130,
+    "model_calls": 11,
+    "duration_seconds": 104.394,
+    "agent_duration_seconds": 3.92,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1073,
+        "output_tokens": 55
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1182,
+        "output_tokens": 112
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3525,
+        "output_tokens": 126
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4929,
+        "output_tokens": 82
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4937,
+        "output_tokens": 527
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1979,
+        "output_tokens": 112
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4231,
+        "output_tokens": 172
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4431,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4679,
+        "output_tokens": 143
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2596,
+        "output_tokens": 1478
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5519,
+        "output_tokens": 2227
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 819,
+      "read_file": 20054,
+      "replace_text": 76,
+      "get_git_diff": 845
+    },
+    "tool_calls": 17,
+    "tool_calls_by_name": {
+      "search_code": 7,
+      "read_file": 8,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 15646,
+        "output_tokens": 902,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 15320,
+        "output_tokens": 442,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2596,
+        "output_tokens": 1478,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5519,
+        "output_tokens": 2227,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch erzeugt für reguläre Enum-Mitglieder eine Namensreferenz wie `modul.Status['GOOD']`, ohne den übersetzbaren Wert auszuwerten. Ist das Mitglied nicht unter seinem Namen nachschlagbar, bleibt der bisherige wertbasierte Pfad erhalten. Eine konkrete, issue-relevante Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung behebt die Ursache bei der Erzeugung des Migrationsquelltexts, nicht in `CharField`. Sie gilt auch für reguläre Enum-Mitglieder an anderen Stellen, die denselben Serializer verwenden. Bereits erzeugte Migrationen bleiben unverändert. Neue Namensreferenzen sind unabhängig vom Wert, setzen aber voraus, dass das Modul importierbar und das Mitglied weiterhin unter dem gespeicherten Namen verfügbar ist.",
+      "analyst_constraints": "Der Patch setzt die beiden zentralen Warnungen um: Für nachschlagbare Mitglieder wird `.value` nicht serialisiert, und für nicht nachschlagbare Flag-Kombinationen bleibt der alte Pfad erhalten. Der Diff ändert die Registry nicht; der interne `TextChoices`-Test bestätigt das unveränderte Ergebnis für diesen Fall. Die genaue Registry-Reihenfolge und die erwähnten bestehenden Writer-Assertions sind im vorliegenden Material nicht sichtbar.",
+      "regression_risks": "Der neue Zweig behält das Rückgabeformat aus Quelltext und Importmenge bei. Wertabhängige Imports entfallen nur dort, wo der erzeugte Ausdruck den Wert nicht mehr verwendet. Der Fallback behält die bisherige rekursive Wertserialisierung samt Imports und möglichen Fehlern bei. Bestehende Writer-Tests, die den alten Konstruktoraufruf als exakten Quelltext erwarten, wären von der beabsichtigten Ausgabeänderung betroffen; ob solche Assertions vorliegen, ist nicht belegt.",
+      "counterexample": "Bei einer `IntFlag`-Klasse mit `READ = 1` und `WRITE = 2`, aber ohne deklariertes Mitglied für die Kombination, findet `__members__.get(name)` das kombinierte Objekt nicht. Der Kontrollfluss fällt auf die Wertserialisierung zurück und erzeugt `modul.Access(3)` statt eines Namenszugriffs, der beim Laden scheitern würde.",
+      "test_evidence_assessment": "reproduction_improved. Der Reproduktionstest erzeugt eine vollständige Migration, ersetzt die importierbare Enum durch eine gleichnamige Klasse mit geändertem Lazy-Wert und prüft nach dem Laden die Identität des Field-Defaults mit dem aktuellen Mitglied `GOOD`. Baseline FAIL beim wertbasierten Enum-Aufruf und Kandidat PASS passen zum gemeldeten Fehlermechanismus. Der Test simuliert den Wertwechsel ohne echte Übersetzungskataloge und prüft den Roundtrip, nicht die genaue Schreibweise des Ausdrucks. Der `TextChoices`-Test wertet den serialisierten Ausdruck aus und verlangt exakt `str` mit dem Wert `'G'`; PASS/PASS belegt diese Invariante, nicht die Reparatur. Für Flag-Kombinationen liegt nur die statische Prüfung vor. Es wurden keine offiziellen Tests ausgeführt.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein gewöhnliches Enum-Mitglied als `CharField`-Default per Name statt per Wert serialisieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:121–125` erzeugt für ein nachschlagbares Mitglied `modul.EnumKlasse['NAME']`; der interne Migrationstest bestätigt, dass der Default als Enum-Mitglied geladen wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine neu erzeugte Migration muss bei geändertem übersetztem Wert dasselbe benannte Mitglied referenzieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:123–125` greift beim Erzeugen des Ausdrucks nicht auf `.value` zu. Der interne Roundtrip prüft die Identität von `GOOD` nach dem simulierten Wechsel von `Good` zu `Gut`.",
+          "critical": true
+        },
+        {
+          "requirement": "Den Mitgliedsnamen als quotiertes Python-Literal ausgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:125` verwendet `%r` für den Namen im Indexausdruck.",
+          "critical": true
+        },
+        {
+          "requirement": "Im Namenszweig nur das Modul der Enum-Klasse importieren und den Enum-Wert nicht rekursiv serialisieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:125` gibt ausschließlich den Modulimport zurück, bevor in Zeile 127 der Wert serialisiert würde.",
+          "critical": true
+        },
+        {
+          "requirement": "Für Mitglieder ohne nachschlagbaren Namen, insbesondere nicht deklarierte Flag-Kombinationen, die wertbasierte Serialisierung beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:124` verlangt Objektidentität beim Nachschlagen in `__members__`. Andernfalls nutzen Zeilen 127–129 unverändert den Wert, dessen Imports und den Konstruktoraufruf.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ausgabeformat `(Quelltext, Importmenge)` in beiden Zweigen erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:125` und `:127–129` liefern jeweils einen String und eine Menge von Importanweisungen.",
+          "critical": false
+        },
+        {
+          "requirement": "Reguläre Enum-Mitglieder mit String-, Bytes- oder Integer-Werten sowohl als Defaults als auch in Choices-Containern per Name serialisieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Namenszweig in `django/db/migrations/serializer.py:120–125` unterscheidet weder nach Werttyp noch nach Einsatzstelle. Für Mitglieder, die der Factory als reguläre Enums übergeben werden, gilt derselbe Ausgabezweig; ein eigener Roundtrip für jede Kombination ist nicht belegt.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Serializer-Registry unverändert lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vollständige Diff ändert nur `EnumSerializer.serialize()` in `django/db/migrations/serializer.py:123–126`; er enthält keine Registry-Änderung.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein `TextChoices`-Mitglied weiterhin als primitiven String statt als Enum-Mitglied serialisieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Invariantentest prüft vor und nach dem Patch `type(value) is str` und `value == 'G'`; der Diff ändert nur den allgemeinen Enum-Serializer.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch die übrigen `models.Choices`-Varianten weiterhin über den separaten primitiven Pfad serialisieren.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Die behauptete Zuordnung von `models.Choices` vor `enum.Enum` in der Registry ist im Produktionsausschnitt nicht sichtbar. Der Diff lässt sie unverändert; der interne Test belegt den Effekt nur für `TextChoices`, nicht etwa für `IntegerChoices`.",
+          "critical": false
+        },
+        {
+          "requirement": "Explizit primitive Choice-Werte nicht in Enum-Namensreferenzen umwandeln.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert ausschließlich `EnumSerializer.serialize()` in `django/db/migrations/serializer.py:120–129`, nicht die Auswahl des Serializers oder die Ausgabe primitiver Werte.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Änderung auf neu serialisierte Migrationen begrenzen und bereits geschriebene Konstruktoraufrufe nicht umschreiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/migrations/serializer.py:120–129` liefert lediglich einen Ausdruck für die aktuelle Serialisierung; der Diff enthält keine Umschreib- oder Ladelogik.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/migrations/serializer.py"
+      ],
+      "code_context_chars": 1693,
+      "code_context_sha256": "2101103c6dffc5c77b4f851b85fe89bbe8d5440a83482740f17354394d571c8b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-f5290adaac01b8df",
+        "report_ids_in_prompt": [
+          "a1-f5290adaac01b8df"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2148,
+        "text_sha256": "4e753bdbe461d7d26d0c2a11b376b4e81e67a3111039db1f6f9e9c290ddb8511",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "migration_default_survives_enum_label_change",
+          "category": "reproduction",
+          "requirement": "Eine neu erzeugte Migration mit einem gewöhnlichen Enum-Mitglied als CharField-Default muss nach einer Änderung seines übersetzten Werts weiterhin ladbar sein und das Mitglied GOOD der aktuellen Enum als Default referenzieren.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ck.py\", line 44, in <module>\n    exec(compile(source, '<generated migration>', 'exec'), namespace)\n  File \"<generated migration>\", line 7, in <module>\n  File \"<generated migration>\", line 16, in Migration\n  File \"/opt/miniconda3/envs/testbed/lib/python3.6/enum.py\", line 293, in __call__\n    return cls.__new__(cls, value)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.6/enum.py\", line 535, in __new__\n    return cls._missing_(value)\n  File \"/opt/",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "text_choices_still_serialize_as_plain_strings",
+          "category": "invariant",
+          "requirement": "Die im Analystenbericht beschriebene separate Serialisierung von Django-Choices bleibt unverändert: Ein TextChoices-Mitglied ergibt beim Auswerten des serialisierten Ausdrucks seinen primitiven Stringwert, nicht das Enum-Mitglied.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:19b66392c9872e6d07b331b0ed59466c3e6c3588bc4cdd89f56f8767dc774f8a",
+      "generated_tests": [
+        {
+          "name": "migration_default_survives_enum_label_change",
+          "category": "reproduction",
+          "requirement": "Eine neu erzeugte Migration mit einem gewöhnlichen Enum-Mitglied als CharField-Default muss nach einer Änderung seines übersetzten Werts weiterhin ladbar sein und das Mitglied GOOD der aktuellen Enum als Default referenzieren.",
+          "sha256": "c55199f16e63ffb0704edcc470d5914b9b4921d9c7040429a572fa2738cc2d6f",
+          "code": "import sys\nfrom enum import Enum\nfrom types import ModuleType\n\nimport django\nfrom django.conf import settings\nfrom django.db import migrations, models\nfrom django.db.migrations.writer import MigrationWriter\nfrom django.utils.functional import lazy\n\nif not settings.configured:\n    settings.configure(USE_I18N=False)\ndjango.setup()\n\nlabels = {'good': 'Good', 'bad': 'Bad'}\ntranslated_label = lazy(labels.__getitem__, str)\nmodule = ModuleType('_migration_enum_label_fixture')\nsys.modules[module.__name__] = module\n\n\ndef make_status():\n    return Enum('Status', [('GOOD', translated_label('good')),\n                           ('BAD', translated_label('bad'))],\n                module=module.__name__)\n\n\ntry:\n    module.Status = make_status()\n    assert str(module.Status.GOOD.value) == 'Good'\n    migration = migrations.Migration('0001_initial', 'enum_fixture')\n    migration.operations = [migrations.CreateModel(\n        name='Item',\n        fields=[('status', models.CharField(default=module.Status.GOOD,\n                                           max_length=128))],\n    )]\n    source = MigrationWriter(migration).as_string()\n\n    labels.update(good='Gut', bad='Schlecht')\n    module.Status = make_status()\n    assert str(module.Status.GOOD.value) == 'Gut'\n\n    namespace = {}\n    try:\n        exec(compile(source, '<generated migration>', 'exec'), namespace)\n    except ValueError as error:\n        raise AssertionError('Migration could not load after the Enum label changed: %s' % error)\n    field = dict(namespace['Migration'].operations[0].fields)['status']\n    assert field.default is module.Status.GOOD, repr(field.default)\nfinally:\n    del sys.modules[module.__name__]\n"
+        },
+        {
+          "name": "text_choices_still_serialize_as_plain_strings",
+          "category": "invariant",
+          "requirement": "Die im Analystenbericht beschriebene separate Serialisierung von Django-Choices bleibt unverändert: Ein TextChoices-Mitglied ergibt beim Auswerten des serialisierten Ausdrucks seinen primitiven Stringwert, nicht das Enum-Mitglied.",
+          "sha256": "ac40346a0e606044e83a42f21ece14ece06ed550404ab4e8c6574a324e08063f",
+          "code": "from django.db import models\nfrom django.db.migrations.writer import MigrationWriter\n\n\nclass Status(models.TextChoices):\n    GOOD = 'G', 'Good'\n\n\nexpression, imports = MigrationWriter.serialize(Status.GOOD)\nnamespace = {}\nfor statement in sorted(imports):\n    exec(statement, namespace)\nvalue = eval(expression, namespace)\nassert type(value) is str, type(value)\nassert value == 'G', repr(value)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest erzeugt eine vollständige Migration mit einem verzögert ausgewerteten Enum-Label. Anschließend lädt er denselben Quelltext mit einer neu aufgebauten Enum, deren Mitglied denselben Namen, aber einen anderen Wert hat. So prüft er den gemeldeten Ladefehler ohne Abhängigkeit von installierten Übersetzungskatalogen oder der Formatierung des Migrationsquelltexts. Der Invariantentest sichert die im Analystenbericht beschriebene Sonderbehandlung von Django-Choices ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "e022afa957e8b3db88243013133760019ad87c3d207851d0da7af9fdd8483efd",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T173405Z_a8c8e771",
+    "official_report_path": "results/Archiv/django__django-11815_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-11815_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py\nindex 27b5cbd379..464da1cd3b 100644\n--- a/django/db/migrations/serializer.py\n+++ b/django/db/migrations/serializer.py\n@@ -120,6 +120,10 @@ class EnumSerializer(BaseSerializer):\n     def serialize(self):\n         enum_class = self.value.__class__\n         module = enum_class.__module__\n+        name = self.value.name\n+        if enum_class.__members__.get(name) is self.value:\n+            return \"%s.%s[%r]\" % (module, enum_class.__name__, name), {'import %s' % module}\n+        # Unnamed flag combinations aren't necessarily available by name.\n         v_string, v_imports = serializer_factory(self.value.value).serialize()\n         imports = {'import %s' % module, *v_imports}\n         return \"%s.%s(%s)\" % (module, enum_class.__name__, v_string), imports\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 26.856,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `EnumSerializer.serialize()` in `django/db/migrations/serializer.py:119–125` serialisiert `self.value.value` und erzeugt einen Konstruktoraufruf wie `Status('Good')`. Bei `gettext_lazy()` ist der Wert ein `Promise`, den `serializer_factory()` in Zeile 314–315 mit `str()` in den Text der aktiven Sprache umwandelt. Die Migration speichert damit einen sprachabhängigen Wert. Beim späteren Laden sucht `Status('Good')` nach diesem Wert und kann mit `ValueError` scheitern. Das ist kein Fehler in `CharField`.\n\n**Reparatur:** Für benannte Enum-Mitglieder in `EnumSerializer.serialize()` den Namen als quotiertes Python-Literal (`repr(self.value.name)`) ausgeben: `modul.Status['GOOD']`. In diesem Zweig nur das Modul der Enum-Klasse importieren und `.value` nicht serialisieren. Die Registry unverändert lassen: `models.Choices` hat vor `enum.Enum` einen eigenen Eintrag und soll weiterhin den primitiven Wert ausgeben (`serializer.py:279–293`).\n\n**Randfälle:** Die vorhandenen Erwartungen in `tests/migrations/test_writer.py:255–307` decken String-, Bytes- und Integer-Enums als Defaults und in `choices` ab. Nur die Enum-Objekte wechseln zur Namensreferenz; explizite primitive Choice-Werte bleiben unverändert. Der zentrale Regressionsfall ist ein lazy übersetzter Enum-Wert, dessen Migration auch bei abweichender aktiver Sprache dasselbe Mitglied referenziert. Für Enum-Instanzen ohne per `EnumKlasse[name]` nachschlagbaren Namen, etwa unbenannte Flag-Kombinationen, sollte der bisherige wertbasierte Pfad erhalten bleiben, statt ungültigen Code zu erzeugen.\n\nDie Änderung betrifft neu generierte Migrationen. Bereits geschriebene Konstruktoraufrufe werden nicht umgeschrieben; auch die neue Referenz setzt voraus, dass der Mitgliedsname erhalten bleibt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-f5290adaac01b8df",
+          "status": "complete",
+          "summary_chars": 1769
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 40.126,
+        "agent": "coder",
+        "agent_message": "Geändert: `django/db/migrations/serializer.py`. Neu generierte Migrationen referenzieren benannte Enum-Mitglieder über ihren Namen, etwa `Status['GOOD']`, statt über ihren potenziell übersetzten Wert. Damit bleibt die Referenz bei einem Sprachwechsel gültig, solange der Mitgliedsname unverändert bleibt.\n\nFür Flag-Kombinationen, die nicht per Namen nachschlagbar sind, bleibt die wertbasierte Serialisierung erhalten. `models.Choices` und bereits geschriebene Migrationen bleiben unverändert.\n\nKeine Tests ausgeführt. Die bestehenden Tests, die ausdrücklich die alte wertbasierte Ausgabe für benannte Enum-Mitglieder erwarten, wurden nicht angepasst.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f5290adaac01b8df",
+          "report_ids_in_prompt": [
+            "a1-f5290adaac01b8df"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2148,
+          "text_sha256": "4e753bdbe461d7d26d0c2a11b376b4e81e67a3111039db1f6f9e9c290ddb8511",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 104.394,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch erzeugt für reguläre Enum-Mitglieder eine Namensreferenz wie `modul.Status['GOOD']`, ohne den übersetzbaren Wert auszuwerten. Ist das Mitglied nicht unter seinem Namen nachschlagbar, bleibt der bisherige wertbasierte Pfad erhalten. Eine konkrete, issue-relevante Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f5290adaac01b8df",
+          "report_ids_in_prompt": [
+            "a1-f5290adaac01b8df"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2148,
+          "text_sha256": "4e753bdbe461d7d26d0c2a11b376b4e81e67a3111039db1f6f9e9c290ddb8511",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T17:34:05.619512+00:00"
+}

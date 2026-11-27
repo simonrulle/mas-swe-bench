@@ -1,0 +1,792 @@
+{
+  "run_id": "20261127T150329Z_d974df21",
+  "timestamp_utc": "2026-11-27T15:03:29.546287+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-10914",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "e7fd69d051eaa67cb17f172a39b57253e9cb831a",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 121050,
+    "output_tokens": 11391,
+    "total_tokens": 132441,
+    "model_calls": 34,
+    "duration_seconds": 259.196,
+    "agent_duration_seconds": 6.125,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 2,
+    "supervisor_steps": 6,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1289,
+        "output_tokens": 126
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1460,
+        "output_tokens": 55
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1803,
+        "output_tokens": 126
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3994,
+        "output_tokens": 89
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4914,
+        "output_tokens": 46
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4643,
+        "output_tokens": 209
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2689,
+        "output_tokens": 55
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2133,
+        "output_tokens": 98
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3452,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3635,
+        "output_tokens": 160
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1681,
+        "output_tokens": 131
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2061,
+        "output_tokens": 1051
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5195,
+        "output_tokens": 1446
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6860,
+        "output_tokens": 1287
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2351,
+        "output_tokens": 201
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1116,
+        "output_tokens": 67
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1463,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3492,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4401,
+        "output_tokens": 33
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4908,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4760,
+        "output_tokens": 495
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2909,
+        "output_tokens": 140
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2105,
+        "output_tokens": 78
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3035,
+        "output_tokens": 33
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3824,
+        "output_tokens": 28
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3883,
+        "output_tokens": 178
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3184,
+        "output_tokens": 96
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3658,
+        "output_tokens": 249
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3873,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4342,
+        "output_tokens": 131
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3190,
+        "output_tokens": 141
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6445,
+        "output_tokens": 1966
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8473,
+        "output_tokens": 2074
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3829,
+        "output_tokens": 145
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3936,
+      "read_file": 45242,
+      "replace_text": 377,
+      "get_git_diff": 4259
+    },
+    "tool_calls": 37,
+    "tool_calls_by_name": {
+      "search_code": 12,
+      "read_file": 19,
+      "replace_text": 4,
+      "get_git_diff": 2
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "replace_text": 1
+    },
+    "patch_attempts": 4,
+    "failed_patch_attempts": 1,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "coder": 2,
+      "test_designer": 1,
+      "reviewer": 2,
+      "analyst": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text nicht exakt gefunden. Lies den aktuellen Dateiausschnitt erneut mit read_file und übernimm Text, Leerzeichen und Einrückung exakt (ohne Zeilennummern)."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 15249,
+        "output_tokens": 884,
+        "model_calls": 6
+      },
+      "coder": {
+        "input_tokens": 56627,
+        "output_tokens": 1661,
+        "model_calls": 17
+      },
+      "test_designer": {
+        "input_tokens": 2061,
+        "output_tokens": 1051,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 26973,
+        "output_tokens": 6773,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 20140,
+        "output_tokens": 1022,
+        "model_calls": 6
+      }
+    },
+    "coder_attempts_completed": 2
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch setzt `FILE_UPLOAD_PERMISSIONS` auf `0o644` und aktualisiert beide Dokumentationsstellen. Der nachgelesene Speicherabschluss wendet den effektiven Modus nach erfolgreichem Speichern auf die Zieldatei an. Der Einstieg in den Verschiebezweig und dessen Kopier-Fallback waren nicht vollständig sichtbar; daraus ergibt sich kein konkret belegter Fehler.",
+    "review_checks": {
+      "issue_alignment": "Der neue Standard beseitigt bei `FileSystemStorage` die Abhängigkeit der endgültigen Dateirechte vom Upload-Pfad, soweit dieser den gemeinsamen Speicherabschluss erreicht. Die Upload-Dokumentation erklärt, dass explizites `None` das bisherige plattform- und pfadabhängige Verhalten beibehält. Upload-Handler und Verzeichnismodus werden nicht geändert.",
+      "analyst_constraints": "Die Warnung zur veralteten Einstellungsreferenz ist im tatsächlichen Diff bereits behoben. Die Nachlese bestätigt sowohl die Auswahl anhand von `None` statt anhand des Wahrheitswerts als auch den abschließenden `chmod`-Aufruf. Die Konstruktorzuweisung und der interne Ablauf des Kopier-Fallbacks bleiben außerhalb der sichtbaren Ausschnitte.",
+      "regression_risks": "Ohne explizite Einstellung kann der neue Standard bisher restriktivere Dateirechte überschreiben, etwa `0o600` durch `0o644` ersetzen. Das ist die beabsichtigte Verhaltensänderung; explizite Modi und `None` bleiben wirksam. Der bestehende `chmod`-Aufruf wird nun auch in Standardkonfigurationen ausgeführt, sodass ein Dateisystemfehler dabei den Speichervorgang vor der Rückgabe abbrechen kann. Namenskollisionsbehandlung, Rückgabeformat und separate Verzeichniseinstellung bleiben unverändert.",
+      "counterexample": "Bei einem speicherbasierten Upload mit `umask 0o077`, explizitem `FILE_UPLOAD_PERMISSIONS = None` und einem bereits belegten Zielnamen ermittelt `_save()` nach `FileExistsError` einen neuen Namen und aktualisiert `full_path` (`django/core/files/storage.py:275–278`). Nach erfolgreichem Speichern überspringt der Guard den `chmod`-Aufruf (Z. 283–284). Der neue globale Standard überschreibt in diesem Fall also weder den umask-abhängigen Modus noch die Rechte der ursprünglich vorhandenen Datei.",
+      "test_evidence_assessment": "not_verified. Der Reproduktionstest prüft mit `stat.S_IMODE()` an beiden gespeicherten Zieldateien genau den geforderten Modus. Auf einem POSIX-System, auf dem der temporäre Upload beim Verschieben `0o600` behält, wäre bei `umask 0o022` ein Baseline-Fehlschlag plausibel, auch wenn der Speicher-Upload bereits `0o644` erhält. Der Invariantentest prüft mit `0o640` für beide Upload-Arten bei `umask 0o077` sinnvoll den Vorrang der expliziten Einstellung; hier wäre PASS/PASS zu erwarten und würde nur die Invariante belegen. Beide Tests brechen auf beiden Ständen beim Import von `MemoryUploadedFile` vor jeder Assertion ab. Das belegt weder eine Reparatur noch eine Regression.",
+      "requirement_checks": [
+        {
+          "requirement": "Ohne Projekt-Override ist der globale Standard für `FILE_UPLOAD_PERMISSIONS` numerisch `0o644`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/conf/global_settings.py:307` ersetzt `None` durch das Oktalliteral `0o644`.",
+          "critical": true
+        },
+        {
+          "requirement": "Speicherbasierte Uploads erhalten mit Standardeinstellungen an der fertigen Zieldatei `0o644`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/core/files/storage.py:264–284` zeigt den Schreibzweig, den Schleifenaustritt nach erfolgreichem Speichern und `os.chmod(full_path, self.file_permissions_mode)`. Z. 216–217 bindet den Modus an die Einstellung, deren Standard in `django/conf/global_settings.py:307` gesetzt ist.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch ein erfolgreich verschobener temporärer Upload erhält an der fertigen Zieldatei standardmäßig `0o644`.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "`django/core/files/storage.py:279–284` belegt den gemeinsamen Abschluss mit `chmod` nach erfolgreichem Schleifenaustritt. Der nachgelesene Ausschnitt beginnt bei Z. 264 und zeigt den Aufruf von `file_move_safe()` sowie den Übergang aus diesem Zweig nicht direkt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Upload-Dokumentation erklärt den neuen Standard und den Unterschied zwischen temporär und im Speicher abgelegten Uploads bei explizitem `None`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Hunk in `docs/topics/http/file-uploads.txt` ab Z. 208 nennt `0o644`, den möglicherweise beibehaltenen Modus `0o600` und die Umask für den Speicherpfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Einstellungsreferenz nennt `0o644` als Standard und beschränkt den Hinweis auf plattformabhängige Rechte auf den effektiven Modus `None`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Hunk in `docs/ref/settings.txt` ab Z. 1484 aktualisiert beide Aussagen.",
+          "critical": false
+        },
+        {
+          "requirement": "Ohne numerischen Konstruktor-Override bleibt ein expliziter numerischer Projektwert wie `0o640` wirksam.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/files/storage.py:198–199, 216–217` übernimmt bei internem Override-Wert `None` die Projekteinstellung; Z. 283–284 wendet den numerischen Wert auf das Ziel an.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein numerischer Konstruktor-Override hat Vorrang, auch bei `0o000`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/files/storage.py:198–199, 216–217` priorisiert den internen Override, sobald er nicht `None` ist. Der Guard in Z. 283–284 prüft ebenfalls auf `None`, sodass `0o000` weder bei der Auswahl noch beim Aufruf verworfen wird. Der Diff ändert den Konstruktor nicht; seine Zuweisung ist im Ausschnitt nicht zu sehen.",
+          "critical": true
+        },
+        {
+          "requirement": "`file_permissions_mode=None` am Konstruktor bedeutet Rückfall auf die Einstellung und ist kein eigener Ausschalter.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Für den internen Override-Wert `None` gibt `_value_or_setting()` in `django/core/files/storage.py:198–199` den in Z. 217 übergebenen Einstellungswert zurück. Der Patch ändert diese Auswahlregel nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Explizites `FILE_UPLOAD_PERMISSIONS = None` überspringt ohne numerischen Override die abschließende Modussetzung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/files/storage.py:198–199, 216–217` ergibt für diesen Fall `None`; Z. 283–284 überspringt dann `os.chmod`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der neue Zielmodus wird nicht während der temporären Zwischenablage gesetzt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert keinen Upload-Handler. Der sichtbare Modusaufruf in `django/core/files/storage.py:283–284` erfolgt erst nach erfolgreichem Speichern auf `full_path`, nicht auf dem temporären Quellpfad.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein erfolgreicher Kopier-Fallback bleibt unverändert und erhält den effektiven Zielmodus über den gemeinsamen Speicherabschluss.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`django/core/files/move.py` wird nicht geändert. Der interne `copystat()`-Ablauf und die Aufrufstelle im Verschiebezweig fehlen in den sichtbaren Ausschnitten. `django/core/files/storage.py:279–284` belegt die Modussetzung für Pfade, die den gemeinsamen Abschluss erreichen.",
+          "critical": false
+        },
+        {
+          "requirement": "Der separate Modus für neu angelegte Upload-Verzeichnisse bleibt unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/conf/global_settings.py:309–312` belässt `FILE_UPLOAD_DIRECTORY_PERMISSIONS` bei `None`; `django/core/files/storage.py:219–221` liest weiterhin diese separate Einstellung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/conf/global_settings.py",
+        "django/core/files/storage.py"
+      ],
+      "code_context_chars": 3148,
+      "code_context_sha256": "83422be0e92b64d695ad5fde7d1151feaef6588a95731ff96f8dd7b5107791b3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/core/files/storage.py"
+      ],
+      "requested_code_chars": 3362,
+      "requested_code_sha256": "7b024ac95afb4e956b18492f743e63a41bb55389f991fb3fcd6cc77f7ebab947",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/core/files/storage.py",
+          "line": 276,
+          "reason": "Den aktuellen `_save()`-Abschnitt mit Verschiebe- und Schreibzweig sowie gemeinsamem Abschluss nachlesen: Wann, auf welchem Pfad und unter welcher Bedingung wird `chmod` aufgerufen?"
+        },
+        {
+          "path": "django/core/files/storage.py",
+          "line": 197,
+          "reason": "Konstruktor und `_value_or_setting()` nachlesen, um Vorrang und Rückfall für numerische Werte einschließlich `0o000` sowie für `None` zu prüfen."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "not_verified",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-e768734964633de2",
+        "report_ids_in_prompt": [
+          "a1-e768734964633de2"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2441,
+        "text_sha256": "f9847a54d87058cadab8bbbce739887669b0efeb6f6db2a8b02347abcd6b4ad0",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "inconclusive",
+      "evidence_level": "not_verified",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "default_permissions_match_for_both_upload_types",
+          "category": "reproduction",
+          "requirement": "Ohne explizites FILE_UPLOAD_PERMISSIONS muss FileSystemStorage sowohl einen MemoryUploadedFile als auch einen TemporaryUploadedFile mit dem im Issue-Titel geforderten Modus 0o644 speichern.",
+          "baseline": "environment_error",
+          "candidate": "environment_error",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ad7yt2sk/check.py\", line 8, in <module>\n    from django.core.files.uploadedfile import MemoryUploadedFile, TemporaryUploadedFile\nImportError: cannot import name 'MemoryUploadedFile'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-basd2d3x/check.py\", line 8, in <module>\n    from django.core.files.uploadedfile import MemoryUploadedFile, TemporaryUploadedFile\nImportError: cannot import name 'MemoryUploadedFile'\n",
+          "comparison": "inconclusive_environment"
+        },
+        {
+          "name": "configured_permissions_override_default",
+          "category": "invariant",
+          "requirement": "Das Issue betrifft den fehlenden Standardwert. Ein explizit gesetztes FILE_UPLOAD_PERMISSIONS von 0o640 muss für beide Upload-Arten weiterhin angewendet werden.",
+          "baseline": "environment_error",
+          "candidate": "environment_error",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nbc7x2yw/check.py\", line 8, in <module>\n    from django.core.files.uploadedfile import MemoryUploadedFile, TemporaryUploadedFile\nImportError: cannot import name 'MemoryUploadedFile'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ee3gf7p5/check.py\", line 8, in <module>\n    from django.core.files.uploadedfile import MemoryUploadedFile, TemporaryUploadedFile\nImportError: cannot import name 'MemoryUploadedFile'\n",
+          "comparison": "inconclusive_environment"
+        }
+      ],
+      "image_id": "sha256:f26f0db931c6c1e785ab8287e1ea4f5f948846267db159deaf90b3fe7adea4e9",
+      "generated_tests": [
+        {
+          "name": "default_permissions_match_for_both_upload_types",
+          "category": "reproduction",
+          "requirement": "Ohne explizites FILE_UPLOAD_PERMISSIONS muss FileSystemStorage sowohl einen MemoryUploadedFile als auch einen TemporaryUploadedFile mit dem im Issue-Titel geforderten Modus 0o644 speichern.",
+          "sha256": "0b08c4443da4b94192790f970454cc1cc4a00dc2f8623b220181fe0ac6d07141",
+          "code": "import io\nimport os\nimport stat\nimport tempfile\n\nfrom django.conf import settings\nfrom django.core.files.storage import FileSystemStorage\nfrom django.core.files.uploadedfile import MemoryUploadedFile, TemporaryUploadedFile\n\nwith tempfile.TemporaryDirectory() as root:\n    settings.configure(FILE_UPLOAD_TEMP_DIR=root)\n    storage = FileSystemStorage(location=os.path.join(root, 'media'))\n    payload = b'upload data'\n    modes = {}\n    old_umask = os.umask(0o022)\n    try:\n        with MemoryUploadedFile(io.BytesIO(payload), 'file', 'memory.bin',\n                                'application/octet-stream', len(payload), None) as upload:\n            saved = storage.save(upload.name, upload)\n            modes['memory'] = stat.S_IMODE(os.stat(storage.path(saved)).st_mode)\n        with TemporaryUploadedFile('temporary.bin', 'application/octet-stream',\n                                   len(payload), None) as upload:\n            upload.write(payload)\n            upload.seek(0)\n            saved = storage.save(upload.name, upload)\n            modes['temporary'] = stat.S_IMODE(os.stat(storage.path(saved)).st_mode)\n    finally:\n        os.umask(old_umask)\n    assert modes == {'memory': 0o644, 'temporary': 0o644}, {key: oct(mode) for key, mode in modes.items()}\n"
+        },
+        {
+          "name": "configured_permissions_override_default",
+          "category": "invariant",
+          "requirement": "Das Issue betrifft den fehlenden Standardwert. Ein explizit gesetztes FILE_UPLOAD_PERMISSIONS von 0o640 muss für beide Upload-Arten weiterhin angewendet werden.",
+          "sha256": "0e5b9ae8a079341cb48653cc3904f0af27e0ad0d2e0ccef4c132a6521cff3603",
+          "code": "import io\nimport os\nimport stat\nimport tempfile\n\nfrom django.conf import settings\nfrom django.core.files.storage import FileSystemStorage\nfrom django.core.files.uploadedfile import MemoryUploadedFile, TemporaryUploadedFile\n\nwith tempfile.TemporaryDirectory() as root:\n    settings.configure(FILE_UPLOAD_TEMP_DIR=root, FILE_UPLOAD_PERMISSIONS=0o640)\n    storage = FileSystemStorage(location=os.path.join(root, 'media'))\n    payload = b'upload data'\n    modes = {}\n    old_umask = os.umask(0o077)\n    try:\n        with MemoryUploadedFile(io.BytesIO(payload), 'file', 'memory.bin',\n                                'application/octet-stream', len(payload), None) as upload:\n            saved = storage.save(upload.name, upload)\n            modes['memory'] = stat.S_IMODE(os.stat(storage.path(saved)).st_mode)\n        with TemporaryUploadedFile('temporary.bin', 'application/octet-stream',\n                                   len(payload), None) as upload:\n            upload.write(payload)\n            upload.seek(0)\n            saved = storage.save(upload.name, upload)\n            modes['temporary'] = stat.S_IMODE(os.stat(storage.path(saved)).st_mode)\n    finally:\n        os.umask(old_umask)\n    assert modes == {'memory': 0o640, 'temporary': 0o640}, {key: oct(mode) for key, mode in modes.items()}\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft die tatsächlich gespeicherten Dateirechte für beide im Issue genannten Upload-Arten. Eine kontrollierte Umask von 0o022 macht den Baseline-Unterschied unter POSIX sichtbar: Der Speicher-Upload erhält 0o644, während der verschobene temporäre Upload 0o600 behält. Der Invariantentest stellt sicher, dass ein ausdrücklich konfigurierter Modus weiterhin Vorrang vor dem neuen Standard hat.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ba101c6d80094fe56bc64d74dcb7efe033a6e0d43dd77e8f00e65806fdbcdb8b",
+        "analysis_changed_since_design": true
+      }
+    },
+    "test_status": "inconclusive",
+    "review_execution_integrity": "test_plan_invalid",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_run_id": "mas_eval_20261127T151947Z_ae744836",
+    "official_report_path": "results/Archiv/django__django-10914_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-10914_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/conf/global_settings.py b/django/conf/global_settings.py\nindex acee9887d2..bdeec80610 100644\n--- a/django/conf/global_settings.py\n+++ b/django/conf/global_settings.py\n@@ -304,7 +304,7 @@ FILE_UPLOAD_TEMP_DIR = None\n \n # The numeric mode to set newly-uploaded files to. The value should be a mode\n # you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\n-FILE_UPLOAD_PERMISSIONS = None\n+FILE_UPLOAD_PERMISSIONS = 0o644\n \n # The numeric mode to assign to newly-created directories, when uploading files.\n # The value should be a mode as you'd pass to os.chmod;\ndiff --git a/docs/ref/settings.txt b/docs/ref/settings.txt\nindex 46e99af993..62a8968ef3 100644\n--- a/docs/ref/settings.txt\n+++ b/docs/ref/settings.txt\n@@ -1484,16 +1484,16 @@ This value mirrors the functionality and caveats of the\n ``FILE_UPLOAD_PERMISSIONS``\n ---------------------------\n \n-Default: ``None``\n+Default: ``0o644``\n \n The numeric mode (i.e. ``0o644``) to set newly uploaded files to. For\n more information about what these modes mean, see the documentation for\n :func:`os.chmod`.\n \n-If this isn't given or is ``None``, you'll get operating-system\n-dependent behavior. On most platforms, temporary files will have a mode\n-of ``0o600``, and files saved from memory will be saved using the\n-system's standard umask.\n+If the effective mode is ``None``, the permissions depend on the operating\n+system and how the upload was stored. On most platforms, files moved from\n+temporary storage retain their ``0o600`` mode, while files saved from memory\n+use the system's standard umask.\n \n For security reasons, these permissions aren't applied to the temporary files\n that are stored in :setting:`FILE_UPLOAD_TEMP_DIR`.\ndiff --git a/docs/topics/http/file-uploads.txt b/docs/topics/http/file-uploads.txt\nindex 21a6f06853..9df1026ef1 100644\n--- a/docs/topics/http/file-uploads.txt\n+++ b/docs/topics/http/file-uploads.txt\n@@ -208,6 +208,13 @@ file grow in size as Django streams the data onto disk.\n These specifics -- 2.5 megabytes; ``/tmp``; etc. -- are simply \"reasonable\n defaults\" which can be customized as described in the next section.\n \n+By default, :class:`~django.core.files.storage.FileSystemStorage` saves uploaded\n+files with permissions of ``0o644``. If you explicitly set\n+:setting:`FILE_UPLOAD_PERMISSIONS` to ``None``, the resulting permissions depend\n+on the platform and how the upload was stored. On some systems, a file moved\n+from temporary storage may retain permissions of ``0o600``, while a file saved\n+from memory gets permissions determined by the process's umask.\n+\n Changing upload handler behavior\n --------------------------------\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 5.22,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Das Issue nennt die Ursache und den gewünschten Standardwert konkret: Ohne expliziten Modus kann eine temporäre Datei beim Verschieben 0o600 behalten, während ein Upload aus dem Speicher andere Rechte erhält. Setze FILE_UPLOAD_PERMISSIONS standardmäßig auf 0o644, dokumentiere in der Upload-Dokumentation das weiterhin mögliche plattformabhängige Verhalten bei explizitem None und ergänze einen Regressionstest, der für beide Upload-Pfade unter der Standardeinstellung 0o644 prüft.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 43.545,
+        "agent": "coder",
+        "agent_message": "Der vorhandene Patch behebt das Issue: `django/conf/global_settings.py` setzt `FILE_UPLOAD_PERMISSIONS` standardmäßig auf `0o644`. `FileSystemStorage` wendet den Modus nach dem Speichern an, sowohl für Uploads aus dem Speicher als auch für verschobene temporäre Dateien.\n\n`docs/topics/http/file-uploads.txt` erklärt, dass die Dateirechte bei explizitem `None` weiterhin von der Plattform und dem Upload-Pfad abhängen können.\n\nIch habe den vorhandenen Diff geprüft und unverändert gelassen. Gemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest ergänzt. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "replace_text",
+          "replace_text",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 48.667,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der ungeprüfte Patch setzt FILE_UPLOAD_PERMISSIONS auf 0o644 und dokumentiert die größenabhängigen Unterschiede bei explizitem None. Der Reviewer soll unabhängig prüfen, ob Speicher- und temporäre Dateiuploads unter dem neuen Standard tatsächlich denselben Modus erhalten, ob explizite Einstellungen weiterhin respektiert werden und ob die Einstellungsreferenz noch den alten Standard nennt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 111.598,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch setzt den globalen Standard auf 0o644 und dokumentiert, wann Uploads weiterhin unterschiedliche Dateirechte erhalten können. Eine konkrete Abweichung vom Issue ist nicht belegt. Die Nachlese zeigt beide Speicherpfade, aber weder die abschließende Modussetzung noch die Auflösung des effektiven Dateimodus.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "inconclusive",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "not_verified",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 118.564,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Das akzeptierte Review bestätigt den neuen globalen Standard, lässt aber drei kritische Verhaltensprüfungen offen: den Endmodus für beide Upload-Pfade und den Vorrang eines explizit gesetzten Modus. Prüfe gezielt, wie FileSystemStorage den effektiven Modus einschließlich explizitem None auflöst und ob die abschließende Modussetzung nach beiden Speicherpfaden greift. Kläre außerdem, ob die vom Diff unveränderte Einstellungsreferenz noch None als Standard nennt.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 152.157,
+        "agent": "analyst",
+        "agent_message": "**Beide Upload-Pfade verwenden standardmäßig `0o644`. Ein expliziter Modus hat Vorrang; die Einstellungsreferenz ist noch veraltet.**\n\n- **Effektiver Modus:** `FileSystemStorage.file_permissions_mode` (`django/core/files/storage.py:216–218`) verwendet einen von `None` verschiedenen Konstruktorwert vor `settings.FILE_UPLOAD_PERMISSIONS`. Ohne Konstruktorwert greift der globale Standard `0o644` (`django/conf/global_settings.py:305–307`), sofern die Projekteinstellung ihn nicht überschreibt. Wichtig: `FILE_UPLOAD_PERMISSIONS = None` deaktiviert die abschließende Modussetzung, wenn kein numerischer Konstruktorwert gesetzt ist. `FileSystemStorage(file_permissions_mode=None)` allein deaktiviert sie dagegen nicht: `None` bedeutet dort „Einstellung übernehmen“. Auch `0o000` ist ein gültiger Override, da auf `None` und nicht auf den Wahrheitswert geprüft wird.\n- **Beide Speicherpfade:** `FileSystemStorage._save()` verschiebt temporäre Uploads mit `file_move_safe()` und schreibt speicherbasierte Uploads in eine neu angelegte Datei. Nach beiden erfolgreichen Pfaden führt der gemeinsame Abschluss `os.chmod(full_path, self.file_permissions_mode)` aus, sofern der effektive Modus nicht `None` ist (`django/core/files/storage.py:159–193`). Damit gilt der Modus für die fertige Zieldatei, nicht für die temporäre Datei. Ohne `chmod` bleibt die ursprüngliche Ursache bestehen: Ein Rename übernimmt den Modus der temporären Datei (auf den beschriebenen Systemen `0o600`), während der Schreibpfad von der Umask abhängt. Beim Kopier-Fallback versucht `file_move_safe()` mit `copystat()` ebenfalls, den Quellmodus zu übernehmen (`django/core/files/move.py:44–77`).\n- **Verbleibende Korrektur:** `docs/ref/settings.txt:1482–1496` nennt noch `Default: None` und ordnet das plattformabhängige Verhalten auch einer fehlenden Einstellung zu. Den Default dort auf `0o644` ändern und den Hinweis auf den effektiven Wert `None` beschränken. Am Storage-Code ist dafür keine Änderung nötig.\n\nDas Ergebnis beruht auf Codeinspektion; es wurden keine Verhaltenstests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-e768734964633de2",
+          "status": "complete",
+          "summary_chars": 2062
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 156.874,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review hat den neuen Standard akzeptiert, aber Bericht [a1-e768734964633de2] belegt einen konkreten Dokumentationswiderspruch: `docs/ref/settings.txt` nennt weiterhin `Default: None`, während der Patch den globalen Standard auf `0o644` setzt. Aktualisiere die Einstellungsreferenz und beschränke den Hinweis auf plattform- und uploadpfadabhängige Rechte auf den effektiven Wert `None`. Der gemeinsame `chmod`-Schritt deckt laut Analyse beide Speicherpfade bereits ab; am Storage-Code ist keine Änderung nötig.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e768734964633de2",
+          "report_ids_in_prompt": [
+            "a1-e768734964633de2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2441,
+          "text_sha256": "f9847a54d87058cadab8bbbce739887669b0efeb6f6db2a8b02347abcd6b4ad0",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 184.987,
+        "agent": "coder",
+        "agent_message": "`docs/ref/settings.txt` nennt jetzt `0o644` als Standard für `FILE_UPLOAD_PERMISSIONS`. Der Hinweis auf plattform- und uploadpfadabhängige Dateirechte gilt nur noch, wenn der effektive Modus `None` ist.\n\nDer vorhandene Standard in `django/conf/global_settings.py` und der Hinweis in `docs/topics/http/file-uploads.txt` bleiben unverändert. Am Storage-Code war keine Änderung nötig: Beide Speicherpfade setzen den effektiven Modus nach dem Speichern, sofern er nicht `None` ist.\n\nDen vollständigen Diff habe ich geprüft. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "read_file",
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e768734964633de2",
+          "report_ids_in_prompt": [
+            "a1-e768734964633de2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2441,
+          "text_sha256": "f9847a54d87058cadab8bbbce739887669b0efeb6f6db2a8b02347abcd6b4ad0",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 189.859,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der akzeptierte Review gilt für Versuch 1. Versuch 2 ändert zusätzlich die Einstellungsreferenz: Sie nennt nun 0o644 als Standard und beschränkt den Hinweis auf plattformabhängige Rechte auf den effektiven Wert None. Prüfe den geänderten Patch unabhängig und kläre die im ersten Review offenen Punkte anhand der tatsächlichen Auflösung von file_permissions_mode und des gemeinsamen chmod nach beiden Speicherpfaden. Der Analystenbericht [a1-e768734964633de2] liefert dafür konkrete Anhaltspunkte, aber keine Verhaltenstests.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e768734964633de2",
+          "report_ids_in_prompt": [
+            "a1-e768734964633de2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2441,
+          "text_sha256": "f9847a54d87058cadab8bbbce739887669b0efeb6f6db2a8b02347abcd6b4ad0",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 254.178,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch setzt `FILE_UPLOAD_PERMISSIONS` auf `0o644` und aktualisiert beide Dokumentationsstellen. Der nachgelesene Speicherabschluss wendet den effektiven Modus nach erfolgreichem Speichern auf die Zieldatei an. Der Einstieg in den Verschiebezweig und dessen Kopier-Fallback waren nicht vollständig sichtbar; daraus ergibt sich kein konkret belegter Fehler.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "inconclusive",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "not_verified",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e768734964633de2",
+          "report_ids_in_prompt": [
+            "a1-e768734964633de2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2441,
+          "text_sha256": "f9847a54d87058cadab8bbbce739887669b0efeb6f6db2a8b02347abcd6b4ad0",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 259.196,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Der Diff setzt `FILE_UPLOAD_PERMISSIONS` auf `0o644` und erklärt in beiden Dokumentationsstellen das abweichende Verhalten bei effektivem `None`. Für den im Review nicht vollständig sichtbaren Verschiebezweig liefert Bericht [a1-e768734964633de2] den fehlenden Codebefund: Sowohl nach erfolgreichem Umbenennen als auch nach erfolgreichem Kopier-Fallback erreicht der temporäre Upload denselben abschließenden `chmod`-Aufruf wie der Speicher-Upload. Damit bleibt kein konkret belegter Änderungsbedarf.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e768734964633de2",
+          "report_ids_in_prompt": [
+            "a1-e768734964633de2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2441,
+          "text_sha256": "f9847a54d87058cadab8bbbce739887669b0efeb6f6db2a8b02347abcd6b4ad0",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T15:07:50.329842+00:00",
+  "posthoc_classification_correction": {
+    "policy": "generated-direct-import-failure-classification-v1",
+    "original_run_status": "error",
+    "original_termination_reason": "review_test_infrastructure_error",
+    "original_execution_integrity": "infrastructure_unavailable",
+    "reason": "Vom Tester-Agenten generierter direkter Import einer nicht vorhandenen Klasse; kein Docker-Ausfall",
+    "no_additional_model_or_agent_execution": true
+  }
+}

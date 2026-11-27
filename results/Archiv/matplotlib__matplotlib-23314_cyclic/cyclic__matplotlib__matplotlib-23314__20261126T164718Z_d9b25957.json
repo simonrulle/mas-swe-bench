@@ -1,0 +1,428 @@
+{
+  "run_id": "20261126T164718Z_d9b25957",
+  "timestamp_utc": "2026-11-26T16:47:18.484121+00:00",
+  "architecture": "cyclic",
+  "instance_id": "matplotlib__matplotlib-23314",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "matplotlib/matplotlib",
+  "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "e63450157fe27c673d454a395ace47cb8f43e3b35e575d59e7621d385b1a486a"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 30728,
+    "output_tokens": 3474,
+    "total_tokens": 34202,
+    "model_calls": 11,
+    "duration_seconds": 93.11,
+    "agent_duration_seconds": 1.381,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 954,
+        "output_tokens": 98
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1758,
+        "output_tokens": 104
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2899,
+        "output_tokens": 124
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4484,
+        "output_tokens": 362
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1797,
+        "output_tokens": 42
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2609,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2875,
+        "output_tokens": 104
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3014,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2379,
+        "output_tokens": 95
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2430,
+        "output_tokens": 944
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5529,
+        "output_tokens": 1548
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 6246,
+      "read_file": 8774,
+      "replace_text": 76,
+      "get_git_diff": 438
+    },
+    "tool_calls": 11,
+    "tool_calls_by_name": {
+      "search_code": 4,
+      "read_file": 5,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 10095,
+        "output_tokens": 688,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 12674,
+        "output_tokens": 294,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2430,
+        "output_tokens": 944,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5529,
+        "output_tokens": 1548,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die Sichtbarkeitsprüfung in lib/mpl_toolkits/mplot3d/axes3d.py:390–391 beendet Axes3D.draw(), bevor in Zeile 395 der Hintergrund gezeichnet wird. Die Prüfung in _AxesBase.draw() konnte bereits ausgeführte Zeichenoperationen nicht verhindern. Der Patch behebt diesen Fehler, ohne den Zeichenpfad für sichtbare 3D-Achsen zu ändern.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich Axes3D.draw() und blendet bei set_visible(False) den gesamten Zeicheninhalt des betroffenen 3D-Subplots aus. Das Issue verlangt keine Entfernung des Subplots aus dem Layout und keine Änderung des 2D-Zeichenpfads.",
+      "analyst_constraints": "Die entscheidende Warnung ist berücksichtigt: Der Abbruch liegt vor dem Hintergrundzeichnen und hängt nicht davon ab, ob die 3D-Achsendekoration eingeschaltet ist. Er überspringt auch die nachgelagerte Projektions- und Sortierarbeit innerhalb von Axes3D.draw(), nicht notwendigerweise jede Arbeit außerhalb dieser Methode.",
+      "regression_risks": "Solange die Achse unsichtbar ist, führt ihre draw-Methode auch keine Aktualisierung veralteter Ansichtsgrenzen aus. Sobald sie wieder sichtbar ist, erreicht der nächste Aufruf wie zuvor _unstale_viewLim() und den restlichen Zeichenpfad. Der Patch ändert weder Eingabevalidierung noch Datenformen oder das Verhalten sichtbarer Achsen bei Rendererfehlern. Layout und Qt5Agg-spezifische Neuzeichnung sind durch die Agg-Tests nicht separat abgedeckt.",
+      "counterexample": "Ist ein 3D-Subplot bereits vor dem allerersten Zeichnen unsichtbar, greift derselbe Abbruch: Er benötigt keine zuvor berechnete Projektion und erreicht das Hintergrundzeichnen nicht. Ein benachbarter sichtbarer 2D-Subplot hat einen eigenen, unveränderten Zeichenpfad. Das ist eine statische Kontrollflussprüfung.",
+      "test_evidence_assessment": "reproduction_improved. Der erste Agg-Test vergleicht den gesamten Pixelpuffer mit einer Referenz, in der nur der rechte Subplot vorhanden ist. Bei der festen Anordnung ohne Layoutautomatik trennt das den erwarteten unveränderten rechten Subplot vom unerwünschten Beitrag des linken. Die Baseline scheitert an diesem Vergleich; beim Kandidaten bestehen sowohl der Vergleich nach dem Ausblenden als auch der Vergleich mit dem ursprünglichen Bild nach dem Wiedereinblenden. Der zweite Test prüft zunächst, dass der farbige Hintergrund trotz set_axis_off() sichtbar ist, und vergleicht nach dem Ausblenden mit der leeren Figure. Das Baseline-Scheitern an genau diesem Vergleich passt zum bedingungslosen Hintergrundzeichnen; der Kandidat besteht. Das sind aussagekräftige interne Reproduktionen für Agg, keine offiziellen Tests und kein direkter Nachweis für Qt5Agg.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein 3D-Subplot mit set_visible(False) darf weder Hintergrund noch Achsendekoration oder Scatter-Inhalt zeichnen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/mpl_toolkits/mplot3d/axes3d.py:389–395: Der Abbruch beendet den Methodenkörper vor dem ersten Zeichenaufruf und damit auch vor dem nachgelagerten Zeichenpfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Sichtbarkeit muss vor dem Zeichnen des Hintergrunds geprüft werden, nicht erst in der Basisklasse.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/mpl_toolkits/mplot3d/axes3d.py:390–395 prüft das Flag vor self.patch.draw(renderer). Die unveränderte Prüfung in lib/matplotlib/axes/_base.py:3022–3023 bleibt bestehen.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch bei ausgeschalteten 3D-Achsendekorationen muss der Hintergrund eines unsichtbaren Subplots verborgen bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/mpl_toolkits/mplot3d/axes3d.py:390–395: Die neue Prüfung hängt nur von get_visible() ab und liegt vor dem Hintergrundzeichnen. Der interne Agg-Fall mit set_axis_off() misst genau diesen Randfall.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein benachbarter sichtbarer Subplot muss beim Ausblenden unverändert gezeichnet werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/mpl_toolkits/mplot3d/axes3d.py:390–391 prüft ausschließlich das Flag der jeweiligen Instanz. Im internen Zwei-Subplot-Vergleich entspricht der gesamte Pixelpuffer des Kandidaten der Referenz mit nur dem rechten Subplot.",
+          "critical": true
+        },
+        {
+          "requirement": "Nach set_visible(True) muss der Subplot beim nächsten Zeichnen wieder vollständig erscheinen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/mpl_toolkits/mplot3d/axes3d.py:390–395: Bei wahrer Sichtbarkeit wird der Abbruch nicht genommen und der ursprüngliche Pfad ab _unstale_viewLim() ausgeführt. Der interne Agg-Test vergleicht das Bild nach dem Wiedereinblenden mit dem ursprünglichen Bild.",
+          "critical": true
+        },
+        {
+          "requirement": "Unsichtbare 3D-Achsen sollen innerhalb von Axes3D.draw() keine Ansichtsgrenzen-, Projektions- oder Sortierarbeit ausführen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/mpl_toolkits/mplot3d/axes3d.py:390–392: Die Methode kehrt vor _unstale_viewLim() und allen nachfolgenden Verarbeitungsschritten zurück.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Änderung bleibt auf den 3D-Zeichenpfad beschränkt und lässt den bisherigen Pfad für sichtbare Achsen unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff fügt ausschließlich den instanzbezogenen Abbruch in lib/mpl_toolkits/mplot3d/axes3d.py:390–391 ein; der vorhandene Methodenkörper und die 2D-Basisklasse werden nicht geändert.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/axes/_base.py"
+      ],
+      "code_context_chars": 2606,
+      "code_context_sha256": "98d6a54e1a56809b48ba747dd007c2df335e7b7d3f437a7fb6cfa1405a9e454d",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-0c9412c01300dc4d",
+        "report_ids_in_prompt": [
+          "a1-0c9412c01300dc4d"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1774,
+        "text_sha256": "dfa22b79b4df5d05090408cfead57d677cc3c67b85c205a56c90271356c828c5",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "3d_subplot_ausblenden_und_wieder_einblenden",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben darf nach set_visible(False) vom linken 3D-Subplot nichts sichtbar bleiben. Der rechte Subplot muss unverändert bleiben. Nach set_visible(True) muss das ursprüngliche Bild wieder erscheinen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-gqvlzdwz/check.py\", line 22, in <module>\n    assert render() == right_only, 'Das Bild muss dem Referenzbild mit nur dem rechten Subplot entsprechen.'\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Das Bild muss dem Referenzbild mit nur dem rechten Subplot entsprechen.\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "unsichtbarer_3d_subplot_ohne_achsen_hintergrund",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte Unsichtbarkeit gilt auch nach set_axis_off(): Ein farbiger Subplot-Hintergrund darf bei set_visible(False) nicht mehr im Bild erscheinen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ovllmmql/check.py\", line 18, in <module>\n    assert render() == blank, 'Ein unsichtbarer 3D-Subplot darf keinen Hintergrund zeichnen.'\n           ^^^^^^^^^^^^^^^^^\nAssertionError: Ein unsichtbarer 3D-Subplot darf keinen Hintergrund zeichnen.\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        }
+      ],
+      "image_id": "sha256:f88a00b6cfc878eb62965e836134dd9425b0188bfa2b8154d439bda001ed604c",
+      "generated_tests": [
+        {
+          "name": "3d_subplot_ausblenden_und_wieder_einblenden",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben darf nach set_visible(False) vom linken 3D-Subplot nichts sichtbar bleiben. Der rechte Subplot muss unverändert bleiben. Nach set_visible(True) muss das ursprüngliche Bild wieder erscheinen.",
+          "sha256": "51a0f507d1b5f91812466ceb8cafa7fc130da43ed29841124d082515da2a2f3b",
+          "code": "from matplotlib.backends.backend_agg import FigureCanvasAgg\nfrom matplotlib.figure import Figure\nfrom mpl_toolkits.mplot3d import Axes3D\n\nfig = Figure(figsize=(6, 3), dpi=100, facecolor='white')\ncanvas = FigureCanvasAgg(fig)\n\ndef render():\n    canvas.draw()\n    return bytes(canvas.buffer_rgba())\n\nright = fig.add_subplot(1, 2, 2, projection='3d')\nright.scatter([1], [1], [1], c='red')\nright_only = render()\n\nleft = fig.add_subplot(1, 2, 1, projection='3d', facecolor='lightblue')\nleft.scatter([1], [1], [1], c='blue')\nboth_visible = render()\nassert both_visible != right_only, 'Der sichtbare linke Subplot muss das Bild veraendern.'\n\nleft.set_visible(False)\nassert render() == right_only, 'Das Bild muss dem Referenzbild mit nur dem rechten Subplot entsprechen.'\n\nleft.set_visible(True)\nassert render() == both_visible, 'Das Einblenden muss das urspruengliche Bild wiederherstellen.'"
+        },
+        {
+          "name": "unsichtbarer_3d_subplot_ohne_achsen_hintergrund",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte Unsichtbarkeit gilt auch nach set_axis_off(): Ein farbiger Subplot-Hintergrund darf bei set_visible(False) nicht mehr im Bild erscheinen.",
+          "sha256": "2dca350731b17385b767605bee656537be488957692eb151d5166a43f12992da",
+          "code": "from matplotlib.backends.backend_agg import FigureCanvasAgg\nfrom matplotlib.figure import Figure\nfrom mpl_toolkits.mplot3d import Axes3D\n\nfig = Figure(figsize=(3, 3), dpi=80, facecolor='white')\ncanvas = FigureCanvasAgg(fig)\n\ndef render():\n    canvas.draw()\n    return bytes(canvas.buffer_rgba())\n\nblank = render()\nax = fig.add_subplot(1, 1, 1, projection='3d', facecolor='magenta')\nax.set_axis_off()\nassert render() != blank, 'Der farbige Hintergrund muss trotz abgeschalteter Achsen sichtbar sein.'\n\nax.set_visible(False)\nassert render() == blank, 'Ein unsichtbarer 3D-Subplot darf keinen Hintergrund zeichnen.'"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests prüfen das gerenderte Bild mit Agg, ohne GUI und ohne Annahmen über interne Zeichenaufrufe. Im Hauptfall muss das Bild mit ausgeblendetem linkem 3D-Subplot exakt dem Referenzbild mit nur dem rechten Subplot entsprechen. Ein zweiter Fall prüft den Hintergrund unabhängig von den Achsendekorationen: Der Baseline-Code zeichnet den Hintergrund bereits vor der späteren Sichtbarkeitsprüfung.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "e724887a3c1acc1c91e3f2fefb8d9e30bafcf58b3d6d1696dc8f57e77fd90cba",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_run_id": "mas_eval_20261126T164854Z_b04b3911",
+    "official_report_path": "results/Archiv/matplotlib__matplotlib-23314_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/matplotlib__matplotlib-23314_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/lib/mpl_toolkits/mplot3d/axes3d.py b/lib/mpl_toolkits/mplot3d/axes3d.py\nindex 9db44b7994..5479bc1af0 100644\n--- a/lib/mpl_toolkits/mplot3d/axes3d.py\n+++ b/lib/mpl_toolkits/mplot3d/axes3d.py\n@@ -387,6 +387,8 @@ class Axes3D(Axes):\n \n     @martist.allow_rasterization\n     def draw(self, renderer):\n+        if not self.get_visible():\n+            return\n         self._unstale_viewLim()\n \n         # draw the background patch\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 20.486,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `set_visible(False)` setzt das Sichtbarkeitsflag korrekt (`lib/matplotlib/artist.py:1008–1018`). Aber `Axes3D.draw()` zeichnet den Hintergrund und, sofern `_axis3don` gesetzt ist, die 3D-Achsenflächen und Achsen, bevor es `super().draw(renderer)` aufruft (`lib/mpl_toolkits/mplot3d/axes3d.py:388–444`). Erst dort prüft `_AxesBase.draw()` die Sichtbarkeit (`lib/matplotlib/axes/_base.py:3018–3024`). Die Prüfung überspringt den restlichen Zeichenpfad, kann aber das bereits Gezeichnete nicht rückgängig machen.\n\n**Reparatur:** Nur `lib/mpl_toolkits/mplot3d/axes3d.py` ändern. Direkt am Anfang von `Axes3D.draw()`, noch vor `self._unstale_viewLim()`, mit `if not self.get_visible(): return` abbrechen. So entfallen für unsichtbare 3D-Subplots sowohl sämtliche Zeichenoperationen als auch die Projektions- und Sortierarbeit. Der Zeichenpfad für sichtbare Subplots bleibt unverändert.\n\n**Randfälle:** Im Beispiel darf vom linken Subplot weder Hintergrund noch Achsendekoration oder Scatter sichtbar sein; der rechte Subplot muss unverändert bleiben. Auch mit deaktivierten 3D-Achsendekorationen muss der Hintergrund verborgen bleiben, da er außerhalb des `_axis3don`-Blocks gezeichnet wird. Nach `set_visible(True)` soll der Subplot beim nächsten Zeichnen wieder vollständig erscheinen.\n\nDer Befund folgt aus dem gemeinsamen Zeichenpfad; das Verhalten wurde nicht auf Qt5Agg ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-0c9412c01300dc4d",
+          "status": "complete",
+          "summary_chars": 1395
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 36.502,
+        "agent": "coder",
+        "agent_message": "In `lib/mpl_toolkits/mplot3d/axes3d.py` prüft `Axes3D.draw()` jetzt die Sichtbarkeit, bevor es mit dem Zeichnen beginnt. Bei `set_visible(False)` werden damit auch der Hintergrund und die 3D-Achsendekorationen übersprungen. Für sichtbare Subplots bleibt der Zeichenpfad unverändert.\n\nDer Diff wurde geprüft; Laufzeittests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-0c9412c01300dc4d",
+          "report_ids_in_prompt": [
+            "a1-0c9412c01300dc4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1774,
+          "text_sha256": "dfa22b79b4df5d05090408cfead57d677cc3c67b85c205a56c90271356c828c5",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 93.109,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die Sichtbarkeitsprüfung in lib/mpl_toolkits/mplot3d/axes3d.py:390–391 beendet Axes3D.draw(), bevor in Zeile 395 der Hintergrund gezeichnet wird. Die Prüfung in _AxesBase.draw() konnte bereits ausgeführte Zeichenoperationen nicht verhindern. Der Patch behebt diesen Fehler, ohne den Zeichenpfad für sichtbare 3D-Achsen zu ändern.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-0c9412c01300dc4d",
+          "report_ids_in_prompt": [
+            "a1-0c9412c01300dc4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1774,
+          "text_sha256": "dfa22b79b4df5d05090408cfead57d677cc3c67b85c205a56c90271356c828c5",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-26T16:48:54.032581+00:00"
+}

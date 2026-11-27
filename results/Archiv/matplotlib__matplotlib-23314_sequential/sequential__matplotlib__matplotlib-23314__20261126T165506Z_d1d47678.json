@@ -1,0 +1,433 @@
+{
+  "run_id": "20261126T165506Z_d1d47678",
+  "timestamp_utc": "2026-11-26T16:55:06.407364+00:00",
+  "architecture": "sequential",
+  "instance_id": "matplotlib__matplotlib-23314",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "matplotlib/matplotlib",
+  "base_commit": "97fc1154992f64cfb2f86321155a7404efeb2d8a",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "e63450157fe27c673d454a395ace47cb8f43e3b35e575d59e7621d385b1a486a"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 37479,
+    "output_tokens": 5804,
+    "total_tokens": 43283,
+    "model_calls": 11,
+    "duration_seconds": 133.131,
+    "agent_duration_seconds": 1.759,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 953,
+        "output_tokens": 108
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1767,
+        "output_tokens": 194
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3114,
+        "output_tokens": 124
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5512,
+        "output_tokens": 425
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1841,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3002,
+        "output_tokens": 104
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3141,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3318,
+        "output_tokens": 92
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2475,
+        "output_tokens": 711
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5301,
+        "output_tokens": 1979
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7055,
+        "output_tokens": 1960
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 4788,
+      "read_file": 13740,
+      "replace_text": 76,
+      "get_git_diff": 438
+    },
+    "tool_calls": 12,
+    "tool_calls_by_name": {
+      "search_code": 4,
+      "read_file": 6,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 11346,
+        "output_tokens": 851,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 11302,
+        "output_tokens": 303,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2475,
+        "output_tokens": 711,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 12356,
+        "output_tokens": 3939,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der frühe Return in `lib/mpl_toolkits/mplot3d/axes3d.py:389–395` unterbindet bei falschem Sichtbarkeitsstatus das Zeichnen des gesamten 3D-Subplots durch `Axes3D.draw`. Der Agg-Test schlägt auch mit dem Patch fehl, zeigt aber nicht, ob der ausgeblendete Subplot weiterhin gezeichnet wird oder ob sich das Bild an anderer Stelle unterscheidet. Ein konkreter Patchfehler ist damit nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der einzige Diff-Hunk behebt den im Issue beschriebenen Fehler am Einstieg des 3D-Zeichenpfads: Die Sichtbarkeit wird geprüft, bevor der Hintergrund oder nachfolgende 3D-Elemente gezeichnet werden. Der Patch ändert weder die Figure-Mitgliedschaft noch GridSpec oder den 2D-Zeichenpfad. Das Ergebnis für die vollständige Figure, insbesondere unter Qt5Agg, ist nicht bestätigt.",
+      "analyst_constraints": "Die zentrale Warnung des Analysten ist im Code nachvollziehbar: Die Sichtbarkeitsprüfung in `_AxesBase.draw` kann einen bereits durch `Axes3D.draw` gezeichneten Hintergrund nicht rückgängig machen. Die neue Prüfung liegt vor diesem Zeichenschritt und vor den Projektions- und Z-Order-Berechnungen. Die Nachlese bestätigt, dass der Setter den Wert speichert und den Artist als `stale` markiert; die Getter-Implementierung wurde nicht gezeigt.",
+      "regression_risks": "Sichtbare 3D-Achsen durchlaufen weiterhin den bisherigen Zeichenpfad. Unsichtbare Achsen aktualisieren in `draw` weder View-Limits noch Aspekt, Projektionsmatrix oder Z-Order; beim nächsten sichtbaren Draw werden die entsprechenden Schritte wieder erreicht. Der Guard verändert keinen Nachbar-Subplot direkt. Ob sich das Figure-Layout durch andere, nicht gezeigte Zeichen- oder Layoutschritte ändert, lässt sich aus dem Hunk nicht ableiten.",
+      "counterexample": "Ein zunächst unsichtbarer 3D-Subplot mit `computed_zorder=False`, dessen Blickwinkel vor dem Wiedereinblenden geändert wird: Der versteckte Draw beendet sich vor der Projektion. Beim nächsten sichtbaren Draw setzt `Axes3D.draw` die Projektionsmatrix neu und ruft auch im Zweig ohne berechnete Z-Order `do_3d_projection()` für sichtbare Collections und Patches auf (`lib/mpl_toolkits/mplot3d/axes3d.py:389–392, 410–435`). Ein veralteter Projektionszustand beim Wiedereinblenden ist in diesem Kontrollfluss nicht erkennbar.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Die beiden Vorprüfungen wurden auf Basis und Kandidat erreicht: Der rechte Subplot verändert das leere Bild, und das Hinzufügen des linken verändert es erneut. Der Baseline-Fehler bei `render() == right_only` ist angesichts des vor der Sichtbarkeitsprüfung gezeichneten Hintergrunds plausibel. Der gleiche Fehler beim Kandidaten belegt eine Bildabweichung, lokalisiert sie aber nicht: Der Vollbildvergleich setzt einen früheren Frame ohne linken Subplot mit einem späteren Frame gleich, in dem der linke Subplot zur Figure gehört, aber unsichtbar ist. Dass der rechte Bereich und das Layout zwischen diesen Zuständen pixelgenau gleich bleiben, wird nicht separat geprüft. Die Layout-Warnung allein erklärt den Fehler nicht. Die Assertion zum Wiedereinblenden wurde in beiden Läufen nicht erreicht. Es handelt sich um einen selbst erzeugten Agg-Test, nicht um offizielle Tests oder eine Qt5Agg-Verifikation.",
+      "requirement_checks": [
+        {
+          "requirement": "`set_visible(False)` unterbindet das Zeichnen des gesamten 3D-Subplots, nicht nur seines Scatter-Inhalts.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Im statisch geprüften Zeichenpfad kehrt `lib/mpl_toolkits/mplot3d/axes3d.py:389–395` bei falschem `get_visible()` vor der Hintergrundzeichnung und damit vor sämtlichen nachfolgenden Zeichenoperationen der Methode zurück. `lib/matplotlib/artist.py:1016–1018` zeigt die Speicherung des gesetzten Werts; der Getter selbst ist nicht im Ausschnitt.",
+          "critical": true
+        },
+        {
+          "requirement": "Im zusammengesetzten Figure-Bild bleiben nach dem Ausblenden keine sichtbaren Reste des linken Subplots.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "Der Kandidatentest meldet nur eine Abweichung des gesamten RGBA-Buffers vom früheren Frame ohne linken Subplot. Es fehlt eine räumliche Zuordnung der Pixelabweichung oder ein separater Nachweis, dass noch Bestandteile des linken Subplots gezeichnet werden.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Sichtbarkeitsprüfung erfolgt vor View-Limit-Aktualisierung und Hintergrundzeichnung statt erst im Basis-Zeichenpfad.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/mpl_toolkits/mplot3d/axes3d.py:390–395` platziert den Return vor `_unstale_viewLim()` und `self.patch.draw(renderer)`. Die bisherige Prüfung im Basis-Zeichenpfad bleibt in `lib/matplotlib/axes/_base.py:3018–3023` unverändert.",
+          "critical": true
+        },
+        {
+          "requirement": "Unsichtbare 3D-Achsen überspringen Projektions- und Z-Order-Berechnungen beim Draw.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Return in `lib/mpl_toolkits/mplot3d/axes3d.py:390–391` liegt vor der Projektionsmatrix und vor beiden Z-Order-Zweigen in Zeilen 410–435.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Sichtbarkeitssetter speichert den neuen Status und markiert den Artist als `stale`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/artist.py:1016–1018` weist `_visible = b` zu, ruft `pchanged()` auf und setzt `stale = True`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein anderer sichtbarer 3D-Subplot behält seinen Zeichenpfad, wenn der erste ausgeblendet wird.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Guard in `lib/mpl_toolkits/mplot3d/axes3d.py:389–392` prüft ausschließlich `self`; für den sichtbaren Nachbarn setzt sich der bisherige Zeichenpfad unverändert fort. Das belegt keine pixelgenaue Gleichheit mit einem früheren Frame.",
+          "critical": true
+        },
+        {
+          "requirement": "Nach `set_visible(True)` wird beim nächsten Draw wieder der normale 3D-Zeichenpfad durchlaufen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Setter speichert den neuen Wert (`lib/matplotlib/artist.py:1016–1018`); bei wahrem Sichtbarkeitsstatus überspringt der Draw den Return und erreicht den bisherigen Pfad einschließlich Aspekt und Projektion (`lib/mpl_toolkits/mplot3d/axes3d.py:389–403, 407–435`). Die pixelgenaue Wiederherstellung wurde nicht getestet, da die vorherige Assertion abbrach.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Fix bleibt auf den 3D-Zeichenpfad beschränkt und entfernt oder verschiebt den Subplot nicht explizit in der Anordnung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk ergänzt in `lib/mpl_toolkits/mplot3d/axes3d.py:390–391` einen lokalen Return ohne Änderung an GridSpec, Figure-Mitgliedschaft oder dem 2D-Zeichenpfad. Das Verhalten dynamischer Layoutschritte ist damit nicht nachgewiesen.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/mpl_toolkits/mplot3d/axes3d.py",
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/axes/_base.py"
+      ],
+      "code_context_chars": 2551,
+      "code_context_sha256": "63af92b196e5770535f15dfaa949b9f07081da7ef478715053b1bc159c8b89de",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "lib/matplotlib/artist.py",
+        "lib/mpl_toolkits/mplot3d/axes3d.py"
+      ],
+      "requested_code_chars": 3030,
+      "requested_code_sha256": "2849a008b5ab18598c6b01b9e2497fe7914ea3ec3d9539b6d8c325b4ed6fcdf2",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "lib/matplotlib/artist.py",
+          "line": 1015,
+          "reason": "Den vollständigen Setter und den Sichtbarkeitsgetter nachlesen, um die Verbindung zwischen `set_visible(False/True)`, dem vom Guard gelesenen Zustand und der Stale-Markierung zu prüfen."
+        },
+        {
+          "path": "lib/mpl_toolkits/mplot3d/axes3d.py",
+          "line": 419,
+          "reason": "Den nachgelagerten Zeichenpfad auf Aspekt-, Projektions- und Z-Order-Zustand prüfen, der beim Ausblenden übersprungen und beim nächsten sichtbaren Draw erneut berechnet werden soll."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-eafd98c38e46663e",
+        "report_ids_in_prompt": [
+          "a1-eafd98c38e46663e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1910,
+        "text_sha256": "c43f80d37c69511255acf465a23ca6cd70d57c18b1038d15931060c6bd1b0059",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "3D-Subplot vollständig ausblenden und wieder einblenden",
+          "category": "reproduction",
+          "requirement": "Nach set_visible(False) muss das gerenderte Bild so aussehen, als wäre der linke 3D-Subplot nicht vorhanden; der rechte 3D-Subplot bleibt unverändert sichtbar. Nach set_visible(True) muss wieder das Bild mit beiden Subplots erscheinen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "/tmp/mas-review-case-zcxhtnk4/check.py:5: UserWarning: The Figure parameters 'tight_layout' and 'constrained_layout' cannot be used together. Please use 'layout' parameter\n  fig = Figure(figsize=(6, 3), dpi=80, facecolor='white',\nTraceback (most recent call last):\n  File \"/tmp/mas-review-case-zcxhtnk4/check.py\", line 25, in <module>\n    assert render() == right_only, 'Hiding the left subplot must leave only the unchanged right subplot'\n          ",
+          "candidate_error": "/tmp/mas-review-case-7g8sczx0/check.py:5: UserWarning: The Figure parameters 'tight_layout' and 'constrained_layout' cannot be used together. Please use 'layout' parameter\n  fig = Figure(figsize=(6, 3), dpi=80, facecolor='white',\nTraceback (most recent call last):\n  File \"/tmp/mas-review-case-7g8sczx0/check.py\", line 25, in <module>\n    assert render() == right_only, 'Hiding the left subplot must leave only the unchanged right subplot'\n          ",
+          "comparison": "unresolved"
+        }
+      ],
+      "image_id": "sha256:f88a00b6cfc878eb62965e836134dd9425b0188bfa2b8154d439bda001ed604c",
+      "generated_tests": [
+        {
+          "name": "3D-Subplot vollständig ausblenden und wieder einblenden",
+          "category": "reproduction",
+          "requirement": "Nach set_visible(False) muss das gerenderte Bild so aussehen, als wäre der linke 3D-Subplot nicht vorhanden; der rechte 3D-Subplot bleibt unverändert sichtbar. Nach set_visible(True) muss wieder das Bild mit beiden Subplots erscheinen.",
+          "sha256": "c0b8d48c91e67331021d901fee404651dfa80aabfc863ec296da8e4ffc34a42b",
+          "code": "from matplotlib.backends.backend_agg import FigureCanvasAgg\nfrom matplotlib.figure import Figure\nfrom mpl_toolkits.mplot3d import Axes3D  # Register the projection.\n\nfig = Figure(figsize=(6, 3), dpi=80, facecolor='white',\n             tight_layout=False, constrained_layout=False)\ncanvas = FigureCanvasAgg(fig)\n\ndef render():\n    canvas.draw()\n    return bytes(canvas.buffer_rgba())\n\nblank = render()\nright = fig.add_subplot(1, 2, 2, projection='3d')\nright.scatter(1, 1, 1, c='red')\nright_only = render()\nassert right_only != blank, 'The right subplot must produce visible output'\n\nleft = fig.add_subplot(1, 2, 1, projection='3d', facecolor='lightblue')\nleft.scatter(1, 1, 1, c='blue')\nboth_visible = render()\nassert both_visible != right_only, 'Adding the left subplot must change the image'\n\nleft.set_visible(False)\nassert render() == right_only, 'Hiding the left subplot must leave only the unchanged right subplot'\n\nleft.set_visible(True)\nassert render() == both_visible, 'Showing the left subplot again must restore the original image'\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Agg-Rendervergleich prüft das sichtbare Ergebnis statt nur den Wert von get_visible(). Ein Referenzbild mit ausschließlich dem rechten Subplot zeigt, wie die Abbildung nach dem Ausblenden aussehen muss: Links darf nichts gezeichnet werden, rechts darf sich nichts ändern. Die Baseline zeichnet den kontrastierenden Hintergrund des linken Subplots bereits vor der Sichtbarkeitsprüfung. Ein erneutes Einblenden prüft, dass der ursprüngliche Zustand wiederhergestellt wird.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "e724887a3c1acc1c91e3f2fefb8d9e30bafcf58b3d6d1696dc8f57e77fd90cba",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 1
+    },
+    "official_run_id": "mas_eval_20261126T165721Z_16b2b843",
+    "official_report_path": "results/Archiv/matplotlib__matplotlib-23314_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/matplotlib__matplotlib-23314_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/lib/mpl_toolkits/mplot3d/axes3d.py b/lib/mpl_toolkits/mplot3d/axes3d.py\nindex 9db44b7994..5479bc1af0 100644\n--- a/lib/mpl_toolkits/mplot3d/axes3d.py\n+++ b/lib/mpl_toolkits/mplot3d/axes3d.py\n@@ -387,6 +387,8 @@ class Axes3D(Axes):\n \n     @martist.allow_rasterization\n     def draw(self, renderer):\n+        if not self.get_visible():\n+            return\n         self._unstale_viewLim()\n \n         # draw the background patch\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 25.672,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `set_visible(False)` setzt den Sichtbarkeitsstatus korrekt. `Artist.set_visible` speichert den Wert in `_visible` und markiert das Objekt als `stale` (`lib/matplotlib/artist.py:1008–1018`). `Axes3D.draw` prüft diesen Status aber nicht, bevor es den Hintergrund und, bei aktivierten 3D-Achsen, die Achsenflächen und Achsendekoration zeichnet (`lib/mpl_toolkits/mplot3d/axes3d.py:388–444`). Erst das abschließende `super().draw(renderer)` erreicht die Sichtbarkeitsprüfung in `_AxesBase.draw` (`lib/matplotlib/axes/_base.py:3017–3024`). Sie überspringt den restlichen Zeichenpfad, kann aber die bereits gezeichneten 3D-Elemente nicht rückgängig machen.\n\n**Reparatur:** Nur `lib/mpl_toolkits/mplot3d/axes3d.py` ändern. Direkt am Anfang von `Axes3D.draw`, vor `self._unstale_viewLim()`, dieselbe Prüfung wie im Basis-Zeichenpfad einfügen:\n\n```python\nif not self.get_visible():\n    return\n```\n\nDamit entfallen für unsichtbare 3D-Subplots sowohl alle Zeichenoperationen als auch die Projektions- und Z-Order-Berechnungen. Der Zeichenpfad sichtbarer Subplots bleibt unverändert.\n\n**Randfälle:** Das Ausblenden betrifft den gesamten Subplot, nicht nur den Scatter-Punkt oder die Achsendekoration. Der zweite 3D-Subplot muss sichtbar bleiben; ein späteres `set_visible(True)` soll den ersten beim nächsten Zeichnen wieder vollständig anzeigen. Der Fix ändert die Sichtbarkeit, nicht die Anordnung der Subplots.\n\nDer Befund ergibt sich aus dem backend-unabhängigen Zeichenpfad; das Verhalten unter Qt5Agg wurde nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-eafd98c38e46663e",
+          "status": "complete",
+          "summary_chars": 1531
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 39.236,
+        "agent": "coder",
+        "agent_message": "In `lib/mpl_toolkits/mplot3d/axes3d.py` prüft `Axes3D.draw()` jetzt die Sichtbarkeit, bevor Hintergrund, Achsen oder Daten gezeichnet werden. Damit blendet `set_visible(False)` den gesamten 3D-Subplot aus. Das Layout und der Zeichenpfad sichtbarer Subplots bleiben unverändert.\n\nDer Diff wurde geprüft; Laufzeittests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-eafd98c38e46663e",
+          "report_ids_in_prompt": [
+            "a1-eafd98c38e46663e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1910,
+          "text_sha256": "c43f80d37c69511255acf465a23ca6cd70d57c18b1038d15931060c6bd1b0059",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 133.13,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der frühe Return in `lib/mpl_toolkits/mplot3d/axes3d.py:389–395` unterbindet bei falschem Sichtbarkeitsstatus das Zeichnen des gesamten 3D-Subplots durch `Axes3D.draw`. Der Agg-Test schlägt auch mit dem Patch fehl, zeigt aber nicht, ob der ausgeblendete Subplot weiterhin gezeichnet wird oder ob sich das Bild an anderer Stelle unterscheidet. Ein konkreter Patchfehler ist damit nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 1,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-eafd98c38e46663e",
+          "report_ids_in_prompt": [
+            "a1-eafd98c38e46663e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1910,
+          "text_sha256": "c43f80d37c69511255acf465a23ca6cd70d57c18b1038d15931060c6bd1b0059",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-26T16:57:21.846050+00:00"
+}

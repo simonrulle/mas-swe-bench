@@ -1,0 +1,998 @@
+{
+  "run_id": "20261127T174400Z_098f1f81",
+  "timestamp_utc": "2026-11-27T17:44:00.776340+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-11910",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "d232fd76a85870daf345fd8f8d617fe7802ae194",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 386456,
+    "output_tokens": 20611,
+    "total_tokens": 407067,
+    "model_calls": 72,
+    "duration_seconds": 475.497,
+    "agent_duration_seconds": 29.257,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1011,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1193,
+        "output_tokens": 124
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3022,
+        "output_tokens": 190
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5116,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7432,
+        "output_tokens": 175
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5872,
+        "output_tokens": 170
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6744,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5080,
+        "output_tokens": 157
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5830,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4700,
+        "output_tokens": 153
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6543,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6554,
+        "output_tokens": 293
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6915,
+        "output_tokens": 149
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6024,
+        "output_tokens": 162
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6949,
+        "output_tokens": 103
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6338,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6467,
+        "output_tokens": 134
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4735,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5248,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5111,
+        "output_tokens": 323
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6077,
+        "output_tokens": 97
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4990,
+        "output_tokens": 125
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4223,
+        "output_tokens": 111
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4322,
+        "output_tokens": 254
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4386,
+        "output_tokens": 255
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4367,
+        "output_tokens": 105
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4766,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5010,
+        "output_tokens": 139
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5042,
+        "output_tokens": 85
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4695,
+        "output_tokens": 136
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4109,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4875,
+        "output_tokens": 163
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4458,
+        "output_tokens": 179
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4423,
+        "output_tokens": 85
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3971,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3663,
+        "output_tokens": 156
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3115,
+        "output_tokens": 95
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2030,
+        "output_tokens": 93
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2064,
+        "output_tokens": 428
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1919,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2797,
+        "output_tokens": 127
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4451,
+        "output_tokens": 163
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6249,
+        "output_tokens": 186
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6788,
+        "output_tokens": 117
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6510,
+        "output_tokens": 264
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7954,
+        "output_tokens": 381
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8462,
+        "output_tokens": 442
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8891,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7338,
+        "output_tokens": 218
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6588,
+        "output_tokens": 280
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5998,
+        "output_tokens": 379
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5339,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4922,
+        "output_tokens": 207
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5252,
+        "output_tokens": 128
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5525,
+        "output_tokens": 317
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6759,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6093,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5605,
+        "output_tokens": 156
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5295,
+        "output_tokens": 309
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6186,
+        "output_tokens": 165
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7101,
+        "output_tokens": 120
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7413,
+        "output_tokens": 2028
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6592,
+        "output_tokens": 138
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8002,
+        "output_tokens": 1311
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7237,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5848,
+        "output_tokens": 322
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4297,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4002,
+        "output_tokens": 165
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4105,
+        "output_tokens": 198
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2879,
+        "output_tokens": 1537
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7376,
+        "output_tokens": 2446
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9213,
+        "output_tokens": 2339
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 12184,
+      "read_file": 306698,
+      "apply_patch": 230,
+      "replace_text": 78,
+      "get_git_diff": 5146
+    },
+    "tool_calls": 212,
+    "tool_calls_by_name": {
+      "search_code": 88,
+      "read_file": 120,
+      "apply_patch": 2,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 21,
+    "failed_tool_calls_by_name": {
+      "search_code": 20,
+      "apply_patch": 1
+    },
+    "patch_attempts": 3,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 20\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 187470,
+        "output_tokens": 5785,
+        "model_calls": 39
+      },
+      "coder": {
+        "input_tokens": 179518,
+        "output_tokens": 8504,
+        "model_calls": 30
+      },
+      "test_designer": {
+        "input_tokens": 2879,
+        "output_tokens": 1537,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 16589,
+        "output_tokens": 4785,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die Nachlese bestätigt den entscheidenden Datenfluss: Nur die Vergleichskopie erhält den alten Zielnamen. Das erzeugte AlterField erhält dagegen das unveränderte Zielfeld oder einen Klon davon (django/db/migrations/autodetector.py:972–995). Damit ist der im Issue beschriebene Weg, auf dem der alte Name in die Operation gelangt, im gezeigten Code unterbrochen. Die Anwendung der Migration ist nicht durch einen Verhaltenstest bestätigt.",
+    "review_checks": {
+      "issue_alignment": "Der Patch setzt eine bereits erkannte Feldumbenennung voraus und korrigiert die anschließende Verarbeitung referenzierender Felder. Eine reine PK-Umbenennung wird für den Vergleich normalisiert; bei einer zusätzlichen echten FK-Änderung bleibt der neue Zielzustand erhalten. Die Erkennung der Umbenennung selbst wird nicht geändert.",
+      "analyst_constraints": "Die Warnung vor einer Mutation des Zielfelds ist durch getrennte Feld- und Relationsobjekte adressiert. Die reguläre FK-Abhängigkeitsermittlung verwendet weiterhin das tatsächliche Zielfeld. Die zusätzliche Rename-Abhängigkeit wird an AlterField weitergegeben und vom Matcher erkannt. Der Ausschnitt zeigt, dass der app-interne Sortierer diesen Matcher aufruft; die vollständige Sortierung und app-übergreifende Auflösung sind nicht sichtbar.",
+      "regression_risks": "Die Zweige für Änderungen der Nullbarkeit, temporäre Defaults und den Wechsel zwischen M2M und konkreten Feldern bleiben strukturell unverändert. Die Normalisierung von Modellnamen, ForeignObject-Feldlisten und Through-Modellen bleibt auf der Vergleichskopie erhalten. App-übergreifende Kombinationen sowie die tatsächliche Anwendung einer Migration mit gleichzeitigem RenameField und AlterField sind nicht verifiziert.",
+      "counterexample": "Ein bestehender FK zeigt explizit auf ein eindeutiges Nicht-PK-Feld, das unverändert bleibt. Gleichzeitig wird der PK desselben Zielmodells umbenannt und der FK auf diesen PK umgestellt. Gedanklich bleibt das alte explizite Nicht-PK-Ziel im Vergleich vom normalisierten PK-Ziel verschieden. Die echte Zieländerung löst damit weiterhin ein AlterField aus, das nach Z. 980–995 das neue PK-Ziel statt des alten Vergleichsnamens verwendet.",
+      "test_evidence_assessment": "Nachweisgrad: not_verified. Beim Reproduktionstest wären die Assertions zu genau einem AlterField, null=True, dem korrekten Zielmodell und dem fehlenden beziehungsweise neuen to_field geeignet, den Fehler bei einem erkannten Rename zu messen. Ein erwarteter Baseline-Fehler wäre dort der alte Zielname, nicht eine leere Rename-Liste. Beide Läufe scheitern bereits an der Rename-Vorbedingung; die relevanten Assertions und die Reihenfolge der Operationen werden nicht geprüft. Beim Invariantentest sind genau ein passendes RenameField und kein zusätzliches AlterField ein sinnvoller Erwartungswert für eine korrekte Umsetzung des reinen Renames. Beide Läufe liefern jedoch überhaupt keine Operationen. Das belegt weder eine Regression noch die Erhaltung der Invariante. Warum das Setup keine Operationen liefert, ist aus dem Bericht nicht sicher ableitbar.",
+      "requirement_checks": [
+        {
+          "requirement": "Nach einem erkannten PK-Rename darf ein nötiges AlterField den alten PK-Namen nicht als to_field übernehmen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/autodetector.py:922–937 und der folgende Diff trennen Vergleichs- und Zielfeld. Z. 980–995 geben das unveränderte new_field oder dessen Klon an AlterField weiter.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein unveränderter ForeignKey mit implizitem PK-Ziel soll bei einer reinen PK-Umbenennung kein zusätzliches AlterField auslösen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Rename-Block im Diff von generate_altered_fields() setzt die Vergleichskopie auf das alte Zielmodell und dessen alten PK-Namen zurück. Damit kann die FK-Deconstruction das PK-Ziel auf beiden Seiten implizit darstellen; Z. 972 erzeugt nur bei einer verbleibenden Differenz eine Feldoperation.",
+          "critical": true
+        },
+        {
+          "requirement": "Vergleichsnormalisierung darf weder das Zielfeld noch dessen remote_field verändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/autodetector.py:925–928 kopiert beide Objekte separat. Der folgende Diff weist model, field_name, from_fields, to_fields und through ausschließlich auf der Vergleichsfassung zu.",
+          "critical": true
+        },
+        {
+          "requirement": "Die reguläre FK-Abhängigkeitsermittlung muss den gewünschten neuen Feldzustand statt der normalisierten Vergleichsfassung erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in generate_altered_fields() übergibt new_field an _get_dependencies_for_foreign_key() und comparison_field an deep_deconstruct().",
+          "critical": true
+        },
+        {
+          "requirement": "Eine zusätzliche echte FK-Änderung muss als AlterField nach dem RenameField des referenzierten Felds anwendbar sein.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Diff erzeugt die Abhängigkeit mit dem neuen Zielfeldnamen; django/db/migrations/autodetector.py:413–419 erkennt das passende RenameField und Z. 987–995 reichen die Abhängigkeit weiter. Z. 343–353 zeigen die Suche nach passenden Operationen innerhalb derselben App, enden aber vor dem Eintragen der Kante. Die app-übergreifende Auflösung und die Anwendung der Operationen sind nicht belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein explizites to_field auf ein umbenanntes Feld darf in einem notwendigen AlterField nicht auf den alten Namen zurückfallen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Rückabbildung im Diff von generate_altered_fields() gilt nur für comparison_field, auch bei einem benannten Nicht-PK-Ziel. django/db/migrations/autodetector.py:980–995 baut AlterField aus dem Zielfeld und nicht aus dieser Vergleichsfassung.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Vergleichsnormalisierung für umbenannte Zielmodelle bleibt erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/autodetector.py:931–937 behält die Rückabbildung des Zielmodells bei und beschränkt sie auf comparison_field.remote_field.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Rückabbildung mehrerer ForeignObject-Feldnamen bleibt erhalten und verwendet weiterhin Tupel.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in generate_altered_fields() übernimmt die bestehenden Rückabbildungen für from_fields und to_fields als Tupel auf die Vergleichskopie.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Vergleichsnormalisierung für umbenannte Through-Modelle bleibt erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Through-Block im Diff von generate_altered_fields() setzt bei erkanntem Modell-Rename weiterhin das alte Through-Modell ein, jetzt nur auf comparison_field.remote_field.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/migrations/autodetector.py"
+      ],
+      "code_context_chars": 4523,
+      "code_context_sha256": "0a299fa44bc20e77d4e141edcff33facfd7a1b33ad9ae83e399a1b46c3da0fe6",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "django/db/migrations/autodetector.py"
+      ],
+      "requested_code_chars": 4100,
+      "requested_code_sha256": "0a45d712be755ebd5daf9e7768d69cf5dfc32e494118b7196d1583040e386f5a",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/db/migrations/autodetector.py",
+          "line": 984,
+          "reason": "Den AlterField-Zweig nach dem Deconstruction-Vergleich prüfen: Verwendet er das unveränderte new_field und erhält er die ergänzte Rename-Abhängigkeit?"
+        },
+        {
+          "path": "django/db/migrations/autodetector.py",
+          "line": 335,
+          "reason": "Die Abhängigkeitsauswertung beim Sortieren der Migrationen prüfen: Ordnet der neue Rename-Matcher RenameField vor einem davon abhängigen AlterField ein?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c4dae77e8a45c346",
+        "report_ids_in_prompt": [
+          "a1-c4dae77e8a45c346"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2215,
+        "text_sha256": "a8919c83df63f99252bd4214ce5eb3014c86c58991dc6ae9d4caa6cb9c61bc52",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "alter_field_uses_renamed_primary_key",
+          "category": "reproduction",
+          "requirement": "Wird der referenzierte Primärschlüssel von field_wrong in field_fixed umbenannt und der Fremdschlüssel zugleich nullable, muss das nötige AlterField null=True speichern und auf den neuen Primärschlüssel zeigen. Ein implizites Primärschlüsselziel ist zulässig; to_field='field_wrong' ist es nicht.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-4wt3q9js/check.py\", line 37, in <module>\n    assert ('field_wrong', 'field_fixed') in renames, renames\nAssertionError: []\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-8zo7dl_6/check.py\", line 37, in <module>\n    assert ('field_wrong', 'field_fixed') in renames, renames\nAssertionError: []\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "implicit_fk_needs_no_alter_for_pk_rename",
+          "category": "invariant",
+          "requirement": "Bei einer reinen Primärschlüsselumbenennung folgt ein ansonsten unveränderter ForeignKey seinem impliziten Primärschlüsselziel. Der Autodetektor soll für diese beiden Modelle nur RenameField erzeugen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-wub9wooe/check.py\", line 35, in <module>\n    assert len(ops) == 1, ops\nAssertionError: []\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-mnwy_mg_/check.py\", line 35, in <module>\n    assert len(ops) == 1, ops\nAssertionError: []\n",
+          "comparison": "invalid_baseline"
+        }
+      ],
+      "image_id": "sha256:1b7d3771528b12af143276c9b57be675401ca31c7f7acf3f8ea6b9cbb31f9373",
+      "generated_tests": [
+        {
+          "name": "alter_field_uses_renamed_primary_key",
+          "category": "reproduction",
+          "requirement": "Wird der referenzierte Primärschlüssel von field_wrong in field_fixed umbenannt und der Fremdschlüssel zugleich nullable, muss das nötige AlterField null=True speichern und auf den neuen Primärschlüssel zeigen. Ein implizites Primärschlüsselziel ist zulässig; to_field='field_wrong' ist es nicht.",
+          "sha256": "1752f0ffcd338c639c1d6a26d0d401cf9550095a0f5c95afe4430ebc4bf4f496",
+          "code": "from django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='migration-test', INSTALLED_APPS=[])\n\nimport django\ndjango.setup()\n\nfrom django.db import migrations, models\nfrom django.db.migrations.autodetector import MigrationAutodetector\nfrom django.db.migrations.graph import MigrationGraph\nfrom django.db.migrations.questioner import MigrationQuestioner\nfrom django.db.migrations.state import ModelState, ProjectState\n\n\ndef make_state(pk_name, nullable):\n    state = ProjectState()\n    state.add_model(ModelState('app1', 'ModelA', [\n        (pk_name, models.CharField('field1', max_length=50, primary_key=True)),\n    ]))\n    state.add_model(ModelState('app1', 'ModelB', [\n        ('id', models.AutoField(primary_key=True)),\n        ('field_fk', models.ForeignKey('app1.ModelA', to_field=pk_name,\n                                      null=nullable, on_delete=models.CASCADE)),\n    ]))\n    return state\n\n\nchanges = MigrationAutodetector(\n    make_state('field_wrong', False),\n    make_state('field_fixed', True),\n    MigrationQuestioner({'ask_rename': True}),\n).changes(graph=MigrationGraph())\nops = [op for migration in changes.get('app1', []) for op in migration.operations]\nrenames = [(op.old_name, op.new_name) for op in ops\n           if isinstance(op, migrations.RenameField) and op.model_name.lower() == 'modela']\nassert ('field_wrong', 'field_fixed') in renames, renames\nalters = [op for op in ops if isinstance(op, migrations.AlterField)\n          and op.model_name.lower() == 'modelb' and op.name == 'field_fk']\nassert len(alters) == 1, ops\nkwargs = alters[0].field.deconstruct()[3]\nassert kwargs.get('null') is True, kwargs\nassert kwargs['to'].lower() == 'app1.modela', kwargs\nassert kwargs.get('to_field') in (None, 'field_fixed'), kwargs\n"
+        },
+        {
+          "name": "implicit_fk_needs_no_alter_for_pk_rename",
+          "category": "invariant",
+          "requirement": "Bei einer reinen Primärschlüsselumbenennung folgt ein ansonsten unveränderter ForeignKey seinem impliziten Primärschlüsselziel. Der Autodetektor soll für diese beiden Modelle nur RenameField erzeugen.",
+          "sha256": "4c8d8105de2c50ccf1a9a1fa60ed96018c8f80d970827cdd6af15608f820286b",
+          "code": "from django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='migration-test', INSTALLED_APPS=[])\n\nimport django\ndjango.setup()\n\nfrom django.db import migrations, models\nfrom django.db.migrations.autodetector import MigrationAutodetector\nfrom django.db.migrations.graph import MigrationGraph\nfrom django.db.migrations.questioner import MigrationQuestioner\nfrom django.db.migrations.state import ModelState, ProjectState\n\n\ndef make_state(pk_name):\n    state = ProjectState()\n    state.add_model(ModelState('app1', 'ModelA', [\n        (pk_name, models.CharField('field1', max_length=50, primary_key=True)),\n    ]))\n    state.add_model(ModelState('app1', 'ModelB', [\n        ('id', models.AutoField(primary_key=True)),\n        ('field_fk', models.ForeignKey('app1.ModelA', blank=True, null=True,\n                                      on_delete=models.CASCADE)),\n    ]))\n    return state\n\n\nchanges = MigrationAutodetector(\n    make_state('field_wrong'),\n    make_state('field_fixed'),\n    MigrationQuestioner({'ask_rename': True}),\n).changes(graph=MigrationGraph())\nops = [op for migration in changes.get('app1', []) for op in migration.operations]\nassert len(ops) == 1, ops\nrename = ops[0]\nassert isinstance(rename, migrations.RenameField), rename\nassert (rename.model_name.lower(), rename.old_name, rename.new_name) == (\n    'modela', 'field_wrong', 'field_fixed',\n), rename\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest kombiniert die Umbenennung des Primärschlüssels mit einer Änderung der Nullbarkeit am Fremdschlüssel. Dadurch ist ein AlterField fachlich nötig. Das Ziel wird im Modellzustand explizit angegeben, damit der im Analystenbericht beschriebene Vergleichspfad geprüft wird. Entscheidend ist das serialisierte Migrationsfeld: Es darf den alten Namen nicht enthalten. Der Invariantentest prüft separat den Fall aus der Issue ohne weitere Änderung am Fremdschlüssel und mit implizitem Primärschlüsselziel.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "691b5030e7918344506402c02a8f9fc8ff2a4fd6f14731e02682a6f4672ea23a",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T175157Z_1dec15f9",
+    "official_report_path": "results/Archiv/django__django-11910_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-11910_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/migrations/autodetector.py b/django/db/migrations/autodetector.py\nindex 1c40161c7f..803b876707 100644\n--- a/django/db/migrations/autodetector.py\n+++ b/django/db/migrations/autodetector.py\n@@ -1,3 +1,4 @@\n+import copy\n import functools\n import re\n from itertools import chain\n@@ -409,6 +410,13 @@ class MigrationAutodetector:\n                 isinstance(operation, operations.DeleteModel) and\n                 operation.name_lower == dependency[1].lower()\n             )\n+        # Renamed field\n+        elif dependency[3] == 'rename':\n+            return (\n+                isinstance(operation, operations.RenameField) and\n+                operation.model_name_lower == dependency[1].lower() and\n+                operation.new_name_lower == dependency[2].lower()\n+            )\n         # Field being altered\n         elif dependency[2] is not None and dependency[3] == \"alter\":\n             return (\n@@ -913,43 +921,54 @@ class MigrationAutodetector:\n             old_field = self.old_apps.get_model(app_label, old_model_name)._meta.get_field(old_field_name)\n             new_field = self.new_apps.get_model(app_label, model_name)._meta.get_field(field_name)\n             dependencies = []\n+            # Keep rename normalization out of the field used by AlterField.\n+            comparison_field = new_field\n+            if new_field.remote_field:\n+                comparison_field = copy.copy(new_field)\n+                comparison_field.remote_field = copy.copy(new_field.remote_field)\n             # Implement any model renames on relations; these are handled by RenameModel\n             # so we need to exclude them from the comparison\n-            if hasattr(new_field, \"remote_field\") and getattr(new_field.remote_field, \"model\", None):\n+            if getattr(new_field.remote_field, \"model\", None):\n                 rename_key = (\n                     new_field.remote_field.model._meta.app_label,\n                     new_field.remote_field.model._meta.model_name,\n                 )\n                 if rename_key in self.renamed_models:\n-                    new_field.remote_field.model = old_field.remote_field.model\n+                    comparison_field.remote_field.model = old_field.remote_field.model\n                 # Handle ForeignKey which can only have a single to_field.\n                 remote_field_name = getattr(new_field.remote_field, 'field_name', None)\n                 if remote_field_name:\n                     to_field_rename_key = rename_key + (remote_field_name,)\n                     if to_field_rename_key in self.renamed_fields:\n-                        new_field.remote_field.field_name = old_field.remote_field.field_name\n+                        # ForeignKey.deconstruct() omits to_field only when it\n+                        # matches the related model's primary key.\n+                        comparison_field.remote_field.model = self.old_apps.get_model(\n+                            rename_key[0], self.renamed_models.get(rename_key, rename_key[1]),\n+                        )\n+                        comparison_field.remote_field.field_name = self.renamed_fields[to_field_rename_key]\n+                        dependencies.append(to_field_rename_key + ('rename',))\n                 # Handle ForeignObjects which can have multiple from_fields/to_fields.\n                 from_fields = getattr(new_field, 'from_fields', None)\n                 if from_fields:\n                     from_rename_key = (app_label, model_name)\n-                    new_field.from_fields = tuple([\n+                    comparison_field.from_fields = tuple([\n                         self.renamed_fields.get(from_rename_key + (from_field,), from_field)\n                         for from_field in from_fields\n                     ])\n-                    new_field.to_fields = tuple([\n+                    comparison_field.to_fields = tuple([\n                         self.renamed_fields.get(rename_key + (to_field,), to_field)\n                         for to_field in new_field.to_fields\n                     ])\n                 dependencies.extend(self._get_dependencies_for_foreign_key(new_field))\n-            if hasattr(new_field, \"remote_field\") and getattr(new_field.remote_field, \"through\", None):\n+            if getattr(new_field.remote_field, \"through\", None):\n                 rename_key = (\n                     new_field.remote_field.through._meta.app_label,\n                     new_field.remote_field.through._meta.model_name,\n                 )\n                 if rename_key in self.renamed_models:\n-                    new_field.remote_field.through = old_field.remote_field.through\n+                    comparison_field.remote_field.through = old_field.remote_field.through\n             old_field_dec = self.deep_deconstruct(old_field)\n-            new_field_dec = self.deep_deconstruct(new_field)\n+            new_field_dec = self.deep_deconstruct(comparison_field)\n             if old_field_dec != new_field_dec:\n                 both_m2m = old_field.many_to_many and new_field.many_to_many\n                 neither_m2m = not old_field.many_to_many and not new_field.many_to_many\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 164.116,
+        "agent": "analyst",
+        "agent_message": "**Analyst:** Die wahrscheinliche Ursache liegt in `django/db/migrations/autodetector.py`, `generate_altered_fields()`. `new_field` wird direkt aus dem neuen Modellzustand geholt (Z. 914). Um eine erkannte Umbenennung beim Vergleich auszublenden, setzt der Code auf genau diesem Objekt `remote_field.field_name` auf den alten Namen zurück (Z. 925–930). Derselbe Block setzt auch das Zielmodell und gegebenenfalls `from_fields` und `to_fields` für den Vergleich um (Z. 918–942). Wird anschließend wegen einer weiteren Änderung ein `AlterField` mit diesem Feld erzeugt, kann der nur für den Vergleich gedachte alte Name als `to_field='field_wrong'` in die Migration gelangen.\n\n**Reparatur:** In `generate_altered_fields()` das unveränderte Zielfeld von der Vergleichsfassung trennen. Die Rename-Normalisierung nur auf einer Kopie mit unabhängigem `remote_field` ausführen; das normalisierte Feld ausschließlich zum Vergleich verwenden und für `AlterField` das unveränderte Zielfeld verwenden. Auch die Abhängigkeitsermittlung direkt nach der Normalisierung (Z. 943) darf nicht versehentlich den alten Zielnamen als gewünschten Zustand behandeln. Ob für eine gleichzeitige echte FK-Änderung eine zusätzliche Abhängigkeit zu `RenameField` nötig ist, bleibt offen: Der vorliegende Ausschnitt belegt die Mutationen, nicht die abschließende Operationssortierung.\n\n**Randfälle:** Eine reine PK-Umbenennung mit implizitem FK-Ziel sollte kein zusätzliches `AlterField` erzeugen. Bei einer gleichzeitigen FK-Änderung muss ein nötiges `AlterField` nach dem Rename anwendbar sein und entweder das PK-Ziel weiter implizit lassen oder den neuen Namen verwenden. Ein explizites `to_field` auf ein umbenanntes Feld darf ebenfalls nicht auf den alten Namen zurückfallen.\n\n**Coder:** Keine Dateien geändert; es existiert kein Patch. Keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c4dae77e8a45c346",
+          "status": "complete",
+          "summary_chars": 1836
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 366.6,
+        "agent": "coder",
+        "agent_message": "Geändert: `django/db/migrations/autodetector.py`.\n\nDer Migrationsdetektor gleicht umbenannte Beziehungsziele jetzt nur noch auf einer Kopie des Felds ab. Dadurch erzeugt eine reine Primärschlüssel-Umbenennung kein zusätzliches `AlterField` für den Fremdschlüssel. Ist wegen einer weiteren Änderung ein `AlterField` nötig, verwendet es die unveränderte neue Felddefinition statt des alten `to_field`-Namens und wird nach dem zugehörigen `RenameField` eingeordnet.\n\nDer Diff wurde geprüft. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "get_git_diff",
+          "search_code",
+          "read_file",
+          "search_code"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c4dae77e8a45c346",
+          "report_ids_in_prompt": [
+            "a1-c4dae77e8a45c346"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2215,
+          "text_sha256": "a8919c83df63f99252bd4214ce5eb3014c86c58991dc6ae9d4caa6cb9c61bc52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 475.497,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die Nachlese bestätigt den entscheidenden Datenfluss: Nur die Vergleichskopie erhält den alten Zielnamen. Das erzeugte AlterField erhält dagegen das unveränderte Zielfeld oder einen Klon davon (django/db/migrations/autodetector.py:972–995). Damit ist der im Issue beschriebene Weg, auf dem der alte Name in die Operation gelangt, im gezeigten Code unterbrochen. Die Anwendung der Migration ist nicht durch einen Verhaltenstest bestätigt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c4dae77e8a45c346",
+          "report_ids_in_prompt": [
+            "a1-c4dae77e8a45c346"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2215,
+          "text_sha256": "a8919c83df63f99252bd4214ce5eb3014c86c58991dc6ae9d4caa6cb9c61bc52",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T17:51:57.838416+00:00"
+}

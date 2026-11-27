@@ -1,0 +1,616 @@
+{
+  "run_id": "20261127T172800Z_03ea8bc4",
+  "timestamp_utc": "2026-11-27T17:28:00.128517+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-11620",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "514efa3129792ec2abb2444f3e7aeb3f21a38386",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 75400,
+    "output_tokens": 7745,
+    "total_tokens": 83145,
+    "model_calls": 21,
+    "duration_seconds": 165.553,
+    "agent_duration_seconds": 7.241,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1260,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1005,
+        "output_tokens": 97
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1216,
+        "output_tokens": 175
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4510,
+        "output_tokens": 214
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5536,
+        "output_tokens": 138
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7611,
+        "output_tokens": 185
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4671,
+        "output_tokens": 710
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1896,
+        "output_tokens": 152
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2091,
+        "output_tokens": 76
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3264,
+        "output_tokens": 20
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3310,
+        "output_tokens": 19
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3841,
+        "output_tokens": 112
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2805,
+        "output_tokens": 40
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2824,
+        "output_tokens": 61
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3178,
+        "output_tokens": 19
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3544,
+        "output_tokens": 163
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2119,
+        "output_tokens": 269
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2926,
+        "output_tokens": 1093
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6249,
+        "output_tokens": 2125
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8336,
+        "output_tokens": 1823
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3208,
+        "output_tokens": 145
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 6007,
+      "read_file": 27576,
+      "replace_text": 126,
+      "get_git_diff": 955
+    },
+    "tool_calls": 31,
+    "tool_calls_by_name": {
+      "search_code": 16,
+      "read_file": 12,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 2,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 8483,
+        "output_tokens": 675,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 24549,
+        "output_tokens": 1519,
+        "model_calls": 6
+      },
+      "coder": {
+        "input_tokens": 24857,
+        "output_tokens": 510,
+        "model_calls": 8
+      },
+      "test_designer": {
+        "input_tokens": 2926,
+        "output_tokens": 1093,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14585,
+        "output_tokens": 3948,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch fängt das erneut ausgelöste Http404 genau dort ab, wo die technische 404-Seite den Pfad für „Raised by“ ein zweites Mal auflöst. Die ursprüngliche Ausnahme bleibt als Fehlergrund erhalten. Die Nachlese widerlegt die zentrale Sorge zum entfernten Import: Die Funktion prüft die Ausnahme-Argumente und verwendet dort keinen Resolver404-Namen.",
+    "review_checks": {
+      "issue_alignment": "Der Diff behebt den Fehler in der Debug-Darstellung, ohne die eigentliche URL-Auflösung zu ändern. Http404 bricht die erste Auflösung weiterhin ab; ValueError bleibt ein Signal zum Weiterprobieren. Für ein gewöhnliches Http404 rendert die Debug-Funktion eine HTML-404 mit dem Grund aus der ursprünglichen Ausnahme.",
+      "analyst_constraints": "Die Analyse der zweiten Auflösung trifft zu. Die behauptete separate Resolver404-Typprüfung existiert dagegen nicht: django/views/debug.py:461–477 liest die Schlüssel `path` und `tried` aus den Ausnahme-Argumenten. Diese Behandlung bleibt unverändert. Der Konverter kann beim Ermitteln von „Raised by“ weiterhin erneut aufgerufen werden; der Patch unterdrückt dort Http404, nicht beliebige andere Ausnahmen.",
+      "regression_risks": "Der breitere Catch umfasst weiterhin Resolver404 und lässt den Erfolgszweig für den View-Namen unverändert. Auch die Sonderbehandlung leerer und voreingestellter URLconfs bleibt unverändert. Der konfigurierte 404-Handler bei DEBUG=False wurde nicht direkt geprüft: Sein Dispatch liegt außerhalb des Diffs und ist im gezeigten Produktionscode nicht enthalten.",
+      "counterexample": "Ein Konverter wirft `Http404()` ohne Argumente. Der Zugriff auf `exception.args[0]` scheitert in django/views/debug.py:461–469 jeweils mit IndexError; die Funktion verwendet den Request-Pfad und eine leere Musterliste, ohne in den Sonderzweig für leere URLconfs zu gehen. Wirft der Konverter beim zweiten Auflösen erneut Http404, bleibt „Raised by“ leer und die Funktion liefert eine technische HTML-404 ohne Meldungstext.",
+      "test_evidence_assessment": "reproduction_improved. Der generierte Reproduktionstest prüft Status 404, den Medientyp text/html, den ursprünglichen Meldungstext und dass keine View aufgerufen wird. Das passende Folgemuster macht den Test empfindlich gegen eine fälschliche Behandlung als ValueError. FAIL auf der Baseline mit Traceback in der zweiten Auflösung und PASS auf dem Patch stützen die Reparatur für diesen Fall. Der ValueError-Test prüft im Fallback-Fall Status 200 und den exakten Antworttext, ohne Fallback Status 404 und den spezifischen Routennamen. Sein PASS/PASS belegt nur diese erhaltene Invariante. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei DEBUG=True führt ein gewöhnliches Http404 aus to_python() zu einer technischen HTML-Antwort mit Status 404.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/views/debug.py:483–487 fängt das erneut ausgelöste Http404 ab; Zeile 512 gibt HttpResponseNotFound mit text/html zurück. Der generierte Reproduktionstest prüft Status und Medientyp.",
+          "critical": true
+        },
+        {
+          "requirement": "Http404 aus to_python() beendet die ursprüngliche Auflösung, statt ein späteres passendes Muster als Fallback zu verwenden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/urls/resolvers.py:258–263 behandelt nur ValueError als Nicht-Match. In django/core/handlers/base.py:100–102 entweicht Http404 aus der Auflösung, bevor der Handler einen Callback oder request.resolver_match erhält. Der Reproduktionstest bestätigt, dass keine View aufgerufen wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Debug-Seite verwendet den ursprünglichen Fehlergrund, statt ein gewöhnliches Converter-Http404 als bloßen URL-Muster-Miss darzustellen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/views/debug.py:466–469 setzt bei einer gewöhnlichen Textmeldung `tried` auf eine leere Liste. Zeilen 486–487 ersetzen die ursprüngliche Ausnahme nicht; Zeile 507 übergibt `str(exception)` als `reason`. Der Reproduktionstest findet die Meldung im Antworttext.",
+          "critical": true
+        },
+        {
+          "requirement": "ValueError aus to_python() bleibt ein Nicht-Match und lässt ein passendes Folgemuster zum Zug kommen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/urls/resolvers.py:258–263 gibt bei ValueError unverändert None zurück. Der generierte Invariantentest bestätigt auf beiden Ständen die normale Antwort der Fallback-View.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein vom Konverter propagiertes gewöhnliches Http404 aus get_object_or_404() wird wie ein direkt ausgelöstes Http404 behandelt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/urls/resolvers.py:258–263 lässt die Ausnahme propagieren; django/views/debug.py:483–487 behandelt ein erneut ausgelöstes Http404 nach Ausnahmetyp, unabhängig von seiner Herkunft. Der Helper selbst wurde im generierten Test nicht aufgerufen.",
+          "critical": false
+        },
+        {
+          "requirement": "Wenn nach ValueError kein Folgemuster passt, zeigt die normale technische Resolver-404 weiterhin die versuchten Muster.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/views/debug.py:466–477 liest `tried` unverändert aus der ursprünglichen Ausnahme; Zeile 506 übergibt es dem Template. Der Invariantentest findet auf beiden Ständen Status 404 und den eindeutigen Routennamen.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Unterscheidung zwischen Resolver-Musterliste und gewöhnlichem Fehlergrund bleibt nach Entfernen des Resolver404-Imports funktionsfähig.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/views/debug.py:461–477 unterscheidet anhand der Payload-Schlüssel `path` und `tried`, nicht anhand des Typs Resolver404. Zeilen 505–507 übergeben Pfad, Musterliste und ursprünglichen Grund getrennt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Http404 bei der optionalen zweiten Auflösung lässt „Raised by“ leer und verhindert nicht das Rendern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/views/debug.py:483–489 initialisiert `caller` leer und überspringt beim Http404 den Erfolgszweig. Zeilen 500–512 rendern anschließend die Antwort mit diesem leeren Wert.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einem Http404 aus einer View bleibt „Raised by“ erhalten, sofern die optionale Auflösung erfolgreich ist.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/views/debug.py:488–498 übernimmt weiterhin Name und Modul aus dem erfolgreichen Resolver-Ergebnis; Zeile 510 übergibt den Namen an das Template.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei DEBUG=False bleibt der konfigurierte 404-Handler zuständig.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der relevante Zweig in django/core/handlers/exception.py ist nicht im Produktionsausschnitt enthalten, und beide generierten Tests verwenden DEBUG=True. Der Diff ändert den Dispatch nicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/views/debug.py",
+        "django/urls/resolvers.py",
+        "django/core/handlers/base.py"
+      ],
+      "code_context_chars": 4017,
+      "code_context_sha256": "9cd14b47fc1c4a8de2502651bb140c9a98e5d1cd728988128a708737c9b06827",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/views/debug.py"
+      ],
+      "requested_code_chars": 3189,
+      "requested_code_sha256": "2b17c28fb160f2ebd2064d3be9b8bab8d51560c7403e42521a5351c825881a29",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/views/debug.py",
+          "line": 467,
+          "reason": "Die Klassifikation der ursprünglichen Ausnahme prüfen: Gibt es die behauptete separate Resolver404-Prüfung, und wie werden ein gewöhnliches oder argumentloses Http404 von einer Resolver-404 unterschieden?"
+        },
+        {
+          "path": "django/views/debug.py",
+          "line": 505,
+          "reason": "Prüfen, welche Ausnahme den Fehlergrund im Template-Kontext liefert und wie dieser neben den versuchten Mustern und „Raised by“ übergeben wird."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-e05fcc00e5eefbc9",
+        "report_ids_in_prompt": [
+          "a1-e05fcc00e5eefbc9"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2718,
+        "text_sha256": "726b669c09f4db0d9717d29ffcb9beb3c049f0bda3be5f770412a5f8e78dd9da",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "converter_http404_stops_resolution_and_shows_debug_reason",
+          "category": "reproduction",
+          "requirement": "Bei DEBUG=True soll Http404 aus to_python() eine HTML-Antwort mit Status 404 und dem ursprünglichen Fehlergrund liefern. Ein späteres passendes URL-Muster soll dabei nicht zur Ausführung kommen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ile \"/testbed/django/core/handlers/exception.py\", line 36, in inner\n    response = response_for_exception(request, exc)\n  File \"/testbed/django/core/handlers/exception.py\", line 44, in response_for_exception\n    response = debug.technical_404_response(request, exc)\n  File \"/testbed/django/views/debug.py\", line 485, in technical_404_response\n    resolver_match = resolve(request.path)\n  File \"/testbed/django/urls/base.py\", line 25, in resolve\n    r",
+          "candidate_error": "Not Found: /inventory/sku-missing/\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "converter_valueerror_remains_a_non_match",
+          "category": "invariant",
+          "requirement": "ValueError aus to_python() bedeutet weiterhin, dass dieses Muster nicht passt: Ein passendes Folgemuster liefert seine normale Antwort. Ohne passendes Folgemuster zeigt die technische 404 das versuchte URL-Muster an.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "Not Found: /without-fallback/unknown/\n",
+          "candidate_error": "Not Found: /without-fallback/unknown/\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:6c99f08e757436b33640c2a68bfa4572aad8dcdfe78adf77905dc7e25945aa47",
+      "generated_tests": [
+        {
+          "name": "converter_http404_stops_resolution_and_shows_debug_reason",
+          "category": "reproduction",
+          "requirement": "Bei DEBUG=True soll Http404 aus to_python() eine HTML-Antwort mit Status 404 und dem ursprünglichen Fehlergrund liefern. Ein späteres passendes URL-Muster soll dabei nicht zur Ausführung kommen.",
+          "sha256": "fbfe2c0908ab50262f7a76b24ea62622186be114b0b4971a0f1e9f53a61f5093",
+          "code": "import django\nfrom django.conf import settings\nfrom django.http import Http404, HttpResponse\nfrom django.test import Client\nfrom django.urls import path, register_converter\n\nsettings.configure(DEBUG=True, SECRET_KEY='test-key', ROOT_URLCONF=__name__, ALLOWED_HOSTS=['testserver'])\ndjango.setup()\n\nreason = 'No inventory record for sku-missing'\nview_calls = []\n\nclass InventoryConverter:\n    regex = '[a-z-]+'\n\n    def to_python(self, value):\n        raise Http404('No inventory record for ' + value)\n\n    def to_url(self, value):\n        return value\n\ndef item_view(request, key):\n    view_calls.append(key)\n    return HttpResponse('unexpected success')\n\nregister_converter(InventoryConverter, 'inventory_record')\nurlpatterns = [\n    path('inventory/<inventory_record:key>/', item_view),\n    path('inventory/<str:key>/', item_view),\n]\n\nresponse = Client().get('/inventory/sku-missing/')\nassert response.status_code == 404, response.status_code\nassert response['Content-Type'].split(';', 1)[0] == 'text/html', response['Content-Type']\nassert reason.encode('ascii') in response.content, response.content\nassert not view_calls, view_calls\n"
+        },
+        {
+          "name": "converter_valueerror_remains_a_non_match",
+          "category": "invariant",
+          "requirement": "ValueError aus to_python() bedeutet weiterhin, dass dieses Muster nicht passt: Ein passendes Folgemuster liefert seine normale Antwort. Ohne passendes Folgemuster zeigt die technische 404 das versuchte URL-Muster an.",
+          "sha256": "20adc4276016f701e04df91594ed6259627b2c415e493f42a4b4df4ec6ed2e3f",
+          "code": "import django\nfrom django.conf import settings\nfrom django.http import HttpResponse\nfrom django.test import Client\nfrom django.urls import path, register_converter\n\nsettings.configure(DEBUG=True, SECRET_KEY='test-key', ROOT_URLCONF=__name__, ALLOWED_HOSTS=['testserver'])\ndjango.setup()\n\nclass RejectingConverter:\n    regex = '[a-z]+'\n\n    def to_python(self, value):\n        raise ValueError('not a recognized key')\n\n    def to_url(self, value):\n        return value\n\ndef primary_view(request, key):\n    return HttpResponse('primary:' + key)\n\ndef fallback_view(request, key):\n    return HttpResponse('fallback:' + key)\n\nregister_converter(RejectingConverter, 'rejecting_key')\nurlpatterns = [\n    path('with-fallback/<rejecting_key:key>/', primary_view),\n    path('with-fallback/<str:key>/', fallback_view),\n    path('without-fallback/<rejecting_key:key>/', primary_view, name='strict-key-route'),\n]\n\nclient = Client()\nresponse = client.get('/with-fallback/unknown/')\nassert response.status_code == 200, response.status_code\nassert response.content == b'fallback:unknown', response.content\n\nresponse = client.get('/without-fallback/unknown/')\nassert response.status_code == 404, response.status_code\nassert b'strict-key-route' in response.content, response.content\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft die sichtbare HTTP-Antwort bei DEBUG=True: Ein gewöhnliches Http404 aus dem Konverter muss die Auflösung abbrechen und als technische 404 mit dem ursprünglichen Fehlergrund erscheinen. Ein ebenfalls passendes Folgemuster verhindert, dass eine Umdeutung zu ValueError den Test versehentlich bestehen lässt. Auf der Baseline entweicht das Http404 bei der erneuten Auflösung für die Debug-Seite. Der Test legt nicht fest, ob eine Reparatur diese zweite Auflösung beibehält. Der Invariantentest sichert das bestehende Weiterprobieren bei ValueError sowohl mit als auch ohne passendes Folgemuster ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8e2998c441791023300607ed0907a8024431cdd03caea99e705a73c0f3f2cb02",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T173047Z_8fc116e0",
+    "official_report_path": "results/Archiv/django__django-11620_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-11620_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/views/debug.py b/django/views/debug.py\nindex cb3e8c7ec1..86da47ee20 100644\n--- a/django/views/debug.py\n+++ b/django/views/debug.py\n@@ -5,10 +5,10 @@ import types\n from pathlib import Path\n \n from django.conf import settings\n-from django.http import HttpResponse, HttpResponseNotFound\n+from django.http import Http404, HttpResponse, HttpResponseNotFound\n from django.template import Context, Engine, TemplateDoesNotExist\n from django.template.defaultfilters import pprint\n-from django.urls import Resolver404, resolve\n+from django.urls import resolve\n from django.utils import timezone\n from django.utils.datastructures import MultiValueDict\n from django.utils.encoding import force_str\n@@ -483,7 +483,7 @@ def technical_404_response(request, exception):\n     caller = ''\n     try:\n         resolver_match = resolve(request.path)\n-    except Resolver404:\n+    except Http404:\n         pass\n     else:\n         obj = resolver_match.func\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 4.749,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Es liegt noch kein Patch vor. Kläre anhand des Aufrufpfads, warum ein aus to_python() propagiertes Http404 bei DEBUG=True als generischer Serverfehler endet. Prüfe insbesondere, ob die technische 404-Ansicht die URL erneut auflöst und dabei dieselbe Ausnahme auslöst. Bestimme, wo sich die technische 404-Antwort erzeugen lässt, ohne das Weiterprobieren bei ValueError zu verändern.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 43.457,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** Die technische 404-Ansicht löst den Pfad ein zweites Mal auf. Dabei ruft sie denselben Konverter erneut auf, fängt dessen `Http404` aber nicht ab. Die technische 404-Antwort wird deshalb nicht fertig gerendert.\n\n- In `django/urls/resolvers.py:264–269` fängt `RoutePattern.match()` nur `ValueError` aus `to_python()` ab und meldet damit „kein Match“. `URLResolver.resolve()` probiert dann das nächste Muster. Ein gewöhnliches `Http404` propagiert dagegen und beendet die Auflösung, bevor `BaseHandler._get_response()` `request.resolver_match` setzen kann (`django/core/handlers/base.py:100–102`).\n- `response_for_exception()` erkennt das ursprüngliche `Http404` korrekt und ruft bei `DEBUG=True` `technical_404_response(request, exc)` auf (`django/core/handlers/exception.py:41–46`).\n- `technical_404_response()` ruft `resolve()` erneut auf, nur um „Raised by“ zu befüllen (`django/views/debug.py:482–487`). Der Block fängt nur `Resolver404`, eine Unterklasse von `Http404`. Das erneut ausgelöste gewöhnliche `Http404` entweicht damit aus der Fehlerbehandlung. Das erklärt den generischen Serverfehler; der genaue Klartext-Fallback ist im Repository nicht belegt.\n\n**Reparatur:** In `django/views/debug.py` `Http404` importieren und den `except`-Block **um die optionale zweite Auflösung** von `Resolver404` auf `Http404` erweitern. Die separate `Resolver404`-Prüfung weiter oben bleibt unverändert: Sie entscheidet, ob die Seite die versuchten URL-Muster oder den ursprünglichen Fehlergrund anzeigt. Wenn die zweite Auflösung mit `Http404` scheitert, bleibt „Raised by“ leer und das bestehende Template rendert `str(exception)` aus der ursprünglichen Ausnahme als HTTP 404. Für diesen Minimalpatch sind keine Änderungen am Resolver, Handler oder Template nötig; der Konverter wird bei der Debug-Anzeige weiterhin erneut aufgerufen.\n\n**Randfälle:** `ValueError` muss weiterhin zum nächsten Muster führen; passt keines, bleibt die technische 404 mit der Liste der versuchten Muster erhalten. `Http404` aus einem Konverter muss dagegen auch bei einem späteren passenden Muster abbrechen und bei `DEBUG=True` den ursprünglichen Grund anzeigen, etwa die Meldung von `get_object_or_404()`. Ein `Http404` aus einer erfolgreich aufgelösten View behält „Raised by“, und bei `DEBUG=False` bleibt der konfigurierte 404-Handler zuständig.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-e05fcc00e5eefbc9",
+          "status": "complete",
+          "summary_chars": 2339
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 47.97,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-e05fcc00e5eefbc9] lokalisiert den Fehler konkret: Die technische 404-Ansicht löst den Pfad für „Raised by“ erneut auf und fängt dabei nur Resolver404, nicht das vom Konverter ausgelöste Http404. Da noch kein Patch vorliegt, soll der Coder den Ausnahmefang nur um diese optionale zweite Auflösung erweitern und einen Regressionstest ergänzen, der bei DEBUG=True den Status 404 und die ursprüngliche Fehlermeldung auch bei einem späteren passenden URL-Muster prüft. Das bisherige ValueError-Verhalten bleibt unverändert.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e05fcc00e5eefbc9",
+          "report_ids_in_prompt": [
+            "a1-e05fcc00e5eefbc9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2718,
+          "text_sha256": "726b669c09f4db0d9717d29ffcb9beb3c049f0bda3be5f770412a5f8e78dd9da",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 70.713,
+        "agent": "coder",
+        "agent_message": "In `django/views/debug.py` fängt die technische 404-Ansicht jetzt auch `Http404` ab, wenn sie den Pfad für „Raised by“ erneut auflöst. Dadurch liefert Django bei `DEBUG=True` eine technische 404-Seite mit der ursprünglichen Fehlermeldung statt eines generischen Serverfehlers.\n\nDie eigentliche URL-Auflösung bleibt unverändert: `ValueError` führt zum nächsten URL-Muster, `Http404` bricht die Suche ab. Ich habe nur Produktionscode geändert und keine Tests ausgeführt oder ergänzt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "get_git_diff",
+          "search_code"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e05fcc00e5eefbc9",
+          "report_ids_in_prompt": [
+            "a1-e05fcc00e5eefbc9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2718,
+          "text_sha256": "726b669c09f4db0d9717d29ffcb9beb3c049f0bda3be5f770412a5f8e78dd9da",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 77.898,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch fängt Http404 bei der zweiten URL-Auflösung der Debug-404-Ansicht ab. Der Reviewer soll prüfen, ob ein Konverter-Http404 bei DEBUG=True mit dem ursprünglichen Fehlertext als technische 404 gerendert wird, ohne auf ein späteres passendes URL-Muster auszuweichen. Da der Diff auch den Resolver404-Import entfernt, soll der Reviewer prüfen, ob noch eine Referenz darauf besteht und ob ValueError weiterhin zum nächsten Muster führt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e05fcc00e5eefbc9",
+          "report_ids_in_prompt": [
+            "a1-e05fcc00e5eefbc9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2718,
+          "text_sha256": "726b669c09f4db0d9717d29ffcb9beb3c049f0bda3be5f770412a5f8e78dd9da",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 160.822,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch fängt das erneut ausgelöste Http404 genau dort ab, wo die technische 404-Seite den Pfad für „Raised by“ ein zweites Mal auflöst. Die ursprüngliche Ausnahme bleibt als Fehlergrund erhalten. Die Nachlese widerlegt die zentrale Sorge zum entfernten Import: Die Funktion prüft die Ausnahme-Argumente und verwendet dort keinen Resolver404-Namen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e05fcc00e5eefbc9",
+          "report_ids_in_prompt": [
+            "a1-e05fcc00e5eefbc9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2718,
+          "text_sha256": "726b669c09f4db0d9717d29ffcb9beb3c049f0bda3be5f770412a5f8e78dd9da",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 165.552,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Der Reproduktionstest bestätigt, dass ein Konverter-Http404 bei DEBUG=True die Auflösung ohne Aufruf einer Fallback-View beendet und eine technische HTML-404 mit der ursprünglichen Fehlermeldung liefert. Die Regressionstests bestätigen, dass ValueError weiterhin Folgemuster zulässt und bei einem vollständigen Nichttreffer die Liste der versuchten Muster angezeigt wird. DEBUG=False wurde nicht separat getestet, aber der Patch ändert ausschließlich die optionale Zweitauflösung für „Raised by“, nicht die Auswahl des 404-Handlers.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e05fcc00e5eefbc9",
+          "report_ids_in_prompt": [
+            "a1-e05fcc00e5eefbc9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2718,
+          "text_sha256": "726b669c09f4db0d9717d29ffcb9beb3c049f0bda3be5f770412a5f8e78dd9da",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T17:30:47.445238+00:00"
+}
