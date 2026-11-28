@@ -1,0 +1,678 @@
+{
+  "run_id": "20261128T145219Z_699cbf37",
+  "timestamp_utc": "2026-11-28T14:52:19.642320+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-17087",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 63256,
+    "output_tokens": 6937,
+    "total_tokens": 70193,
+    "model_calls": 23,
+    "duration_seconds": 126.8,
+    "agent_duration_seconds": 1.892,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 2,
+    "supervisor_steps": 6,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1347,
+        "output_tokens": 100
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1079,
+        "output_tokens": 55
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1376,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2178,
+        "output_tokens": 117
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2416,
+        "output_tokens": 115
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4307,
+        "output_tokens": 369
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1770,
+        "output_tokens": 108
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1929,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2686,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2794,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2982,
+        "output_tokens": 118
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1930,
+        "output_tokens": 134
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2415,
+        "output_tokens": 1444
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6025,
+        "output_tokens": 1911
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2893,
+        "output_tokens": 138
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2130,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2179,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2855,
+        "output_tokens": 132
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3015,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3200,
+        "output_tokens": 150
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2938,
+        "output_tokens": 131
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6080,
+        "output_tokens": 1557
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2732,
+        "output_tokens": 122
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1552,
+      "read_file": 15677,
+      "replace_text": 152,
+      "get_git_diff": 1448
+    },
+    "tool_calls": 15,
+    "tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 6,
+      "replace_text": 2,
+      "get_git_diff": 2
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 2,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 2,
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 13610,
+        "output_tokens": 733,
+        "model_calls": 6
+      },
+      "analyst": {
+        "input_tokens": 11356,
+        "output_tokens": 691,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 23770,
+        "output_tokens": 601,
+        "model_calls": 9
+      },
+      "test_designer": {
+        "input_tokens": 2415,
+        "output_tokens": 1444,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 12105,
+        "output_tokens": 3468,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 2
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Pfadfehler: `FunctionTypeSerializer` verwendet für importierbare verschachtelte Klassen den qualifizierten Namen der gebundenen Klasse. Die beiden internen Reproduktionstests schlagen auf der Baseline fehl und bestehen mit dem Patch. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Für das Issue-Beispiel ergibt `django/db/migrations/serializer.py:169–177` den Ausdruck `appname.models.Profile.Capability.default` mit `import appname.models`. Der Patch bleibt auf den Zweig für an Klassen gebundene Methoden beschränkt. Der interne Feld-Roundtrip verwendet ein `CharField`; die konkrete Kombination aus `ArrayField` und `TextChoices` wurde nicht direkt getestet.",
+      "analyst_constraints": "Die entscheidende Warnung zur Vererbung ist berücksichtigt: Der Klassenpfad kommt weiterhin von `self.value.__self__` und nicht vom qualifizierten Namen der definierenden Methode. Der zusätzliche `<locals>`-Fallback weicht von der vorgeschlagenen Ein-Zeilen-Änderung ab, bewahrt aber für diesen Fall die bisherige Ausgabe. Er macht nicht exportierte funktionslokale Klassen nicht importierbar.",
+      "regression_risks": "Für reguläre Klassen auf Modulebene bleibt der Ausdruck einschließlich Import unverändert. Die nachfolgenden Prüfungen für Lambdas und Funktionen ohne Modul werden nicht verändert. Wie bisher validiert der Klassenmethodenzweig nicht, ob der erzeugte Pfad tatsächlich auflösbar ist; insbesondere garantiert der `<locals>`-Fallback dies nur dann, wenn die Klasse unter ihrem einfachen Namen im Modul erreichbar ist.",
+      "counterexample": "Gedanklicher Grenzfall: `make_defaults()` definiert eine lokale Klasse `Defaults` mit einer Klassenmethode und gibt sie zurück; das Modul exportiert sie als `Defaults = make_defaults()`. Da `make_defaults.<locals>.Defaults` das Segment `<locals>` enthält, fällt der Patch auf `Defaults` zurück und erhält den bisher auflösbaren Pfad `modul.Defaults.default`. Ohne diesen Modulexport bliebe der Ausdruck wie auf der Baseline nicht auflösbar.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der erste Test prüft den geforderten vollständigen Pfad und rekonstruiert das Feld mit den vom Writer gelieferten Imports; zusätzlich prüft er den gebundenen Default und dessen Rückgabewert. Der Baseline-Fehler zeigt genau das Fehlen von `Profile`. Der zweite Test prüft nach der Rekonstruktion sowohl die Identität von `__self__` als auch den abweichenden Wert der Unterklasse; dass die Baseline bereits beim Auflösen von `modul.Capability` scheitert, entspricht dem gemeldeten Defekt. Beide Reproduktionen zeigen FAIL/PASS. Der dritte Test vergleicht Ausdruck und Importmenge für eine Klasse auf Modulebene exakt und zeigt mit PASS/PASS nur die erhaltene Invariante. Die internen Tests prüfen weder das konkrete `ArrayField` noch den `<locals>`-Fallback; es sind keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der serialisierte Default einer importierbaren verschachtelten Klasse enthält den vollständigen Klassenpfad.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/serializer.py:169–175 verwendet `klass.__qualname__` für `Profile.Capability`. Der interne Feldtest zeigt auf der Baseline den verkürzten Pfad und besteht mit dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Der erzeugte Ausdruck muss sich mit den gelieferten Imports wieder als gebundener, aufrufbarer Feld-Default laden lassen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/serializer.py:175–177 liefert den Methodenausdruck und den Modulimport. Der interne `CharField`-Roundtrip prüft nach dem Laden sowohl die gebundene Methode als auch ihren Rückgabewert.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei geerbten Klassenmethoden muss die Klasse erhalten bleiben, an die die Methode gebunden ist.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/serializer.py:166–175 liest `klass` aus `__self__`. Der interne Vererbungstest prüft die Identität der wiederhergestellten Unterklasse und ihren von der Basisklasse abweichenden Defaultwert.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch mehrere Verschachtelungsebenen müssen vollständig im Klassenpfad erscheinen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/serializer.py:171–175 übernimmt den gesamten qualifizierten Namen, etwa `Outer.Middle.Inner`, sofern er kein `<locals>`-Segment enthält.",
+          "critical": true
+        },
+        {
+          "requirement": "Für reguläre Klassen auf Modulebene müssen Methodenausdruck und Modulimport unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/serializer.py:170–177 liefert bei identischem `__name__` und `__qualname__` dieselbe Ausgabe. Der interne Invariantentest vergleicht Ausdruck und Importmenge exakt und besteht auf beiden Ständen.",
+          "critical": false
+        },
+        {
+          "requirement": "Funktionslokale Klassen ohne auflösbaren Modulexport müssen für dieses Issue nicht serialisierbar gemacht werden.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Das Issue betrifft eine über das Modul erreichbare Klassenverschachtelung. django/db/migrations/serializer.py:172–174 bewahrt für funktionslokale Klassen den bisherigen Namenspfad, ohne einen Export vorauszusetzen oder zu erzeugen.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Korrektur bleibt im Klassenmethodenzweig und ändert weder Felddekonstruierung noch Writer oder die nachfolgenden Funktionsprüfungen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert ausschließlich django/db/migrations/serializer.py:171–175. Die nachfolgenden `ValueError`-Pfade für Lambdas und Funktionen ohne Modul bleiben in Zeilen 178–182 unverändert.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/migrations/serializer.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "code_context_chars": 2457,
+      "code_context_sha256": "92c87754c970ee8cb848eb46a45a170682a67a897fc21d076535b9beb435cf14",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-8be8ec06cea2f8d7",
+        "report_ids_in_prompt": [
+          "a1-8be8ec06cea2f8d7"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1825,
+        "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "migration_default_aus_verschachtelter_klasse",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss der Feld-Default als `nested_default_fixture.Profile.Capability.default` statt als `nested_default_fixture.Capability.default` referenziert werden. Mit den vom MigrationWriter gelieferten Imports muss sich das Feld wiederherstellen lassen und denselben Default liefern.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-oud3u32p/check.py\", line 24, in <module>\n    assert 'nested_default_fixture.Profile.Capability.default' in source, source\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: models.CharField(default=nested_default_fixture.Capability.default, max_length=30)\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "geerbter_default_behaelt_klassenbindung",
+          "category": "reproduction",
+          "requirement": "Der im Bericht genannte Vererbungsrandfall folgt aus der Semantik des Feld-Defaults: Wird `Profile.Capability.default` übergeben, muss der wiederhergestellte Default weiterhin `Capability` als `cls` erhalten. Ein Pfad zur definierenden Basisklasse würde einen anderen Wert liefern.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nzw1j9_2/check.py\", line 31, in <module>\n    restored = eval(source, namespace)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\nAttributeError: module 'inherited_default_fixture' has no attribute 'Capability'. Did you mean: 'BaseCapability'?\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "klassenmethode_auf_modulebene_unveraendert",
+          "category": "invariant",
+          "requirement": "Der Baseline-Serializer gibt für eine gebundene Klassenmethode auf Modulebene `<modul>.ModuleDefaults.default` und den zugehörigen Modulimport zurück. Dieses bereits korrekte Verhalten soll unverändert bleiben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:fef77b052bf6729f7b6326b3b485b8a63ac1dc39b6e1c7040242aa2d3b2dc656",
+      "generated_tests": [
+        {
+          "name": "migration_default_aus_verschachtelter_klasse",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss der Feld-Default als `nested_default_fixture.Profile.Capability.default` statt als `nested_default_fixture.Capability.default` referenziert werden. Mit den vom MigrationWriter gelieferten Imports muss sich das Feld wiederherstellen lassen und denselben Default liefern.",
+          "sha256": "81f4190f8f83b3e0d2221b4b5d556c43c8a240a2d6d143c244f72ae9f60c3d92",
+          "code": "import importlib\nimport os\nimport sys\nimport tempfile\n\nfrom django.db import models\nfrom django.db.migrations.writer import MigrationWriter\n\nwith tempfile.TemporaryDirectory() as directory:\n    with open(os.path.join(directory, 'nested_default_fixture.py'), 'w', encoding='ascii') as fixture:\n        fixture.write(\n            'class Profile:\\n'\n            '    class Capability:\\n'\n            '        BASIC = \"BASIC\"\\n'\n            '        @classmethod\\n'\n            '        def default(cls):\\n'\n            '            return cls.BASIC\\n'\n        )\n    sys.path.insert(0, directory)\n    try:\n        module = importlib.import_module('nested_default_fixture')\n        field = models.CharField(max_length=30, default=module.Profile.Capability.default)\n        source, imports = MigrationWriter.serialize(field)\n        assert 'nested_default_fixture.Profile.Capability.default' in source, source\n        namespace = {}\n        for statement in sorted(imports):\n            exec(statement, namespace)\n        restored = eval(source, namespace)\n        assert restored.default == module.Profile.Capability.default\n        assert restored.get_default() == 'BASIC'\n    finally:\n        sys.path.pop(0)\n        sys.modules.pop('nested_default_fixture', None)\n"
+        },
+        {
+          "name": "geerbter_default_behaelt_klassenbindung",
+          "category": "reproduction",
+          "requirement": "Der im Bericht genannte Vererbungsrandfall folgt aus der Semantik des Feld-Defaults: Wird `Profile.Capability.default` übergeben, muss der wiederhergestellte Default weiterhin `Capability` als `cls` erhalten. Ein Pfad zur definierenden Basisklasse würde einen anderen Wert liefern.",
+          "sha256": "09cd1b22aa064eaefa5a5dd008d7bb4a6714e168bd712ac249d991be0c956e63",
+          "code": "import importlib\nimport os\nimport sys\nimport tempfile\n\nfrom django.db import models\nfrom django.db.migrations.writer import MigrationWriter\n\nwith tempfile.TemporaryDirectory() as directory:\n    with open(os.path.join(directory, 'inherited_default_fixture.py'), 'w', encoding='ascii') as fixture:\n        fixture.write(\n            'class BaseCapability:\\n'\n            '    value = \"base\"\\n'\n            '    @classmethod\\n'\n            '    def default(cls):\\n'\n            '        return cls.value\\n'\n            '\\n'\n            'class Profile:\\n'\n            '    class Capability(BaseCapability):\\n'\n            '        value = \"nested\"\\n'\n        )\n    sys.path.insert(0, directory)\n    try:\n        module = importlib.import_module('inherited_default_fixture')\n        field = models.CharField(max_length=30, default=module.Profile.Capability.default)\n        assert field.get_default() == 'nested'\n        source, imports = MigrationWriter.serialize(field)\n        namespace = {}\n        for statement in sorted(imports):\n            exec(statement, namespace)\n        restored = eval(source, namespace)\n        assert restored.default.__self__ is module.Profile.Capability\n        assert restored.get_default() == 'nested'\n    finally:\n        sys.path.pop(0)\n        sys.modules.pop('inherited_default_fixture', None)\n"
+        },
+        {
+          "name": "klassenmethode_auf_modulebene_unveraendert",
+          "category": "invariant",
+          "requirement": "Der Baseline-Serializer gibt für eine gebundene Klassenmethode auf Modulebene `<modul>.ModuleDefaults.default` und den zugehörigen Modulimport zurück. Dieses bereits korrekte Verhalten soll unverändert bleiben.",
+          "sha256": "fb8fc007458ccd44b67f4ce199ab17b8050cc05a03243ec46f92235c594fcedd",
+          "code": "from django.db.migrations.writer import MigrationWriter\n\n\nclass ModuleDefaults:\n    @classmethod\n    def default(cls):\n        return 'module-level'\n\n\nsource, imports = MigrationWriter.serialize(ModuleDefaults.default)\nmodule = ModuleDefaults.__module__\nassert source == module + '.ModuleDefaults.default', source\nassert imports == {'import ' + module}, imports\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Test prüft den gemeldeten Fehler über den MigrationWriter: Der serialisierte Feld-Default muss beim Laden des erzeugten Python-Ausdrucks auflösbar und aufrufbar sein. Auf der Baseline fehlt im Pfad die äußere Klasse. Der zweite Test prüft, dass auch eine geerbte Klassenmethode nach der Serialisierung an die Klasse gebunden bleibt, über die sie als Default angegeben wurde. Der Invariantentest sichert das bestehende Verhalten für Klassen auf Modulebene. Alle geprüften Klassen sind über einen Modulpfad erreichbar; funktionslokale Klassen liegen außerhalb der Issue-Anforderung.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "70cad331a2b095ca612c98e2d2d81a549fb32f91f6ac261196d30d4a77bdb2fb",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T145427Z_2d290129",
+    "official_report_path": "results/Archiv/django__django-17087_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-17087_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py\nindex d88cda6e20..e73ea66b2c 100644\n--- a/django/db/migrations/serializer.py\n+++ b/django/db/migrations/serializer.py\n@@ -168,7 +168,11 @@ class FunctionTypeSerializer(BaseSerializer):\n         ):\n             klass = self.value.__self__\n             module = klass.__module__\n-            return \"%s.%s.%s\" % (module, klass.__name__, self.value.__name__), {\n+            class_name = klass.__qualname__\n+            if \"<locals>\" in class_name.split(\".\"):\n+                # Preserve the module-level path for classes exported by name.\n+                class_name = klass.__name__\n+            return \"%s.%s.%s\" % (module, class_name, self.value.__name__), {\n                 \"import %s\" % module\n             }\n         # Further error checking\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.289,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Die Migration verliert beim Serialisieren von Capability.default den umschließenden Klassennamen Profile. Da noch kein Ursachenbefund vorliegt, soll der Analyst den Serializer-Zweig für gebundene Klassenmethoden lokalisieren und klären, wie der vollständige Klassenpfad erzeugt werden kann, ohne die Serialisierung von Methoden auf Modulebene definierten Klassen zu verändern.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 19.614,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `FunctionTypeSerializer.serialize()` in `django/db/migrations/serializer.py:164–173` erkennt gebundene Klassenmethoden daran, dass `__self__` eine Klasse ist. Der Zweig baut den Pfad aber aus `klass.__module__`, `klass.__name__` und dem Methodennamen. `klass.__name__` ist im Beispiel nur `Capability`; dadurch fehlt `Profile`. Die Registry ordnet `types.MethodType` diesem Serializer zu (`serializer.py:349–353`), und `Field.deconstruct()` reicht den Default als Wert weiter, ohne ihn aufzurufen (`django/db/models/fields/__init__.py:602,626–637`).\n\n**Reparatur:** Nur im Klassenmethodenzweig `klass.__name__` durch `klass.__qualname__` ersetzen. Damit entsteht `appname.models.Profile.Capability.default` bei unverändertem `import appname.models`. Den Klassenteil weiterhin aus `self.value.__self__` ableiten, nicht aus `self.value.__qualname__`: Bei einer geerbten Klassenmethode soll der Pfad auf die Klasse zeigen, an die der Aufruf gebunden ist, nicht auf die Klasse, die die Methode definiert hat. Änderungen am Feld oder am MigrationWriter sind nicht nötig.\n\n**Randfälle:** Bei einer auf Modulebene definierten Klasse sind `__name__` und `__qualname__` gleich; die Ausgabe bleibt daher unverändert. Mehrstufig verschachtelte Klassen erhalten ihren vollständigen Pfad. Funktionslokale Klassen mit `<locals>` sind dagegen nicht über einen Modulpfad importierbar und liegen außerhalb dieses Fixes. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-8be8ec06cea2f8d7",
+          "status": "complete",
+          "summary_chars": 1446
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 22.27,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-8be8ec06cea2f8d7] lokalisiert die Ursache im Klassenmethodenzweig von FunctionTypeSerializer: klass.__name__ lässt die umschließende Klasse aus. Da noch kein Patch vorliegt, soll der Coder dort klass.__qualname__ verwenden, die gebundene Klasse weiterhin aus __self__ ableiten und den vollständigen Migrationspfad mit einem Regressionstest absichern.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 31.762,
+        "agent": "coder",
+        "agent_message": "In `django/db/migrations/serializer.py` verwendet `FunctionTypeSerializer` nun `klass.__qualname__` statt `klass.__name__`. Dadurch schreibt die Migration den vollständigen Pfad `appname.models.Profile.Capability.default`.\n\nDie Klasse wird weiterhin aus `__self__` ermittelt. Geerbte Klassenmethoden verweisen daher weiterhin auf die Klasse, an die sie gebunden sind. Für Klassen auf Modulebene bleibt die Ausgabe unverändert.\n\nDer Diff wurde geprüft. Es wurde kein Regressionstest hinzugefügt und es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 35.068,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch setzt den Befund aus [a1-8be8ec06cea2f8d7] gezielt um: Der Serializer verwendet nun den qualifizierten Namen der gebundenen Klasse statt ihres Kurznamens. Der Reviewer soll unabhängig prüfen, dass die Migration für Field.default den auflösbaren Pfad appname.models.Profile.Capability.default erzeugt, dass Pfade für Klassen auf Modulebene unverändert bleiben und dass geerbte Klassenmethoden weiterhin an die richtige Unterklasse gebunden sind.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 81.942,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch repariert den gemeldeten Pfad, verschlechtert aber einen bisher funktionierenden Feld-Default: `django/db/migrations/serializer.py:169–173` übernimmt `klass.__qualname__` ungeprüft. Wird eine in einer Factory definierte Klasse unter ihrem Klassennamen auf Modulebene exportiert, war der bisherige Pfad auflösbar; der neue Pfad enthält `<locals>` und ist kein gültiger Python-Ausdruck.\nKonkrete Korrektur: Verwende in `django/db/migrations/serializer.py:171` weiterhin `klass.__qualname__` für regulär verschachtelte Klassen, falle aber bei einem `<locals>`-Segment im qualifizierten Klassennamen auf `klass.__name__` zurück, damit der bisherige Modulpfad für gleichnamig exportierte Factory-Klassen erhalten bleibt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 85.015,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt eine Regression: Für eine lokal definierte, unter ihrem Klassennamen auf Modulebene exportierte Factory-Klasse erzeugt der Patch einen syntaktisch ungültigen Pfad mit `<locals>`. Verwende im Klassenmethodenzweig weiterhin `klass.__qualname__` für regulär verschachtelte Klassen und falle bei einem `<locals>`-Segment auf `klass.__name__` zurück. Ergänze Regressionstests für beide Fälle und behalte die Pfadableitung aus `__self__` bei, damit geerbte Methoden an die richtige Klasse gebunden bleiben.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 97.262,
+        "agent": "coder",
+        "agent_message": "In `django/db/migrations/serializer.py` verwendet die Serialisierung gebundener Klassenmethoden jetzt den qualifizierten Namen der Klasse. Dadurch wird der Default als `appname.models.Profile.Capability.default` in die Migration geschrieben.\n\nEnthält der Klassenname ein `<locals>`-Segment, bleibt der bisherige Modulpfad über `klass.__name__` erhalten. Das bewahrt die Unterstützung für Factory-Klassen, die unter ihrem Klassennamen auf Modulebene exportiert werden. Die Klasse wird weiterhin aus `__self__` ermittelt, damit geerbte Methoden an die richtige Klasse gebunden bleiben.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurden keine Tests ergänzt oder ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 100.326,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Patch-Versuch 2 wurde noch nicht geprüft und adressiert die konkrete Regression aus dem Review von Versuch 1: Bei einem `<locals>`-Segment fällt der Serializer auf `klass.__name__` zurück, während regulär verschachtelte Klassen weiterhin ihren vollständigen Pfad erhalten. Der Reviewer soll per Roundtrip prüfen, dass sowohl der verschachtelte Feld-Default als auch der gleichnamige Modulexport einer Factory-Klasse auflösbar sind und geerbte Methoden an die verwendete Unterklasse gebunden bleiben.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 123.779,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Pfadfehler: `FunctionTypeSerializer` verwendet für importierbare verschachtelte Klassen den qualifizierten Namen der gebundenen Klasse. Die beiden internen Reproduktionstests schlagen auf der Baseline fehl und bestehen mit dem Patch. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 126.8,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat Patch 2 akzeptiert. Die Tests zum verschachtelten Feld-Default und zur geerbten Klassenmethode schlagen ohne Patch fehl und bestehen mit ihm. Damit ist belegt, dass der vollständige Klassenpfad erzeugt wird, der Default mit dem gelieferten Import wieder geladen werden kann und die Bindung an die Unterklasse erhalten bleibt. Für Klassen auf Modulebene bleibt die Ausgabe unverändert; ein konkreter Revisionsbedarf ist nicht belegt.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8be8ec06cea2f8d7",
+          "report_ids_in_prompt": [
+            "a1-8be8ec06cea2f8d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1825,
+          "text_sha256": "3f8d89b20f5e68d5aeab9ddf80fdb7dc39d7c096def0effbc5df25ed82c0780e",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T14:54:27.449352+00:00"
+}

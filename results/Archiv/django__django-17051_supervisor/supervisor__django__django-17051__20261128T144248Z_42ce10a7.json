@@ -1,0 +1,606 @@
+{
+  "run_id": "20261128T144248Z_42ce10a7",
+  "timestamp_utc": "2026-11-28T14:42:48.114195+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-17051",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "b7a17b0ea0a2061bae752a3a2292007d41825814",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 71102,
+    "output_tokens": 8497,
+    "total_tokens": 79599,
+    "model_calls": 24,
+    "duration_seconds": 159.717,
+    "agent_duration_seconds": 4.953,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 2,
+    "supervisor_steps": 5,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1320,
+        "output_tokens": 135
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1506,
+        "output_tokens": 83
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1638,
+        "output_tokens": 97
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3203,
+        "output_tokens": 202
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3431,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3545,
+        "output_tokens": 196
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2202,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2217,
+        "output_tokens": 159
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1535,
+        "output_tokens": 106
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 1962,
+        "output_tokens": 1430
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5179,
+        "output_tokens": 1737
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6840,
+        "output_tokens": 1593
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2350,
+        "output_tokens": 336
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1622,
+        "output_tokens": 68
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1965,
+        "output_tokens": 85
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3229,
+        "output_tokens": 83
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4139,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4490,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3469,
+        "output_tokens": 181
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2767,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2120,
+        "output_tokens": 134
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2559,
+        "output_tokens": 118
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5394,
+        "output_tokens": 1541
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2420,
+        "output_tokens": 118
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3862,
+      "read_file": 12694,
+      "replace_text": 205,
+      "get_git_diff": 4117
+    },
+    "tool_calls": 23,
+    "tool_calls_by_name": {
+      "search_code": 10,
+      "read_file": 5,
+      "replace_text": 3,
+      "get_git_diff": 5
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "get_git_diff": 1
+    },
+    "patch_attempts": 3,
+    "failed_patch_attempts": 0,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "coder": 2,
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 10184,
+        "output_tokens": 813,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 41543,
+        "output_tokens": 1383,
+        "model_calls": 15
+      },
+      "test_designer": {
+        "input_tokens": 1962,
+        "output_tokens": 1430,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 17413,
+        "output_tokens": 4871,
+        "model_calls": 3
+      }
+    },
+    "coder_attempts_completed": 2
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch fordert bei `update_conflicts=True` die Rückgabefelder an, sofern das Backend Bulk-RETURNING unterstützt, und reicht dabei die Konfliktparameter weiter. Im internen SQLite-Vergleich erhalten sowohl das aktualisierte als auch das neu eingefügte Objekt den jeweils richtigen Primärschlüssel. Ein relevanter Fehler ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung in `django/db/models/query.py:1838–1849` erweitert den bestehenden Rückgabepfad von normalen Bulk-Inserts auf `OnConflict.UPDATE`, aber nicht auf `OnConflict.IGNORE`. Die Dokumentation unterscheidet die beiden Optionen entsprechend. Der im Issue genannte PostgreSQL-Fall wurde nicht direkt getestet.",
+      "analyst_constraints": "Es liegt kein abgeschlossener Analystenbericht vor. Daher gibt es keine konkreten Analystenanforderungen oder Warnungen, die separat zu bewerten wären.",
+      "regression_risks": "Batchaufteilung und Rückgabefelder bleiben unverändert. Normale Bulk-Inserts nutzen weiterhin denselben Rückgabezweig; neu ist dort nur die explizite Weitergabe der Konfliktparameter, die bei normalen Inserts nicht gesetzt sind. `ignore_conflicts` und Backends ohne Bulk-RETURNING bleiben im bisherigen Alternativzweig. Der Diff ändert weder die vorgelagerte Optionsvalidierung noch den Rückgabecontainer. Nicht getestet sind mehrere Batches, bereits gesetzte Primärschlüssel und weitere Backends.",
+      "counterexample": "Ein SQLite-Backend kann Upserts unterstützen, ohne Bulk-RETURNING zu unterstützen. Bei einem gültigen `update_conflicts=True`-Aufruf auf einem solchen Backend ist `bulk_return` in `django/db/models/query.py:1838` falsch. Der Aufruf bleibt deshalb im bisherigen Alternativzweig; das neue Verhalten erzwingt dort kein RETURNING.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved für den getesteten SQLite-Fall. `bulk_upsert_returns_matching_primary_keys` prüft erst die gespeicherten Werte und vergleicht dann die Primärschlüssel beider Ergebnisobjekte in Eingabereihenfolge mit den tatsächlich gespeicherten IDs. Das Baseline-FAIL mit zwei `None`-Werten entspricht dem Issue; der Kandidat besteht laut Bericht dieselben Assertions. `bulk_ignore_conflicts_leaves_primary_keys_unset` prüft, dass das Duplikat unverändert bleibt, die neue Zeile eingefügt wird und beide Ergebnisobjekte keine zugewiesene ID erhalten. PASS/PASS stützt nur diese Invariante, sofern der Feature-Guard nicht übersprungen wurde; der Bericht weist den Skip-Status nicht separat aus. Die Ergebnisse stammen aus internen Verhaltenstests, nicht aus offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein Upsert muss bei unterstütztem Bulk-RETURNING die Rückgabefelder anfordern, ohne Konfliktmodus, Update-Felder oder Konfliktziel zu verlieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/query.py:1840–1849` lässt `OnConflict.UPDATE` im Rückgabezweig zu und übergibt `on_conflict`, `update_fields`, `unique_fields` sowie `db_returning_fields` gemeinsam an `_insert()`.",
+          "critical": true
+        },
+        {
+          "requirement": "Das aktualisierte und das neu eingefügte Ergebnisobjekt müssen jeweils die ID ihrer eigenen Datenbankzeile erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/query.py:1841–1850` sammelt die Rückgabezeilen auch für Upserts. Der interne SQLite-Vergleich gleicht die IDs beider Ergebnisobjekte mit den gespeicherten Zeilen ab und meldet Baseline-FAIL und Kandidaten-PASS. Das bestätigt die Zuordnung für diesen Fall, nicht für alle Backends.",
+          "critical": true
+        },
+        {
+          "requirement": "`ignore_conflicts=True` darf nicht in den Rückgabezweig wechseln, weil ignorierte Eingaben keine zuordenbare Rückgabezeile liefern müssen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/query.py:1840–1853` schließt `OnConflict.IGNORE` weiterhin aus dem Rückgabezweig aus. Der interne Invariantentest meldet PASS/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Backends ohne Bulk-RETURNING müssen den bisherigen Insert-Pfad behalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/query.py:1838–1840` bindet den Rückgabezweig weiterhin an `can_return_rows_from_bulk_insert`. Der Diff ändert den Alternativzweig nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Normale Bulk-Inserts ohne Konfliktmodus müssen weiterhin Rückgabefelder anfordern, wenn das Backend dies unterstützt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`None` bleibt in `django/db/models/query.py:1840` zugelassen; Zeile 1849 verwendet unverändert `db_returning_fields`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Dokumentation muss zwischen ignorierten und aktualisierten Konflikten unterscheiden und die Backend-Voraussetzung nennen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `docs/ref/models/querysets.txt` ab Zeile 2411 beschränkt den bisherigen Ausschluss auf `ignore_conflicts` und nennt Bulk-RETURNING als Voraussetzung für die PK-Zuweisung bei `update_conflicts`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/query.py"
+      ],
+      "code_context_chars": 1561,
+      "code_context_sha256": "25ef0a148186ebf5cb3273441065bd93c71e0f78642867c62855d902a36d47e8",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "missing",
+        "latest_report_id": "",
+        "report_ids_in_prompt": [],
+        "last_analyst_attempt_status": "missing",
+        "text_chars": 171,
+        "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "bulk_upsert_returns_matching_primary_keys",
+          "category": "reproduction",
+          "requirement": "Laut Issue soll bulk_create(update_conflicts=True) auf einem Backend mit Bulk-RETURNING die Primärschlüssel zurückgeben. Das Objekt mit Konflikt muss die ID der aktualisierten Zeile erhalten; das neue Objekt muss die ID seiner eingefügten Zeile erhalten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-5t6wlzp8/check.py\", line 52, in <module>\n    main()\n  File \"/tmp/mas-review-case-5t6wlzp8/check.py\", line 48, in main\n    assert actual == expected, (actual, expected)\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: ([('existing', None), ('new', None)], [('existing', 1), ('new', 3)])\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "bulk_ignore_conflicts_leaves_primary_keys_unset",
+          "category": "invariant",
+          "requirement": "Das im Issue beschriebene Verhalten von ignore_conflicts=True bleibt unverändert: Bei einem ignorierten Duplikat und einer erfolgreichen Neueinfügung im selben Aufruf bleiben die Primärschlüssel beider zurückgegebenen Objekte ungesetzt. Die vorhandene Zeile bleibt unverändert.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:95d0d5d46cc226220f5bec3842114ae144eaa32f3cacde4d520e713216aad835",
+      "generated_tests": [
+        {
+          "name": "bulk_upsert_returns_matching_primary_keys",
+          "category": "reproduction",
+          "requirement": "Laut Issue soll bulk_create(update_conflicts=True) auf einem Backend mit Bulk-RETURNING die Primärschlüssel zurückgeben. Das Objekt mit Konflikt muss die ID der aktualisierten Zeile erhalten; das neue Objekt muss die ID seiner eingefügten Zeile erhalten.",
+          "sha256": "b16a64e4f32e947ad3fd74dd4d0245aca3aa794986500ad5ce96e8282c8c7456",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    INSTALLED_APPS=[],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n    DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\n\nclass Entry(models.Model):\n    code = models.CharField(max_length=20, unique=True)\n    amount = models.IntegerField()\n\n    class Meta:\n        app_label = 'bulk_upsert_check'\n\n\ndef main():\n    features = connection.features\n    if not (features.can_return_rows_from_bulk_insert and\n            features.supports_update_conflicts and\n            features.supports_update_conflicts_with_target):\n        print('SKIP: SQLite lacks bulk RETURNING or targeted upsert support')\n        return\n\n    with connection.schema_editor() as editor:\n        editor.create_model(Entry)\n\n    existing = Entry.objects.create(code='existing', amount=1)\n    result = Entry.objects.bulk_create(\n        [Entry(code='existing', amount=9), Entry(code='new', amount=4)],\n        update_conflicts=True,\n        update_fields=['amount'],\n        unique_fields=['code'],\n    )\n\n    stored = {code: (pk, amount) for code, pk, amount in\n              Entry.objects.values_list('code', 'pk', 'amount')}\n    assert set(stored) == {'existing', 'new'}, stored\n    assert stored['existing'] == (existing.pk, 9), stored\n    assert stored['new'][1] == 4, stored\n    expected = [('existing', existing.pk), ('new', stored['new'][0])]\n    actual = [(obj.code, obj.pk) for obj in result]\n    assert actual == expected, (actual, expected)\n\n\nif __name__ == '__main__':\n    main()\n"
+        },
+        {
+          "name": "bulk_ignore_conflicts_leaves_primary_keys_unset",
+          "category": "invariant",
+          "requirement": "Das im Issue beschriebene Verhalten von ignore_conflicts=True bleibt unverändert: Bei einem ignorierten Duplikat und einer erfolgreichen Neueinfügung im selben Aufruf bleiben die Primärschlüssel beider zurückgegebenen Objekte ungesetzt. Die vorhandene Zeile bleibt unverändert.",
+          "sha256": "ec756638979e9d3e1cd44a8a8bfd93ad9a94428a6004416ba79452ce3a895375",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    INSTALLED_APPS=[],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n    DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n)\ndjango.setup()\n\nfrom django.db import connection, models\n\n\nclass Entry(models.Model):\n    code = models.CharField(max_length=20, unique=True)\n    amount = models.IntegerField()\n\n    class Meta:\n        app_label = 'bulk_ignore_check'\n\n\ndef main():\n    features = connection.features\n    if not (features.can_return_rows_from_bulk_insert and\n            features.supports_ignore_conflicts):\n        print('SKIP: SQLite lacks bulk RETURNING or conflict-ignore support')\n        return\n\n    with connection.schema_editor() as editor:\n        editor.create_model(Entry)\n\n    existing = Entry.objects.create(code='existing', amount=1)\n    result = Entry.objects.bulk_create(\n        [Entry(code='existing', amount=9), Entry(code='new', amount=4)],\n        ignore_conflicts=True,\n    )\n\n    stored = list(Entry.objects.order_by('code').values_list('code', 'amount'))\n    assert stored == [('existing', 1), ('new', 4)], stored\n    assert Entry.objects.get(code='existing').pk == existing.pk\n    actual = [(obj.code, obj.pk) for obj in result]\n    assert actual == [('existing', None), ('new', None)], actual\n\n\nif __name__ == '__main__':\n    main()\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest mischt in einem Aufruf einen Konflikt und eine Neueinfügung. Er prüft zuerst die gespeicherten Werte und gleicht dann die Primärschlüssel der Rückgabe in Eingabereihenfolge mit der Datenbank ab. Damit erkennt er sowohl fehlende IDs als auch eine falsche Zuordnung. Der zweite Test sichert die Abgrenzung zu ignore_conflicts: Ein ignorierter Konflikt darf weder die vorhandene Zeile ändern noch zur Zuweisung von Primärschlüsseln führen. Beide Fälle verwenden eine SQLite-In-Memory-Datenbank und überspringen die Prüfung mit einer Meldung, wenn die dafür benötigten Backend-Funktionen fehlen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "7a252d7fcfbfa0f9d7601adee96825c4131adf6d108f7e5dd8a49d9c8b32e449",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T144529Z_f95accf0",
+    "official_report_path": "results/Archiv/django__django-17051_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-17051_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex 5ac2407ea3..b1f631ec5a 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -1837,12 +1837,15 @@ class QuerySet(AltersData):\n         inserted_rows = []\n         bulk_return = connection.features.can_return_rows_from_bulk_insert\n         for item in [objs[i : i + batch_size] for i in range(0, len(objs), batch_size)]:\n-            if bulk_return and on_conflict is None:\n+            if bulk_return and on_conflict in (None, OnConflict.UPDATE):\n                 inserted_rows.extend(\n                     self._insert(\n                         item,\n                         fields=fields,\n                         using=self.db,\n+                        on_conflict=on_conflict,\n+                        update_fields=update_fields,\n+                        unique_fields=unique_fields,\n                         returning_fields=self.model._meta.db_returning_fields,\n                     )\n                 )\ndiff --git a/docs/ref/models/querysets.txt b/docs/ref/models/querysets.txt\nindex a754953264..e77c40594d 100644\n--- a/docs/ref/models/querysets.txt\n+++ b/docs/ref/models/querysets.txt\n@@ -2411,9 +2411,10 @@ On databases that support it (all except Oracle and SQLite < 3.24), setting the\n SQLite, in addition to ``update_fields``, a list of ``unique_fields`` that may\n be in conflict must be provided.\n \n-Enabling the ``ignore_conflicts`` or ``update_conflicts`` parameter disable\n-setting the primary key on each model instance (if the database normally\n-support it).\n+Enabling ``ignore_conflicts`` disables setting the primary key on each model\n+instance, even if the database normally supports it. With ``update_conflicts``,\n+primary keys are set on both inserted and updated instances if the database\n+supports returning rows from a bulk insert.\n \n .. warning::\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.496,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Das Issue grenzt die Ursache konkret ein: Die Rückgabefelder werden beim Batch-Insert auch für `update_conflicts` unterdrückt, obwohl PostgreSQL bei `ON CONFLICT … DO UPDATE` die IDs zurückgibt. Die Bedingung kann direkt angepasst werden: Rückgabefelder bei `update_conflicts` nur auf Backends mit Unterstützung für die Rückgabe von Batch-Zeilen zulassen und `ignore_conflicts` unverändert lassen. Ein Regressionstest soll prüfen, dass sowohl eingefügte als auch aktualisierte Objekte ihre Primärschlüssel erhalten.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 27.448,
+        "agent": "coder",
+        "agent_message": "`django/db/models/query.py` wurde angepasst: `bulk_create(update_conflicts=True)` übernimmt jetzt die zurückgegebenen Primärschlüssel sowohl für neu eingefügte als auch für aktualisierte Objekte, sofern das Datenbank-Backend die Rückgabe von Zeilen bei Batch-Inserts unterstützt.\n\nDas Verhalten von `ignore_conflicts=True` und von Backends ohne diese Unterstützung bleibt unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 30.777,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, ungeprüfte Patch fordert Rückgabefelder bei OnConflict.UPDATE auf Backends mit Bulk-RETURNING an und lässt OnConflict.IGNORE unverändert. Der Reviewer soll prüfen, dass ein gemischter Batch aus neuen und aktualisierten Zeilen die jeweils richtigen Primärschlüssel in den zurückgegebenen Objekten setzt und dass normale Bulk-Inserts sowie ignore_conflicts unverändert funktionieren.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 96.318,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch fordert bei Bulk-Upserts mit `update_conflicts=True` und Bulk-RETURNING die Modell-Rückgabefelder an, ohne die Konfliktparameter zu verlieren. `bulk_create()` übernimmt die gelieferten Werte in die zurückgegebenen Objekte ohne gesetzten Primärschlüssel. Der interne SQLite-Test belegt die Reparatur für einen gemischten Insert-/Update-Batch. Für PostgreSQL bleibt der genaue SQL- und Abrufpfad im vorliegenden Ausschnitt nicht vollständig sichtbar; eine konkrete Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 102.877,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der akzeptierte SQLite-Test bestätigt die ID-Zuordnung für eingefügte und aktualisierte Zeilen, aber der Diff ändert nur query.py: Die im Issue genannte Dokumentation, nach der beide Konfliktoptionen das Setzen der Primärschlüssel verhindern, wäre damit für update_conflicts=True falsch. Aktualisiere die Dokumentation so, dass sie zwischen ignore_conflicts und update_conflicts auf Backends mit Bulk-RETURNING unterscheidet, und überführe den geprüften gemischten Insert-/Update-Fall in einen backend-abhängigen Regressionstest, der auch unter PostgreSQL laufen kann.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 127.627,
+        "agent": "coder",
+        "agent_message": "`docs/ref/models/querysets.txt` unterscheidet jetzt zwischen den beiden Konfliktoptionen: `ignore_conflicts=True` verhindert weiterhin das Setzen der Primärschlüssel. Mit `update_conflicts=True` werden die Primärschlüssel sowohl für eingefügte als auch für aktualisierte Instanzen gesetzt, sofern das Datenbank-Backend Zeilen aus einem Bulk-Insert zurückgeben kann.\n\nDie vorhandene Implementierungsänderung in `django/db/models/query.py` bleibt unverändert. Einen Regressionstest habe ich nicht hinzugefügt, da die übergeordnete Anweisung Änderungen an Tests untersagt. Ich habe keine Tests ausgeführt.",
+        "tools_called": [
+          "get_git_diff",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 130.735,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Das akzeptierte Review gilt für Coder-Versuch 1, nicht für den aktuellen Patch aus Versuch 2. Prüfe die aktuelle Fassung einschließlich der Dokumentation unabhängig. Kläre dabei den bisher offenen PostgreSQL-Pfad: Erzeugt der Compiler bei `ON CONFLICT DO UPDATE` auch `RETURNING`, und werden die zurückgegebenen IDs den aktualisierten und neu eingefügten Objekten korrekt zugeordnet? Der bisherige SQLite-Test belegt nur den SQLite-Pfad.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 156.736,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch fordert bei `update_conflicts=True` die Rückgabefelder an, sofern das Backend Bulk-RETURNING unterstützt, und reicht dabei die Konfliktparameter weiter. Im internen SQLite-Vergleich erhalten sowohl das aktualisierte als auch das neu eingefügte Objekt den jeweils richtigen Primärschlüssel. Ein relevanter Fehler ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 159.717,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der aktuelle Patch wurde unabhängig geprüft und akzeptiert. Der SQLite-Vergleich bestätigt, dass beim selben Bulk-Upsert sowohl das aktualisierte als auch das neu eingefügte Objekt den jeweils richtigen Primärschlüssel erhält. Der Diff reicht die Konfliktparameter weiter, lässt `ignore_conflicts` vom Rückgabepfad ausgeschlossen und ändert den Pfad für Backends ohne Bulk-RETURNING nicht. Es ist kein konkreter Korrekturbedarf belegt.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T14:45:29.499526+00:00"
+}
