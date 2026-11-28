@@ -1,0 +1,487 @@
+{
+  "run_id": "20261128T075051Z_863dba18",
+  "timestamp_utc": "2026-11-28T07:50:51.152049+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-16910",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "4142739af1cda53581af4169dbe16d6cd5e26948",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 57862,
+    "output_tokens": 7032,
+    "total_tokens": 64894,
+    "model_calls": 14,
+    "duration_seconds": 125.449,
+    "agent_duration_seconds": 4.366,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1126,
+        "output_tokens": 114
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1338,
+        "output_tokens": 111
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4003,
+        "output_tokens": 197
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6467,
+        "output_tokens": 239
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8370,
+        "output_tokens": 576
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2115,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3723,
+        "output_tokens": 69
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4527,
+        "output_tokens": 206
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4760,
+        "output_tokens": 69
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3248,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2869,
+        "output_tokens": 111
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4330,
+        "output_tokens": 162
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3197,
+        "output_tokens": 2843
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7789,
+        "output_tokens": 2239
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 707,
+      "read_file": 43307,
+      "replace_text": 145,
+      "get_git_diff": 1800
+    },
+    "tool_calls": 24,
+    "tool_calls_by_name": {
+      "search_code": 7,
+      "read_file": 14,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 2,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 21304,
+        "output_tokens": 1237,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 25572,
+        "output_tokens": 713,
+        "model_calls": 7
+      },
+      "test_designer": {
+        "input_tokens": 3197,
+        "output_tokens": 2843,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 7789,
+        "output_tokens": 2239,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Compiler schlägt die Teilmaske nun unter dem Rückwärtsrelationsobjekt statt unter dem vorwärts deklarierten Feld nach. Damit behebt der Patch den Schlüsselkonflikt, der im Issue zur Auswahl aller Spalten des verwandten Modells führte. Die zugehörige Änderung an defer() hält Erzeuger und Verbraucher der Maske konsistent. Eine konkrete Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert die Spaltenauswahl für explizit angewählte, eindeutige Rückwärtsrelationen, die keine Many-to-many-Relationen sind. Für das Issue-Beispiel belegt der interne Vergleich, dass die Abfrage beide Primärschlüssel und beide angeforderten Nutzfelder lädt, die übrigen Nutzfelder auslässt und auch ein Main-Objekt ohne Secondary zurückgibt.",
+      "analyst_constraints": "Die zentrale Diagnose stimmt mit dem Diff überein: Der frühere Lookup verwendete das deklarierte Vorwärtsfeld, der neue verwendet die Rückwärtsrelation. Die konkrete defer()-Warnung ist berücksichtigt: Auch die normale Rückwärtsmaske von defer() wird unter diesem Relationsobjekt abgelegt. Der interne Vergleich stützt außerdem die Weitergabe der Teilmaske über zwei Rückwärtsebenen. Die separaten FilteredRelation-Tupelschlüssel und der Vorwärtszweig werden vom Diff nicht geändert.",
+      "regression_risks": "Die Kriterien für die Rückwärtstraversierung bleiben gleich, und select_related_descend() erhält weiterhin das deklarierte Feld. Ohne Teilmaske bleibt der bisherige Rückfall auf {} erhalten. Der interne defer()-Fall deckt das verzögerte Nachladen ab; FilteredRelation, reine Vorwärtspfade und ungültige Feldnamen wurden nicht separat getestet. Aus dem Diff ergibt sich dort keine konkrete Regression.",
+      "counterexample": "Gedanklicher Gegenfall: Ein Hauptmodell hat zwei verschiedene Rückwärts-OneToOne-Relationen, und only() nennt für jede ein anderes Nutzfeld. Der Compiler iteriert über beide Relationsobjekte und schlägt für jedes seinen eigenen Maskenschlüssel nach (compiler.py:1246–1258). Damit wird die Teilmaske der ersten Relation nicht für die zweite wiederverwendet. Dieser Fall wurde nicht ausgeführt.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der direkte Issue-Test prüft die ausgeführte SELECT-Projektion: Auf der Baseline scheitert der Ausschluss einer nicht angeforderten Spalte des verwandten Modells, genau wie im Issue beschrieben. Auf dem Patch passieren auch die Prüfungen auf Primärschlüssel, Nutzfelder, Deferred-Felder und insgesamt eine Abfrage einschließlich des Objekts ohne Secondary. Die konkrete JOIN-Schreibweise wird nicht geprüft. Der verschachtelte Test scheitert auf der Baseline an den erwarteten Deferred-Feldmengen und besteht auf dem Patch; zusammen mit der Ein-Abfrage-Prüfung misst er die Feldauswahl und das Vorladen auf beiden Ebenen. Der defer()-Test besteht auf beiden Ständen und belegt nur den Erhalt dieser Invariante: Die sofort geladenen Felder benötigen keine zusätzliche Abfrage, notes wird bei Zugriff mit einer Abfrage nachgeladen. Es handelt sich um interne Verhaltenstests, nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "only() muss bei explizitem select_related() über eine Rückwärts-OneToOne-Relation nicht angeforderte Nutzspalten des verwandten Modells aus der SELECT-Projektion entfernen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/compiler.py:1246–1258 liest die Teilmaske über das Rückwärtsrelationsobjekt; der direkte interne Test prüft den Spaltenausschluss mit FAIL auf der Baseline und PASS auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Die angeforderten Nutzfelder beider Modelle und ihre Primärschlüssel müssen in der Projektion bleiben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/query.py:775–781 nimmt den Primärschlüssel in die only()-Maske auf und löst die angeforderten Feldnamen auf. Der direkte interne Test prüft id, main_id, main_field_1 und secondary_field_1 in der Projektion und liest die zugehörigen Werte.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Hauptobjekt ohne verwandte Zeile muss erhalten bleiben; die Projektion darf die Semantik des äußeren Joins nicht ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Compiler-Diff ändert keine JOIN-Erzeugung. Der direkte interne Test sieht beide Hauptobjekte, findet beim zweiten kein Secondary und benötigt insgesamt nur eine Abfrage. Er prüft das Verhalten, nicht das SQL-Schlüsselwort LEFT OUTER JOIN.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Rückwärtsrelation soll der Maskenschlüssel sein, ohne das deklarierte Feld für Traversierung und Cache-Zuordnung zu ersetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/compiler.py:1250–1258 trennt related_object als Schlüssel von related_field als Argument für select_related_descend(); der Diff ändert keine Cache-Setter. Die internen Reproduktionen greifen innerhalb derselben Abfrage auf die vorgeladenen Objekte zu.",
+          "critical": true
+        },
+        {
+          "requirement": "Verschachtelte Rückwärtspfade müssen die passende Teilmaske an jeder Ebene anwenden und vorgeladen bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/compiler.py:1250–1258 korrigiert den Lookup im rekursiv verwendeten Compilerzweig. Der interne Zweiebenen-Test prüft für beide verwandten Instanzen die exakten Deferred-Feldmengen sowie den Zugriff innerhalb einer einzigen Abfrage.",
+          "critical": true
+        },
+        {
+          "requirement": "defer() muss auf normalen Rückwärts-OneToOne-Pfaden weiterhin nur die angegebenen Felder zurückstellen und deren späteres Nachladen ermöglichen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/query.py:759–771 speichert und befüllt die Teilmaske unter reverse_rel, passend zu compiler.py:1252. Der interne Invariantentest bestätigt auf beiden Ständen, dass nur notes zurückgestellt und beim Zugriff mit einer Abfrage nachgeladen wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Ohne Feldeinschränkung müssen weiterhin alle regulären Spalten der vorgeladenen Rückwärtsrelation geladen werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/compiler.py:1252 behält den Rückfall auf {} bei. Wenn keine Teilmaske vorliegt, erhält der unveränderte nachfolgende Auswahlpfad daher dieselbe Maske wie zuvor.",
+          "critical": false
+        },
+        {
+          "requirement": "Die separaten Tupelschlüssel für FilteredRelation dürfen nicht auf den Schlüssel normaler Rückwärtsrelationen umgestellt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/query.py:755–757 behält (field_name, relation) und relation.field bei; der Compiler-Diff ändert den separaten FilteredRelation-Zweig nicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Maskenschlüssel für Vorwärtsrelationen müssen unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Compiler-Diff ist auf die Schleife über opts.related_objects ab django/db/models/sql/compiler.py:1246 begrenzt. Die Änderung in query.py:768 liegt im normalen Rückwärtszweig von _get_defer_select_mask().",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/sql/compiler.py",
+        "django/db/models/sql/query.py"
+      ],
+      "code_context_chars": 3458,
+      "code_context_sha256": "c06a1a0b0a5ac1f465fb0694aeb029a5eb3ac1318b42f49641b133f6c255561b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-60e86a3d3708ee33",
+        "report_ids_in_prompt": [
+          "a1-60e86a3d3708ee33"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2537,
+        "text_sha256": "8651ecce54499ce8681232c0be9ab06a69b21ccb7eec229b00fc2228a20e5726",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "only_begrenzt_rueckwaerts_onetoone",
+          "category": "reproduction",
+          "requirement": "Die im Issue gezeigte Abfrage muss beide Primärschlüssel und die beiden angeforderten Nutzfelder laden, nicht aber die übrigen Nutzfelder. Main-Objekte ohne Secondary bleiben im Ergebnis, und der Zugriff auf die angeforderten Felder benötigt keine weitere Abfrage.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-7mf9icwk/check.py\", line 56, in <module>\n    assert connection.ops.quote_name(name) not in projection, projection\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: SELECT \"contenttypes_main\".\"id\", \"contenttypes_main\".\"main_field_1\", \"contenttypes_secondary\".\"main_id\", \"contenttypes_secondary\".\"secondary_field_1\", \"contenttypes_secondary\".\"secondary_field_2\"",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "only_begrenzt_verschachtelten_rueckwaertspfad",
+          "category": "reproduction",
+          "requirement": "Wie im Analystenbericht für verschachtelte Pfade beschrieben, muss only() bei zwei aufeinanderfolgenden Rückwärts-OneToOne-Beziehungen die jeweils genannten Felder laden und die nicht genannten Nutzfelder beider verwandter Modelle zurückstellen. Beide Beziehungen bleiben vorgeladen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-uf5skbyy/check.py\", line 54, in <module>\n    assert (loaded_branch.get_deferred_fields(), loaded_leaf.get_deferred_fields()) == ({'notes'}, {'texture'})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "defer_erhaelt_rueckwaerts_onetoone_projektion",
+          "category": "invariant",
+          "requirement": "defer('detail__notes') muss bei einer vorgeladenen Rückwärts-OneToOne-Beziehung weiterhin nur notes zurückstellen. Primärschlüssel und das andere Nutzfeld sind sofort verfügbar; notes lässt sich bei Zugriff separat nachladen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:698b80ebefdb9972f421a4dcafaaff5b8f3374961393e491cef4627c28f07910",
+      "generated_tests": [
+        {
+          "name": "only_begrenzt_rueckwaerts_onetoone",
+          "category": "reproduction",
+          "requirement": "Die im Issue gezeigte Abfrage muss beide Primärschlüssel und die beiden angeforderten Nutzfelder laden, nicht aber die übrigen Nutzfelder. Main-Objekte ohne Secondary bleiben im Ergebnis, und der Zugriff auf die angeforderten Felder benötigt keine weitere Abfrage.",
+          "sha256": "e3aa36eef676e855bb76c8954d418be198f2e97fd42b0d6b7f8dcae28e3bbd46",
+          "code": "import os\nimport tempfile\n\nimport django\nfrom django.conf import settings\n\nwith tempfile.TemporaryDirectory() as scratch:\n    settings.configure(\n        INSTALLED_APPS=['django.contrib.contenttypes'],\n        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': os.path.join(scratch, 'test.sqlite3')}},\n        DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n        SECRET_KEY='test',\n    )\n    django.setup()\n    from django.db import connection, models\n    from django.test.utils import CaptureQueriesContext\n\n    class Main(models.Model):\n        main_field_1 = models.CharField(max_length=45)\n        main_field_2 = models.CharField(max_length=45)\n        main_field_3 = models.CharField(max_length=45)\n\n        class Meta:\n            app_label = 'contenttypes'\n\n    class Secondary(models.Model):\n        main = models.OneToOneField(Main, primary_key=True, related_name='secondary', on_delete=models.CASCADE)\n        secondary_field_1 = models.CharField(max_length=45)\n        secondary_field_2 = models.CharField(max_length=45)\n        secondary_field_3 = models.CharField(max_length=45)\n\n        class Meta:\n            app_label = 'contenttypes'\n\n    try:\n        with connection.schema_editor() as editor:\n            editor.create_model(Main)\n            editor.create_model(Secondary)\n        parent = Main.objects.create(main_field_1='parent', main_field_2='hidden 2', main_field_3='hidden 3')\n        orphan = Main.objects.create(main_field_1='no child', main_field_2='hidden 2', main_field_3='hidden 3')\n        Secondary.objects.create(main=parent, secondary_field_1='child', secondary_field_2='hidden 2', secondary_field_3='hidden 3')\n\n        with CaptureQueriesContext(connection) as queries:\n            rows = list(Main.objects.select_related('secondary').only('main_field_1', 'secondary__secondary_field_1').order_by('pk'))\n            assert [row.pk for row in rows] == [parent.pk, orphan.pk]\n            assert [row.main_field_1 for row in rows] == ['parent', 'no child']\n            child = rows[0].secondary\n            assert child.pk == parent.pk\n            assert child.secondary_field_1 == 'child'\n            assert not hasattr(rows[1], 'secondary')\n        assert len(queries) == 1, queries.captured_queries\n        projection = queries.captured_queries[0]['sql'].split(' FROM ', 1)[0]\n        for name in ('id', 'main_id', 'main_field_1', 'secondary_field_1'):\n            assert connection.ops.quote_name(name) in projection, projection\n        for name in ('main_field_2', 'main_field_3', 'secondary_field_2', 'secondary_field_3'):\n            assert connection.ops.quote_name(name) not in projection, projection\n        assert rows[0].get_deferred_fields() == {'main_field_2', 'main_field_3'}\n        assert child.get_deferred_fields() == {'secondary_field_2', 'secondary_field_3'}\n    finally:\n        connection.close()\n"
+        },
+        {
+          "name": "only_begrenzt_verschachtelten_rueckwaertspfad",
+          "category": "reproduction",
+          "requirement": "Wie im Analystenbericht für verschachtelte Pfade beschrieben, muss only() bei zwei aufeinanderfolgenden Rückwärts-OneToOne-Beziehungen die jeweils genannten Felder laden und die nicht genannten Nutzfelder beider verwandter Modelle zurückstellen. Beide Beziehungen bleiben vorgeladen.",
+          "sha256": "c22df1f9c8689f1c07e8e60a4393c2e0a3c3883ddc6795871335ffcbcd6f8f09",
+          "code": "import os\nimport tempfile\n\nimport django\nfrom django.conf import settings\n\nwith tempfile.TemporaryDirectory() as scratch:\n    settings.configure(\n        INSTALLED_APPS=['django.contrib.contenttypes'],\n        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': os.path.join(scratch, 'test.sqlite3')}},\n        DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n        SECRET_KEY='test',\n    )\n    django.setup()\n    from django.db import connection, models\n    from django.test.utils import CaptureQueriesContext\n\n    class Root(models.Model):\n        class Meta:\n            app_label = 'contenttypes'\n\n    class Branch(models.Model):\n        root = models.OneToOneField(Root, primary_key=True, related_name='branch', on_delete=models.CASCADE)\n        caption = models.CharField(max_length=30)\n        notes = models.CharField(max_length=30)\n\n        class Meta:\n            app_label = 'contenttypes'\n\n    class Leaf(models.Model):\n        branch = models.OneToOneField(Branch, primary_key=True, related_name='leaf', on_delete=models.CASCADE)\n        color = models.CharField(max_length=30)\n        texture = models.CharField(max_length=30)\n\n        class Meta:\n            app_label = 'contenttypes'\n\n    try:\n        with connection.schema_editor() as editor:\n            editor.create_model(Root)\n            editor.create_model(Branch)\n            editor.create_model(Leaf)\n        root = Root.objects.create()\n        branch = Branch.objects.create(root=root, caption='branch', notes='not requested')\n        Leaf.objects.create(branch=branch, color='green', texture='not requested')\n\n        with CaptureQueriesContext(connection) as queries:\n            loaded = Root.objects.select_related('branch__leaf').only('branch__caption', 'branch__leaf__color').get(pk=root.pk)\n            loaded_branch = loaded.branch\n            loaded_leaf = loaded_branch.leaf\n            assert (loaded.pk, loaded_branch.pk, loaded_leaf.pk) == (root.pk, root.pk, root.pk)\n            assert (loaded_branch.caption, loaded_leaf.color) == ('branch', 'green')\n        assert len(queries) == 1, queries.captured_queries\n        assert (loaded_branch.get_deferred_fields(), loaded_leaf.get_deferred_fields()) == ({'notes'}, {'texture'})\n    finally:\n        connection.close()\n"
+        },
+        {
+          "name": "defer_erhaelt_rueckwaerts_onetoone_projektion",
+          "category": "invariant",
+          "requirement": "defer('detail__notes') muss bei einer vorgeladenen Rückwärts-OneToOne-Beziehung weiterhin nur notes zurückstellen. Primärschlüssel und das andere Nutzfeld sind sofort verfügbar; notes lässt sich bei Zugriff separat nachladen.",
+          "sha256": "5f76d271fe906386dcaf15cbd2869a85f262e3546a049e58282fd8cc70925192",
+          "code": "import os\nimport tempfile\n\nimport django\nfrom django.conf import settings\n\nwith tempfile.TemporaryDirectory() as scratch:\n    settings.configure(\n        INSTALLED_APPS=['django.contrib.contenttypes'],\n        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': os.path.join(scratch, 'test.sqlite3')}},\n        DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n        SECRET_KEY='test',\n    )\n    django.setup()\n    from django.db import connection, models\n    from django.test.utils import CaptureQueriesContext\n\n    class Owner(models.Model):\n        name = models.CharField(max_length=30)\n\n        class Meta:\n            app_label = 'contenttypes'\n\n    class Detail(models.Model):\n        owner = models.OneToOneField(Owner, primary_key=True, related_name='detail', on_delete=models.CASCADE)\n        caption = models.CharField(max_length=30)\n        notes = models.CharField(max_length=30)\n\n        class Meta:\n            app_label = 'contenttypes'\n\n    try:\n        with connection.schema_editor() as editor:\n            editor.create_model(Owner)\n            editor.create_model(Detail)\n        owner = Owner.objects.create(name='owner')\n        Detail.objects.create(owner=owner, caption='ready', notes='load later')\n\n        with CaptureQueriesContext(connection) as queries:\n            loaded = Owner.objects.select_related('detail').defer('detail__notes').get(pk=owner.pk)\n            detail = loaded.detail\n            assert (loaded.name, detail.pk, detail.caption) == ('owner', owner.pk, 'ready')\n            assert not loaded.get_deferred_fields()\n            assert detail.get_deferred_fields() == {'notes'}\n        assert len(queries) == 1, queries.captured_queries\n\n        with CaptureQueriesContext(connection) as queries:\n            assert detail.notes == 'load later'\n        assert len(queries) == 1, queries.captured_queries\n        assert not detail.get_deferred_fields()\n    finally:\n        connection.close()\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Test prüft das konkrete Issue anhand der ausgeführten SELECT-Projektion und der geladenen Modellfelder. Ein Main ohne Secondary stellt sicher, dass die eingeschränkte Projektion die Semantik des äußeren Joins nicht verändert. Der zweite Test prüft, ob only() auch bei einem verschachtelten Rückwärtspfad die Feldauswahl auf jeder Ebene respektiert. Der defer()-Test schützt das laut Baseline-Code bereits unterstützte Verhalten vor einer Regression. Alle Prüfungen verwenden beobachtbares QuerySet-Verhalten statt interner Maskenschlüssel.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "62fd31d8fe210c4b80b8bf16bb3535710d9eed13f6ebb545fdd07fe99074972a",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T075258Z_cefaa44a",
+    "official_report_path": "results/Archiv/django__django-16910_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-16910_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py\nindex b28dc925ba..d8c2b6ded6 100644\n--- a/django/db/models/sql/compiler.py\n+++ b/django/db/models/sql/compiler.py\n@@ -1244,13 +1244,12 @@ class SQLCompiler:\n             get_related_klass_infos(klass_info, next_klass_infos)\n \n         if restricted:\n-            related_fields = [\n-                (o.field, o.related_model)\n-                for o in opts.related_objects\n-                if o.field.unique and not o.many_to_many\n+            related_objects = [\n+                o for o in opts.related_objects if o.field.unique and not o.many_to_many\n             ]\n-            for related_field, model in related_fields:\n-                related_select_mask = select_mask.get(related_field) or {}\n+            for related_object in related_objects:\n+                related_field, model = related_object.field, related_object.related_model\n+                related_select_mask = select_mask.get(related_object) or {}\n                 if not select_related_descend(\n                     related_field,\n                     restricted,\ndiff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py\nindex 781dfd5499..7fb98a8d8b 100644\n--- a/django/db/models/sql/query.py\n+++ b/django/db/models/sql/query.py\n@@ -765,7 +765,7 @@ class Query(BaseExpression):\n                 if not hasattr(reverse_rel, \"field\"):\n                     continue\n                 field = reverse_rel.field\n-                field_select_mask = select_mask.setdefault(field, {})\n+                field_select_mask = select_mask.setdefault(reverse_rel, {})\n             related_model = field.model._meta.concrete_model\n             self._get_defer_select_mask(\n                 related_model._meta, field_mask, field_select_mask\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 31.716,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `only()` baut die richtige Teilmaske auf, aber der SQL-Compiler sucht sie unter dem falschen Schlüssel. `Query._get_only_select_mask()` verwendet das Ergebnis von `opts.get_field(\"secondary\")`, also die Rückwärtsrelation (`OneToOneRel`), und legt darunter die ausgewählten Felder von `Secondary` ab (`django/db/models/sql/query.py:775–790`). `SQLCompiler.get_related_selections()` reduziert die Rückwärtsrelation dagegen auf `o.field`, das vorwärts deklarierte Feld `Secondary.main`, und sucht damit in der Maske (`django/db/models/sql/compiler.py:1246–1259`). Der Lookup ergibt `{}`. `get_default_columns()` behandelt eine leere Maske als uneingeschränkt und nimmt deshalb auch `secondary_field_2` und `secondary_field_3` auf (`compiler.py:993–997`). Der JOIN selbst ist nicht die Ursache.\n\n**Reparaturplan – zwei Produktionsdateien:**\n- In `django/db/models/sql/compiler.py`, `SQLCompiler.get_related_selections()`: Die Rückwärtsrelation beim Iterieren über `opts.related_objects` beibehalten und als Maskenschlüssel verwenden. Das deklarierte Feld `relation.field` weiterhin für Traversierung und Cache-Setter verwenden. Dieselbe Teilmaske an die Spaltenauswahl und die rekursive Traversierung weitergeben.\n- In `django/db/models/sql/query.py`, `Query._get_defer_select_mask()`: Normale Rückwärtsrelationen ebenfalls unter `reverse_rel` statt `reverse_rel.field` speichern (`query.py:753–772`), damit der korrigierte Compiler auch `defer()` weiterhin berücksichtigt. Die separaten Tupelschlüssel für `FilteredRelation` und die Schlüssel für Vorwärtsrelationen unverändert lassen.\n\n**Randfälle:** Im Beispiel sollen `Main.id`, `main_field_1`, `Secondary.main_id` als Primärschlüssel und `secondary_field_1` ausgewählt werden; der `LEFT OUTER JOIN` bleibt erhalten, auch wenn kein `Secondary` existiert. Die Teilmaske muss auch bei verschachtelten Pfaden weitergereicht werden. Ohne Feldeinschränkung sollen weiterhin alle regulären Spalten der Rückwärtsrelation geladen werden; `defer(\"secondary__…\")` soll weiterhin nur die angegebenen Spalten auslassen. Die Diagnose beruht auf statischer Codeprüfung; die SQL-Ausgabe wurde nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-60e86a3d3708ee33",
+          "status": "complete",
+          "summary_chars": 2158
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 53.636,
+        "agent": "coder",
+        "agent_message": "Der SQL-Compiler verwendet in `django/db/models/sql/compiler.py` jetzt die Rückwärtsrelation selbst als Schlüssel für die Feldauswahl. Dadurch lädt `select_related(\"secondary\").only(...)` aus `Secondary` nur den Primärschlüssel und die angeforderten Felder. Der `LEFT OUTER JOIN` bleibt unverändert, und die Feldauswahl wird auch bei verschachtelten Pfaden weitergereicht.\n\nIn `django/db/models/sql/query.py` verwendet `defer()` denselben Schlüssel für Rückwärtsrelationen, damit ausgeschlossene Felder weiterhin ausgelassen werden. Vorwärtsrelationen und `FilteredRelation` bleiben unverändert.\n\nDer Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "replace_text",
+          "get_git_diff",
+          "read_file",
+          "read_file"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-60e86a3d3708ee33",
+          "report_ids_in_prompt": [
+            "a1-60e86a3d3708ee33"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2537,
+          "text_sha256": "8651ecce54499ce8681232c0be9ab06a69b21ccb7eec229b00fc2228a20e5726",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 125.449,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Compiler schlägt die Teilmaske nun unter dem Rückwärtsrelationsobjekt statt unter dem vorwärts deklarierten Feld nach. Damit behebt der Patch den Schlüsselkonflikt, der im Issue zur Auswahl aller Spalten des verwandten Modells führte. Die zugehörige Änderung an defer() hält Erzeuger und Verbraucher der Maske konsistent. Eine konkrete Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-60e86a3d3708ee33",
+          "report_ids_in_prompt": [
+            "a1-60e86a3d3708ee33"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2537,
+          "text_sha256": "8651ecce54499ce8681232c0be9ab06a69b21ccb7eec229b00fc2228a20e5726",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T07:52:58.363036+00:00"
+}
