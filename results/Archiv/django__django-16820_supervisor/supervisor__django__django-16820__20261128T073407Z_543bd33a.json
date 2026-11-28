@@ -1,0 +1,841 @@
+{
+  "run_id": "20261128T073407Z_543bd33a",
+  "timestamp_utc": "2026-11-28T07:34:07.276579+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-16820",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "c61219a7ae051d2baab53f041e00592011fc550c",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 252738,
+    "output_tokens": 15561,
+    "total_tokens": 268299,
+    "model_calls": 37,
+    "duration_seconds": 266.931,
+    "agent_duration_seconds": 15.025,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1149,
+        "output_tokens": 77
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 863,
+        "output_tokens": 21
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 916,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1369,
+        "output_tokens": 170
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5012,
+        "output_tokens": 219
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8351,
+        "output_tokens": 265
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 12116,
+        "output_tokens": 395
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 11069,
+        "output_tokens": 331
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 11673,
+        "output_tokens": 447
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9773,
+        "output_tokens": 206
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9323,
+        "output_tokens": 202
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8185,
+        "output_tokens": 316
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9117,
+        "output_tokens": 311
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 11289,
+        "output_tokens": 202
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 11509,
+        "output_tokens": 179
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10092,
+        "output_tokens": 319
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8900,
+        "output_tokens": 148
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6241,
+        "output_tokens": 144
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7198,
+        "output_tokens": 133
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6513,
+        "output_tokens": 277
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9857,
+        "output_tokens": 285
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9368,
+        "output_tokens": 294
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10188,
+        "output_tokens": 180
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9710,
+        "output_tokens": 268
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9554,
+        "output_tokens": 265
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7439,
+        "output_tokens": 631
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1847,
+        "output_tokens": 137
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2034,
+        "output_tokens": 84
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3698,
+        "output_tokens": 101
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5263,
+        "output_tokens": 428
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5720,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4413,
+        "output_tokens": 181
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2176,
+        "output_tokens": 133
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2394,
+        "output_tokens": 2064
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6318,
+        "output_tokens": 3654
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8582,
+        "output_tokens": 2287
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3519,
+        "output_tokens": 106
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 9555,
+      "read_file": 233457,
+      "replace_text": 83,
+      "get_git_diff": 1691
+    },
+    "tool_calls": 131,
+    "tool_calls_by_name": {
+      "search_code": 38,
+      "read_file": 91,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 7,
+    "failed_tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 2
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "read_file",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "read_file",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 8691,
+        "output_tokens": 453,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 205625,
+        "output_tokens": 6294,
+        "model_calls": 25
+      },
+      "coder": {
+        "input_tokens": 21128,
+        "output_tokens": 809,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2394,
+        "output_tokens": 2064,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14900,
+        "output_tokens": 5941,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Für den vom Autodetektor erkannten Übergang über RenameIndex(old_fields=...) beseitigt der Patch die Warnungsursache: Das optimierte CreateModel enthält direkt die endgültigen Indizes und nach der letzten Umstellung kein index_together mehr. Die Nachlese bestätigt die Zuordnung im Autodetektor und die Filterung bei der separaten Entfernung. Eine konkrete Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die Optimierung von CreateModel. Er unterdrückt keine Warnungen global: Nur eine tatsächlich umgestellte Feldgruppe wird entfernt. Nicht optimierte Squashes und anders modellierte Übergänge werden von der neuen Regel nicht erfasst.",
+      "analyst_constraints": "Die entscheidenden Warnungen des Analysten sind berücksichtigt: Die Regel verlangt dasselbe Modell und eine exakt passende Feldreihenfolge, erhält vorhandene Indizes und nicht umgestellte Gruppen und verändert die ursprünglichen Optionscontainer nicht. Die nachgelesenen Autodetektorstellen bestätigen, dass ein eindeutiger Treffer aus den regulären Indexhinzufügungen und aus der separaten Entfernung der Altgruppe herausgenommen wird.",
+      "regression_risks": "Bei Umbenennung über old_name, abweichendem Modell oder fehlender geordneter Feldgruppe liefert der neue Zweig keinen Ersatz; der bisherige Reduktionspfad bleibt maßgeblich. Die internen Tests prüfen den gerenderten Modellzustand, nicht die tatsächliche DB-DDL, die Ausführung des Management-Kommandos oder alle möglichen Zwischenoperationen.",
+      "counterexample": "Gedanklich geprüft: Ein Modell hat die Altgruppen ('a', 'b') und ('b', 'a'), aber nur die zweite wird umbenannt. Die Tupelprüfung trifft ausschließlich ('b', 'a'); der neue benannte Index behält diese Reihenfolge. ('a', 'b') bleibt in index_together, sodass die Warnung für die weiterhin verwendete Altoption zu Recht bestehen bleibt.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Reproduktionstest misst die Issue-Anforderung direkt für die konstruierte Operationsfolge: Er rendert nach jedem optimierten Schritt und prüft auf index_together-Warnungen. Die Baseline scheitert an dieser Assertion mit den erwarteten Warnungen; der Kandidat erfüllt sie und die anschließenden Assertions zu Indexnamen, Feldreihenfolge und vorhandenem Index. Der Invariantentest prüft ohne Umstellung den Erhalt der geordneten Altgruppe, das Ausbleiben eines neuen expliziten Index und die weiterhin erwartete Warnung. Sein PASS/PASS belegt nur diese Invariante, nicht die Reparatur. Die Tests konstruieren die Migrationen direkt; sie sind weder ein End-to-End-Test des Squash-Kommandos noch offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine vollständige, optimierte Umstellung über RenameIndex(old_fields=...) darf beim Rendern der Squash-Zustände keine index_together-Abkündigungswarnung erzeugen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:202–230 ersetzt die passende Altgruppe durch einen expliziten Index. Der interne Reproduktionstest meldet FAIL/PASS an der Warnungsprüfung der direkt konstruierten Operationsfolge.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Autodetektor ordnet eine entfernte Altgruppe mit genau einem geordnet passenden reinen Feldindex der Umbenennung statt der regulären Indexhinzufügung zu.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/autodetector.py:1268–1289 vergleicht die geordnete Feldliste, verlangt genau die de-konstruierten Argumente name und fields sowie genau einen Treffer, speichert das Umbenennungstupel mit Altgruppe und filtert den Treffer aus added_indexes.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine als Umbenennung erfasste Altgruppe darf nicht zusätzlich als separate Entfernung derselben index_together-Gruppe geplant werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/autodetector.py:1283–1285 erfasst die Gruppe modellbezogen; :1495–1518 filtert sie aus old_value, bevor die separate AlterIndexTogether-Entfernung berechnet wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Die neue Reduktion darf nur bei RenameIndex mit old_fields am selben Modell und bei exakt passender geordneter Altgruppe greifen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:202–212 prüft Operationstyp, normalisierten Modellnamen, nichtleere old_fields und die Mitgliedschaft des geordneten Tupels. Eine reine old_name-Umbenennung, ein anderes Modell oder eine fehlende beziehungsweise anders geordnete Gruppe erreicht den neuen Return nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht umgestellte Gruppen müssen in index_together verbleiben und weiterhin der normalen Warnungslogik unterliegen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:207–215 entfernt nur das passende Tupel und schreibt einen nichtleeren Rest zurück. Der Invariantentest bestätigt den unveränderten Warnungspfad für eine Folge ganz ohne Umstellung; eine Teilumstellung wurde statisch geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Nach der letzten absorbierten Umstellung muss der Schlüssel index_together ganz entfallen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:211–217 löscht den Schlüssel aus der Optionskopie, wenn nach dem Entfernen der passenden Gruppe keine weitere Gruppe übrig ist.",
+          "critical": true
+        },
+        {
+          "requirement": "Jede absorbierte Umbenennung muss einen expliziten Index mit endgültigem Namen und unveränderter Feldreihenfolge anlegen und die vorhandenen expliziten Indizes erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:218–221 übernimmt die vorhandenen Indexeinträge in eine neue Liste und hängt models.Index mit operation.old_fields und operation.new_name an. Der interne Reproduktionstest vergleicht die endgültigen Namen und geordneten Feldtupel einschließlich des vorhandenen Index.",
+          "critical": true
+        },
+        {
+          "requirement": "Mehrere passende Umbenennungen müssen nacheinander reduzierbar sein; jeder Treffer muss genau ein neues CreateModel ohne separate RenameIndex-Operation zurückgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:214–230 gibt eine einelementige Liste mit dem fortgeschriebenen CreateModel zurück. Der interne Reproduktionstest deckt zwei aufeinanderfolgende Umbenennungen ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Die neue Regel darf die ursprünglichen Optionen und ihre verschachtelten Sammlungen nicht mutieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:207–221 verändert ein neues Set, eine Kopie des Options-Dictionarys und eine neue Indexliste. Übernommene Indexobjekte werden nicht verändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Modellname, Felder, Basen, Manager und sonstige Optionen müssen unverändert weitergereicht werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/models.py:213–230 ändert nur index_together und indexes in der Optionskopie und reicht self.name, self.fields, self.bases und self.managers direkt weiter.",
+          "critical": false
+        },
+        {
+          "requirement": "Übergänge über getrennte Entfernung und Neuanlage müssen durch dieselbe Regel optimiert werden.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Der Analyst nennt dies als Grenze, nicht als Reparaturanforderung. django/db/migrations/operations/models.py:202–206 beschränkt die neue Regel ausdrücklich auf RenameIndex mit old_fields.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Änderung darf den nicht optimierten Squash-Pfad nicht verändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert ausschließlich die Reduktionsregel in django/db/migrations/operations/models.py:202–230, nicht den vom Analysten benannten --no-optimize-Pfad. Die Kommandoausführung wurde nicht separat getestet.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/migrations/operations/models.py",
+        "django/db/migrations/autodetector.py"
+      ],
+      "code_context_chars": 3235,
+      "code_context_sha256": "d00f35c0dfa22e571fad67a60d98914c2748403f1ae3d101a67c5e39174d3c20",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/db/migrations/autodetector.py"
+      ],
+      "requested_code_chars": 3574,
+      "requested_code_sha256": "c106bbe04cd4d2fc754749b96f6ac0b3c6131d7d275dee9eeccc0802ec76c1df",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/db/migrations/autodetector.py",
+          "line": 1280,
+          "reason": "Prüfen, ob der eindeutige, geordnet passende Feldindex aus den regulären Hinzufügungen genommen und als Umbenennung mit old_fields erfasst wird."
+        },
+        {
+          "path": "django/db/migrations/autodetector.py",
+          "line": 1506,
+          "reason": "Prüfen, ob dieselbe umbenannte Feldgruppe aus der separaten AlterIndexTogether-Entfernung herausgefiltert wird und ob die direkt konstruierte Testfolge damit dem regulär erzeugten Übergang entspricht."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-f2577a73a001ff67",
+        "report_ids_in_prompt": [
+          "a1-f2577a73a001ff67"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 3016,
+        "text_sha256": "ec3cab6e25dc9b0e9d18b2a9c4700c44fc7258fde357554396ddd1525f6c2a39",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "squash_legacy_index_transitions_without_warning",
+          "category": "reproduction",
+          "requirement": "Eine optimiert zusammengefasste Migration, die alle index_together-Feldgruppen über RenameIndex(old_fields=...) auf explizite Indizes umstellt, darf beim Rendern der Migrationszustände keine index_together-Deprecation-Warnung auslösen. Im Endzustand müssen die benannten Indizes mit unveränderter Spaltenreihenfolge und der bereits vorhandene explizite Index vorliegen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-d_3iu5jd/check.py\", line 49, in <module>\n    assert not legacy_warnings, legacy_warnings\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: [\"'index_together' is deprecated. Use 'Meta.indexes' in 'inventory.Stock' instead.\", \"'index_together' is deprecated. Use 'Meta.indexes' in 'inventory.Stock' instead.\", \"'index_together' is deprecated. Use 'Meta.indexes' in 'inventory.Stock' instead.",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "squash_preserves_legacy_group_without_transition",
+          "category": "invariant",
+          "requirement": "Ohne Umstellung auf einen expliziten Index muss eine per AlterIndexTogether gesetzte Feldgruppe nach der Optimierung in derselben Reihenfolge erhalten bleiben. Beim Rendern des Modells muss die weiterhin verwendete Altoption wie auf der Baseline eine Deprecation-Warnung auslösen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:64e3c27f3adcc1d93145edc1c461539cabfe22479c1024c619d31d78d3fc2e79",
+      "generated_tests": [
+        {
+          "name": "squash_legacy_index_transitions_without_warning",
+          "category": "reproduction",
+          "requirement": "Eine optimiert zusammengefasste Migration, die alle index_together-Feldgruppen über RenameIndex(old_fields=...) auf explizite Indizes umstellt, darf beim Rendern der Migrationszustände keine index_together-Deprecation-Warnung auslösen. Im Endzustand müssen die benannten Indizes mit unveränderter Spaltenreihenfolge und der bereits vorhandene explizite Index vorliegen.",
+          "sha256": "704e2f9fb0c53f42c57a2e3ec25c072bfc26306dc355611701e857daf8f2514d",
+          "code": "import warnings\n\nimport django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=[])\ndjango.setup()\n\nfrom django.db import migrations, models\nfrom django.db.migrations.optimizer import MigrationOptimizer\nfrom django.db.migrations.state import ProjectState\n\napp_label = 'inventory'\noperations = [\n    migrations.CreateModel(\n        name='Stock',\n        fields=[\n            ('id', models.AutoField(primary_key=True)),\n            ('aisle', models.IntegerField()),\n            ('bin_no', models.IntegerField()),\n            ('sku', models.IntegerField()),\n        ],\n        options={'indexes': [models.Index(fields=['sku'], name='stock_sku_idx')]},\n    ),\n    migrations.AlterIndexTogether(\n        name='Stock', index_together={('bin_no', 'aisle'), ('aisle', 'sku')},\n    ),\n    migrations.RenameIndex(\n        model_name='Stock', old_fields=('bin_no', 'aisle'), new_name='stock_bin_aisle_idx',\n    ),\n    migrations.RenameIndex(\n        model_name='Stock', old_fields=('aisle', 'sku'), new_name='stock_aisle_sku_idx',\n    ),\n]\n\nwith warnings.catch_warnings(record=True) as recorded:\n    warnings.simplefilter('always')\n    optimized = MigrationOptimizer().optimize(operations, app_label)\n    state = ProjectState()\n    for operation in optimized:\n        operation.state_forwards(app_label, state)\n        stock = state.apps.get_model(app_label, 'Stock')\n\nlegacy_warnings = [\n    str(item.message) for item in recorded\n    if issubclass(item.category, (DeprecationWarning, PendingDeprecationWarning))\n    and 'index_together' in str(item.message)\n]\nassert not legacy_warnings, legacy_warnings\nassert not stock._meta.index_together, stock._meta.index_together\nactual_indexes = sorted((index.name, tuple(index.fields)) for index in stock._meta.indexes)\nassert actual_indexes == [\n    ('stock_aisle_sku_idx', ('aisle', 'sku')),\n    ('stock_bin_aisle_idx', ('bin_no', 'aisle')),\n    ('stock_sku_idx', ('sku',)),\n], actual_indexes"
+        },
+        {
+          "name": "squash_preserves_legacy_group_without_transition",
+          "category": "invariant",
+          "requirement": "Ohne Umstellung auf einen expliziten Index muss eine per AlterIndexTogether gesetzte Feldgruppe nach der Optimierung in derselben Reihenfolge erhalten bleiben. Beim Rendern des Modells muss die weiterhin verwendete Altoption wie auf der Baseline eine Deprecation-Warnung auslösen.",
+          "sha256": "e5f1fe3e21f61ff7f7601f8c14904f4a3affd7bd18e71240fc89f2d0e9deda69",
+          "code": "import warnings\n\nimport django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=[])\ndjango.setup()\n\nfrom django.db import migrations, models\nfrom django.db.migrations.optimizer import MigrationOptimizer\nfrom django.db.migrations.state import ProjectState\n\napp_label = 'inventory'\noperations = [\n    migrations.CreateModel(\n        name='Stock',\n        fields=[\n            ('id', models.AutoField(primary_key=True)),\n            ('aisle', models.IntegerField()),\n            ('bin_no', models.IntegerField()),\n        ],\n    ),\n    migrations.AlterIndexTogether(name='Stock', index_together={('bin_no', 'aisle')}),\n]\n\nwith warnings.catch_warnings(record=True) as recorded:\n    warnings.simplefilter('always')\n    state = ProjectState()\n    for operation in MigrationOptimizer().optimize(operations, app_label):\n        operation.state_forwards(app_label, state)\n    stock = state.apps.get_model(app_label, 'Stock')\n\nassert {tuple(group) for group in stock._meta.index_together} == {('bin_no', 'aisle')}\nassert not stock._meta.indexes, stock._meta.indexes\nassert any(\n    issubclass(item.category, (DeprecationWarning, PendingDeprecationWarning))\n    and 'index_together' in str(item.message)\n    for item in recorded\n), [str(item.message) for item in recorded]"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest führt die optimierte Operationsfolge im Django-Migrationszustand aus und rendert das Modell nach jedem Schritt. So erkennt er auch eine Warnung aus einem Zwischenzustand, selbst wenn der Endzustand bereits die richtigen Indizes enthält. Er prüft außerdem, dass beide umgestellten Feldgruppen ihre endgültigen Indexnamen und ihre Spaltenreihenfolge erhalten und ein vorhandener expliziter Index erhalten bleibt. Der Invariantentest stellt sicher, dass das Squashing eine nicht umgestellte Feldgruppe nicht verwirft oder ihre Warnung unterdrückt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "d152e4cbbc90c2d106992dcd3f906b2c38f698c8fcef7d6e5f906e221104ea7e",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T073835Z_900f763f",
+    "official_report_path": "results/Archiv/django__django-16820_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-16820_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py\nindex b89b6b511b..954b0d77f7 100644\n--- a/django/db/migrations/operations/models.py\n+++ b/django/db/migrations/operations/models.py\n@@ -199,6 +199,35 @@ class CreateModel(ModelOperation):\n                     managers=self.managers,\n                 ),\n             ]\n+        elif (\n+            isinstance(operation, RenameIndex)\n+            and self.name_lower == operation.model_name_lower\n+            and operation.old_fields\n+        ):\n+            index_together = set(\n+                normalize_together(self.options.get(\"index_together\", ()))\n+            )\n+            old_fields = tuple(operation.old_fields)\n+            if old_fields in index_together:\n+                index_together.remove(old_fields)\n+                options = self.options.copy()\n+                if index_together:\n+                    options[\"index_together\"] = index_together\n+                else:\n+                    del options[\"index_together\"]\n+                options[\"indexes\"] = [\n+                    *options.get(\"indexes\", []),\n+                    models.Index(fields=operation.old_fields, name=operation.new_name),\n+                ]\n+                return [\n+                    CreateModel(\n+                        self.name,\n+                        fields=self.fields,\n+                        options=options,\n+                        bases=self.bases,\n+                        managers=self.managers,\n+                    ),\n+                ]\n         elif (\n             isinstance(operation, AlterOrderWithRespectTo)\n             and self.name_lower == operation.name_lower\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.333,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Es liegt weder eine Ursachenanalyse noch ein Patch vor. Kläre anhand der Migrationsoperationen und ihrer Optimierungsregeln, welche Operation nach dem Squash noch index_together enthält und welche Reduktion die Warnung beseitigt, ohne den resultierenden Indexzustand zu verändern.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 134.184,
+        "agent": "analyst",
+        "agent_message": "**Fehlerhypothese:** Nach dem Squash enthält `CreateModel.options` weiterhin die veraltete Option `index_together`. Die nachfolgende Operation `RenameIndex(old_fields=..., new_name=...)` bleibt separat stehen, obwohl der Index bei einer Neuinstallation direkt mit seinem endgültigen Namen angelegt werden könnte.\n\n- `django/db/migrations/autodetector.py:1264–1285`: Für eine entfernte `index_together`-Feldgruppe und genau einen passenden neuen reinen Feldindex erkennt der Autodetektor eine Umbenennung. Er nimmt den Index aus den regulären Hinzufügungen heraus. Die umbenannte Feldgruppe wird auch bei der separaten Entfernung von `index_together` ausgefiltert (`1495–1518`).\n- `django/db/migrations/operations/models.py:186–201`: `CreateModel.reduce()` übernimmt ein vorheriges `AlterIndexTogether` in die Modelloptionen. Bleibt die anschließende Umbenennung separat, wird dieses Modell noch mit `index_together` gerendert. Genau ein nichtleeres `index_together` löst die Warnung aus (`django/db/models/options.py:207–214`).\n- `django/db/migrations/operations/models.py:968–1003`: `RenameIndex` mit `old_fields` sucht den bereits angelegten Index anhand seiner Spalten und benennt ihn um. Wird der endgültige Index direkt in `CreateModel` angelegt, ist dieser Zwischenschritt überflüssig.\n\n**Reparaturanweisung:** In `django/db/migrations/operations/models.py`, `CreateModel.reduce()`, eine Regel für `RenameIndex` auf demselben Modell ergänzen, wenn `old_fields` gesetzt ist und geordnet einer Feldgruppe in `options[\"index_together\"]` entspricht. Aus einer Kopie der Optionen nur diese Feldgruppe entfernen, bei der letzten Gruppe den Schlüssel ganz weglassen und `models.Index(fields=operation.old_fields, name=operation.new_name)` zu den vorhandenen `indexes` hinzufügen. Als Ergebnis nur das neue `CreateModel` zurückgeben; Felder, Basen, Manager und übrige Optionen unverändert lassen. Weder die ursprünglichen Optionen noch ihre verschachtelten Sammlungen mutieren.\n\n**Randfälle und Grenzen:** Mehrere Umbenennungen müssen nacheinander reduzierbar sein. Nicht umgestellte Feldgruppen bleiben erhalten und warnen weiterhin. Bei einem anderen Modell, fehlender oder anders geordneter Feldgruppe oder einer Umbenennung über `old_name` greift diese Regel nicht. Sie deckt den belegten `RenameIndex(old_fields=...)`-Pfad ab, nicht automatisch einen anders erzeugten Übergang über Entfernen und Neuanlegen. `squashmigrations --no-optimize` überspringt die Reduktion ausdrücklich (`django/core/man … [gekürzt, 2637 Zeichen insgesamt]",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-f2577a73a001ff67",
+          "status": "complete",
+          "summary_chars": 2637
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 137.675,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-f2577a73a001ff67] benennt eine konkrete Ursache: Nach der Optimierung bleibt `index_together` in `CreateModel.options`, weil `RenameIndex(old_fields=...)` nicht in `CreateModel` aufgeht. Da noch kein Patch vorliegt, soll der Coder die passende Feldgruppe durch einen explizit benannten `Index` ersetzen, den Schlüssel nach Entfernung der letzten Gruppe weglassen und übrige Gruppen sowie bestehende Indizes unverändert lassen. Regressionstests sollen die vollständige und die teilweise Umstellung abdecken.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f2577a73a001ff67",
+          "report_ids_in_prompt": [
+            "a1-f2577a73a001ff67"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3016,
+          "text_sha256": "ec3cab6e25dc9b0e9d18b2a9c4700c44fc7258fde357554396ddd1525f6c2a39",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 155.751,
+        "agent": "coder",
+        "agent_message": "In `django/db/migrations/operations/models.py` übernimmt `CreateModel.reduce()` beim optimierten Zusammenfassen jetzt passende `RenameIndex(old_fields=...)`-Operationen. Der Index wird direkt mit seinem endgültigen Namen angelegt. Sobald die letzte Feldgruppe umgestellt ist, entfällt `index_together` und damit die zugehörige Deprecation-Warnung.\n\nBei einer teilweisen Umstellung bleiben die übrigen Feldgruppen und ihre Warnung erhalten. Bestehende Indizes und die ursprünglichen Modelloptionen werden nicht verändert.\n\nDer Diff wurde geprüft. Tests wurden weder geändert noch ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f2577a73a001ff67",
+          "report_ids_in_prompt": [
+            "a1-f2577a73a001ff67"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3016,
+          "text_sha256": "ec3cab6e25dc9b0e9d18b2a9c4700c44fc7258fde357554396ddd1525f6c2a39",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 158.979,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue Patch wurde noch nicht geprüft und setzt den Befund aus [a1-f2577a73a001ff67] um: CreateModel.reduce() ersetzt eine passende index_together-Feldgruppe durch einen benannten Index und entfernt die veraltete Option, sobald keine Gruppe mehr übrig ist. Der Reviewer soll unabhängig prüfen, dass der optimierte Squash tatsächlich keine Deprecation-Warnung mehr auslöst, dass mehrere Umbenennungen nacheinander funktionieren und dass bestehende Indizes sowie nicht umgestellte Feldgruppen unverändert erhalten bleiben.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f2577a73a001ff67",
+          "report_ids_in_prompt": [
+            "a1-f2577a73a001ff67"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3016,
+          "text_sha256": "ec3cab6e25dc9b0e9d18b2a9c4700c44fc7258fde357554396ddd1525f6c2a39",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 264.071,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Für den vom Autodetektor erkannten Übergang über RenameIndex(old_fields=...) beseitigt der Patch die Warnungsursache: Das optimierte CreateModel enthält direkt die endgültigen Indizes und nach der letzten Umstellung kein index_together mehr. Die Nachlese bestätigt die Zuordnung im Autodetektor und die Filterung bei der separaten Entfernung. Eine konkrete Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f2577a73a001ff67",
+          "report_ids_in_prompt": [
+            "a1-f2577a73a001ff67"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3016,
+          "text_sha256": "ec3cab6e25dc9b0e9d18b2a9c4700c44fc7258fde357554396ddd1525f6c2a39",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 266.93,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der aktuelle Patch wurde unabhängig geprüft und akzeptiert. Der Reproduktionstest bestätigte, dass die Warnung vor dem Patch auftritt und nach dem Patch ausbleibt: Zwei aufeinanderfolgende RenameIndex-Operationen werden in CreateModel übernommen, bestehende Indizes bleiben erhalten, und nach der letzten Umstellung entfällt index_together. Es gibt keinen konkreten Befund, der eine weitere Analyse oder Überarbeitung rechtfertigt.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f2577a73a001ff67",
+          "report_ids_in_prompt": [
+            "a1-f2577a73a001ff67"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3016,
+          "text_sha256": "ec3cab6e25dc9b0e9d18b2a9c4700c44fc7258fde357554396ddd1525f6c2a39",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T07:38:35.908691+00:00"
+}
