@@ -1,0 +1,465 @@
+{
+  "run_id": "20261127T210303Z_73a46d7c",
+  "timestamp_utc": "2026-11-27T21:03:03.083707+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-15320",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "b55ebe32417e0884b6b8b3e1bc0379033aa221af",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 50351,
+    "output_tokens": 6177,
+    "total_tokens": 56528,
+    "model_calls": 13,
+    "duration_seconds": 123.117,
+    "agent_duration_seconds": 3.782,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 956,
+        "output_tokens": 71
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1158,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3978,
+        "output_tokens": 160
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4407,
+        "output_tokens": 80
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5671,
+        "output_tokens": 551
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1912,
+        "output_tokens": 83
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3593,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4643,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4752,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3271,
+        "output_tokens": 90
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2501,
+        "output_tokens": 1124
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5845,
+        "output_tokens": 1877
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7664,
+        "output_tokens": 1852
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1316,
+      "read_file": 25021,
+      "replace_text": 73,
+      "get_git_diff": 621
+    },
+    "tool_calls": 17,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 9,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 16170,
+        "output_tokens": 975,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 18171,
+        "output_tokens": 349,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2501,
+        "output_tokens": 1124,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 13509,
+        "output_tokens": 3729,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Zeichenverlust beim direkten Aufruf: Der Konstruktor setzt das Subquery-Flag auf dem Klon, und Query.as_sql() fügt bei gesetztem Flag genau das Klammerpaar hinzu, das Subquery.as_sql() vor der Template-Interpolation entfernt. Die interne SQLite-Reproduktion bestätigt die Korrektur. Die Nachlese zeigt keine konkrete Abweichung, lässt aber den direkten Exists-Pfad und den Erhalt limitrelevanter Sortierung auf anderen Backends nicht vollständig prüfen.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf Subquery.__init__(). Er behebt den direkten Aufruf ohne vorherige Auflösung gegen eine äußere Query und erhält die Unterstützung für QuerySet und sql.Query. Weder die allgemeine SQL-Kompilierung noch die Templates werden geändert.",
+      "analyst_constraints": "Die Diagnose des Analysten ist belegt: Ohne Flag liefert Query.as_sql() kein äußeres Klammerpaar, obwohl Subquery.as_sql() das erste und letzte Zeichen entfernt. Das Klonen vor dem Setzen des Flags verhindert eine direkte Änderung der Eingabe-Query. Für korreliertes Exists liegt ein bestandener Invariantentest vor. Die Behauptung, dass Query.exists() das Flag auch beim direkten Aufruf auf seiner Kopie erhält, ist mit dem gezeigten Produktionscode nicht unabhängig nachprüfbar.",
+      "regression_risks": "Das früher gesetzte Flag aktiviert bei direkter Kompilierung auch den backendabhängigen Aufruf von clear_ordering(force=False). Dieser läuft auf der internen Query; ob die Methode bei einer limitierten Abfrage die Sortierung schützt, ist im vorliegenden Ausschnitt nicht sichtbar. Die Prüfung auf Backend-Unterstützung, die Rückgabe der Compilerparameter und das Exists-Template bleiben unverändert.",
+      "counterexample": "Eine direkt kompilierte Subquery aus order_by('-score').values('score')[:1] muss weiterhin den höchsten Wert auswählen. Auf einem Backend mit dem zusätzlichen Sortierungszweig ruft Query.as_sql() vor dem Kompilieren clear_ordering(force=False) auf. Das Klammerpaar wird danach unabhängig von der Sortierung korrekt hinzugefügt. Ob ORDER BY für den Top-1-Fall erhalten bleibt, hängt vom nicht gezeigten Rumpf von clear_ordering() ab; daraus folgt kein belegter Fehler.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der direkte SQLite-Test vergleicht für beide Eingabeformen das vollständige Rückgabepaar mit dem separat kompilierten SELECT in genau einem äußeren Klammerpaar einschließlich Parameter (17,). Der Baseline-Fehler zeigt für die QuerySet-Variante den erwarteten Verlust von S und s; die erste fehlgeschlagene Assertion belegt keinen separaten Baseline-Fehler für die Query-Variante. Der Kandidat besteht beide Varianten und den Vorher-nachher-Vergleich der eigenständigen Eingabe-Query. Der korrelierte Exists-Test prüft konkrete Ergebniszeilen und Wahrheitswerte; PASS/PASS belegt nur diese Invariante, weder die eigentliche Reparatur noch direktes Exists ohne äußere Query. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Subquery.as_sql() muss beim direkten Aufruf ohne Auflösung gegen eine äußere Query den vollständigen SELECT liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/expressions.py:1150–1153 setzt das Flag im Konstruktor. django/db/models/sql/query.py:1087–1090 klammert das Compiler-SQL vor dem Slicing in expressions.py:1181–1183 ein.",
+          "critical": true
+        },
+        {
+          "requirement": "QuerySet und sql.Query müssen als Konstruktorargumente unterstützt bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/expressions.py:1151–1153 behält die Extraktion von queryset.query mit Rückfall auf das Argument bei und klont anschließend die Query. Der interne Kandidatentest prüft beide Eingabeformen.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Standardtemplate muss genau ein äußeres Klammerpaar um den unbeschädigten SQL-Text liefern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/query.py:1088–1089 fügt das Paar hinzu; django/db/models/expressions.py:1183 entfernt es vor der Interpolation in das Standardtemplate aus Zeile 1146. Der interne Kandidatentest vergleicht den vollständigen SQL-String.",
+          "critical": true
+        },
+        {
+          "requirement": "Die SQL-Parameter müssen unverändert als zweites Element des Rückgabepaars erhalten bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/sql/query.py:1087–1090 gibt params unverändert zurück; django/db/models/expressions.py:1182 und 1186–1187 reichen sql_params durch. Der interne Kandidatentest vergleicht das vollständige Tupel einschließlich (17,).",
+          "critical": true
+        },
+        {
+          "requirement": "Die übergebene Query muss als eigenständige Abfrage unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/expressions.py:1152–1153 setzt das Flag erst auf dem Ergebnis von clone(). Im internen Kandidatentest bleiben eigenständiges SQL und Parameter der Eingabe in beiden Varianten gleich.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Auflösung einer korrelierten Expression gegen eine äußere Query muss weiterhin funktionieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/expressions.py:1157–1161 behält die innere Query als Quellausdruck bei. Der interne SQLite-Invariantentest liefert für korreliertes Exists auf beiden Ständen dieselben erwarteten Zeilen und Wahrheitswerte.",
+          "critical": true
+        },
+        {
+          "requirement": "Exists muss beim direkten Kompilieren sein eigenes Template mit unbeschädigtem inneren SQL füllen.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "django/db/models/expressions.py:1199–1205 zeigt das unveränderte EXISTS-Template und den Aufruf des Subquery-Konstruktors. Zeilen 1212–1216 zeigen die Erzeugung einer separaten Query durch self.query.exists() und den Superaufruf, aber nicht dessen vollständige Argumentliste. Der Rumpf von Query.exists() und der Erhalt des Flags auf der dort erzeugten Query sind nicht sichtbar; der korrelierte Test deckt den direkten Aufruf nicht ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Beim direkten Kompilieren darf die backendabhängige Behandlung von ORDER BY keine für LIMIT relevante Sortierung entfernen.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "django/db/models/sql/query.py:1082–1086 ruft mit dem nun bereits gesetzten Flag auf betroffenen Backends clear_ordering(force=False) auf. Der Rumpf der Methode und damit ihre Schutzbedingung für limitierte Abfragen fehlen; der SQLite-Reproduktionstest prüft diesen Randfall nicht.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/expressions.py",
+        "django/db/models/sql/query.py"
+      ],
+      "code_context_chars": 2678,
+      "code_context_sha256": "79b83e73a0972b364208fc5f1d9c128c9a92c1c88aaf13c9022d0791af25df2b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/db/models/sql/query.py",
+        "django/db/models/expressions.py"
+      ],
+      "requested_code_chars": 3111,
+      "requested_code_sha256": "40f25b6907efc0d0760946fd0705cc305800215706828b1a08c4d4b68df25892",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/db/models/sql/query.py",
+          "line": 1089,
+          "reason": "Den vollständigen Query.as_sql()-Pfad nachlesen: Klammerbildung bei gesetztem Flag und Behandlung limitrelevanter Sortierung im nun direkt erreichbaren Backend-Zweig."
+        },
+        {
+          "path": "django/db/models/expressions.py",
+          "line": 1198,
+          "reason": "Den Exists-Kompilierungspfad nachlesen: Prüfen, welche Query an Subquery.as_sql() weitergereicht wird und ob das neue Konstruktor-Flag für diesen Pfad wirksam bleibt."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-b0b13efac9139bdf",
+        "report_ids_in_prompt": [
+          "a1-b0b13efac9139bdf"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2207,
+        "text_sha256": "f52b2b2712da8bff42fe46cdc3c93b67f06194042a808c24fc3e6a9104e01b9e",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "direktes_subquery_sql_aus_queryset_und_query",
+          "category": "reproduction",
+          "requirement": "Der direkte Aufruf von Subquery.as_sql() muss für beide laut Baseline unterstützten Eingabetypen den vollständigen SELECT in genau einem äußeren Klammerpaar und mit unveränderten Parametern zurückgeben. Die übergebene Query muss weiterhin dasselbe eigenständige SQL liefern.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3ld2lyo7/check.py\", line 33, in <module>\n    assert actual == expected, (use_query, actual, expected)\nAssertionError: (False, ('(ELECT \"subquery_probe_record\".\"score\" FROM \"subquery_probe_record\" WHERE \"subquery_probe_record\".\"score\" > %)', (17,)), ('(SELECT \"subquery_probe_record\".\"score\" FROM \"subquery_probe_record\" WHERE \"subquery_probe_record\".\"score\" > %s)', (17,)))\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "korreliertes_exists_in_aeusserer_abfrage",
+          "category": "invariant",
+          "requirement": "Der bereits unterstützte Einsatz einer korrelierten Exists-Expression in einer äußeren Query bleibt funktionsfähig: Eine Zeile hat genau dann einen höheren Vergleichswert, wenn eine andere Zeile derselben Gruppe einen höheren Wert besitzt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:dc4760a6acfa699a65ed39eaa297c86d24560e467548a5ef3c54a79469ab2429",
+      "generated_tests": [
+        {
+          "name": "direktes_subquery_sql_aus_queryset_und_query",
+          "category": "reproduction",
+          "requirement": "Der direkte Aufruf von Subquery.as_sql() muss für beide laut Baseline unterstützten Eingabetypen den vollständigen SELECT in genau einem äußeren Klammerpaar und mit unveränderten Parametern zurückgeben. Die übergebene Query muss weiterhin dasselbe eigenständige SQL liefern.",
+          "sha256": "ae70a98f9e527db8e40e78ac6320f2336ed716bfdb0c212f0bc15b5c0afdd2e1",
+          "code": "from django.conf import settings\n\nsettings.configure(DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}}, INSTALLED_APPS=[])\n\nimport django\ndjango.setup()\n\nfrom django.db import connection, models\nfrom django.db.models import Subquery\n\n\nclass Record(models.Model):\n    score = models.IntegerField()\n\n    class Meta:\n        app_label = 'subquery_probe'\n\n\nresults = []\nfor use_query in (False, True):\n    queryset = Record.objects.filter(score__gt=17).values('score')\n    source = queryset.query\n    compiler = source.get_compiler('default')\n    select_sql, params = compiler.as_sql()\n    assert tuple(params) == (17,), params\n    standalone_before = source.as_sql(compiler, connection)\n    expression = Subquery(source if use_query else queryset)\n    actual = expression.as_sql(expression.query.get_compiler('default'), connection)\n    standalone_after = source.as_sql(source.get_compiler('default'), connection)\n    results.append((use_query, actual, ('(' + select_sql + ')', params), standalone_before, standalone_after))\n\nfor use_query, actual, expected, standalone_before, standalone_after in results:\n    assert actual == expected, (use_query, actual, expected)\n    assert standalone_after == standalone_before, (use_query, standalone_before, standalone_after)\n"
+        },
+        {
+          "name": "korreliertes_exists_in_aeusserer_abfrage",
+          "category": "invariant",
+          "requirement": "Der bereits unterstützte Einsatz einer korrelierten Exists-Expression in einer äußeren Query bleibt funktionsfähig: Eine Zeile hat genau dann einen höheren Vergleichswert, wenn eine andere Zeile derselben Gruppe einen höheren Wert besitzt.",
+          "sha256": "e85435da078df41be6c8a7feae9c1da0bd709a76262e37920e8917d1e626431e",
+          "code": "from django.conf import settings\n\nsettings.configure(DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}}, INSTALLED_APPS=[])\n\nimport django\ndjango.setup()\n\nfrom django.db import connection, models\nfrom django.db.models import Exists, OuterRef\n\n\nclass Record(models.Model):\n    bucket = models.IntegerField()\n    score = models.IntegerField()\n\n    class Meta:\n        app_label = 'subquery_probe'\n\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Record)\n\nRecord.objects.bulk_create([\n    Record(bucket=1, score=10),\n    Record(bucket=1, score=20),\n    Record(bucket=2, score=5),\n])\nhigher = Record.objects.filter(bucket=OuterRef('bucket'), score__gt=OuterRef('score'))\nrows = list(Record.objects.annotate(has_higher=Exists(higher)).order_by('bucket', 'score').values_list('bucket', 'score', 'has_higher'))\nassert rows == [(1, 10, True), (1, 20, False), (2, 5, False)], rows\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Test ruft Subquery.as_sql() wie im Issue direkt auf, ohne die Expression gegen eine äußere Query aufzulösen. Die separat kompilierte Eingabe liefert den Referenzwert für den vollständigen SELECT, die Klammerung und die Parameter, ohne backendabhängiges SQL festzuschreiben. Der zweite Test prüft anhand konkreter Datenbankergebnisse, dass ein korreliertes Exists in einer äußeren Abfrage weiterhin funktioniert. Kein Test schreibt ein internes Flag oder eine bestimmte Reparatur vor.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "948d22a93bf8aae45b467e2ff9cad803de3bf97664cd80be8daa00ce5ccb7f63",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T210507Z_7138ead8",
+    "official_report_path": "results/Archiv/django__django-15320_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-15320_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py\nindex 6f26dff0e0..81f8f79c71 100644\n--- a/django/db/models/expressions.py\n+++ b/django/db/models/expressions.py\n@@ -1149,7 +1149,8 @@ class Subquery(BaseExpression, Combinable):\n \n     def __init__(self, queryset, output_field=None, **extra):\n         # Allow the usage of both QuerySet and sql.Query objects.\n-        self.query = getattr(queryset, 'query', queryset)\n+        self.query = getattr(queryset, 'query', queryset).clone()\n+        self.query.subquery = True\n         self.extra = extra\n         super().__init__(output_field)\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 26.403,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `django/db/models/expressions.py:1177–1186` entfernt `Subquery.as_sql()` mit `subquery_sql[1:-1]` bedingungslos das erste und letzte Zeichen. `Query.as_sql()` liefert die erwarteten äußeren Klammern aber nur bei `self.subquery=True` (`django/db/models/sql/query.py:1079–1090`). Das Flag ist standardmäßig `False` und wird beim Auflösen gegen eine äußere Query gesetzt (`query.py:176, 1045–1049`). Der direkte Aufruf aus der Issue umgeht diesen Schritt und schneidet daher das `S` von `SELECT` sowie das letzte Zeichen des Tabellennamens ab.\n\n**Reparatur:** Nur `Subquery.__init__()` in `django/db/models/expressions.py:1150–1154` ändern. Die bestehende Behandlung von `QuerySet` und `sql.Query` beibehalten, aber die extrahierte Query klonen und das Flag auf dem Klon setzen:\n\n```python\nself.query = getattr(queryset, 'query', queryset).clone()\nself.query.subquery = True\n```\n\nSo bleibt die Eingabe-Query unverändert. `Query.clone()` kopiert das Flag mit (`query.py:295–303`), auch wenn `Exists` über `Query.exists()` eine weitere Kopie verwendet (`query.py:524–544`). Das Entfernen der Klammern in `Subquery.as_sql()` bleibt bestehen: Es übergibt den ungeklammerten SQL-Text an das jeweilige Template, das seine eigenen Klammern setzt.\n\n**Relevante Randfälle:** Der direkte Aufruf sollte für beide Eingabetypen vollständiges SQL mit genau einem äußeren Klammerpaar und unveränderten SQL-Parametern liefern. Die ursprüngliche Query muss als eigenständige Abfrage unverändert bleiben; die Auflösung gegen eine äußere Query und das `EXISTS(...)`-Template sollen weiterhin funktionieren. Dass `str(q.query)` im Beispiel schon korrekt aussah, widerspricht der Diagnose nicht: Es ruft den Compiler direkt auf, nicht `Query.as_sql()` (`query.py:256–272`). Das Verhalten wurde aus dem Code abgeleitet, nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-b0b13efac9139bdf",
+          "status": "complete",
+          "summary_chars": 1828
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 39.744,
+        "agent": "coder",
+        "agent_message": "`django/db/models/expressions.py`: Der `Subquery`-Konstruktor klont die übergebene Query und setzt `subquery=True` auf der Kopie. Dadurch erhält `Subquery.as_sql()` auch beim direkten Aufruf die erwarteten Klammern und entfernt keine Zeichen aus dem eigentlichen SQL mehr. Die ursprüngliche Query bleibt unverändert.\n\nDer Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-b0b13efac9139bdf",
+          "report_ids_in_prompt": [
+            "a1-b0b13efac9139bdf"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2207,
+          "text_sha256": "f52b2b2712da8bff42fe46cdc3c93b67f06194042a808c24fc3e6a9104e01b9e",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 123.116,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Zeichenverlust beim direkten Aufruf: Der Konstruktor setzt das Subquery-Flag auf dem Klon, und Query.as_sql() fügt bei gesetztem Flag genau das Klammerpaar hinzu, das Subquery.as_sql() vor der Template-Interpolation entfernt. Die interne SQLite-Reproduktion bestätigt die Korrektur. Die Nachlese zeigt keine konkrete Abweichung, lässt aber den direkten Exists-Pfad und den Erhalt limitrelevanter Sortierung auf anderen Backends nicht vollständig prüfen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-b0b13efac9139bdf",
+          "report_ids_in_prompt": [
+            "a1-b0b13efac9139bdf"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2207,
+          "text_sha256": "f52b2b2712da8bff42fe46cdc3c93b67f06194042a808c24fc3e6a9104e01b9e",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T21:05:07.848329+00:00"
+}

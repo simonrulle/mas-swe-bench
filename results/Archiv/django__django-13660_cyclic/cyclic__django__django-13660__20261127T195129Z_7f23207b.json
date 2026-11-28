@@ -1,0 +1,442 @@
+{
+  "run_id": "20261127T195129Z_7f23207b",
+  "timestamp_utc": "2026-11-27T19:51:29.582314+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-13660",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "50c3ac6fa9b7c8a94a6d1dc87edf775e3bc4d575",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 25453,
+    "output_tokens": 3641,
+    "total_tokens": 29094,
+    "model_calls": 9,
+    "duration_seconds": 69.893,
+    "agent_duration_seconds": 1.313,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1344,
+        "output_tokens": 22
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1395,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2261,
+        "output_tokens": 346
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2170,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2899,
+        "output_tokens": 219
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3148,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3394,
+        "output_tokens": 119
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2705,
+        "output_tokens": 1176
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6137,
+        "output_tokens": 1670
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 81,
+      "read_file": 5949,
+      "replace_text": 82,
+      "get_git_diff": 917
+    },
+    "tool_calls": 5,
+    "tool_calls_by_name": {
+      "search_code": 1,
+      "read_file": 2,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 5000,
+        "output_tokens": 405,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 11611,
+        "output_tokens": 390,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2705,
+        "output_tokens": 1176,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6137,
+        "output_tokens": 1670,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die getrennte Namensauflösung: `exec` verwendet bei `-c` und bei nichtinteraktiver stdin dasselbe frische Dictionary für globale und lokale Namen. Damit sehen im Snippet definierte Funktionen die dort gebundenen Namen. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich die beiden nichtinteraktiven `exec`-Aufrufe in `django/core/management/commands/shell.py:87,93`. `-c` ist der gemeldete Fehlerpfad; stdin ist der im Issue ebenfalls gezeigte Pfad mit derselben Ursache. Interaktive Shells bleiben unverändert.",
+      "analyst_constraints": "Die Diagnose zur Namensauflösung und die Hinweise zu frischen Namensräumen, Vorrang von `-c`, Durchfallen bei leerem `-c` und Plattformbeschränkung von stdin sind am Code nachvollziehbar. Der interaktive Startup-Pfad verwendet bereits einen expliziten Namensraum und wird nicht geändert.",
+      "regression_risks": "Bedingungen, Lesereihenfolge, frühe Rückgaben und interaktive Auswahl bleiben unverändert. Die beiden `exec`-Aufrufe fangen weiterhin keine Snippet-Ausnahmen ab. Snippets, die sich auf implizit sichtbare Methodennamen wie `options` oder auf Imports des Shell-Moduls verlassen haben, verlieren diesen Zugriff; das entspricht dem geforderten minimalen Namensraum, der die von Python ergänzten Builtins weiterhin enthält. Leeres `-c`, Windows und der interaktive Pfad sind nur statisch beurteilt.",
+      "counterexample": "Gedanklicher Randfall: Bei leerem `-c` und lesbarer, nichtinteraktiver stdin auf Nicht-Windows überspringt Zeile 86 den Befehlszweig. Enthält stdin `x = 1`, danach `def bump():` mit `global x` und `x += 1`, gefolgt von `bump()` und `print(x)`, greifen Zuweisung und Funktion auf dasselbe Dictionary zu. Zu erwarten ist `2` und anschließend die Rückkehr in Zeile 94 ohne interaktiven Start.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `shell_c_funktion_sieht_import` prüft Exitstatus 0 und exakt die installierte Django-Version; der gemeldete Wechsel FAIL→PASS passt zur Baseline, in der die Funktion den lokalen Import nicht als Global findet. `shell_stdin_funktion_sieht_snippet_namen` speist auf Nicht-Windows eine reguläre Datei ein und prüft Exitstatus 0 und `42`; FAIL→PASS passt dazu, dass `report()` auf der Baseline die lokal definierte Hilfsfunktion nicht als Global findet. Beide Baseline-Tracebacks sind gekürzt, daher bestätigen die Logs den konkreten Ausnahmetyp nicht unabhängig. `shell_c_hat_vorrang_vor_stdin` prüft bei lesbarer stdin Exitstatus 0 und ausschließlich `command-only`; PASS/PASS belegt den erhaltenen Vorrang für diesen Fall, keine Reparatur. Das sind interne Verhaltenstests, keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine mit nichtleerem `-c` definierte Funktion kann einen auf Snippet-Ebene importierten Namen auflösen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:86–87: Ohne separates `locals`-Argument verwendet `exec` das übergebene Dictionary für beide Namensräume. Der Import und die Globals der Funktion liegen damit im selben Dictionary.",
+          "critical": true
+        },
+        {
+          "requirement": "Die nichtinteraktiven Aufrufe starten jeweils mit einem frischen, minimalen globalen Namensraum.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:87,93: Beide Aufrufe erzeugen mit `{}` jeweils ein neues Dictionary. Python ergänzt die Builtins, ohne Globals des Shell-Moduls oder Methodeneinträge zu übernehmen.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch der nichtinteraktive stdin-Pfad erlaubt Funktionszugriffe auf Namen aus demselben Snippet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:92–94: `exec(sys.stdin.read(), {})` verwendet einen gemeinsamen Namensraum für den gelesenen Code und die darin definierten Funktionen.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Namensauflösung funktioniert auch für Snippet-Variablen und Hilfsfunktionen, nicht nur für Importe.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:87,93: Top-Level-Zuweisungen und Funktionsdefinitionen belegen dasselbe Dictionary, in dem die Snippet-Funktionen ihre globalen Namen suchen.",
+          "critical": true
+        },
+        {
+          "requirement": "Snippet-Bindungen verändern nicht den Namensraum des Shell-Moduls.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:87,93: Das neue Dictionary ist nicht das Globals-Dictionary des Moduls. Normale Namensbindungen des Snippets bleiben darin; dies ist keine Sandbox für explizite Seiteneffekte.",
+          "critical": true
+        },
+        {
+          "requirement": "Nichtleeres `-c` hat Vorrang vor stdin und beendet nach erfolgreicher Ausführung `handle()`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:86–94: Der unveränderte `return` in Zeile 88 liegt vor der stdin-Prüfung.",
+          "critical": true
+        },
+        {
+          "requirement": "Leeres `-c` fällt weiterhin in die nachfolgende Verzweigung durch.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:86,92,96: Der unveränderte Wahrheitswerttest überspringt bei leerem String den Befehlszweig; danach folgen stdin-Prüfung und gegebenenfalls interaktive Auswahl.",
+          "critical": false
+        },
+        {
+          "requirement": "stdin wird weiterhin nur außerhalb von Windows bei nichtinteraktiver und als lesbar gemeldeter Eingabe ausgeführt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:92–93: Die unveränderte, kurzschließende Bedingung prüft Plattform, `isatty()` und `select.select(...)`, bevor `sys.stdin.read()` aufgerufen wird.",
+          "critical": false
+        },
+        {
+          "requirement": "Interaktiver Startup-Namensraum und Auswahl der interaktiven Shell bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/commands/shell.py:74–82,96–100: Startup-Code nutzt weiter `imported_objects`, das auch an `code.interact` geht. Die interaktive Auswahl und Weitergabe von `options` sind nicht Teil des Diffs.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/core/management/commands/shell.py"
+      ],
+      "code_context_chars": 1649,
+      "code_context_sha256": "e9bdf9b8aebb92740299b633dc3ffed86b1bfed3d5d20af118eaab995a7b823c",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-6fd1f1bc293dd929",
+        "report_ids_in_prompt": [
+          "a1-6fd1f1bc293dd929"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1749,
+        "text_sha256": "6a6e8ffe95302c228be08fdc78fef9a54af810609734e66f897e7a0572783647",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "shell_c_funktion_sieht_import",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben muss `django shell -c` die Django-Version ausgeben, wenn eine im Snippet definierte Funktion auf den dort auf oberster Ebene importierten Namen `django` zugreift. Die Baseline scheitert dabei mit `NameError`.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ed/lib/python3.6/runpy.py\", line 193, in _run_module_as_main\n    \"__main__\", mod_spec)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.6/runpy.py\", line 85, in _run_code\n    exec(code, run_globals)\n  File \"/testbed/django/__main__.py\", line 9, in <module>\n    management.execute_from_command_line()\n  File \"/testbed/django/core/management/__init__.py\", line 419, in execute_from_command_line\n    utility.execute()\n  File \"/testbed/django/core/manage",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "shell_stdin_funktion_sieht_snippet_namen",
+          "category": "reproduction",
+          "requirement": "Der im Issue gezeigte nichtinteraktive stdin-Zweig soll laut Analystenbefund dieselbe Namensauflösung bieten: Außerhalb von Windows muss eine Funktion eine im selben Snippet definierte Hilfsfunktion verwenden können, die ihrerseits eine Snippet-Variable liest. Erwartet wird `42`.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "lib/python3.6/runpy.py\", line 193, in _run_module_as_main\n    \"__main__\", mod_spec)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.6/runpy.py\", line 85, in _run_code\n    exec(code, run_globals)\n  File \"/testbed/django/__main__.py\", line 9, in <module>\n    management.execute_from_command_line()\n  File \"/testbed/django/core/management/__init__.py\", line 419, in execute_from_command_line\n    utility.execute()\n  File \"/testbed/django/core/managemen",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "shell_c_hat_vorrang_vor_stdin",
+          "category": "invariant",
+          "requirement": "Der sichtbare Rücksprung der Baseline nach einem nichtleeren `-c` muss erhalten bleiben: Auch bei lesbarem stdin wird nur der über `-c` angegebene Code ausgeführt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:57c1708a601939237732c60bacb9db0e65698cab90c8ff08a9d51a6ee9b61a8f",
+      "generated_tests": [
+        {
+          "name": "shell_c_funktion_sieht_import",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben muss `django shell -c` die Django-Version ausgeben, wenn eine im Snippet definierte Funktion auf den dort auf oberster Ebene importierten Namen `django` zugreift. Die Baseline scheitert dabei mit `NameError`.",
+          "sha256": "b29cc50e56fe91d2d9f58826f9014a2c679da6eab560fc64c97c87989ef82a56",
+          "code": "import os\nimport subprocess\nimport sys\n\nimport django\n\nsnippet = 'import django\\ndef f():\\n    print(django.__version__)\\nf()\\n'\nenv = os.environ.copy()\nenv.pop('DJANGO_SETTINGS_MODULE', None)\nresult = subprocess.run(\n    [sys.executable, '-m', 'django', 'shell', '-c', snippet],\n    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n    universal_newlines=True, env=env, timeout=30,\n)\nassert result.returncode == 0, result.stderr\nassert result.stdout == django.__version__ + '\\n', repr(result.stdout)\n"
+        },
+        {
+          "name": "shell_stdin_funktion_sieht_snippet_namen",
+          "category": "reproduction",
+          "requirement": "Der im Issue gezeigte nichtinteraktive stdin-Zweig soll laut Analystenbefund dieselbe Namensauflösung bieten: Außerhalb von Windows muss eine Funktion eine im selben Snippet definierte Hilfsfunktion verwenden können, die ihrerseits eine Snippet-Variable liest. Erwartet wird `42`.",
+          "sha256": "430850085d1a3f7e368675b2947bc735f44a17f9b2879eb4ac3aea74d7238902",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nif sys.platform != 'win32':\n    snippet = 'sample_value = 41\\ndef helper():\\n    return sample_value + 1\\ndef report():\\n    print(helper())\\nreport()\\n'\n    env = os.environ.copy()\n    env.pop('DJANGO_SETTINGS_MODULE', None)\n    with tempfile.TemporaryDirectory() as directory:\n        path = os.path.join(directory, 'input.py')\n        with open(path, 'w', encoding='ascii') as source:\n            source.write(snippet)\n        with open(path, 'rb') as source:\n            result = subprocess.run(\n                [sys.executable, '-m', 'django', 'shell'],\n                stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                universal_newlines=True, env=env, timeout=30,\n            )\n    assert result.returncode == 0, result.stderr\n    assert result.stdout == '42\\n', repr(result.stdout)\n"
+        },
+        {
+          "name": "shell_c_hat_vorrang_vor_stdin",
+          "category": "invariant",
+          "requirement": "Der sichtbare Rücksprung der Baseline nach einem nichtleeren `-c` muss erhalten bleiben: Auch bei lesbarem stdin wird nur der über `-c` angegebene Code ausgeführt.",
+          "sha256": "530881e20ae2bb060eefb539cc733fa51664a76e1e0355205d9ac197df68871e",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nenv = os.environ.copy()\nenv.pop('DJANGO_SETTINGS_MODULE', None)\nwith tempfile.TemporaryDirectory() as directory:\n    path = os.path.join(directory, 'input.py')\n    with open(path, 'w', encoding='ascii') as source:\n        source.write(\"print('stdin-only')\\n\")\n    with open(path, 'rb') as source:\n        result = subprocess.run(\n            [sys.executable, '-m', 'django', 'shell', '-c', \"print('command-only')\"],\n            stdin=source, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n            universal_newlines=True, env=env, timeout=30,\n        )\nassert result.returncode == 0, result.stderr\nassert result.stdout == 'command-only\\n', repr(result.stdout)\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Test reproduziert den gemeldeten Fehler über die öffentliche CLI: Eine im Snippet definierte Funktion muss einen Import aus demselben Snippet auflösen können. Der zweite Test prüft die Analystenhypothese für den im Issue gezeigten stdin-Zweig anhand einer Variablen und einer Hilfsfunktion. Der dritte sichert den auf der Baseline erkennbaren Vorrang eines nichtleeren `-c` vor lesbarem stdin. Die Tests prüfen Ausgabe und Exitstatus, nicht die Implementierung des Namensraums.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "48ea8e5950edae521e442e24c24893f6437eda49b7b4a7b35d3a3ffd71a9d4c1",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T195241Z_9c6beb29",
+    "official_report_path": "results/Archiv/django__django-13660_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-13660_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/core/management/commands/shell.py b/django/core/management/commands/shell.py\nindex 2b306a579e..571d120467 100644\n--- a/django/core/management/commands/shell.py\n+++ b/django/core/management/commands/shell.py\n@@ -84,13 +84,13 @@ class Command(BaseCommand):\n     def handle(self, **options):\n         # Execute the command and exit.\n         if options['command']:\n-            exec(options['command'])\n+            exec(options['command'], {})\n             return\n \n         # Execute stdin if it has anything to read and exit.\n         # Not supported on Windows due to select.select() limitations.\n         if sys.platform != 'win32' and not sys.stdin.isatty() and select.select([sys.stdin], [], [], 0)[0]:\n-            exec(sys.stdin.read())\n+            exec(sys.stdin.read(), {})\n             return\n \n         available_shells = [options['interface']] if options['interface'] else self.shells\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 11.5,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `django/core/management/commands/shell.py`, `Command.handle()` (Zeilen 84–94), ruft sowohl `-c` als auch der nichtinteraktive stdin-Pfad `exec()` ohne expliziten Namensraum auf. Dadurch landet `import django` im lokalen Namensraum von `handle()`. Die im Snippet definierte Funktion `f()` sucht `django` dagegen im globalen Namensraum des Shell-Moduls. Dort fehlt der Name, weshalb der Aufruf mit `NameError` scheitert.\n\n**Reparatur:** In derselben Produktionsdatei beide Aufrufe ändern: `exec(options['command'], {})` und `exec(sys.stdin.read(), {})`. Ohne separates `locals`-Argument verwendet `exec()` das jeweils frische Dictionary sowohl für globale als auch für lokale Namen. Damit kann `f()` den Import aus demselben Snippet auflösen, ohne den Namensraum des Shell-Moduls zu verändern. Der interaktive Startup-Pfad übergibt bereits ein explizites Dictionary (Zeile 78) und braucht keine Änderung.\n\n**Randfälle:** Das gilt ebenso für Variablen und Hilfsfunktionen, die das Snippet auf oberster Ebene definiert und aus einer Funktion heraus verwendet. Priorität und Verzweigung bleiben unverändert: Ein nichtleeres `-c` hat Vorrang vor stdin; ein leerer `-c`-Wert fällt weiterhin durch; der stdin-Pfad bleibt auf Nicht-Windows mit lesbarer, nichtinteraktiver Eingabe beschränkt. Die Diagnose beruht auf dem gelesenen Code; es wurde nichts ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-6fd1f1bc293dd929",
+          "status": "complete",
+          "summary_chars": 1370
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 24.48,
+        "agent": "coder",
+        "agent_message": "In `django/core/management/commands/shell.py` verwenden die `exec()`-Aufrufe für `shell -c` und nichtinteraktive stdin-Eingaben jetzt jeweils ein frisches Dictionary als gemeinsamen globalen und lokalen Namensraum. Dadurch können Funktionen auf Importe und Variablen zugreifen, die im selben Snippet definiert wurden, ohne den Namensraum des Shell-Moduls zu verändern.\n\nDie interaktive Shell und die Priorität von `-c` gegenüber stdin bleiben unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6fd1f1bc293dd929",
+          "report_ids_in_prompt": [
+            "a1-6fd1f1bc293dd929"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1749,
+          "text_sha256": "6a6e8ffe95302c228be08fdc78fef9a54af810609734e66f897e7a0572783647",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 69.892,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die getrennte Namensauflösung: `exec` verwendet bei `-c` und bei nichtinteraktiver stdin dasselbe frische Dictionary für globale und lokale Namen. Damit sehen im Snippet definierte Funktionen die dort gebundenen Namen. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6fd1f1bc293dd929",
+          "report_ids_in_prompt": [
+            "a1-6fd1f1bc293dd929"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1749,
+          "text_sha256": "6a6e8ffe95302c228be08fdc78fef9a54af810609734e66f897e7a0572783647",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T19:52:41.202650+00:00"
+}

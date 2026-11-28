@@ -1,0 +1,547 @@
+{
+  "run_id": "20261127T202654Z_45401eb0",
+  "timestamp_utc": "2026-11-27T20:26:54.711711+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-14672",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "00ea883ef56fb5e092cbe4a6f7ff2e7470886ac4",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 95366,
+    "output_tokens": 5416,
+    "total_tokens": 100782,
+    "model_calls": 20,
+    "duration_seconds": 115.165,
+    "agent_duration_seconds": 5.102,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 2504,
+        "output_tokens": 78
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2688,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4985,
+        "output_tokens": 91
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5139,
+        "output_tokens": 97
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6214,
+        "output_tokens": 33
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4619,
+        "output_tokens": 78
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4649,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5437,
+        "output_tokens": 155
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4966,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5830,
+        "output_tokens": 111
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5501,
+        "output_tokens": 120
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5477,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5688,
+        "output_tokens": 476
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3390,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4175,
+        "output_tokens": 33
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4499,
+        "output_tokens": 75
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4604,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3979,
+        "output_tokens": 96
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3903,
+        "output_tokens": 1639
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7119,
+        "output_tokens": 1705
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2728,
+      "read_file": 39781,
+      "replace_text": 84,
+      "get_git_diff": 512
+    },
+    "tool_calls": 44,
+    "tool_calls_by_name": {
+      "search_code": 21,
+      "read_file": 21,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "search_code": 2
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 63697,
+        "output_tokens": 1761,
+        "model_calls": 13
+      },
+      "coder": {
+        "input_tokens": 20647,
+        "output_tokens": 311,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 3903,
+        "output_tokens": 1639,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 7119,
+        "output_tokens": 1705,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch beseitigt die Ursache des gemeldeten TypeError: `ManyToManyRel.identity` nimmt in `django/db/models/fields/reverse_related.py:310–315` nicht mehr die rohe Liste in das Identitätstupel auf. Der interne Testbericht zeigt sowohl beim Proxy-Check als auch beim direkten Hashen der Relation den erwarteten Wechsel von FAIL auf PASS.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung sitzt in der gemeinsamen Relationsidentität und greift damit auch beim Hashen außerhalb von Proxy-Modellchecks. Sie ändert weder den Modellcheck noch die Speicherung von `through_fields`.",
+      "analyst_constraints": "Die Warnungen zur unveränderten Speicherung und Konstruktorvalidierung sind im Code überprüfbar. Der direkte Relationstest stützt die Gleichwertigkeit von Liste und Tupel sowie den Erhalt der Feldreihenfolge. Der Proxy-Trace belegt den Zugriff über `used_fields`; die vermutete Anzahl der Modellchecks ist für die Erklärung nicht erforderlich. Das Verhalten des Helpers für `None` ist im vorliegenden Ausschnitt nicht direkt sichtbar und wurde nicht separat getestet.",
+      "regression_risks": "Der Diff ändert nur einen Eintrag im Identitätstupel. Die Validierung, die gespeicherte Sequenz und der positionsabhängige Zugriff in `get_related_field()` bleiben unverändert. Der bisherige Hash von Tupelangaben und der Fall `through_fields=None` wurden nicht separat gegen die Baseline geprüft.",
+      "counterexample": "Bei einer Relation mit Zwischenmodell, aber ohne explizite Feldangabe (`through_fields=None`), speichert der Konstruktor weiterhin `None`. `get_related_field()` nimmt deshalb unverändert den Zweig, der die Felder des Zwischenmodells durchsucht. Nur beim Bilden der Identität wird nun auch `None` an `make_hashable()` übergeben; dessen Rückgabewert für diesen Fall ist im Ausschnitt nicht direkt überprüfbar.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Proxy-Test stellt zuerst sicher, dass die erwartete Rückwärtsrelation vorliegt, und verlangt für das konkrete gültige Modell eine leere Meldungsliste. Der gekürzte Baseline-Trace erreicht den im Issue genannten Hashpfad, zeigt aber nicht mehr den abschließenden Ausnahmetyp; auf dem Patch erreicht der Test die Meldungsassertion erfolgreich. Der direkte Relationstest liefert den eindeutigeren Ursachenbeleg: Auf der Baseline scheitert bereits `hash(list_relation)` mit dem erwarteten TypeError; auf dem Patch bestehen Hashgleichheit, Gleichheit bei gleicher Reihenfolge und Ungleichheit bei vertauschter Reihenfolge. Der Validierungstest prüft `ValueError` mit Bezug auf `through_fields` und besteht auf beiden Ständen. Das belegt nur den Erhalt dieser Invariante, nicht die Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Listenförmige `through_fields` vor der Aufnahme in die Relationsidentität mit `make_hashable()` normalisieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/fields/reverse_related.py:310–315` ruft in `ManyToManyRel.identity` `make_hashable(self.through_fields)` auf. Der direkte Relationstest scheitert auf der Baseline mit `TypeError: unhashable type: 'list'` und besteht auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Proxy-Modellcheck darf bei der gültigen Rückwärtsrelation aus dem Issue nicht am Hashen abbrechen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der interne Baseline-Trace führt von `django/db/models/base.py:1471` zu `django/db/models/fields/reverse_related.py:139`. Mit der Änderung in `reverse_related.py:313` besteht der Test einschließlich `assert messages == []`.",
+          "critical": true
+        },
+        {
+          "requirement": "Den Defekt an der Relation selbst beheben, nicht nur im Proxy-Modellcheck umgehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/fields/reverse_related.py:310–315` normalisiert die Identität ohne Proxy-Bedingung; der Diff ändert `base.py` nicht. Der direkte Relationstest benötigt kein Proxy-Modell.",
+          "critical": true
+        },
+        {
+          "requirement": "Die übergebene `through_fields`-Sequenz unverändert speichern und nur ihre Darstellung in der Identität normalisieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/fields/reverse_related.py:304` speichert den übergebenen Wert direkt. Zeile 313 verwendet den Rückgabewert des Helpers nur im Identitätstupel; Zeilen 323–324 greifen weiterhin auf `self.through_fields[0]` zu.",
+          "critical": true
+        },
+        {
+          "requirement": "Liste und Tupel mit denselben Feldnamen in derselben Reihenfolge müssen bei ansonsten gleicher Relation gleich sein und denselben Hash haben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Normalisierung in `django/db/models/fields/reverse_related.py:313` ist durch beide Assertions im direkten Relationstest für den Patch belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reihenfolge der Feldnamen muss Bestandteil der Identität bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der direkte Relationstest prüft mit ansonsten unveränderten Relationsattributen, dass `('parent', 'child')` nicht mit `['child', 'parent']` gleichgesetzt wird. Der positionsabhängige Zugriff in `django/db/models/fields/reverse_related.py:323–324` bleibt unverändert.",
+          "critical": true
+        },
+        {
+          "requirement": "`through_fields=None` muss weiterhin funktionieren.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`django/db/models/fields/reverse_related.py:302–304,323–326` lässt Speicherung und Feldsuche für `None` unverändert. Für den Hashpfad fehlt der Produktionscode des Helpers für `None`; kein berichteter Test deckt diesen Fall ab.",
+          "critical": false
+        },
+        {
+          "requirement": "Nichtleere `through_fields` ohne `through` weiterhin mit `ValueError` ablehnen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/fields/reverse_related.py:302–303` behält den Guard unverändert. Der interne Invariantentest bestätigt `ValueError` und den Bezug auf `through_fields` auf beiden Ständen.",
+          "critical": false
+        },
+        {
+          "requirement": "Die vorhandene Behandlung von `limit_choices_to` und die übrigen Bestandteile der Relationsidentität nicht ändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk in `django/db/models/fields/reverse_related.py:310–315` ändert den Eintrag für `through_fields`; `super().identity`, `through` und `db_constraint` bleiben stehen.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/fields/reverse_related.py"
+      ],
+      "code_context_chars": 1216,
+      "code_context_sha256": "4e64842b4ba57ac230569187e8ca01564a8c0e8bf945616c45d1fe263eca71ff",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c3446205aa4c14df",
+        "report_ids_in_prompt": [
+          "a1-c3446205aa4c14df"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2043,
+        "text_sha256": "bc47d6752c749f469bd6d80fedf7daf488f633b2894660ce2742329d1b17b6e3",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "proxy_check_mit_listenfoermigen_through_fields",
+          "category": "reproduction",
+          "requirement": "Der Modellcheck des Proxys muss für die gültige Many-to-many-Beziehung aus dem Issue eine leere Meldungsliste liefern, statt beim Hashen der Rückwärtsrelation mit TypeError abzubrechen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-htdfon7v/check.py\", line 55, in <module>\n    messages = ProxyParent.check()\n  File \"/testbed/django/db/models/base.py\", line 1281, in check\n    *cls._check_field_name_clashes(),\n  File \"/testbed/django/db/models/base.py\", line 1471, in _check_field_name_clashes\n    if f not in used_fields:\n  File \"/testbed/django/db/models/fields/reverse_related.py\", line 139, in __hash__\n    return ",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "through_fields_vergleich_und_hash",
+          "category": "reproduction",
+          "requirement": "Für dieselbe Relation müssen Listen- und Tupelangaben mit denselben Feldnamen in derselben Reihenfolge gleich sein und denselben Hash liefern. Eine vertauschte Reihenfolge muss ungleich bleiben, weil die Positionen Quell- und Zielfeld bestimmen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-v0eb4h_k/check.py\", line 14, in <module>\n    assert hash(list_relation) == hash(tuple_relation)\n  File \"/testbed/django/db/models/fields/reverse_related.py\", line 139, in __hash__\n    return hash(self.identity)\nTypeError: unhashable type: 'list'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "through_fields_ohne_zwischenmodell_abgelehnt",
+          "category": "invariant",
+          "requirement": "Die bestehende Konstruktorvalidierung muss eine nichtleere through_fields-Angabe ohne explizites through-Modell weiterhin mit ValueError ablehnen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:6900fe10a2c481ffb016364ed17041f8f51af554b9ee0f9ac3340e97434362c6",
+      "generated_tests": [
+        {
+          "name": "proxy_check_mit_listenfoermigen_through_fields",
+          "category": "reproduction",
+          "requirement": "Der Modellcheck des Proxys muss für die gültige Many-to-many-Beziehung aus dem Issue eine leere Meldungsliste liefern, statt beim Hashen der Rückwärtsrelation mit TypeError abzubrechen.",
+          "sha256": "67b01c09eebe0d04af3c68b5f5580b6ce9f7d592dd17babe28622bdc2297d932",
+          "code": "import os\nimport sys\nimport tempfile\n\nimport django\nfrom django.conf import settings\n\nwith tempfile.TemporaryDirectory() as scratch:\n    app_label = 'm2m_proxy_check_app'\n    package = os.path.join(scratch, app_label)\n    os.mkdir(package)\n    with open(os.path.join(package, '__init__.py'), 'w'):\n        pass\n    sys.path.insert(0, scratch)\n    try:\n        settings.configure(\n            SECRET_KEY='test-key',\n            INSTALLED_APPS=[app_label],\n            DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n        )\n        django.setup()\n        from django.db import models\n\n        class Parent(models.Model):\n            name = models.CharField(max_length=256)\n\n            class Meta:\n                app_label = 'm2m_proxy_check_app'\n\n        class ProxyParent(Parent):\n            class Meta:\n                app_label = 'm2m_proxy_check_app'\n                proxy = True\n\n        class Child(models.Model):\n            parent = models.ForeignKey(Parent, on_delete=models.CASCADE)\n            many_to_many_field = models.ManyToManyField(\n                Parent, through='ManyToManyModel',\n                through_fields=['child', 'parent'], related_name='something',\n            )\n\n            class Meta:\n                app_label = 'm2m_proxy_check_app'\n\n        class ManyToManyModel(models.Model):\n            parent = models.ForeignKey(Parent, on_delete=models.CASCADE, related_name='+')\n            child = models.ForeignKey(Child, on_delete=models.CASCADE, related_name='+')\n            second_child = models.ForeignKey(Child, on_delete=models.CASCADE, null=True, default=None)\n\n            class Meta:\n                app_label = 'm2m_proxy_check_app'\n\n        reverse_field = Parent._meta.get_field('something')\n        assert reverse_field.field is Child._meta.get_field('many_to_many_field')\n        messages = ProxyParent.check()\n        assert messages == [], messages\n    finally:\n        sys.path.remove(scratch)\n"
+        },
+        {
+          "name": "through_fields_vergleich_und_hash",
+          "category": "reproduction",
+          "requirement": "Für dieselbe Relation müssen Listen- und Tupelangaben mit denselben Feldnamen in derselben Reihenfolge gleich sein und denselben Hash liefern. Eine vertauschte Reihenfolge muss ungleich bleiben, weil die Positionen Quell- und Zielfeld bestimmen.",
+          "sha256": "23cd6cb09a1d2bd23c5cab799ade75e47e427259cedaca98296f309f0b818f23",
+          "code": "from copy import copy\n\nfrom django.db import models\n\nfield = models.ManyToManyField(\n    'Parent', through='Link', through_fields=['child', 'parent'],\n)\nlist_relation = field.remote_field\ntuple_relation = copy(list_relation)\ntuple_relation.through_fields = ('child', 'parent')\nreversed_relation = copy(list_relation)\nreversed_relation.through_fields = ('parent', 'child')\n\nassert hash(list_relation) == hash(tuple_relation)\nassert list_relation == tuple_relation\nassert list_relation != reversed_relation\n"
+        },
+        {
+          "name": "through_fields_ohne_zwischenmodell_abgelehnt",
+          "category": "invariant",
+          "requirement": "Die bestehende Konstruktorvalidierung muss eine nichtleere through_fields-Angabe ohne explizites through-Modell weiterhin mit ValueError ablehnen.",
+          "sha256": "35f01a4e71782223001b02bfcee233a84d95aa26cb7002d20c26b7a11e832dda",
+          "code": "from django.db import models\n\ntry:\n    models.ManyToManyField('Parent', through_fields=['child', 'parent'])\nexcept ValueError as error:\n    assert 'through_fields' in str(error), str(error)\nelse:\n    raise AssertionError('through_fields ohne through wurde akzeptiert')\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Proxy-Modellcheck reproduziert den gemeldeten Absturz mit einem gültigen Zwischenmodell, ohne eine bestimmte Anzahl von Checks vorauszusetzen. Ein separater Test prüft den Vergleichs- und Hashvertrag der Relation unabhängig vom Proxy: Liste und Tupel mit denselben Feldnamen sind gleichwertig, eine vertauschte Reihenfolge nicht. Der Invariantentest sichert die bestehende Validierung für Feldangaben ohne Zwischenmodell ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ff82815c7599ddedc3670e83f2a86a3ddb817a5697c861baed4cd27146e51f62",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T202851Z_4c455122",
+    "official_report_path": "results/Archiv/django__django-14672_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-14672_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/fields/reverse_related.py b/django/db/models/fields/reverse_related.py\nindex ccc2223a5f..65950590e2 100644\n--- a/django/db/models/fields/reverse_related.py\n+++ b/django/db/models/fields/reverse_related.py\n@@ -310,7 +310,7 @@ class ManyToManyRel(ForeignObjectRel):\n     def identity(self):\n         return super().identity + (\n             self.through,\n-            self.through_fields,\n+            make_hashable(self.through_fields),\n             self.db_constraint,\n         )\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 50.454,
+        "agent": "analyst",
+        "agent_message": "**Reparatur: `django/db/models/fields/reverse_related.py`, `ManyToManyRel.identity` (Zeilen 309–315).** Ersetze `self.through_fields` im Identitätstupel durch `make_hashable(self.through_fields)`. Der Helfer wird in derselben Datei bereits für `limit_choices_to` verwendet. `self.through_fields` selbst sollte unverändert bleiben; nur seine Darstellung für Vergleich und Hashing muss normalisiert werden.\n\n**Ursache:** `ManyToManyField.__init__()` reicht `through_fields` unverändert an die Relation weiter (`fields/related.py:1188–1196`). `ManyToManyRel` speichert die Liste und übernimmt sie direkt in `identity`. Ein Tupel mit einer Liste als Element ist nicht hashbar. Deshalb wirft das geerbte `ForeignObjectRel.__hash__()` bei `hash(self.identity)` den gemeldeten `TypeError`.\n\n**Warum der Proxy den Fehler sichtbar macht:** `_check_field_name_clashes()` durchläuft die Felder der Elternmodelle, einschließlich Rückwärtsrelationen. Die Wörterbuchabfrage `if f not in used_fields` (`base.py:1469–1472`) hasht dabei die Rückwärtsrelation von `Parent`. Das erklärt den Proxy-Repro ohne die Vermutung über die Anzahl der Checks. Der Defekt ist nicht auf Proxy-Modelle beschränkt: Er tritt überall auf, wo eine solche Relation mit listenförmigen `through_fields` gehasht wird. `base.py` benötigt dafür keine Änderung.\n\n**Randfälle:** `['child', 'parent']` muss hashbar repräsentiert werden und dieselbe Identität ergeben wie `('child', 'parent')`. Die Reihenfolge muss erhalten bleiben, da die Positionen Quell- und Zielfeld unterscheiden. `None` muss weiterhin funktionieren, und die vorhandene Validierung für `through_fields` ohne `through` bleibt unverändert.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c3446205aa4c14df",
+          "status": "complete",
+          "summary_chars": 1664
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 63.153,
+        "agent": "coder",
+        "agent_message": "In `django/db/models/fields/reverse_related.py` verwendet `ManyToManyRel.identity` jetzt `make_hashable(self.through_fields)`. Dadurch kann die Relation auch dann gehasht werden, wenn `through_fields` als Liste angegeben ist. Eine Liste und ein Tupel mit denselben Feldern in derselben Reihenfolge ergeben dieselbe Identität. Der gespeicherte Wert und die Validierung bleiben unverändert.\n\nKeine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c3446205aa4c14df",
+          "report_ids_in_prompt": [
+            "a1-c3446205aa4c14df"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2043,
+          "text_sha256": "bc47d6752c749f469bd6d80fedf7daf488f633b2894660ce2742329d1b17b6e3",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 115.164,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch beseitigt die Ursache des gemeldeten TypeError: `ManyToManyRel.identity` nimmt in `django/db/models/fields/reverse_related.py:310–315` nicht mehr die rohe Liste in das Identitätstupel auf. Der interne Testbericht zeigt sowohl beim Proxy-Check als auch beim direkten Hashen der Relation den erwarteten Wechsel von FAIL auf PASS.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c3446205aa4c14df",
+          "report_ids_in_prompt": [
+            "a1-c3446205aa4c14df"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2043,
+          "text_sha256": "bc47d6752c749f469bd6d80fedf7daf488f633b2894660ce2742329d1b17b6e3",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:28:50.997264+00:00"
+}

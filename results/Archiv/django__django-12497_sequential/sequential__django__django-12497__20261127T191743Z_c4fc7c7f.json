@@ -1,0 +1,526 @@
+{
+  "run_id": "20261127T191743Z_c4fc7c7f",
+  "timestamp_utc": "2026-11-27T19:17:43.496261+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-12497",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "a4881f5e5d7ee38b7e83301331a0b4962845ef8a",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 58430,
+    "output_tokens": 7664,
+    "total_tokens": 66094,
+    "model_calls": 19,
+    "duration_seconds": 149.771,
+    "agent_duration_seconds": 2.874,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 887,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1006,
+        "output_tokens": 55
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1917,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2711,
+        "output_tokens": 102
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4128,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3419,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3706,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2469,
+        "output_tokens": 602
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1702,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2533,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3125,
+        "output_tokens": 269
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3412,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3016,
+        "output_tokens": 291
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2731,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2745,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2875,
+        "output_tokens": 128
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2845,
+        "output_tokens": 1717
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6536,
+        "output_tokens": 1992
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6667,
+        "output_tokens": 2005
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 712,
+      "read_file": 28459,
+      "apply_patch": 59,
+      "get_git_diff": 1393
+    },
+    "tool_calls": 18,
+    "tool_calls_by_name": {
+      "search_code": 4,
+      "read_file": 11,
+      "apply_patch": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 20243,
+        "output_tokens": 1099,
+        "model_calls": 8
+      },
+      "coder": {
+        "input_tokens": 22139,
+        "output_tokens": 851,
+        "model_calls": 8
+      },
+      "test_designer": {
+        "input_tokens": 2845,
+        "output_tokens": 1717,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 13203,
+        "output_tokens": 3997,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Diff korrigiert die beiden Vorkommen des im Issue zitierten falschen Hinweises in E334 und E335. E333 gibt laut Baseline-Ausgabe bereits den passenden Hinweis auf `through_fields`; der fehlgeschlagene Reproduktionstest prüft dort eine `ManyToManyField`-Deklaration, die E333 weder zuvor ausgegeben hat noch zur Behebung der Mehrdeutigkeit benötigt.",
+    "review_checks": {
+      "issue_alignment": "Das Issue beschreibt die Auslösebedingung von E333, zitiert aber den Wortlaut aus E334 und E335. Der Patch behebt den konkret beanstandeten Wortlaut an beiden tatsächlichen Fundstellen: Er ersetzt `ForeignKey` durch `ManyToManyField`, behält `through` bei und entfernt `symmetrical=False`. Er ändert weder die Fehlerbedingungen noch den Hinweis von E333.",
+      "analyst_constraints": "Die Forderung, ausschließlich E333 zu ändern, beruht auf einer falschen Zuordnung des zitierten Hinweises. E334 und E335 bleiben in Auslösebedingung, Fehler-ID und Hauptmeldung unverändert; ihr gemeinsamer fehlerhafter Hinweistext ist dagegen gerade Gegenstand der Korrektur. Die Randfallannahmen zur Zählung und zur Unterdrückung von E333 stimmen mit dem sichtbaren Code überein. Die genaue Folgevalidierung ungültiger `through_fields`-Werte ist im Ausschnitt nicht sichtbar.",
+      "regression_risks": "Die einzige sichtbare Ausgabeänderung betrifft den Hinweistext von E334 und E335. Verzweigungen, Zählung, Platzhalterbelegung, Fehler-IDs, Hauptmeldungen und die Rückgabe von `errors` bleiben unverändert. Eine exakte Prüfung der neuen formatierten Hinweise zur Laufzeit fehlt.",
+      "counterexample": "Bei einer nichtrekursiven Beziehung von `Person` zu `Group` mit einem Fremdschlüssel auf `Person`, zwei Fremdschlüsseln auf `Group` und ohne `through_fields` greift nur E335. Die Hauptmeldung fordert weiterhin `through_fields` zur Auflösung der Mehrdeutigkeit. Nur für den Fall, dass eigentlich eine rekursive Beziehung beabsichtigt war, zeigt der Hinweis nun `ManyToManyField` statt `ForeignKey`.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Der Reproduktionstest erreicht die erste Regex-Assertion erst, nachdem er genau ein E333 und `through_fields` in dessen Hauptmeldung bestätigt hat. Diese Regex erwartet aber `ManyToManyField(\"self\", …)` in einem Hinweis, der bereits auf der Baseline sinnvoll `Use through_fields to specify which two foreign keys Django should use.` lautet. FAIL/FAIL zeigt daher nicht, dass der zitierte falsche Hinweis fortbesteht; die späteren Assertions zu `through`, `ForeignKey` und `symmetrical=False` werden nicht erreicht. Eine passende Reproduktion müsste E334 oder E335 auslösen und dort den Hinweis prüfen. Beide Invariantentests liefern erwartungsgemäß PASS/PASS: Das gültige Feldpaar muss schon auf der Baseline E333 verhindern, ebenso dürfen zwei Fremdschlüssel auf das eigene Modell plus einer auf ein anderes Modell schon dort kein E333 auslösen. Die Assertions messen jeweils nur das Ausbleiben von E333, nicht die Textkorrektur oder das Ausbleiben anderer Fehler.",
+      "requirement_checks": [
+        {
+          "requirement": "Der zitierte Hinweis muss `ManyToManyField` statt `ForeignKey` für die rekursive Deklaration nennen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ersetzt `ForeignKey` an beiden tatsächlichen Fundstellen: `django/db/models/fields/related.py:1310–1318` (E334) und `:1330–1338` (E335).",
+          "critical": true
+        },
+        {
+          "requirement": "Der Hinweis darf `symmetrical=False` nicht als Voraussetzung der rekursiven Beziehung vorgeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In `django/db/models/fields/related.py:1312` und `:1332` enthält die empfohlene Deklaration nur noch das Zielmodell und `through`.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Beispiel behält das rekursive Ziel und den Namen des konkreten Zwischenmodells bei.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Beide `%s`-Platzhalter bleiben erhalten; `RECURSIVE_RELATIONSHIP_CONSTANT` und `relationship_model_name` werden in `django/db/models/fields/related.py:1312–1316` und `:1332–1336` unverändert eingesetzt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Textkorrektur soll ausschließlich im E333-Hinweis vorgenommen werden.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Der zitierte falsche Text steht gemäß Diff bei E334 und E335. Der beobachtete E333-Hinweis nennt bereits `through_fields` und enthält den beanstandeten Aufruf nicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei mehr als zwei Fremdschlüsseln auf das eigene Modell ohne `through_fields` bleibt der Mehrdeutigkeitsfehler mit Verweis auf `through_fields` erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Bedingung in `django/db/models/fields/related.py:1271–1283` ist unverändert. Der Reproduktionstest bestätigt auf beiden Ständen genau ein E333 und `through_fields` in der Hauptmeldung, bevor er an der unpassenden Hint-Assertion scheitert.",
+          "critical": true
+        },
+        {
+          "requirement": "Genau zwei Fremdschlüssel auf das eigene Modell lösen E333 nicht aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/fields/related.py:1277` verlangt strikt `seen_self > 2`.",
+          "critical": false
+        },
+        {
+          "requirement": "Fremdschlüssel auf andere Modelle zählen nicht zur rekursiven Mehrdeutigkeit.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/fields/related.py:1272–1275` zählt nur Felder, deren Beziehungsziel `from_model` entspricht. Der passende Invariantentest bestätigt das Ausbleiben von E333 auf beiden Ständen.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gültiges explizites `through_fields`-Paar verhindert E333 auch bei einem dritten Fremdschlüssel auf dasselbe Modell.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Mit einem gesetzten Paar ist `not self.remote_field.through_fields` in `django/db/models/fields/related.py:1277` falsch. Der Invariantentest bestätigt das Ausbleiben von E333 auf beiden Ständen.",
+          "critical": false
+        },
+        {
+          "requirement": "Ungültige `through_fields`-Angaben werden weiterhin separat geprüft.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Diff ändert keine Validierungslogik, aber der Ausschnitt zeigt die Folgevalidierung ungültiger Paare nicht, und keiner der gelieferten Tests verwendet ein ungültiges Paar.",
+          "critical": false
+        },
+        {
+          "requirement": "E334 und E335 behalten ihre nichtrekursiven Auslösebedingungen, Fehler-IDs und Hauptmeldungen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "In `django/db/models/fields/related.py:1302–1318` und `:1322–1338` ändert der Diff jeweils nur den Hinweistext, nicht die Bedingung, die ID oder die Hauptmeldung.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch die Hinweistexte von E334 und E335 sollen wörtlich unverändert bleiben.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Wörtliche Unverändertheit würde den vom Issue beanstandeten Text an seinen beiden tatsächlichen Fundstellen konservieren. Die berechtigte Invariante betrifft die Diagnosebedingungen und Hauptmeldungen, nicht die fehlerhaften Hinweise.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/fields/related.py"
+      ],
+      "code_context_chars": 4603,
+      "code_context_sha256": "1233f920d2bd239b6eb7c4e23e41d04aa7c812da83c79ae5089d27f2ec6ba15c",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-bca39a12a804c924",
+        "report_ids_in_prompt": [
+          "a1-bca39a12a804c924"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1715,
+        "text_sha256": "dcbe25d682d13c562e5f3237d0c423182992c4057b48c9837fac4afeda8f18e6",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "e333_hint_uses_many_to_many_field",
+          "category": "reproduction",
+          "requirement": "Bei drei Fremdschlüsseln auf das eigene Modell und fehlendem `through_fields` meldet Django E333. Die Hauptmeldung verweist auf `through_fields`; der Hint zeigt `ManyToManyField` für `self` mit dem tatsächlichen Zwischenmodell als `through` und gibt nicht das veraltete `symmetrical=False` vor.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-bzmy9mqf/check.py\", line 33, in <module>\n    assert re.search(r'''\\bManyToManyField\\s*\\(\\s*(['\"])self\\1\\s*,''', hint), hint\nAssertionError: Use through_fields to specify which two foreign keys Django should use.\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-t_d7291t/check.py\", line 33, in <module>\n    assert re.search(r'''\\bManyToManyField\\s*\\(\\s*(['\"])self\\1\\s*,''', hint), hint\nAssertionError: Use through_fields to specify which two foreign keys Django should use.\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "explicit_through_fields_prevent_e333",
+          "category": "invariant",
+          "requirement": "Wie die E333-Meldung beschreibt, löst die explizite Auswahl zweier gültiger Fremdschlüssel über `through_fields` die Mehrdeutigkeit auf, auch wenn das Zwischenmodell einen dritten Fremdschlüssel auf dasselbe Modell besitzt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "unrelated_foreign_key_does_not_trigger_e333",
+          "category": "invariant",
+          "requirement": "Nach dem Analystenbefund zählt E333 nur Fremdschlüssel auf das Ausgangsmodell. Zwei solche Fremdschlüssel und ein dritter auf ein anderes Modell bleiben auch ohne `through_fields` eindeutig.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:8fb1142fc9cece8def906efb3322a40430b3b29ea11cdb5e1f697c9332d93620",
+      "generated_tests": [
+        {
+          "name": "e333_hint_uses_many_to_many_field",
+          "category": "reproduction",
+          "requirement": "Bei drei Fremdschlüsseln auf das eigene Modell und fehlendem `through_fields` meldet Django E333. Die Hauptmeldung verweist auf `through_fields`; der Hint zeigt `ManyToManyField` für `self` mit dem tatsächlichen Zwischenmodell als `through` und gibt nicht das veraltete `symmetrical=False` vor.",
+          "sha256": "9d9e77292eca6ba69ffed1ae79a9a2bcd78e45c63ad13277443ddadd5f553f99",
+          "code": "import re\n\nimport django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=['django.contrib.contenttypes'], SECRET_KEY='test')\ndjango.setup()\n\nfrom django.db import models\n\n\nclass Person(models.Model):\n    contacts = models.ManyToManyField('self', through='Friendship')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Friendship(models.Model):\n    sender = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n    recipient = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n    witness = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nfield = Person._meta.get_field('contacts')\nerrors = [error for error in field.check(from_model=Person) if error.id == 'fields.E333']\nassert len(errors) == 1, errors\nassert 'through_fields' in errors[0].msg, errors[0].msg\nhint = errors[0].hint or ''\nassert re.search(r'''\\bManyToManyField\\s*\\(\\s*(['\"])self\\1\\s*,''', hint), hint\nassert re.search(r'''\\bthrough\\s*=\\s*(['\"])(?:contenttypes\\.)?Friendship\\1''', hint), hint\nassert not re.search(r'\\bForeignKey\\s*\\(', hint), hint\nassert not re.search(r'\\bsymmetrical\\s*=\\s*False\\b', hint), hint\n"
+        },
+        {
+          "name": "explicit_through_fields_prevent_e333",
+          "category": "invariant",
+          "requirement": "Wie die E333-Meldung beschreibt, löst die explizite Auswahl zweier gültiger Fremdschlüssel über `through_fields` die Mehrdeutigkeit auf, auch wenn das Zwischenmodell einen dritten Fremdschlüssel auf dasselbe Modell besitzt.",
+          "sha256": "7f7992346285e55e468f073bd2220371c8f5cc967a1b119a94efe2219d11099a",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=['django.contrib.contenttypes'], SECRET_KEY='test')\ndjango.setup()\n\nfrom django.db import models\n\n\nclass Person(models.Model):\n    contacts = models.ManyToManyField(\n        'self', through='Friendship', through_fields=('sender', 'recipient'),\n    )\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Friendship(models.Model):\n    sender = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n    recipient = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n    witness = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nfield = Person._meta.get_field('contacts')\nerrors = field.check(from_model=Person)\nassert not any(error.id == 'fields.E333' for error in errors), errors\n"
+        },
+        {
+          "name": "unrelated_foreign_key_does_not_trigger_e333",
+          "category": "invariant",
+          "requirement": "Nach dem Analystenbefund zählt E333 nur Fremdschlüssel auf das Ausgangsmodell. Zwei solche Fremdschlüssel und ein dritter auf ein anderes Modell bleiben auch ohne `through_fields` eindeutig.",
+          "sha256": "89644d432368918314d289e6bf9eabadc263150e82e70b9434ea9b8bc51099a5",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=['django.contrib.contenttypes'], SECRET_KEY='test')\ndjango.setup()\n\nfrom django.db import models\n\n\nclass Person(models.Model):\n    contacts = models.ManyToManyField('self', through='Friendship')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Group(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Friendship(models.Model):\n    sender = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n    recipient = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='+')\n    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name='+')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nfield = Person._meta.get_field('contacts')\nerrors = field.check(from_model=Person)\nassert not any(error.id == 'fields.E333' for error in errors), errors\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest prüft den öffentlichen Feldcheck für eine rekursive Many-to-many-Beziehung mit drei Fremdschlüsseln auf dasselbe Modell. Der Mehrdeutigkeitsfehler muss weiterhin auf `through_fields` verweisen; der Hint muss dagegen eine passende `ManyToManyField`-Deklaration zeigen, ohne `symmetrical=False` vorzugeben. Die Invarianten prüfen, dass ein eindeutiges Feldpaar den Fehler verhindert und dass Fremdschlüssel auf andere Modelle nicht zur rekursiven Mehrdeutigkeit beitragen. Die ebenfalls im Baseline-Ausschnitt sichtbaren Hints von E334 und E335 werden nicht als unveränderlich festgeschrieben.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "17acd80991b0bbdc6e3aefd835064dce44859d71e016f61d7fd07b98226c9250",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T192014Z_459217e8",
+    "official_report_path": "results/Archiv/django__django-12497_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-12497_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py\nindex 8ddbb5ba68..536b3dd601 100644\n--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -1309,7 +1309,7 @@ class ManyToManyField(RelatedField):\n                              \"through_fields keyword argument.\") % (self, from_model_name),\n                             hint=(\n                                 'If you want to create a recursive relationship, '\n-                                'use ForeignKey(\"%s\", symmetrical=False, through=\"%s\").'\n+                                'use ManyToManyField(\"%s\", through=\"%s\").'\n                             ) % (\n                                 RECURSIVE_RELATIONSHIP_CONSTANT,\n                                 relationship_model_name,\n@@ -1329,7 +1329,7 @@ class ManyToManyField(RelatedField):\n                             \"through_fields keyword argument.\" % (self, to_model_name),\n                             hint=(\n                                 'If you want to create a recursive relationship, '\n-                                'use ForeignKey(\"%s\", symmetrical=False, through=\"%s\").'\n+                                'use ManyToManyField(\"%s\", through=\"%s\").'\n                             ) % (\n                                 RECURSIVE_RELATIONSHIP_CONSTANT,\n                                 relationship_model_name,\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 33.004,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `django/db/models/fields/related.py:1277–1296` erzeugt `ManyToManyField._check_relationship_model()` den Fehler `fields.E333` für eine rekursive Many-to-many-Beziehung, wenn das Zwischenmodell mehr als zwei Fremdschlüssel auf das Ausgangsmodell hat und `through_fields` fehlt. Die Fehlermeldung fordert bereits korrekt `through_fields`; nur der Hint nennt fälschlich `ForeignKey(..., symmetrical=False, through=...)`. Der Konstruktor von `ManyToManyField` akzeptiert `through` und `symmetrical` und setzt `symmetrical` für `\"self\"` standardmäßig auf `True` (Zeilen 1144–1172).\n\n**Reparatur:** Nur den Hint von `fields.E333` in `django/db/models/fields/related.py` auf `ManyToManyField(\"%s\", through=\"%s\")` ändern. Die vorhandenen Platzhalter für `\"self\"` und den Namen des Zwischenmodells beibehalten. Das Beispiel zeigt damit die korrekte Deklaration einer rekursiven Beziehung; zur Auflösung der Mehrdeutigkeit muss weiterhin `through_fields` gesetzt werden, wie die Hauptmeldung erklärt.\n\n**Randfälle:** Genau zwei Fremdschlüssel auf das eigene Modell lösen `E333` nicht aus; zusätzliche Fremdschlüssel auf andere Modelle zählen dafür nicht mit. Ein gültiges `through_fields`-Paar verhindert `E333`; ungültige Angaben werden weiterhin separat geprüft. Die nichtrekursiven Fehler `E334` und `E335` bleiben unverändert.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-bca39a12a804c924",
+          "status": "complete",
+          "summary_chars": 1336
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 57.438,
+        "agent": "coder",
+        "agent_message": "Updated the hints for `fields.E334` and `fields.E335` in `django/db/models/fields/related.py` to recommend `ManyToManyField(\"self\", through=...)` instead of `ForeignKey`, and removed the outdated `symmetrical=False` argument.\n\nThe analyst identified `fields.E333`, but in the current repository that check already correctly recommends `through_fields`. Its hint and all validation logic were left unchanged. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "get_git_diff",
+          "read_file"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-bca39a12a804c924",
+          "report_ids_in_prompt": [
+            "a1-bca39a12a804c924"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1715,
+          "text_sha256": "dcbe25d682d13c562e5f3237d0c423182992c4057b48c9837fac4afeda8f18e6",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 149.77,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Diff korrigiert die beiden Vorkommen des im Issue zitierten falschen Hinweises in E334 und E335. E333 gibt laut Baseline-Ausgabe bereits den passenden Hinweis auf `through_fields`; der fehlgeschlagene Reproduktionstest prüft dort eine `ManyToManyField`-Deklaration, die E333 weder zuvor ausgegeben hat noch zur Behebung der Mehrdeutigkeit benötigt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-bca39a12a804c924",
+          "report_ids_in_prompt": [
+            "a1-bca39a12a804c924"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1715,
+          "text_sha256": "dcbe25d682d13c562e5f3237d0c423182992c4057b48c9837fac4afeda8f18e6",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T19:20:14.770165+00:00"
+}

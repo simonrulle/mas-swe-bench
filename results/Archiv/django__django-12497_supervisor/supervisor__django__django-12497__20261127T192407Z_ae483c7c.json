@@ -1,0 +1,461 @@
+{
+  "run_id": "20261127T192407Z_ae483c7c",
+  "timestamp_utc": "2026-11-27T19:24:07.767743+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-12497",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "a4881f5e5d7ee38b7e83301331a0b4962845ef8a",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 35771,
+    "output_tokens": 4385,
+    "total_tokens": 40156,
+    "model_calls": 15,
+    "duration_seconds": 92.898,
+    "agent_duration_seconds": 1.211,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 3,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1246,
+        "output_tokens": 86
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1382,
+        "output_tokens": 25
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1491,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2271,
+        "output_tokens": 304
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2659,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3119,
+        "output_tokens": 290
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2713,
+        "output_tokens": 66
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2814,
+        "output_tokens": 149
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2423,
+        "output_tokens": 149
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2227,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2039,
+        "output_tokens": 93
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1519,
+        "output_tokens": 98
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2442,
+        "output_tokens": 1926
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5426,
+        "output_tokens": 1009
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2000,
+        "output_tokens": 101
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 378,
+      "read_file": 8256,
+      "apply_patch": 596,
+      "replace_text": 152,
+      "get_git_diff": 1393
+    },
+    "tool_calls": 9,
+    "tool_calls_by_name": {
+      "search_code": 1,
+      "read_file": 3,
+      "apply_patch": 2,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 2
+    },
+    "patch_attempts": 4,
+    "failed_patch_attempts": 2,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: django/db/models/fields/related.py:1329\nerror: django/db/models/fields/related.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: django/db/models/fields/related.py:1329\nerror: django/db/models/fields/related.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 4765,
+        "output_tokens": 285,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 23138,
+        "output_tokens": 1165,
+        "model_calls": 10
+      },
+      "test_designer": {
+        "input_tokens": 2442,
+        "output_tokens": 1926,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5426,
+        "output_tokens": 1009,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch korrigiert beide betroffenen Hinweise: fields.E334 und fields.E335 empfehlen jetzt `ManyToManyField(\"self\", through=\"…\")` statt `ForeignKey(...)`, ohne `symmetrical=False` vorzugeben. Die Bedingungen und Fehlermeldungen der Mehrdeutigkeitsprüfung bleiben unverändert.",
+    "review_checks": {
+      "issue_alignment": "Das Issue betrifft den irreführenden Hinweis zur Deklaration einer rekursiven Beziehung, nicht die Erkennung mehrdeutiger Fremdschlüssel. Der Diff ändert ausschließlich die beiden Hinweisvorlagen. Die Fehlermeldungen verlangen bei einer mehrdeutigen Zuordnung weiterhin `through_fields`.",
+      "analyst_constraints": "Es liegt kein abgeschlossener Analystenbericht vor. Es gibt daher keine eigenständigen Analystenanforderungen oder Warnungen zu bewerten.",
+      "regression_risks": "Die geänderten Zeilen betreffen nur den Hinweistext. Auslösebedingungen, Fehler-IDs, Fehlerobjekte und die Interpolation der Beziehungsnamen bleiben gleich. Der Diff ändert weder die Validierung von `through_fields` noch den angrenzenden Fehlerpfad für fehlende Fremdschlüssel.",
+      "counterexample": "Hat ein Zwischenmodell zwei Fremdschlüssel zur Quelle und genau einen zum Ziel, aber keine `through_fields`, ist nur die Bedingung für E334 wahr (related.py:1302, 1322). E334 erhält den korrigierten Hinweis; E335 wird nicht erzeugt. Der Patch setzt also nicht voraus, dass beide Seiten mehrdeutig sind.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der interne Reproduktionstest prüft zuerst, dass beide Fehler-IDs vorkommen, und beanstandet dann Hinweise ohne `ManyToManyField` oder `through=` sowie Hinweise mit `ForeignKey` oder `symmetrical=False`. Die Baseline erreicht die abschließende Assertion und scheitert dort an beiden alten Hinweisen; der Patch besteht. Das belegt die Textkorrektur, nicht die Ausführbarkeit des Beispiels oder das Verhalten einer tatsächlich rekursiven Deklaration. Der Invariantentest erwartet bei einem gültigen expliziten `through_fields`-Paar keine `checks.Error`-Instanzen. PASS/PASS bestätigt diese bestehende Invariante für das getestete Modell, ist aber kein zusätzlicher Reparaturnachweis. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Rekursionshinweis muss `ManyToManyField` statt `ForeignKey` verwenden und das Zwischenmodell über `through` angeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/related.py:1310–1316 und 1330–1336 verwenden `ManyToManyField(\"%s\", through=\"%s\")` mit unveränderter Interpolation des Rekursionsziels und des Zwischenmodellnamens.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Hinweis darf `symmetrical=False` nicht als Voraussetzung für eine rekursive Many-to-many-Beziehung mit Zwischenmodell darstellen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Beide neuen Vorlagen in django/db/models/fields/related.py:1310–1316 und 1330–1336 lassen `symmetrical` vollständig weg.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Korrektur muss sowohl für Mehrdeutigkeit auf der Quellseite als auch für Mehrdeutigkeit auf der Zielseite gelten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ersetzt den Hinweis sowohl bei E334 (django/db/models/fields/related.py:1310–1318) als auch bei E335 (1330–1338).",
+          "critical": true
+        },
+        {
+          "requirement": "Die Hinweiskorrektur darf die bestehende Mehrdeutigkeitsdiagnose und ihre Empfehlung, `through_fields` anzugeben, nicht verändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/related.py:1302–1309 und 1322–1329 prüfen weiterhin jeweils mehr als einen passenden Fremdschlüssel ohne `through_fields` und behalten die zugehörige Fehlermeldung bei. Ein explizites Quell-/Zielpaar unterdrückt diese beiden Diagnosezweige weiterhin.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/fields/related.py"
+      ],
+      "code_context_chars": 3582,
+      "code_context_sha256": "97bd5cf9038b265246ac9013267259caad05de433608a3ea165f5a8908e7bbb5",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "missing",
+        "latest_report_id": "",
+        "report_ids_in_prompt": [],
+        "last_analyst_attempt_status": "missing",
+        "text_chars": 171,
+        "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "rekursionshinweise_bei_mehrdeutigen_fremdschluesseln",
+          "category": "reproduction",
+          "requirement": "Ohne through_fields melden zwei Fremdschlüssel zur Quelle und zwei zum Ziel weiterhin fields.E334 und fields.E335. Beide Hinweise sollen für die rekursive Beziehung ManyToManyField mit through zeigen, ohne im Beispiel das laut Issue nicht mehr erforderliche symmetrical=False vorzugeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-lcgm9u9s/check.py\", line 45, in <module>\n    assert not bad_hints, bad_hints\nAssertionError: [('fields.E334', 'If you want to create a recursive relationship, use ForeignKey(\"self\", symmetrical=False, through=\"HintLink\").'), ('fields.E335', 'If you want to create a recursive relationship, use ForeignKey(\"self\", symmetrical=False, through=\"HintLink\").')]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "explizite_through_fields_loesen_mehrdeutigkeit",
+          "category": "invariant",
+          "requirement": "Die Baseline meldet die Mehrdeutigkeit nur ohne through_fields. Ein gültiges, explizites Quell-/Zielpaar muss auch bei zusätzlichen Fremdschlüsseln zu beiden Modellen weiterhin ohne Systemprüfungsfehler akzeptiert werden.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:8fb1142fc9cece8def906efb3322a40430b3b29ea11cdb5e1f697c9332d93620",
+      "generated_tests": [
+        {
+          "name": "rekursionshinweise_bei_mehrdeutigen_fremdschluesseln",
+          "category": "reproduction",
+          "requirement": "Ohne through_fields melden zwei Fremdschlüssel zur Quelle und zwei zum Ziel weiterhin fields.E334 und fields.E335. Beide Hinweise sollen für die rekursive Beziehung ManyToManyField mit through zeigen, ohne im Beispiel das laut Issue nicht mehr erforderliche symmetrical=False vorzugeben.",
+          "sha256": "ea04aff1c5da27c69e241c7414078472a0b9187f7bad0f6a14c6575e2e994d41",
+          "code": "import re\nimport django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=['django.contrib.contenttypes'])\ndjango.setup()\n\nfrom django.db import models\n\n\nclass HintTarget(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass HintSource(models.Model):\n    targets = models.ManyToManyField(HintTarget, through='HintLink')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass HintLink(models.Model):\n    source = models.ForeignKey(HintSource, on_delete=models.CASCADE, related_name='+')\n    other_source = models.ForeignKey(HintSource, on_delete=models.CASCADE, related_name='+')\n    target = models.ForeignKey(HintTarget, on_delete=models.CASCADE, related_name='+')\n    other_target = models.ForeignKey(HintTarget, on_delete=models.CASCADE, related_name='+')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nexpected_ids = {'fields.E334', 'fields.E335'}\nissues = [issue for issue in HintSource.check() if issue.id in expected_ids]\nassert {issue.id for issue in issues} == expected_ids, issues\n\nbad_hints = []\nfor issue in issues:\n    hint = issue.hint or ''\n    example = re.search(r'\\bManyToManyField\\s*\\(([^)]*)\\)', hint)\n    if (re.search(r'\\bForeignKey\\s*\\(', hint) or not example\n            or not re.search(r'\\bthrough\\s*=', example.group(1))\n            or re.search(r'\\bsymmetrical\\s*=\\s*False\\b', example.group(1))):\n        bad_hints.append((issue.id, hint))\nassert not bad_hints, bad_hints\n"
+        },
+        {
+          "name": "explizite_through_fields_loesen_mehrdeutigkeit",
+          "category": "invariant",
+          "requirement": "Die Baseline meldet die Mehrdeutigkeit nur ohne through_fields. Ein gültiges, explizites Quell-/Zielpaar muss auch bei zusätzlichen Fremdschlüsseln zu beiden Modellen weiterhin ohne Systemprüfungsfehler akzeptiert werden.",
+          "sha256": "f650c463dda90b9ac8626eab2a4821af3b001c5f3dff90c17c71c5bdb9b9933b",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=['django.contrib.contenttypes'])\ndjango.setup()\n\nfrom django.core import checks\nfrom django.db import models\n\n\nclass ExplicitTarget(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass ExplicitSource(models.Model):\n    targets = models.ManyToManyField(\n        ExplicitTarget, through='ExplicitLink', through_fields=('source', 'target'),\n    )\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass ExplicitLink(models.Model):\n    source = models.ForeignKey(ExplicitSource, on_delete=models.CASCADE, related_name='+')\n    other_source = models.ForeignKey(ExplicitSource, on_delete=models.CASCADE, related_name='+')\n    target = models.ForeignKey(ExplicitTarget, on_delete=models.CASCADE, related_name='+')\n    other_target = models.ForeignKey(ExplicitTarget, on_delete=models.CASCADE, related_name='+')\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nerrors = [issue for issue in ExplicitSource.check() if isinstance(issue, checks.Error)]\nassert not errors, errors\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest verwendet je zwei Fremdschlüssel zum Quell- und zum Zielmodell. Dadurch löst ein einziges Mehrdeutigkeitsbeispiel beide im Baseline-Code gezeigten Diagnosen aus. Geprüft wird der Inhalt ihrer Codebeispiele, nicht der genaue Wortlaut. Der Invariantentest zeigt, dass ein explizites through_fields-Paar dieselbe Mehrdeutigkeit weiterhin auflöst.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "17acd80991b0bbdc6e3aefd835064dce44859d71e016f61d7fd07b98226c9250",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T192542Z_534eb97b",
+    "official_report_path": "results/Archiv/django__django-12497_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-12497_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py\nindex 8ddbb5ba68..536b3dd601 100644\n--- a/django/db/models/fields/related.py\n+++ b/django/db/models/fields/related.py\n@@ -1309,7 +1309,7 @@ class ManyToManyField(RelatedField):\n                              \"through_fields keyword argument.\") % (self, from_model_name),\n                             hint=(\n                                 'If you want to create a recursive relationship, '\n-                                'use ForeignKey(\"%s\", symmetrical=False, through=\"%s\").'\n+                                'use ManyToManyField(\"%s\", through=\"%s\").'\n                             ) % (\n                                 RECURSIVE_RELATIONSHIP_CONSTANT,\n                                 relationship_model_name,\n@@ -1329,7 +1329,7 @@ class ManyToManyField(RelatedField):\n                             \"through_fields keyword argument.\" % (self, to_model_name),\n                             hint=(\n                                 'If you want to create a recursive relationship, '\n-                                'use ForeignKey(\"%s\", symmetrical=False, through=\"%s\").'\n+                                'use ManyToManyField(\"%s\", through=\"%s\").'\n                             ) % (\n                                 RECURSIVE_RELATIONSHIP_CONSTANT,\n                                 relationship_model_name,\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.539,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Fehler und die gewünschte Korrektur sind im Issue konkret benannt: Der Django-Systemcheck empfiehlt im Hinweis ForeignKey mit ManyToManyField-Argumenten und nennt das seit Django 3.0 nicht mehr erforderliche symmetrical=False. Der Coder kann den Hinweis direkt korrigieren und die betroffenen Testerwartungen aktualisieren.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 35.393,
+        "agent": "coder",
+        "agent_message": "In `django/db/models/fields/related.py` empfehlen die Django-Systemchecks `fields.E334` und `fields.E335` für rekursive Beziehungen jetzt `ManyToManyField(\"self\", through=\"…\")` statt `ForeignKey(...)`. Die seit Django 3.0 nicht mehr erforderliche Angabe `symmetrical=False` wurde entfernt. Die Prüflogik bleibt unverändert.\n\nTests wurden weder geändert noch ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 38.132,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch korrigiert beide betroffenen Hinweise: Er ersetzt ForeignKey durch ManyToManyField, behält through bei und entfernt das seit Django 3.0 nicht mehr erforderliche symmetrical=False. Der Reviewer soll unabhängig prüfen, ob beide Fehlerpfade den korrigierten Hinweis ausgeben und bestehende Testerwartungen angepasst werden müssen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 89.718,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch korrigiert beide betroffenen Hinweise: fields.E334 und fields.E335 empfehlen jetzt `ManyToManyField(\"self\", through=\"…\")` statt `ForeignKey(...)`, ohne `symmetrical=False` vorzugeben. Die Bedingungen und Fehlermeldungen der Mehrdeutigkeitsprüfung bleiben unverändert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 92.897,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der akzeptierte Review bestätigt, dass der Patch beide Hinweise (fields.E334 und fields.E335) korrigiert: Sie empfehlen `ManyToManyField` mit `through`, ohne das veraltete `symmetrical=False` zu verlangen. Die Mehrdeutigkeitsprüfung und der Verweis auf `through_fields` bleiben unverändert. Aus Diff und Review ergibt sich kein konkreter Nachbesserungsbedarf.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T19:25:42.198989+00:00"
+}

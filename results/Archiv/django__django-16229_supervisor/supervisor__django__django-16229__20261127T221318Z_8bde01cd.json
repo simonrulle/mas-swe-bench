@@ -1,0 +1,843 @@
+{
+  "run_id": "20261127T221318Z_8bde01cd",
+  "timestamp_utc": "2026-11-27T22:13:18.287873+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-16229",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "04b15022e8d1f49af69d8a1e6cd678f31f1280ff",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 199194,
+    "output_tokens": 13300,
+    "total_tokens": 212494,
+    "model_calls": 36,
+    "duration_seconds": 248.692,
+    "agent_duration_seconds": 11.895,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 2,
+    "supervisor_steps": 5,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1368,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1138,
+        "output_tokens": 93
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1851,
+        "output_tokens": 197
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4942,
+        "output_tokens": 185
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7992,
+        "output_tokens": 249
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10170,
+        "output_tokens": 238
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9339,
+        "output_tokens": 254
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9194,
+        "output_tokens": 151
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8451,
+        "output_tokens": 264
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8362,
+        "output_tokens": 213
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6447,
+        "output_tokens": 191
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6713,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6823,
+        "output_tokens": 164
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6215,
+        "output_tokens": 261
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6327,
+        "output_tokens": 211
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6061,
+        "output_tokens": 230
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9236,
+        "output_tokens": 326
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8496,
+        "output_tokens": 207
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6952,
+        "output_tokens": 321
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6978,
+        "output_tokens": 131
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7358,
+        "output_tokens": 660
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2094,
+        "output_tokens": 169
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2308,
+        "output_tokens": 68
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3347,
+        "output_tokens": 104
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3827,
+        "output_tokens": 239
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4093,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3315,
+        "output_tokens": 106
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2327,
+        "output_tokens": 156
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2759,
+        "output_tokens": 2693
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7344,
+        "output_tokens": 2057
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9099,
+        "output_tokens": 1865
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3232,
+        "output_tokens": 248
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2367,
+        "output_tokens": 62
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3622,
+        "output_tokens": 98
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4013,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5034,
+        "output_tokens": 502
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 13970,
+      "read_file": 140727,
+      "replace_text": 68,
+      "get_git_diff": 2108
+    },
+    "tool_calls": 132,
+    "tool_calls_by_name": {
+      "search_code": 47,
+      "read_file": 82,
+      "replace_text": 1,
+      "get_git_diff": 2
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "search_code": 1
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 2,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 9021,
+        "output_tokens": 705,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 139045,
+        "output_tokens": 4705,
+        "model_calls": 20
+      },
+      "coder": {
+        "input_tokens": 31926,
+        "output_tokens": 1275,
+        "model_calls": 9
+      },
+      "test_designer": {
+        "input_tokens": 2759,
+        "output_tokens": 2693,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 16443,
+        "output_tokens": 3922,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 2
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Fehler im Rendering: Der versteckte Initialwert wird beim erneuten Anzeigen nicht mehr durch die sichtbare Eingabe ersetzt. Die Nachlese zeigt, dass der Änderungsvergleich genau diesen versteckten Wert ausliest und vor dem Vergleich konvertiert. Der vollständige Admin-/ArrayField-Ablauf ist nicht verifiziert; eine konkrete Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung liegt im gemeinsamen BoundField-Rendering und greift damit am Ursprung des Problems an, nicht erst bei der Inline-Validierung. Ein geposteter leerer Initialwert bleibt beim erneuten Rendern leer. Beim nächsten POST liest _has_changed() diesen Wert getrennt von der weiterhin ausgefüllten sichtbaren Eingabe.",
+      "analyst_constraints": "Die entscheidenden Warnungen sind im Patch berücksichtigt: Fehlend und explizit leer werden über die Auslassungsprüfung des Widgets unterschieden; ein vorhandener Initialwert wird weder durch die sichtbare Eingabe noch durch einen neu ermittelten Callable-Default ersetzt. Der Analystenbericht erklärt den Ablauf plausibel, ist aber kein Nachweis für die vollständige Admin-Reproduktion.",
+      "regression_risks": "Der sichtbare Rendering-Pfad, der Aufruf von widget.render() und der Änderungsvergleich bleiben unverändert. Der neue Zweig betrifft auch benutzerdefinierte Hidden-Widgets: Er setzt voraus, dass deren Auslassungsprüfung und Datenauslese zusammenpassen. Die Standardfälle sind nachvollziehbar; für benutzerdefinierte Widgets liegt keine Testevidenz vor.",
+      "counterexample": "Gedanklicher Randfall: Ein Listen-Callable liefert inzwischen ['seed'], aber der Browser sendet einen explizit leeren Hidden-Wert vom ersten Rendern. Der vorhandene leere Wert wird weitergereicht und nicht durch 'seed' ersetzt. Fehlt der Hidden-Parameter dagegen vollständig, greift der Fallback auf self.initial; prepare_value() serialisiert die Liste dann als 'seed'.",
+      "test_evidence_assessment": "reproduction_improved für den gemeinsamen Rendering-Fehler: Der CharField-Test prüft, dass nach einem Validierungsfehler die sichtbare Eingabe 'user-edit' bleibt, während der Hidden-Wert trotz eines inzwischen geänderten Defaults weiterhin 'original' ist. Die Baseline scheitert genau an dieser Assertion mit 'user-edit' als Hidden-Wert; der Patch besteht sie. not_verified für den vollständigen Inline-Ablauf: Die Assertions zum erneuten Validierungsfehler wären für den getesteten CharField-Ersatz aussagekräftig, aber beide Läufe zeigen nur einen abgeschnittenen SQL-Compiler-Traceback. Ein Erreichen der Verhaltensassertions ist nicht belegt; das ist kein belastbares FAIL/FAIL zur Issue-Funktion. Der Invariantentest zeigt mit PASS/PASS, dass ein Extra-Formular bei identischen Vergleichswerten unverändert bleibt und bei abweichender Eingabe validiert wird. Er rendert keinen erneuten POST und belegt daher keine Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein ausgefülltes fehlerhaftes ArrayField-Extra-Inline muss beim unveränderten zweiten Absenden erneut validiert werden und seinen Fehler behalten.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "django/forms/boundfield.py:99–110 erhält den leeren Hidden-Wert; :149–164 liest und konvertiert ihn getrennt von der sichtbaren Eingabe. django/contrib/postgres/forms/array.py:37–50 zeigt die Serialisierung der leeren Liste und den leeren Zwischenwert beim Einlesen, endet aber vor der endgültigen Konvertierung. Der vollständige ArrayField-/Admin-Validierungspfad ist weder im Ausschnitt noch durch den Inline-Test belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein gebundenes Formular muss beim erneuten Rendern den geposteten Hidden-Initialwert getrennt von der sichtbaren Eingabe erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/forms/boundfield.py:99–110 liest im Hidden-Zweig unter html_initial_name; nur der sichtbare Zweig ruft self.value() auf. :30–34 zeigt, dass das zusätzliche Hidden-Widget mit only_initial=True gerendert wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein explizit geposteter leerer Hidden-Wert darf nicht als fehlend behandelt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/forms/boundfield.py:101–106 prüft value_omitted_from_data() und nicht den Wahrheitswert des gelesenen Werts.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei fehlendem Hidden-Parameter oder ungebundenem Formular muss der vorbereitete Formularinitialwert gerendert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/forms/boundfield.py:101–106 führt in beiden Fällen zu self.field.prepare_value(self.initial); django/contrib/postgres/forms/array.py:37–42 zeigt die Listenserialisierung.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein vorhandener nichtleerer Hidden-Initialwert eines veränderlichen Callable-Defaults darf nicht durch einen späteren Default ersetzt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/forms/boundfield.py:101–106 verwendet im Zweig für vorhandene Hidden-Daten nicht self.initial. Die interne CharField-Reproduktion unterscheidet den ursprünglichen Wert ausdrücklich vom späteren Default und von der sichtbaren Eingabe.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein tatsächlich unverändertes Extra-Formular soll weiterhin ohne Ausführung seiner Formularvalidierung übersprungen werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/forms/boundfield.py:149–164 behält den Änderungsvergleich bei. Für identische sichtbare und versteckte POST-Werte bestätigt der interne Invariantentest unveränderten Status und leere cleaned_data; sein geänderter Kontrollfall erreicht clean().",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reparatur soll weder show_hidden_initial abschalten noch Admin oder ArrayField ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur django/forms/boundfield.py:99–110. :30–34 rendert das zusätzliche Hidden-Widget weiterhin abhängig von show_hidden_initial.",
+          "critical": false
+        },
+        {
+          "requirement": "Das sichtbare Widget soll die bisherige Wertaufbereitung und Widget-Rückgabe behalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/forms/boundfield.py:107–112 belässt self.value() im sichtbaren Zweig und gibt widget.render(...) direkt zurück; :139–147 zeigt die unveränderte Wertaufbereitung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/forms/boundfield.py",
+        "django/db/models/fields/__init__.py"
+      ],
+      "code_context_chars": 3089,
+      "code_context_sha256": "28565fbbca2aab320f1dc2321fe7d626cc566b6f9fa766038028fadfc5febf7a",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "django/forms/boundfield.py",
+        "django/contrib/postgres/forms/array.py"
+      ],
+      "requested_code_chars": 3078,
+      "requested_code_sha256": "6aa6c44bac719c074011a35724d77b25ee2976bed31323a9018697c8396b8f42",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/forms/boundfield.py",
+          "line": 149,
+          "reason": "Prüfen, welches Widget und welcher Parameter beim zweiten POST den Hidden-Initialwert liefern und ob die Konvertierung vor dem Änderungsvergleich erfolgt."
+        },
+        {
+          "path": "django/contrib/postgres/forms/array.py",
+          "line": 32,
+          "reason": "Die Wertaufbereitung und Konvertierung von SimpleArrayField nachlesen: Wird ein leeres Listeninitial als leerer Hidden-Wert gerendert und dieser beim Einlesen für den Vergleich wieder zu einer leeren Liste?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-a0239102200997e1",
+        "report_ids_in_prompt": [
+          "a1-a0239102200997e1"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 3060,
+        "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "inline_validation_survives_unchanged_resubmit",
+          "category": "reproduction",
+          "requirement": "Wie im Issue muss ein Extra-Inline mit einer ausgefüllten Eingabe bei beiden Übermittlungen denselben Validierungsfehler zeigen. Beim zweiten POST werden die sichtbare Eingabe und der versteckte Initialwert so übernommen, wie sie nach dem ersten Fehler gerendert wurden.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "p\n    self.setup_query(with_col_aliases=with_col_aliases)\n  File \"/testbed/django/db/models/sql/compiler.py\", line 64, in setup_query\n    self.select, self.klass_info, self.annotation_col_map = self.get_select(\n  File \"/testbed/django/db/models/sql/compiler.py\", line 280, in get_select\n    sql, params = self.compile(col)\n  File \"/testbed/django/db/models/sql/compiler.py\", line 508, in compile\n    sql, params = node.as_sql(self, self.connection)\n ",
+          "candidate_error": "p\n    self.setup_query(with_col_aliases=with_col_aliases)\n  File \"/testbed/django/db/models/sql/compiler.py\", line 64, in setup_query\n    self.select, self.klass_info, self.annotation_col_map = self.get_select(\n  File \"/testbed/django/db/models/sql/compiler.py\", line 280, in get_select\n    sql, params = self.compile(col)\n  File \"/testbed/django/db/models/sql/compiler.py\", line 508, in compile\n    sql, params = node.as_sql(self, self.connection)\n ",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "rerender_preserves_original_callable_default",
+          "category": "reproduction",
+          "requirement": "Aus der Issue-Erwartung folgt, dass ein erneut gerendertes ModelForm den ursprünglich angezeigten Initialwert eines aufrufbaren Defaults als Vergleichsbasis behält. Der versteckte Wert darf weder durch die sichtbare Eingabe noch durch einen später ermittelten Default ersetzt werden.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-vfd7ktkm/check.py\", line 61, in <module>\n    assert retry_inputs['initial-label'] == 'original', retry_inputs\nAssertionError: {'label': 'user-edit', 'initial-label': 'user-edit'}\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "unchanged_extra_form_skips_validation",
+          "category": "invariant",
+          "requirement": "Ein unverändertes Extra-Formular, dessen sichtbarer Wert dem übermittelten Initialwert entspricht, bleibt gültig, ohne seine Formularvalidierung auszuführen. Eine tatsächlich geänderte Eingabe im selben Formset muss dagegen validiert werden.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:9883b126e9ea6b24aeb30e04893fc0588edee83e88392637b811db109eab0547",
+      "generated_tests": [
+        {
+          "name": "inline_validation_survives_unchanged_resubmit",
+          "category": "reproduction",
+          "requirement": "Wie im Issue muss ein Extra-Inline mit einer ausgefüllten Eingabe bei beiden Übermittlungen denselben Validierungsfehler zeigen. Beim zweiten POST werden die sichtbare Eingabe und der versteckte Initialwert so übernommen, wie sie nach dem ersten Fehler gerendert wurden.",
+          "sha256": "26f991232676c5d9e135e3e485c14a95b9b783bf5b74858362645f0cb7c75239",
+          "code": "from html.parser import HTMLParser\n\nimport django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='test', INSTALLED_APPS=[])\ndjango.setup()\n\nfrom django import forms\nfrom django.core.exceptions import ValidationError\nfrom django.db import models\nfrom django.forms import inlineformset_factory\n\n\nclass Thing(models.Model):\n    class Meta:\n        app_label = 'retry_example'\n\n\nclass Related(models.Model):\n    thing = models.ForeignKey(Thing, on_delete=models.CASCADE)\n    plop = models.CharField(max_length=42, default=str)\n\n    class Meta:\n        app_label = 'retry_example'\n\n\nclass RelatedForm(forms.ModelForm):\n    def clean(self):\n        raise ValidationError('inline rejected')\n\n\nclass InputValues(HTMLParser):\n    def __init__(self, html):\n        super().__init__()\n        self.values = {}\n        self.feed(html)\n        self.close()\n\n    def handle_starttag(self, tag, attrs):\n        attrs = dict(attrs)\n        if tag == 'input' and 'name' in attrs:\n            self.values[attrs['name']] = attrs.get('value', '')\n\n\nInlineSet = inlineformset_factory(Thing, Related, form=RelatedForm, fields=['plop'], extra=1)\nparent = Thing()\nmanagement = {'related-TOTAL_FORMS': '1', 'related-INITIAL_FORMS': '0'}\nvisible = 'related-0-plop'\nhidden = 'initial-related-0-plop'\n\nunbound = InlineSet(instance=parent, prefix='related')\ninitial_inputs = InputValues(str(unbound.forms[0]['plop'])).values\nassert initial_inputs[hidden] == '', initial_inputs\nfirst_data = dict(management, **initial_inputs)\nfirst_data[visible] = 'test'\nfirst = InlineSet(first_data, instance=parent, prefix='related')\nassert not first.is_valid()\nassert list(first.forms[0].non_field_errors()) == ['inline rejected']\n\nretry_inputs = InputValues(str(first.forms[0]['plop'])).values\nassert retry_inputs[visible] == 'test', retry_inputs\nassert hidden in retry_inputs, retry_inputs\nsecond = InlineSet(dict(management, **retry_inputs), instance=parent, prefix='related')\nassert not second.is_valid(), 'The same invalid inline was accepted after rendering: %r' % retry_inputs\nassert list(second.forms[0].non_field_errors()) == ['inline rejected']\n"
+        },
+        {
+          "name": "rerender_preserves_original_callable_default",
+          "category": "reproduction",
+          "requirement": "Aus der Issue-Erwartung folgt, dass ein erneut gerendertes ModelForm den ursprünglich angezeigten Initialwert eines aufrufbaren Defaults als Vergleichsbasis behält. Der versteckte Wert darf weder durch die sichtbare Eingabe noch durch einen später ermittelten Default ersetzt werden.",
+          "sha256": "c9d04eac38c7afa37e3ccb5f8fa97ec917da0c6654a6b56d7d0067839f08fec6",
+          "code": "from html.parser import HTMLParser\n\nimport django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='test', INSTALLED_APPS=[])\ndjango.setup()\n\nfrom django import forms\nfrom django.core.exceptions import ValidationError\nfrom django.db import models\n\n\ncurrent_default = ['original']\n\n\ndef initial_label():\n    return current_default[0]\n\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=42, default=initial_label)\n\n    class Meta:\n        app_label = 'default_example'\n\n\nclass EntryForm(forms.ModelForm):\n    class Meta:\n        model = Entry\n        fields = ['label']\n\n    def clean_label(self):\n        raise ValidationError('label rejected')\n\n\nclass InputValues(HTMLParser):\n    def __init__(self, html):\n        super().__init__()\n        self.values = {}\n        self.feed(html)\n        self.close()\n\n    def handle_starttag(self, tag, attrs):\n        attrs = dict(attrs)\n        if tag == 'input' and 'name' in attrs:\n            self.values[attrs['name']] = attrs.get('value', '')\n\n\noriginal_inputs = InputValues(str(EntryForm()['label'])).values\nassert original_inputs['label'] == 'original', original_inputs\nassert original_inputs['initial-label'] == 'original', original_inputs\ncurrent_default[0] = 'later-default'\npost = dict(original_inputs, label='user-edit')\nretry = EntryForm(data=post)\nassert not retry.is_valid()\nassert list(retry.errors['label']) == ['label rejected']\nretry_inputs = InputValues(str(retry['label'])).values\nassert retry_inputs['label'] == 'user-edit', retry_inputs\nassert retry_inputs['initial-label'] == 'original', retry_inputs\n"
+        },
+        {
+          "name": "unchanged_extra_form_skips_validation",
+          "category": "invariant",
+          "requirement": "Ein unverändertes Extra-Formular, dessen sichtbarer Wert dem übermittelten Initialwert entspricht, bleibt gültig, ohne seine Formularvalidierung auszuführen. Eine tatsächlich geänderte Eingabe im selben Formset muss dagegen validiert werden.",
+          "sha256": "a711a2641d4ab5befd9458ef6172446207af696c2bec71eb569c1dcadfebb4cf",
+          "code": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='test', INSTALLED_APPS=[])\ndjango.setup()\n\nfrom django import forms\nfrom django.core.exceptions import ValidationError\nfrom django.db import models\n\n\ndef initial_label():\n    return 'original'\n\n\nclass Entry(models.Model):\n    label = models.CharField(max_length=42, default=initial_label)\n\n    class Meta:\n        app_label = 'unchanged_example'\n\n\nclass EntryForm(forms.ModelForm):\n    class Meta:\n        model = Entry\n        fields = ['label']\n\n    def clean(self):\n        raise ValidationError('extra form was validated')\n\n\nEntrySet = forms.formset_factory(EntryForm, extra=1)\nposted = {\n    'entry-TOTAL_FORMS': '1',\n    'entry-INITIAL_FORMS': '0',\n    'entry-0-label': 'original',\n    'initial-entry-0-label': 'original',\n}\nunchanged = EntrySet(posted, prefix='entry')\nassert unchanged.is_valid(), unchanged.errors\nassert not unchanged.forms[0].has_changed()\nassert unchanged.forms[0].cleaned_data == {}\n\nedited_post = dict(posted)\nedited_post['entry-0-label'] = 'different'\nedited = EntrySet(edited_post, prefix='entry')\nassert not edited.is_valid()\nassert list(edited.forms[0].non_field_errors()) == ['extra form was validated']\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der erste Test spielt den fehlerhaften Inline-POST mit den tatsächlich neu gerenderten Eingabewerten erneut ab. Ein eingebautes Modellfeld mit aufrufbarem Default nutzt denselben ModelForm-Mechanismus für versteckte Initialwerte wie das ArrayField, benötigt aber weder einen PostgreSQL-Treiber noch Datenbankzugriffe. Der zweite Test unterscheidet den ursprünglich angezeigten Default vom sichtbaren POST-Wert und von einem inzwischen geänderten Default. Die Invariante stellt sicher, dass ein wirklich unverändertes Extra-Formular weiterhin übersprungen wird.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "a5a6a6147934d0f7479e144d69fa5179b55544fefdc84f63982c0ac509b5d440",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T221727Z_7ca97846",
+    "official_report_path": "results/Archiv/django__django-16229_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-16229_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "no_patch_progress",
+  "error": null,
+  "patch": "diff --git a/django/forms/boundfield.py b/django/forms/boundfield.py\nindex 9f2ae59ab4..12f98ff032 100644\n--- a/django/forms/boundfield.py\n+++ b/django/forms/boundfield.py\n@@ -96,9 +96,19 @@ class BoundField:\n             attrs.setdefault(\n                 \"id\", self.html_initial_id if only_initial else self.auto_id\n             )\n+        if only_initial:\n+            # Preserve the initial value submitted with the form.\n+            if self.form.is_bound and not widget.value_omitted_from_data(\n+                self.form.data, self.form.files, self.html_initial_name\n+            ):\n+                value = self.form._widget_data_value(widget, self.html_initial_name)\n+            else:\n+                value = self.field.prepare_value(self.initial)\n+        else:\n+            value = self.value()\n         return widget.render(\n             name=self.html_initial_name if only_initial else self.html_name,\n-            value=self.value(),\n+            value=value,\n             attrs=attrs,\n             renderer=self.form.renderer,\n         )\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.732,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Es gibt noch keinen Patch und keine Ursachenanalyse. Der versteckte Initialwert enthält nach dem Validierungsfehler laut Issue die Eingabe „test“ statt des ursprünglichen leeren Listenwerts. Kläre, wo dieser Wert beim erneuten Rendern übernommen wird und ob er beim zweiten POST dazu führt, dass `has_changed()` das Inline als unverändert einstuft und dadurch dessen Validierung übersprungen wird. Bestimme dabei, wie sich das korrigieren lässt, ohne `show_hidden_initial` für Callable-Defaults pauschal abzuschalten.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 102.658,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** Beim erneuten Rendern überschreibt Django den versteckten Initialwert mit der sichtbaren Eingabe. Beim zweiten POST hält das zusätzliche Inline deshalb `test` fälschlich für unverändert und überspringt die Validierung.\n\n- [`django/db/models/fields/__init__.py:1007–1019`](django/db/models/fields/__init__.py#L1007): `Field.formfield()` setzt bei `default=list` sowohl `initial` als auch `show_hidden_initial=True`. [`ArrayField.formfield()`](django/contrib/postgres/fields/array.py#L227) verwendet dafür `SimpleArrayField`.\n- [`django/forms/boundfield.py:30–34, 84–104, 129–137`](django/forms/boundfield.py#L84): `BoundField.__str__()` rendert das zusätzliche Widget mit `only_initial=True`. `as_widget()` ändert dabei Name und ID, verwendet aber weiterhin `self.value()`. Auf einem gebundenen Formular liefert `value()` über [`Field.bound_data()`](django/forms/fields.py#L203) die sichtbare POST-Eingabe. So wird aus dem ursprünglichen leeren Initialwert im Fehler-HTML `value=\"test\"`.\n- [`BoundField._has_changed()`](django/forms/boundfield.py#L139) liest beim nächsten POST diesen Hidden-Wert als Vergleichsbasis. Hidden-Wert und sichtbare Eingabe ergeben beide `[\"test\"]`. Das Extra-Inline hat [`empty_permitted=True`](django/forms/formsets.py#L239); [`BaseForm.full_clean()`](django/forms/forms.py#L424) beendet sich daher vor `clean()`, sofern auch die übrigen Felder unverändert sind. [`save_new_objects()`](django/forms/models.py#L935) speichert unveränderte Extra-Formulare nicht.\n\n**Reparatur:** In `django/forms/boundfield.py`, `BoundField.as_widget()`, bei `only_initial=True` den Wert getrennt vom sichtbaren Widget bestimmen. Wenn der Request den versteckten Initialwert enthält, diesen mit dem Hidden-Widget unter `html_initial_name` auslesen und weiterreichen. Fehlt er oder ist das Formular ungebunden, `field.prepare_value(self.initial)` verwenden. Die Anwesenheit über `value_omitted_from_data()` prüfen, nicht über den Wahrheitswert: Ein explizit gepostetes `\"\"` ist hier der korrekte leere Initialwert. Für das sichtbare Widget `self.value()` unverändert lassen. So bleibt auch der ursprünglich gerenderte Wert eines zeitabhängigen Callable-Defaults über mehrere POSTs erhalten. Änderungen an Admin, `ArrayField` oder `show_hidden_initial` sind dafür nicht nötig.\n\n**Abgeleitete Randfälle:** `default=list` und wiederholtes Absenden derselben fehlerhaften Eingabe; ein tatsächlich unberührtes Extra-Inline, das weiterhin übersprungen werden soll; ein nichtleerer ode … [gekürzt, 2681 Zeichen insgesamt]",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-a0239102200997e1",
+          "status": "complete",
+          "summary_chars": 2681
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 105.845,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Bericht [a1-a0239102200997e1] lokalisiert die Ursache in BoundField.as_widget(): Beim erneuten Rendern übernimmt das Hidden-Widget die sichtbare POST-Eingabe, sodass das Extra-Inline beim zweiten POST fälschlich als unverändert gilt und die Validierung überspringt. Da noch kein Patch vorliegt, soll der Coder den übermittelten Hidden-Initialwert einschließlich eines explizit leeren Werts erhalten, nur bei fehlendem Wert auf den vorbereiteten Initialwert zurückfallen und die sichtbare Ausgabe unverändert lassen. Ein Regressionstest soll prüfen, dass dieselbe fehlerhafte Eingabe auch beim zweiten Absenden einen Validierungsfehler auslöst.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 120.932,
+        "agent": "coder",
+        "agent_message": "In `django/forms/boundfield.py` übernimmt `BoundField.as_widget()` beim erneuten Rendern den übermittelten versteckten Initialwert, auch wenn er ausdrücklich leer ist. Fehlt er, verwendet Django den vorbereiteten ursprünglichen Initialwert. Die sichtbare Eingabe bleibt unverändert.\n\nDamit wird dieselbe fehlerhafte Eingabe beim zweiten Absenden nicht mehr fälschlich als unverändert eingestuft und das zusätzliche Inline erneut validiert. Tests wurden nicht geändert oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 124.304,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der sichtbare, noch ungeprüfte Diff setzt den Befund aus [a1-a0239102200997e1] um: Beim Rendern des Hidden-Widgets bleibt ein übermittelter Initialwert auch dann erhalten, wenn er leer ist; nur bei fehlendem Wert wird auf den vorbereiteten Feldinitialwert zurückgegriffen. Das sichtbare Widget verwendet weiterhin self.value(). Unabhängig prüfen, dass ein unverändert erneut abgesendetes fehlerhaftes Inline weiter validiert wird, ein tatsächlich unberührtes Extra-Inline weiterhin übersprungen wird und ein fehlender Hidden-Wert anders behandelt wird als ein explizit leerer.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 226.613,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Fehler im Rendering: Der versteckte Initialwert wird beim erneuten Anzeigen nicht mehr durch die sichtbare Eingabe ersetzt. Die Nachlese zeigt, dass der Änderungsvergleich genau diesen versteckten Wert ausliest und vor dem Vergleich konvertiert. Der vollständige Admin-/ArrayField-Ablauf ist nicht verifiziert; eine konkrete Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 231.894,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der akzeptierte Patch erhält den Hidden-Initialwert, enthält aber keinen Regressionstest für den zentralen Fehlerfall, den der Review ausdrücklich als ungeklärt markiert. Ergänze einen gezielten Test mit einem zusätzlichen ModelFormSet-Formular für ArrayField(default=list): Nach dem ersten Validierungsfehler soll der erneut gerenderte leere Hidden-Initialwert zusammen mit der unveränderten sichtbaren Eingabe zurückgesendet werden. Prüfe, dass clean() auch beim zweiten POST ausgeführt wird und derselbe Fehler sichtbar bleibt. Ändere den Produktionscode nur, falls der Test eine Abweichung zeigt.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 248.691,
+        "agent": "coder",
+        "agent_message": "Keine Dateien geändert. Der vorhandene Patch in `django/forms/boundfield.py` erhält beim erneuten Rendern den übermittelten Hidden-Initialwert, statt ihn durch die sichtbare Eingabe zu ersetzen. Eine weitere Änderung am Produktionscode ist nicht begründet. Die geltende Vorgabe erlaubt keine Änderungen an Testdateien; ich habe keine Tests ausgeführt.\n\nFür den Reviewer ist dies ein gezielter Prüffall für `tests/postgres_tests/test_array.py`. Er nutzt das vorhandene `IntegerArrayModel` mit `ArrayField(default=list)`:\n\n```python\ndef test_extra_form_keeps_array_initial_after_validation_error(self):\n    clean_calls = []\n\n    class ArrayForm(forms.ModelForm):\n        def clean(self):\n            clean_calls.append(self.cleaned_data[\"field\"])\n            raise exceptions.ValidationError(\"whatever\")\n\n    FormSet = forms.modelformset_factory(\n        IntegerArrayModel, form=ArrayForm, fields=[\"field\"], extra=1\n    )\n    data = {\n        \"form-TOTAL_FORMS\": \"1\",\n        \"form-INITIAL_FORMS\": \"0\",\n        \"form-0-field\": \"7\",\n        \"initial-form-0-field\": \"\",\n    }\n\n    first = FormSet(data, queryset=IntegerArrayModel.objects.none())\n    self.assertFalse(first.is_valid())\n    self.assertEqual(list(first.forms[0].non_field_errors()), [\"whatever\"])\n\n    rendered = str(first.forms[0][\"field\"])\n    self.assertInHTML(\n        '<input type=\"hidden\" name=\"initial-form-0-field\" '\n        'id=\"initial-form-0-id_form-0-field\">',\n        rendered,\n    )\n\n    # A hidden input with no value attribute submits an empty string.\n    second = FormSet(\n        {**data, \"initial-form-0-field\": \"\"},\n        queryset=IntegerArrayModel.objects.none(),\n    )\n    self.assertFalse(second.is_valid())\n    self.assertEqual(list(second.forms[0].non_field_errors()), [\"whatever\"])\n    self.assertEqual(clean_calls, [[7], [7]])\n```",
+        "tools_called": [
+          "get_git_diff",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 248.692,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "no_patch_progress",
+        "proposed_agent": "FINISH",
+        "decision_source": "hard_stop",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a0239102200997e1",
+          "report_ids_in_prompt": [
+            "a1-a0239102200997e1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3060,
+          "text_sha256": "549fe70e92fb3ff3d58dd697ed0d1232e283996c2396377b2f5651ba5b6c2c1b",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T22:17:27.887205+00:00"
+}

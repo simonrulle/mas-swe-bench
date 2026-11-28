@@ -1,0 +1,633 @@
+{
+  "run_id": "20261127T195912Z_1c571f2a",
+  "timestamp_utc": "2026-11-27T19:59:12.424323+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-13768",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "965d2d95c630939b53eb60d9c169f5dfc77ee0c6",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 65768,
+    "output_tokens": 11059,
+    "total_tokens": 76827,
+    "model_calls": 21,
+    "duration_seconds": 217.925,
+    "agent_duration_seconds": 3.666,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 3,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 849,
+        "output_tokens": 23
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 905,
+        "output_tokens": 98
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2310,
+        "output_tokens": 127
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3368,
+        "output_tokens": 23
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3842,
+        "output_tokens": 343
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1645,
+        "output_tokens": 99
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2827,
+        "output_tokens": 314
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3157,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3432,
+        "output_tokens": 111
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2297,
+        "output_tokens": 1562
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6132,
+        "output_tokens": 2399
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1801,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2936,
+        "output_tokens": 221
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3184,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3486,
+        "output_tokens": 100
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6140,
+        "output_tokens": 2565
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1814,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2992,
+        "output_tokens": 84
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3103,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3392,
+        "output_tokens": 135
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6156,
+        "output_tokens": 2650
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2274,
+      "read_file": 20141,
+      "apply_patch": 25,
+      "get_git_diff": 3398,
+      "replace_text": 142
+    },
+    "tool_calls": 21,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 9,
+      "apply_patch": 1,
+      "get_git_diff": 3,
+      "replace_text": 2
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 3,
+    "failed_patch_attempts": 0,
+    "test_runs": 6,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 3,
+      "test_designer": 1,
+      "reviewer": 3
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 11274,
+        "output_tokens": 614,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 33769,
+        "output_tokens": 1269,
+        "model_calls": 12
+      },
+      "test_designer": {
+        "input_tokens": 2297,
+        "output_tokens": 1562,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 18428,
+        "output_tokens": 7614,
+        "model_calls": 3
+      }
+    },
+    "coder_attempts_completed": 3
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch protokolliert abgefangene Receiver-Ausnahmen in django/dispatch/dispatcher.py:218 mit dem ursprünglichen Traceback. Im gezeigten Kontrollfluss bleiben Rückgabewerte, Reihenfolge und Ausnahmegrenze erhalten. Eine konkrete revisionsbedürftige Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt den Logger und einen Aufruf von logger.exception() ausschließlich im Ausnahmezweig von Signal.send_robust(). Er ändert weder die Registrierung noch Signal.send(). Ob ein externer Dienst wie Sentry den Eintrag empfängt, hängt von der Logging-Konfiguration ab.",
+      "analyst_constraints": "Die zentrale Analystenwarnung ist berücksichtigt: Eine Callable-Instanz ohne __qualname__ wird über den qualifizierten Namen ihres Typs identifiziert. Der Patch behandelt zudem gewöhnliche Exceptions beim Namenszugriff. Der Logaufruf steht nach dem inneren Handler, aber noch im äußeren Handler, sodass er die Receiver-Ausnahme und nicht einen Fehler der Namensermittlung erfasst.",
+      "regression_risks": "Leer-, Erfolgs- und Ausnahmezweig behalten ihre bisherigen Rückgabeformen. Die Fortsetzung nach einem Receiver-Fehler setzt voraus, dass der Logging-Aufruf selbst normal zurückkehrt; Fehler eines benutzerdefinierten Logging-Handlers werden hier nicht abgefangen. Das ist eine Einschränkung der Logging-Integration, kein in den vorliegenden Fällen belegter Patchfehler.",
+      "counterexample": "Gedanklich geprüft: Eine registrierte Callable-Instanz löst in __call__ einen ValueError aus, während ihr dynamischer Zugriff auf __qualname__ einen RuntimeError wirft. Zeilen 214–217 wählen dann '<unknown receiver>'. In Zeile 218 ist wieder der ursprüngliche ValueError die aktive Ausnahme; Zeile 219 hängt dessen Instanz an, und die Schleife erreicht den nächsten Receiver, sofern der Logaufruf normal zurückkehrt.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved, beschränkt auf die geprüften Fälle. Der erste Reproduktionstest prüft zuerst die geordneten Antwortpaare einschließlich des nachfolgenden erfolgreichen Receivers, dann genau zwei Records, die Identität beider Ausnahmen und die jeweiligen Receiver-Frames im Traceback. Das Baseline-FAIL bei der leeren Record-Liste entspricht dem fehlenden Logging; der Kandidat besteht diese Assertions. Der zweite Test prüft ausdrücklich eine Callable-Instanz ohne __qualname__, dann das unveränderte Antwortpaar, genau einen Record, die Identität der Ausnahme und einen vorhandenen Traceback. Auch hier scheitert die Baseline erst am fehlenden Record, während der Kandidat besteht. Der Invariantentest prüft die leere Liste, den normalen Rückgabewert nach einer intern behandelten Ausnahme und das Ausbleiben von Fehler-Records. PASS/PASS zeigt nur, dass diese Invariante erhalten bleibt. Logger-Name, Meldungstext und externe Weiterleitung werden damit nicht nachgewiesen. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Von Signal.send_robust() abgefangene Receiver-Ausnahmen per logger.exception() protokollieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:211–219: Der neue Logger-Aufruf steht direkt im Ausnahmezweig des Receiver-Aufrufs.",
+          "critical": true
+        },
+        {
+          "requirement": "Die ursprüngliche Receiver-Ausnahme samt Traceback erfassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:213–218: logger.exception() läuft innerhalb des äußeren Exception-Handlers. Nach Verlassen des inneren Handlers ist die äußere Ausnahme wieder aktiv.",
+          "critical": true
+        },
+        {
+          "requirement": "Einen Modul-Logger namens django.dispatch verwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:9 definiert logging.getLogger('django.dispatch'); Zeile 218 verwendet diesen Logger.",
+          "critical": false
+        },
+        {
+          "requirement": "Signal.send_robust() und den betroffenen Receiver in der Meldung nennen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:214–218 übergibt den ermittelten Receiver-Namen und nennt Signal.send_robust() im Meldungstext. Scheitert die Namensauflösung mit einer Exception, wird der Receiver als unbekannt markiert.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei registrierbaren Callable-Instanzen kein __qualname__ voraussetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:214–217 verwendet bei fehlendem Attribut den qualifizierten Typnamen und bei einer Exception während der Ermittlung einen festen Ersatztext.",
+          "critical": true
+        },
+        {
+          "requirement": "Pro fehlgeschlagenem Receiver genau einen Logging-Aufruf ausführen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:210–219 enthält genau einen Aufruf von logger.exception() je Durchlauf des Ausnahmezweigs; Filter und Handler bestimmen die tatsächliche Ausgabe.",
+          "critical": true
+        },
+        {
+          "requirement": "Nachfolgende Receiver weiterhin aufrufen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:210–222: Nach normaler Rückkehr des Logaufrufs folgt der bestehende Append ohne break, return oder erneutes Auslösen der Receiver-Ausnahme.",
+          "critical": true
+        },
+        {
+          "requirement": "Die geordnete Liste aus (Receiver, Rückgabewert-oder-Ausnahme)-Tupeln erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:209–222 hängt pro Receiver im bestehenden Schleifendurchlauf entweder dieselbe Ausnahmeinstanz err oder den normalen Rückgabewert response an.",
+          "critical": true
+        },
+        {
+          "requirement": "Erfolgreiche Receiver, einschließlich solcher mit intern behandelter Ausnahme, nicht zusätzlich protokollieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:211–221: Kehrt der Receiver normal zurück, wird ausschließlich der else-Zweig mit dem bisherigen Append ausgeführt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ohne Receiver weiterhin ohne neuen Logeintrag eine leere Liste zurückgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:204–205 kehrt vor dem Logging zurück; auch bei leerer Iteration ab Zeile 210 bleibt die Ergebnisliste leer und der Logaufruf unerreicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Exception-Grenze für Receiver-Aufrufe beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/dispatch/dispatcher.py:211–213 behält except Exception as err bei; etwa SystemExit aus dem Receiver-Aufruf wird weiterhin nicht von diesem Zweig abgefangen.",
+          "critical": true
+        },
+        {
+          "requirement": "Signal.send() unverändert lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in django/dispatch/dispatcher.py ergänzt nur den Modul-Logger und den Ausnahmezweig von send_robust(); Signal.send() wird nicht geändert.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/dispatch/dispatcher.py"
+      ],
+      "code_context_chars": 2953,
+      "code_context_sha256": "8748a9d43cb2a621d3f33d60e6d96550f6098d08ca668610cc33436fa54ae683",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-3429da5581e9f082",
+        "report_ids_in_prompt": [
+          "a1-3429da5581e9f082"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1677,
+        "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "send_robust_loggt_jeden_receiver_fehler",
+          "category": "reproduction",
+          "requirement": "Jede von send_robust() abgefangene Receiver-Ausnahme erzeugt genau einen Fehler-LogRecord mit der ursprünglichen Ausnahme und ihrem Traceback. Weitere Receiver werden trotzdem ausgeführt und die Ergebnisse bleiben in Registrierungsreihenfolge.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ythmn09b/check.py\", line 48, in <module>\n    assert len(records) == 2, records\nAssertionError: []\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "send_robust_loggt_callable_instanz_ohne_qualname",
+          "category": "reproduction",
+          "requirement": "Gemäß Issue gilt die Protokollierung auch für eine registrierbare Callable-Instanz. Fehlt ihr __qualname__, darf die Protokollierung keine neue Ausnahme auslösen; die ursprüngliche Ausnahme muss geloggt und wie bisher zurückgegeben werden.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-hl3_pz8g/check.py\", line 39, in <module>\n    assert len(records) == 1, records\nAssertionError: []\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "send_robust_ohne_entwichene_ausnahme_bleibt_still",
+          "category": "invariant",
+          "requirement": "Die Issue verlangt Logging nur für Ausnahmen, die send_robust() selbst abfängt. Ein leeres Signal liefert weiterhin eine leere Liste; ein Receiver, der seine erwartete Ausnahme selbst behandelt, liefert weiterhin seinen normalen Rückgabewert. In beiden Fällen entsteht kein Fehler-LogRecord.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e7b3a277b6b46b1a4dfb8410fec12781defbd678d00114ebc9553c068de5182b",
+      "generated_tests": [
+        {
+          "name": "send_robust_loggt_jeden_receiver_fehler",
+          "category": "reproduction",
+          "requirement": "Jede von send_robust() abgefangene Receiver-Ausnahme erzeugt genau einen Fehler-LogRecord mit der ursprünglichen Ausnahme und ihrem Traceback. Weitere Receiver werden trotzdem ausgeführt und die Ergebnisse bleiben in Registrierungsreihenfolge.",
+          "sha256": "f2b52859df2f88e2787bd3fd2c1f617e2fd38ede423adebecea6b63b24d41e69",
+          "code": "import logging\n\nfrom django.dispatch import Signal\n\n\nrecords = []\n\n\nclass Recorder(logging.Handler):\n    def emit(self, record):\n        records.append(record)\n\n\nfirst_error = ValueError('first receiver failed')\nsecond_error = RuntimeError('second receiver failed')\n\n\ndef first_receiver(**kwargs):\n    raise first_error\n\n\ndef second_receiver(**kwargs):\n    raise second_error\n\n\ndef successful_receiver(**kwargs):\n    return 'finished'\n\n\nsignal = Signal()\nfor receiver in (first_receiver, second_receiver, successful_receiver):\n    signal.connect(receiver, weak=False)\n\nroot = logging.getLogger()\nprevious_level = root.level\nhandler = Recorder(level=logging.ERROR)\nroot.addHandler(handler)\nroot.setLevel(logging.ERROR)\ntry:\n    responses = signal.send_robust(sender=object())\nfinally:\n    root.removeHandler(handler)\n    root.setLevel(previous_level)\n\nassert responses == [(first_receiver, first_error),\n                     (second_receiver, second_error),\n                     (successful_receiver, 'finished')], responses\nassert len(records) == 2, records\nfor record, error, receiver in zip(records, (first_error, second_error),\n                                   (first_receiver, second_receiver)):\n    assert record.exc_info is not None, record\n    error_type, logged_error, tb = record.exc_info\n    assert error_type is type(error), error_type\n    assert logged_error is error, logged_error\n    while tb is not None and tb.tb_frame.f_code is not receiver.__code__:\n        tb = tb.tb_next\n    assert tb is not None, 'Receiver frame missing from logged traceback'\n"
+        },
+        {
+          "name": "send_robust_loggt_callable_instanz_ohne_qualname",
+          "category": "reproduction",
+          "requirement": "Gemäß Issue gilt die Protokollierung auch für eine registrierbare Callable-Instanz. Fehlt ihr __qualname__, darf die Protokollierung keine neue Ausnahme auslösen; die ursprüngliche Ausnahme muss geloggt und wie bisher zurückgegeben werden.",
+          "sha256": "43ab9f1c1438f4af9f665b44891ea578e614adf8aa01da723a63f210bc8816ea",
+          "code": "import logging\n\nfrom django.dispatch import Signal\n\n\nrecords = []\n\n\nclass Recorder(logging.Handler):\n    def emit(self, record):\n        records.append(record)\n\n\nfailure = LookupError('callable receiver failed')\n\n\nclass Receiver:\n    def __call__(self, **kwargs):\n        raise failure\n\n\nreceiver = Receiver()\nassert not hasattr(receiver, '__qualname__')\nsignal = Signal()\nsignal.connect(receiver, weak=False)\n\nroot = logging.getLogger()\nprevious_level = root.level\nhandler = Recorder(level=logging.ERROR)\nroot.addHandler(handler)\nroot.setLevel(logging.ERROR)\ntry:\n    responses = signal.send_robust(sender=object())\nfinally:\n    root.removeHandler(handler)\n    root.setLevel(previous_level)\n\nassert responses == [(receiver, failure)], responses\nassert len(records) == 1, records\nassert records[0].exc_info is not None, records[0]\nassert records[0].exc_info[1] is failure, records[0].exc_info\nassert records[0].exc_info[2] is not None, records[0].exc_info\n"
+        },
+        {
+          "name": "send_robust_ohne_entwichene_ausnahme_bleibt_still",
+          "category": "invariant",
+          "requirement": "Die Issue verlangt Logging nur für Ausnahmen, die send_robust() selbst abfängt. Ein leeres Signal liefert weiterhin eine leere Liste; ein Receiver, der seine erwartete Ausnahme selbst behandelt, liefert weiterhin seinen normalen Rückgabewert. In beiden Fällen entsteht kein Fehler-LogRecord.",
+          "sha256": "ee245be6cee1f5d749082e69eb54e76a9603d550b08d2b564397d0e16abeb84d",
+          "code": "import logging\n\nfrom django.dispatch import Signal\n\n\nrecords = []\n\n\nclass Recorder(logging.Handler):\n    def emit(self, record):\n        records.append(record)\n\n\ndef recovering_receiver(**kwargs):\n    try:\n        raise ValueError('expected by the receiver')\n    except ValueError:\n        return 'recovered'\n\n\nsignal = Signal()\nsender = object()\nroot = logging.getLogger()\nprevious_level = root.level\nhandler = Recorder(level=logging.ERROR)\nroot.addHandler(handler)\nroot.setLevel(logging.ERROR)\ntry:\n    assert signal.send_robust(sender=sender) == []\n    signal.connect(recovering_receiver, weak=False)\n    responses = signal.send_robust(sender=sender)\nfinally:\n    root.removeHandler(handler)\n    root.setLevel(previous_level)\n\nassert responses == [(recovering_receiver, 'recovered')], responses\nassert records == [], records\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Issue verlangt, dass von send_robust() abgefangene Receiver-Ausnahmen im Logging sichtbar werden. Die Tests prüfen deshalb LogRecords mit der ursprünglichen Ausnahme und ihrem Traceback, ohne Logger-Namen oder Meldungswortlaut vorzuschreiben. Zusätzlich sichern sie ab, dass das Logging weder die Rückgabereihenfolge noch die weitere Ausführung verändert. Ein eigener Fall prüft die Analystenhypothese, dass auch registrierbare Callable-Instanzen ohne __qualname__ robust behandelt werden müssen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "c710a53ec1ea987f75b811b0f76bcbba6c3b717b31896d9f62f3aa5af9c4cb7a",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T200252Z_c7607bd4",
+    "official_report_path": "results/Archiv/django__django-13768_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-13768_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/dispatch/dispatcher.py b/django/dispatch/dispatcher.py\nindex b7d9d26389..f65a5d9f7f 100644\n--- a/django/dispatch/dispatcher.py\n+++ b/django/dispatch/dispatcher.py\n@@ -1,3 +1,4 @@\n+import logging\n import threading\n import warnings\n import weakref\n@@ -5,6 +6,8 @@ import weakref\n from django.utils.deprecation import RemovedInDjango40Warning\n from django.utils.inspect import func_accepts_kwargs\n \n+logger = logging.getLogger('django.dispatch')\n+\n \n def _make_id(target):\n     if hasattr(target, '__func__'):\n@@ -208,6 +211,11 @@ class Signal:\n             try:\n                 response = receiver(signal=self, sender=sender, **named)\n             except Exception as err:\n+                try:\n+                    receiver_name = getattr(receiver, '__qualname__', type(receiver).__qualname__)\n+                except Exception:\n+                    receiver_name = '<unknown receiver>'\n+                logger.exception('Error calling %s in Signal.send_robust()', receiver_name)\n                 responses.append((receiver, err))\n             else:\n                 responses.append((receiver, response))\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 19.73,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `django/dispatch/dispatcher.py:207–214` fängt `Signal.send_robust()` Exceptions aus Receivern ab und gibt sie als `(receiver, err)` zurück. Der `except`-Block loggt sie nicht. Wenn der Aufrufer die Rückgabewerte nicht auswertet, bleibt der Fehler daher unbemerkt.\n\n**Reparatur:** In `django/dispatch/dispatcher.py` einen Modul-Logger namens `django.dispatch` anlegen. Direkt in `except Exception as err` vor `responses.append((receiver, err))` einmal `logger.exception()` aufrufen. Die Meldung sollte `Signal.send_robust()` und den betroffenen Receiver nennen. Der Aufruf im aktiven `except`-Block erfasst den ursprünglichen Traceback. Bei der Receiver-Kennung `__qualname__` nicht voraussetzen: `connect()` akzeptiert auch aufrufbare Objekte ohne dieses Attribut. Als Fallback eignet sich der qualifizierte Name ihres Typs.\n\n**Randfälle:** Jeder fehlgeschlagene Receiver erzeugt einen eigenen Logeintrag; nachfolgende Receiver werden weiterhin aufgerufen und die Rückgabereihenfolge bleibt unverändert. Erfolgreiche Receiver, Aufrufe ohne Receiver und Fehler, die ein Receiver selbst behandelt, erzeugen keinen neuen Eintrag. `Signal.send()` und die bestehende `Exception`-Grenze bleiben unverändert. Ob der Eintrag etwa in Sentry erscheint, hängt von der Logging-Konfiguration ab.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-3429da5581e9f082",
+          "status": "complete",
+          "summary_chars": 1298
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 34.496,
+        "agent": "coder",
+        "agent_message": "In `django/dispatch/dispatcher.py` protokolliert `Signal.send_robust()` jetzt jede abgefangene Receiver-Ausnahme über `django.dispatch` mit Receiver-Namen und ursprünglichem Traceback. Bei aufrufbaren Objekten ohne `__qualname__` verwendet die Meldung den qualifizierten Typnamen.\n\nDie Ausnahme bleibt Teil des Rückgabewerts, nachfolgende Receiver werden weiterhin aufgerufen, und `Signal.send()` bleibt unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3429da5581e9f082",
+          "report_ids_in_prompt": [
+            "a1-3429da5581e9f082"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1677,
+          "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 98.085,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "In django/dispatch/dispatcher.py:216 kann der Zugriff auf `receiver.__qualname__` selbst eine Ausnahme auslösen. `getattr(..., default)` greift nur bei `AttributeError` auf den Standardwert zurück. Wirft ein Callable-Proxy beim Auflösen des Namens etwa `RuntimeError`, wird weder die ursprüngliche Ausnahme geloggt noch das Ergebnistupel in Zeile 219 angehängt; spätere Receiver werden nicht mehr aufgerufen.\nKonkrete Korrektur: Ermittle in `Signal.send_robust()` den Receiver-Namen vor `logger.exception()` in einem eigenen `try/except Exception` mit einer festen Ersatzkennung im Fehlerfall, sodass der Logging-Aufruf wieder im äußeren Handler die ursprüngliche Receiver-Ausnahme erfasst.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3429da5581e9f082",
+          "report_ids_in_prompt": [
+            "a1-3429da5581e9f082"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1677,
+          "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 111.049,
+        "agent": "coder",
+        "agent_message": "`django/dispatch/dispatcher.py`: `Signal.send_robust()` protokolliert abgefangene Receiver-Ausnahmen über den Logger `django.dispatch` mit ihrem ursprünglichen Traceback. Wenn die Namensauflösung selbst eine Ausnahme auslöst, verwendet der Logeintrag `<unknown receiver>`. Die ursprüngliche Ausnahme bleibt im Ergebnistupel, und nachfolgende Receiver werden weiterhin aufgerufen. `Signal.send()` bleibt unverändert.\n\nKeine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3429da5581e9f082",
+          "report_ids_in_prompt": [
+            "a1-3429da5581e9f082"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1677,
+          "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 158.203,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "In django/dispatch/dispatcher.py:218–222 wird die abgefangene Ausnahme sowohl über exc_info als auch als separates %s-Argument übergeben. Hat eine benutzerdefinierte Receiver-Ausnahme ein fehlerhaftes __str__(), scheitert dadurch bereits die Formatierung der Logmeldung. Ein Standard-StreamHandler gibt dann statt des vorgesehenen ERROR-Eintrags höchstens eine interne Logging-Diagnose aus. Ein Handler, der den Formatierungsfehler nicht abfängt, kann zudem den Dispatch vor Zeile 223 abbrechen.\nKonkrete Korrektur: Entferne in django/dispatch/dispatcher.py:218–222 den Platzhalter ` (%s)` und das Argument `err` aus dem Aufruf von `logger.exception()`; überlasse die Ausgabe der ursprünglichen Ausnahme dem automatisch gesetzten `exc_info`.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3429da5581e9f082",
+          "report_ids_in_prompt": [
+            "a1-3429da5581e9f082"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1677,
+          "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 169.86,
+        "agent": "coder",
+        "agent_message": "In `django/dispatch/dispatcher.py` protokolliert `Signal.send_robust()` abgefangene Receiver-Ausnahmen über den Logger `django.dispatch`. Die Logmeldung nennt den Receiver; `logger.exception()` erfasst die ursprüngliche Ausnahme samt Traceback über `exc_info`.\n\nWie vom Reviewer gefordert, wird die Ausnahme nicht zusätzlich als Formatierungsargument übergeben. Ein fehlerhaftes `__str__()` der Ausnahme kann dadurch nicht mehr die Formatierung der Logmeldung selbst stören. Die Rückgabe von `(receiver, err)` und die Verarbeitung nachfolgender Receiver bleiben unverändert.\n\nDen Diff geprüft; keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 3,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3429da5581e9f082",
+          "report_ids_in_prompt": [
+            "a1-3429da5581e9f082"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1677,
+          "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 217.925,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch protokolliert abgefangene Receiver-Ausnahmen in django/dispatch/dispatcher.py:218 mit dem ursprünglichen Traceback. Im gezeigten Kontrollfluss bleiben Rückgabewerte, Reihenfolge und Ausnahmegrenze erhalten. Eine konkrete revisionsbedürftige Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 3,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3429da5581e9f082",
+          "report_ids_in_prompt": [
+            "a1-3429da5581e9f082"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1677,
+          "text_sha256": "0b08ee24e5831daf43ea7f3646d95f208ed2d3af3439d0f4168c40796a3b0817",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:02:51.940731+00:00"
+}

@@ -1,0 +1,469 @@
+{
+  "run_id": "20261127T193801Z_7d7ab53b",
+  "timestamp_utc": "2026-11-27T19:38:01.508784+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-13658",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "0773837e15bb632afffb6848a58c59a791008fa1",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 38052,
+    "output_tokens": 5919,
+    "total_tokens": 43971,
+    "model_calls": 11,
+    "duration_seconds": 107.569,
+    "agent_duration_seconds": 1.415,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1016,
+        "output_tokens": 49
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1091,
+        "output_tokens": 114
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3778,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4273,
+        "output_tokens": 387
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1883,
+        "output_tokens": 114
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3211,
+        "output_tokens": 108
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3348,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3599,
+        "output_tokens": 90
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2519,
+        "output_tokens": 1143
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5643,
+        "output_tokens": 2052
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7691,
+        "output_tokens": 1811
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 64,
+      "read_file": 16191,
+      "replace_text": 76,
+      "get_git_diff": 896
+    },
+    "tool_calls": 10,
+    "tool_calls_by_name": {
+      "search_code": 1,
+      "read_file": 7,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 10158,
+        "output_tokens": 586,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 12041,
+        "output_tokens": 327,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2519,
+        "output_tokens": 1143,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 13334,
+        "output_tokens": 3863,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Vorabparser erhält den bereits aus der verwendeten Argumentliste ermittelten Programmnamen. `CommandParser` reicht `prog` unverändert an `ArgumentParser` weiter. Damit entfällt an dieser Stelle der Rückgriff auf `sys.argv[0]`; eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich die Konstruktion des Vorabparsers für `--settings` und `--pythonpath` in `django/core/management/__init__.py:347–352`. Die Usage verwendet jetzt `self.prog_name`. Der Patch verspricht nicht, dass beliebige nachgelagerte Befehle unabhängig von globalem `sys.argv` funktionieren.",
+      "analyst_constraints": "Die Nachlese bestätigt die entscheidenden Analystenannahmen: Der Konstruktor behält Basisname, `__main__.py`-Normalisierung und Fallback bei; `CommandParser` leitet `prog` unverändert weiter. Parseroptionen, Argumentschnitt und Behandlung von `CommandError` bleiben unverändert.",
+      "regression_risks": "Der sichtbare Kontrollfluss für Optionsverarbeitung und Dispatch bleibt unverändert. Die beabsichtigte sichtbare Änderung ist der Programmname in der Usage, insbesondere bei abweichendem Hostnamen oder bei `__main__.py`. Eigene Parser nachgelagerter Befehle sind durch die Testevidenz nicht abgedeckt.",
+      "counterexample": "Bei `argv=['/opt/django/__main__.py', 'help']` und globalem `sys.argv[0] == 'host.py'` ergibt die Namensberechnung zunächst `__main__.py` und normalisiert es dann zu `python -m django`. Dieser Wert geht als `prog` an den Vorabparser; dessen Usage verwendet daher `python -m django`, nicht `host.py`. Das folgt aus dem Code und wurde nicht dynamisch geprüft.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der interne Versionstest verlangt, dass der Aufruf mit explizitem `argv` und globalem `sys.argv[0] == None` ohne Ausnahme zurückkehrt und exakt die Versionszeile ausgibt. Die Baseline scheitert bereits an der Konstruktion des Vorabparsers, wie beim fehlenden `prog` erwartet; der Kandidat erfüllt die Assertion. Das belegt die Reparatur für diesen Aufruf, nicht die Darstellung der Usage oder das Verhalten beliebiger Unterbefehle. Der interne Invariantentest prüft mit `sys.path[0]` und dem Marker des temporären Einstellungsmoduls die Wirkung beider Optionen. PASS/PASS ist hier zu erwarten, weil die Optionsverarbeitung schon auf der Baseline mit gültigem globalem Programmnamen funktionierte; es belegt nur den Erhalt dieser Invariante. Keine offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der Vorabparser für `--settings` und `--pythonpath` erhält ausdrücklich `prog=self.prog_name`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:347–354 übergibt den Namen und registriert anschließend beide Optionen.",
+          "critical": true
+        },
+        {
+          "requirement": "`%(prog)s` in der Usage des Vorabparsers verwendet den berechneten Namen statt eines abweichenden globalen Programmnamens.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:348–349 setzt `prog` und behält den Platzhalter bei; django/core/management/base.py:51–54 reicht `prog` in `**kwargs` unverändert an `ArgumentParser` weiter. Der Usage-Text wurde nicht dynamisch geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Mit gültigem explizitem `argv` und globalem `sys.argv[0] == None` darf der Aufruf nicht an der Namensableitung des Vorabparsers scheitern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:189–192 berechnet den Namen aus dem expliziten `argv`; Zeile 348 setzt ihn für den Parser. Der interne Versionstest scheitert auf der Baseline bei der Parserkonstruktion und läuft auf dem Kandidaten bis zur erwarteten Ausgabe durch.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Programmpfad aus der verwendeten Argumentliste wird weiterhin auf seinen Basisnamen reduziert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:189–190 verwendet unverändert `os.path.basename(self.argv[0])`.",
+          "critical": true
+        },
+        {
+          "requirement": "`__main__.py` wird weiterhin zu `python -m django` normalisiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:191–192 behält die Normalisierung bei; Zeile 348 verwendet den normalisierten Wert.",
+          "critical": false
+        },
+        {
+          "requirement": "Ohne explizites `argv` oder bei `argv=[]` bleibt der Fallback auf eine Kopie von `sys.argv` erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:189 verwendet unverändert `argv or sys.argv[:]`.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein ungültiger Programmeintrag in der tatsächlich verwendeten Argumentliste wird nicht durch neue Validierungs- oder Fallbacklogik abgefangen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:189–192 greift unverändert direkt auf `self.argv[0]` zu. Ein explizites `[None, '--version']` erreicht den Vorabparser deshalb weiterhin nicht: `os.path.basename(None)` scheitert bereits im Konstruktor.",
+          "critical": false
+        },
+        {
+          "requirement": "Usage-Vorlage, deaktivierte automatische Hilfe, deaktivierte Optionsabkürzung und variadisches Positionsargument bleiben erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:349–355 behält die Usage-Vorlage, `add_help=False`, `allow_abbrev=False` und `args` mit `nargs='*'` bei.",
+          "critical": true
+        },
+        {
+          "requirement": "`--settings` und `--pythonpath` werden weiterhin vor dem Dispatch aus `self.argv[2:]` verarbeitet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:353–358 registriert beide Optionen, verwendet `parse_known_args(self.argv[2:])` und ruft `handle_default_options(options)` auf. Der interne Invariantentest beobachtet weiterhin den eingefügten Suchpfad und den geladenen Einstellungsmarker.",
+          "critical": true
+        },
+        {
+          "requirement": "`CommandError` bleibt während der Vorabverarbeitung abgefangen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/core/management/__init__.py:356–360 behält den `try`-Block um Parsing und Optionsverarbeitung sowie `except CommandError: pass` unverändert bei.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Patch bleibt auf den Vorabparser begrenzt und ändert weder nachgelagerte Parser noch den Dispatch.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk betrifft django/core/management/__init__.py:347–352. Die sichtbaren Hilfe- und Versionszweige sowie `run_from_argv(self.argv)` in Zeilen 405–413 bleiben unverändert; `base.py` ist nicht Teil des Diffs.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/core/management/__init__.py",
+        "django/core/management/base.py"
+      ],
+      "code_context_chars": 2940,
+      "code_context_sha256": "0249b161b11ad7695d66e1b9a6656911f08b1368894a100858b2934fd966d786",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/core/management/__init__.py",
+        "django/core/management/base.py"
+      ],
+      "requested_code_chars": 3090,
+      "requested_code_sha256": "78b89e3ef50be06dbcc5c367872390fe2b0cd6d6332ce1fd781c41141d08dbe3",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/core/management/__init__.py",
+          "line": 190,
+          "reason": "Prüfen, ob `self.prog_name` aus der expliziten Argumentliste als Basisname berechnet wird und ob Normalisierung und Fallback wie beschrieben erhalten sind."
+        },
+        {
+          "path": "django/core/management/base.py",
+          "line": 54,
+          "reason": "Prüfen, ob `CommandParser.__init__` das übergebene `prog` unverändert an `ArgumentParser` weiterreicht."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-0b965709728d57c9",
+        "report_ids_in_prompt": [
+          "a1-0b965709728d57c9"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1895,
+        "text_sha256": "1ca51d8013e40b07a6c430e4c500e5204d87ab62ba94a81525bfa01ed5157936",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "explizites_argv_bei_globalem_programmnamen_none",
+          "category": "reproduction",
+          "requirement": "Laut Issue soll `execute_from_command_line()` mit einem gültigen expliziten `argv` auch dann funktionieren, wenn `sys.argv[0]` den Wert `None` hat. Der Aufruf mit `--version` muss regulär zurückkehren und die Django-Version ausgeben. Auf der Baseline scheitert bereits der Vorabparser, weil `argparse` seinen Programmnamen aus `sys.argv[0]` ableitet.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-kl0hn92k/check.py\", line 14, in <module>\n    execute_from_command_line(['/embedded/manage.py', '--version'])\n  File \"/testbed/django/core/management/__init__.py\", line 414, in execute_from_command_line\n    utility.execute()\n  File \"/testbed/django/core/management/__init__.py\", line 347, in execute\n    parser = CommandParser(usage='%(prog)s subcommand [options] [args]', add_help=False",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "vorabparser_laed_einstellungen_aus_pythonpath",
+          "category": "invariant",
+          "requirement": "Die im Issue genannten Optionen `--settings` und `--pythonpath` müssen weiterhin vor der Befehlsausführung verarbeitet werden. Ein Einstellungsmodul, das nur über das mit `--pythonpath` angegebene Verzeichnis auffindbar ist, muss bei `help` geladen werden.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:eb867897d1362f64efd96d65ec1decc1d3783f433a59e74885bb5e92f6737cd9",
+      "generated_tests": [
+        {
+          "name": "explizites_argv_bei_globalem_programmnamen_none",
+          "category": "reproduction",
+          "requirement": "Laut Issue soll `execute_from_command_line()` mit einem gültigen expliziten `argv` auch dann funktionieren, wenn `sys.argv[0]` den Wert `None` hat. Der Aufruf mit `--version` muss regulär zurückkehren und die Django-Version ausgeben. Auf der Baseline scheitert bereits der Vorabparser, weil `argparse` seinen Programmnamen aus `sys.argv[0]` ableitet.",
+          "sha256": "54b199c30fceae068ad207d95f5f5b87328b07235aa9e23000423572112bd371",
+          "code": "import io\nimport os\nimport sys\nfrom contextlib import redirect_stdout\nfrom unittest.mock import patch\n\nimport django\nfrom django.core.management import execute_from_command_line\n\noutput = io.StringIO()\nwith patch.dict(os.environ):\n    os.environ.pop('DJANGO_SETTINGS_MODULE', None)\n    with patch.object(sys, 'argv', [None]), redirect_stdout(output):\n        execute_from_command_line(['/embedded/manage.py', '--version'])\n\nassert output.getvalue() == django.get_version() + '\\n', repr(output.getvalue())\n"
+        },
+        {
+          "name": "vorabparser_laed_einstellungen_aus_pythonpath",
+          "category": "invariant",
+          "requirement": "Die im Issue genannten Optionen `--settings` und `--pythonpath` müssen weiterhin vor der Befehlsausführung verarbeitet werden. Ein Einstellungsmodul, das nur über das mit `--pythonpath` angegebene Verzeichnis auffindbar ist, muss bei `help` geladen werden.",
+          "sha256": "7a042aa6785302a8007827f8ce7dc5387173f65ef92913f5c9ccd7182101b507",
+          "code": "import io\nimport os\nimport sys\nimport tempfile\nfrom contextlib import redirect_stdout\nfrom unittest.mock import patch\n\nfrom django.conf import settings\nfrom django.core.management import execute_from_command_line\n\nmodule_name = 'fixture_management_settings'\nwith tempfile.TemporaryDirectory() as directory:\n    with open(os.path.join(directory, module_name + '.py'), 'w', encoding='ascii') as fixture:\n        fixture.write(\"INSTALLED_APPS = []\\nFIXTURE_MARKER = 'loaded from pythonpath'\\n\")\n    with patch.dict(os.environ), patch.object(sys, 'path', sys.path[:]):\n        os.environ.pop('DJANGO_SETTINGS_MODULE', None)\n        with patch.object(sys, 'argv', ['host.py']), redirect_stdout(io.StringIO()):\n            execute_from_command_line(['manage.py', 'help', '--settings', module_name, '--pythonpath', directory])\n        assert sys.path[0] == directory, sys.path\n        assert settings.FIXTURE_MARKER == 'loaded from pythonpath'\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionsfall bildet die eingebettete Umgebung aus dem Issue nach. `--version` liefert eine überprüfbare Ausgabe, ohne einen Unterbefehl mit eigenem Parser aufzurufen. Der Invariantentest prüft zusätzlich, dass der Vorabparser weiterhin sowohl `--pythonpath` als auch `--settings` verarbeitet.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "764f9340434a4ec85588c26979702eceac011b8e753ca0165b78bbdefae98bb5",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T193950Z_169ad1b4",
+    "official_report_path": "results/Archiv/django__django-13658_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-13658_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py\nindex 1ba093e51f..4e30a28f33 100644\n--- a/django/core/management/__init__.py\n+++ b/django/core/management/__init__.py\n@@ -344,7 +344,12 @@ class ManagementUtility:\n         # Preprocess options to extract --settings and --pythonpath.\n         # These options could affect the commands that are available, so they\n         # must be processed early.\n-        parser = CommandParser(usage='%(prog)s subcommand [options] [args]', add_help=False, allow_abbrev=False)\n+        parser = CommandParser(\n+            prog=self.prog_name,\n+            usage='%(prog)s subcommand [options] [args]',\n+            add_help=False,\n+            allow_abbrev=False,\n+        )\n         parser.add_argument('--settings')\n         parser.add_argument('--pythonpath')\n         parser.add_argument('args', nargs='*')  # catch-all\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 16.206,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `execute_from_command_line(argv)` reicht die Argumentliste an `ManagementUtility` weiter (`django/core/management/__init__.py:411–414`). Der Konstruktor ermittelt daraus bereits `self.prog_name` (`:188–192`). `ManagementUtility.execute()` übergibt diesen Namen jedoch nicht an den Parser für `--settings` und `--pythonpath` (`:344–352`). `CommandParser` leitet seine Schlüsselwortargumente unverändert an `argparse.ArgumentParser` weiter (`django/core/management/base.py:45–54`). Ohne `prog` verwendet `argparse` daher seinen Standard aus `sys.argv[0]`. Ist dieser Eintrag `None`, kann der Parser schon bei der Konstruktion scheitern, obwohl ein gültiges `argv` übergeben wurde.\n\n**Reparatur:** Nur den `CommandParser`-Aufruf in `django/core/management/__init__.py:347` ändern: `prog=self.prog_name` ergänzen. `usage`, `add_help=False`, `allow_abbrev=False` und das Parsen von `self.argv[2:]` bleiben unverändert. `base.py` muss nicht geändert werden.\n\n**Randfälle:** Bei einem expliziten `argv` mit gültigem Programmeintrag soll der Vorabparser unabhängig von einem abweichenden oder `None`-wertigen `sys.argv[0]` sein. Für einen Pfad gilt weiterhin der Basisname; `__main__.py` bleibt als `python -m django` normalisiert. Ohne `argv` oder bei `argv=[]` greift weiterhin der bestehende Fallback auf `sys.argv`; ein ungültiger Programmeintrag in der tatsächlich verwendeten Liste wird durch diese Änderung nicht abgefangen. Die Analyse ist auf den Vorabparser begrenzt; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-0b965709728d57c9",
+          "status": "complete",
+          "summary_chars": 1516
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 27.133,
+        "agent": "coder",
+        "agent_message": "Updated `django/core/management/__init__.py` so the parser for `--settings` and `--pythonpath` receives `prog=self.prog_name`. With a valid explicit `argv`, the parser now uses the program name derived from that list rather than falling back to `sys.argv[0]`, even if the global value is `None`.\n\nOption parsing and program-name normalization are unchanged. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-0b965709728d57c9",
+          "report_ids_in_prompt": [
+            "a1-0b965709728d57c9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1895,
+          "text_sha256": "1ca51d8013e40b07a6c430e4c500e5204d87ab62ba94a81525bfa01ed5157936",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 107.568,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Vorabparser erhält den bereits aus der verwendeten Argumentliste ermittelten Programmnamen. `CommandParser` reicht `prog` unverändert an `ArgumentParser` weiter. Damit entfällt an dieser Stelle der Rückgriff auf `sys.argv[0]`; eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-0b965709728d57c9",
+          "report_ids_in_prompt": [
+            "a1-0b965709728d57c9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1895,
+          "text_sha256": "1ca51d8013e40b07a6c430e4c500e5204d87ab62ba94a81525bfa01ed5157936",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T19:39:50.715474+00:00"
+}

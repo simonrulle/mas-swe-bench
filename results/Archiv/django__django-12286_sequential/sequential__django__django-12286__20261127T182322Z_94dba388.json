@@ -1,0 +1,478 @@
+{
+  "run_id": "20261127T182322Z_94dba388",
+  "timestamp_utc": "2026-11-27T18:23:22.850187+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-12286",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "979f61abd322507aafced9627702362e541ec34e",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 37074,
+    "output_tokens": 5747,
+    "total_tokens": 42821,
+    "model_calls": 11,
+    "duration_seconds": 103.591,
+    "agent_duration_seconds": 2.886,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 887,
+        "output_tokens": 93
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1101,
+        "output_tokens": 143
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4099,
+        "output_tokens": 165
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4673,
+        "output_tokens": 459
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1760,
+        "output_tokens": 82
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3156,
+        "output_tokens": 256
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3440,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3681,
+        "output_tokens": 115
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2140,
+        "output_tokens": 732
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5447,
+        "output_tokens": 1831
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6690,
+        "output_tokens": 1856
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 644,
+      "read_file": 16197,
+      "replace_text": 75,
+      "get_git_diff": 803
+    },
+    "tool_calls": 14,
+    "tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 7,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 10760,
+        "output_tokens": 860,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 12037,
+        "output_tokens": 468,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2140,
+        "output_tokens": 732,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 12137,
+        "output_tokens": 3687,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch beseitigt den gemeldeten Fehlalarm: Für `de-at` mit `de` in `LANGUAGES` liefert der Konsistenzcheck keine Fehler. Der interne Reproduktionstest bestätigt diese Änderung. Die Regexdefinition war auch nach der Nachlese nicht sichtbar; für mehrteilige und syntaktisch grenzwertige Tags bleibt deshalb eine Prüflücke, aber kein konkreter Fehlernachweis.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich `check_language_settings_consistent()`. Neben dem bisherigen exakten Treffer akzeptiert der Check nun einen vom Sprachcode-Regex erkannten String, wenn sein Teil vor dem ersten Bindestrich gelistet ist. Die Standardliste enthält `de` (`django/conf/global_settings.py:66`). Die Laufzeitauflösung wird nicht geändert.",
+      "analyst_constraints": "Der Patch erhält exakte Treffer und die Ausnahme `en-us`, akzeptiert keine bloß verwandte Regionalvariante und ruft weder den Laufzeitresolver noch eine Katalogprüfung auf. Der Split ist für mehrteilige Tags passend, aber die Nachlese zeigt nur den Regeximport, nicht die Definition. Ob `ca-ES-valencia` den Filter passiert, bleibt offen.",
+      "regression_risks": "Exakte Treffer werden weiterhin vor der neuen Typ- und Syntaxprüfung akzeptiert. Bei nicht passenden Eingaben bleibt die Rückgabe `[E004]`; andere Übersetzungschecks sind vom Diff unberührt. Ein nicht hashbarer `LANGUAGE_CODE` kann weiterhin bereits bei der Mengenprüfung einen `TypeError` auslösen. Diese Prüfung stand auch vorher vor jeder Rückgabe, sodass der Patch dieses Verhalten nicht neu einführt.",
+      "counterexample": "Bei `LANGUAGE_CODE='en-nz'` und einer Liste mit ausschließlich `en-gb` reicht die Sonderbehandlung für `en-us` nicht aus: `en-nz` ist kein exakter Treffer, und der Basiscode `en` fehlt ebenfalls. Der Check liefert daher weiterhin `[E004]`; die Ausnahme wird nicht auf andere englische Regionalcodes ausgeweitet.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der interne Direktaufruf mit `de-at` und ausschließlich `de` prüft mit `errors == []` genau den fehlerfreien Konsistenzcheck. Der Baseline-Fehler ist das erwartete `translation.E004`, weil die Baseline nur exakte Treffer und `en-us` akzeptiert; der Patch besteht die Assertion. Der Test mit ausschließlich `es-ar` erwartet ebenfalls `[]`, weil ein exakter Treffer schon auf der Baseline genügt. Der Test mit ausschließlich `de-ch` verlangt genau die Fehler-ID `translation.E004`, weil für `de-at` sowohl der exakte Treffer als auch `de` fehlen. Beide Invariantentests bestehen auf beiden Ständen und belegen nur erhaltenes Verhalten. Die Tests prüfen weder mehrteilige Tags noch die vollständige Check-Ausführung über Django; es sind keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Für `de-at` kein `translation.E004` melden, wenn `de` in `LANGUAGES` steht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/core/checks/translation.py:58–64` prüft den Basiseintrag `de`; `django/conf/global_settings.py:66` enthält ihn. Der interne Direktaufruf zeigt Baseline FAIL mit `E004` und Patch PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Einen exakt gelisteten Regionalcode wie `es-ar` auch ohne separaten Basiseintrag akzeptieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/core/checks/translation.py:58–64` akzeptiert den exakten Treffer vor der Fallback-Prüfung. Der interne Invariantentest besteht auf beiden Ständen.",
+          "critical": true
+        },
+        {
+          "requirement": "Den bestehenden Sonderfall `en-us` auch ohne Eintrag in `LANGUAGES` beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/checks/translation.py:58` fügt `en-us` weiterhin zur Prüfmenge hinzu; Z. 60–64 akzeptieren den Treffer.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine andere Regionalvariante nicht als Ersatz für eine fehlende Basissprache akzeptieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/checks/translation.py:60–65` prüft nur den exakten Tag und seinen ersten Bestandteil. Mit `de-at` und ausschließlich `de-ch` liefert der interne Invariantentest auf beiden Ständen genau `E004`.",
+          "critical": true
+        },
+        {
+          "requirement": "Für `ca-ES-valencia` auf `ca` zurückfallen, wenn `ca` gelistet ist.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`django/core/checks/translation.py:62` extrahiert `ca`, sofern der Regex in Z. 61 den Tag akzeptiert. Die Nachlese zeigt in Z. 2 nur den Import aus `trans_real.py`; der vorliegende Ausschnitt aus dieser Datei enthält die Definition nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Den neuen Basis-Fallback auf Strings beschränken.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/checks/translation.py:61–62` verlangt `isinstance(tag, str)`, bevor der Regex oder der Split im neuen Zweig ausgeführt wird.",
+          "critical": false
+        },
+        {
+          "requirement": "Den neuen Basis-Fallback nur für syntaktisch gültige Sprachcodes zulassen.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`django/core/checks/translation.py:61` verwendet `language_code_re.match(tag)`. Ohne die Regexdefinition lässt sich nicht beurteilen, welche ungültigen Suffixe oder sonstigen Grenzformen der Filter ausschließt.",
+          "critical": true
+        },
+        {
+          "requirement": "Den separaten Syntaxcheck mit `translation.E001` unverändert lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur den Rumpf von `check_language_settings_consistent()`; weder der separate Check noch der importierte Regex werden geändert. Die Definition von `E001` ist in `django/core/checks/translation.py:6–9` unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Den Konsistenzcheck ohne Aufruf des Laufzeitresolvers und ohne Katalogprüfung durchführen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/checks/translation.py:58–65` verwendet nur die konfigurierte Sprachliste, Mengenmitgliedschaft, Typprüfung, Regex und Split. Der Diff ändert den Laufzeitresolver nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Für `fr` bei einer rein englischen Sprachliste weiterhin `[E004]` zurückgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "In `django/core/checks/translation.py:58–65` kann weder `fr` direkt gefunden werden noch ergibt der Split ohne Bindestrich einen anderen Tag. Der Kontrollfluss endet in Z. 65 mit `[E004]`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/core/checks/translation.py",
+        "django/conf/global_settings.py",
+        "django/utils/translation/trans_real.py"
+      ],
+      "code_context_chars": 2842,
+      "code_context_sha256": "9b61f8a07a83af953c31f878152e33f8facfe516805eff7e744aee3d9d8964cb",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/core/checks/translation.py"
+      ],
+      "requested_code_chars": 982,
+      "requested_code_sha256": "40b42a8a856ee0e983b46d0ac084a9492f736ec384e1deb2f562edcc940a3e7e",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/core/checks/translation.py",
+          "line": 8,
+          "reason": "Die Definition von `language_code_re` im Dateikopf nachlesen: Akzeptiert der neue Syntaxfilter gültige mehrteilige Codes wie `ca-ES-valencia`, und welche Grenzen setzt er dem Basis-Fallback?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-377b720b201dd3c3",
+        "report_ids_in_prompt": [
+          "a1-377b720b201dd3c3"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1918,
+        "text_sha256": "2af4115dc486c4607ccea7bd3e52bf66c4fd4cf860b514ce6db7393584b0cd31",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "de_at_mit_de_als_basissprache",
+          "category": "reproduction",
+          "requirement": "Wenn LANGUAGE_CODE auf de-at steht und LANGUAGES nur die Basissprache de enthält, darf der Konsistenzcheck kein translation.E004 melden. Die Baseline meldet E004, weil de-at nicht exakt gelistet ist.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-1qi8iwpw/check.py\", line 8, in <module>\n    assert errors == [], errors\nAssertionError: [<Error: level=40, msg='You have provided a value for the LANGUAGE_CODE setting that is not in the LANGUAGES setting.', hint=None, obj=None, id='translation.E004'>]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "es_ar_als_exakter_treffer",
+          "category": "invariant",
+          "requirement": "Wie im Issue beschrieben, muss ein exakt in LANGUAGES enthaltener Regionalcode weiterhin akzeptiert werden. Für es-ar ist kein zusätzlicher Eintrag für es nötig.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "de_at_mit_nur_de_ch_bleibt_inkonsistent",
+          "category": "invariant",
+          "requirement": "Ist für LANGUAGE_CODE de-at weder der exakte Code noch seine Basissprache de gelistet, bleibt translation.E004 erhalten. Die Liste enthält absichtlich nur de-ch, das nicht die Basissprache ist.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:90c377f8c5ea3844a549520f78a2f1f0dfa5e92663f3c7a4d8e53beda4d4b158",
+      "generated_tests": [
+        {
+          "name": "de_at_mit_de_als_basissprache",
+          "category": "reproduction",
+          "requirement": "Wenn LANGUAGE_CODE auf de-at steht und LANGUAGES nur die Basissprache de enthält, darf der Konsistenzcheck kein translation.E004 melden. Die Baseline meldet E004, weil de-at nicht exakt gelistet ist.",
+          "sha256": "73df37e2744b2ae60aca496763da6bb7f9cb679fd026085d9a7bfcfcf138b002",
+          "code": "from django.conf import settings\n\nsettings.configure(LANGUAGE_CODE='de-at', LANGUAGES=[('de', 'German')])\n\nfrom django.core.checks.translation import check_language_settings_consistent\n\nerrors = check_language_settings_consistent(app_configs=None)\nassert errors == [], errors\n"
+        },
+        {
+          "name": "es_ar_als_exakter_treffer",
+          "category": "invariant",
+          "requirement": "Wie im Issue beschrieben, muss ein exakt in LANGUAGES enthaltener Regionalcode weiterhin akzeptiert werden. Für es-ar ist kein zusätzlicher Eintrag für es nötig.",
+          "sha256": "1ed12277b03c9a4a2a4f348e07c1cd4a42d392e8ca0457f7db0a5fb4cce646e9",
+          "code": "from django.conf import settings\n\nsettings.configure(LANGUAGE_CODE='es-ar', LANGUAGES=[('es-ar', 'Argentinian Spanish')])\n\nfrom django.core.checks.translation import check_language_settings_consistent\n\nerrors = check_language_settings_consistent(app_configs=None)\nassert errors == [], errors\n"
+        },
+        {
+          "name": "de_at_mit_nur_de_ch_bleibt_inkonsistent",
+          "category": "invariant",
+          "requirement": "Ist für LANGUAGE_CODE de-at weder der exakte Code noch seine Basissprache de gelistet, bleibt translation.E004 erhalten. Die Liste enthält absichtlich nur de-ch, das nicht die Basissprache ist.",
+          "sha256": "01491c3d8ef03367feeea9890355adb112420ca40963c7205f6c5153bd091dca",
+          "code": "from django.conf import settings\n\nsettings.configure(LANGUAGE_CODE='de-at', LANGUAGES=[('de-ch', 'Swiss German')])\n\nfrom django.core.checks.translation import check_language_settings_consistent\n\nerrors = check_language_settings_consistent(app_configs=None)\nassert [error.id for error in errors] == ['translation.E004'], errors\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die drei Tests unterscheiden den dokumentierten Rückfall auf die Basissprache vom exakten Treffer und von einer bloß verwandten Regionalvariante. Explizite LANGUAGES-Listen isolieren den Konsistenzcheck von der Standardliste und den installierten Übersetzungskatalogen.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "e409dc3e9daa2cb9894564bb3b17856392352021a844258a6e80904ed002cd25",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T182507Z_81ed1c69",
+    "official_report_path": "results/Archiv/django__django-12286_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-12286_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/core/checks/translation.py b/django/core/checks/translation.py\nindex 138ed07ff8..151507ee43 100644\n--- a/django/core/checks/translation.py\n+++ b/django/core/checks/translation.py\n@@ -56,6 +56,10 @@ def check_setting_languages_bidi(app_configs, **kwargs):\n def check_language_settings_consistent(app_configs, **kwargs):\n     \"\"\"Error if language settings are not consistent with each other.\"\"\"\n     available_tags = {i for i, _ in settings.LANGUAGES} | {'en-us'}\n-    if settings.LANGUAGE_CODE not in available_tags:\n-        return [E004]\n-    return []\n+    tag = settings.LANGUAGE_CODE\n+    if tag in available_tags or (\n+        isinstance(tag, str) and language_code_re.match(tag) and\n+        tag.split('-', 1)[0] in available_tags\n+    ):\n+        return []\n+    return [E004]\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 21.653,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `check_language_settings_consistent()` in `django/core/checks/translation.py:55–61` akzeptiert nur exakte Treffer in `settings.LANGUAGES` sowie den Sonderfall `en-us`. Damit meldet der Check für `de-at` fälschlich `translation.E004`, obwohl `de` in der Standardliste steht (`django/conf/global_settings.py:66`). `es-ar` besteht den Check, weil es selbst eingetragen ist (`:74`). Die Laufzeitauflösung versucht dagegen auch den Basissprachcode vor dem ersten Bindestrich (`django/utils/translation/trans_real.py:407–420`).\n\n**Reparatur:** Nur `check_language_settings_consistent()` ändern. Exakte Treffer und den Sonderfall `en-us` beibehalten. Für einen syntaktisch gültigen, nicht exakt gelisteten Sprachcode zusätzlich den Teil vor dem ersten `-` gegen `settings.LANGUAGES` prüfen. Erst wenn auch die Basissprache fehlt, `E004` zurückgeben. Den Laufzeitresolver nicht direkt aufrufen: Er prüft zusätzlich Übersetzungskataloge und kann im nicht-strikten Modus auf eine andere Regionalvariante ausweichen. Beides geht über die geforderte Konsistenzprüfung hinaus.\n\n**Randfälle:** `de-at` mit `de` akzeptieren; `es-ar` als exakten Treffer weiterhin akzeptieren; `de-at` ohne `de-at` und `de` weiterhin ablehnen, auch wenn nur `de-ch` gelistet ist. Mehrteilige Codes wie `ca-ES-valencia` fallen auf `ca` zurück. Die separate Syntaxprüfung (`E001`) bleibt unverändert. Der bestehende Negativfall `fr` bei einer rein englischen Sprachliste bleibt gültig (`tests/check_framework/test_translation.py:78–86`). Keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-377b720b201dd3c3",
+          "status": "complete",
+          "summary_chars": 1539
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 34.433,
+        "agent": "coder",
+        "agent_message": "In `django/core/checks/translation.py` löst `LANGUAGE_CODE = \"de-at\"` keinen `translation.E004` mehr aus, wenn `de` in `LANGUAGES` steht. Fehlen sowohl der exakte Sprachcode als auch die Basissprache, wird `E004` weiterhin gemeldet; eine andere Regionalvariante wie `de-ch` reicht nicht aus.\n\nExakte Treffer, der Sonderfall `en-us` und die separate Syntaxprüfung bleiben unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-377b720b201dd3c3",
+          "report_ids_in_prompt": [
+            "a1-377b720b201dd3c3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1918,
+          "text_sha256": "2af4115dc486c4607ccea7bd3e52bf66c4fd4cf860b514ce6db7393584b0cd31",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 103.591,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch beseitigt den gemeldeten Fehlalarm: Für `de-at` mit `de` in `LANGUAGES` liefert der Konsistenzcheck keine Fehler. Der interne Reproduktionstest bestätigt diese Änderung. Die Regexdefinition war auch nach der Nachlese nicht sichtbar; für mehrteilige und syntaktisch grenzwertige Tags bleibt deshalb eine Prüflücke, aber kein konkreter Fehlernachweis.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-377b720b201dd3c3",
+          "report_ids_in_prompt": [
+            "a1-377b720b201dd3c3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1918,
+          "text_sha256": "2af4115dc486c4607ccea7bd3e52bf66c4fd4cf860b514ce6db7393584b0cd31",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T18:25:07.898573+00:00"
+}

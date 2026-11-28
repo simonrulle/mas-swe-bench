@@ -1,0 +1,540 @@
+{
+  "run_id": "20261127T201524Z_a091c4b9",
+  "timestamp_utc": "2026-11-27T20:15:24.933170+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-14608",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "7f33c1e22dbc34a7afae7967783725b10f1f13b1",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 62614,
+    "output_tokens": 5761,
+    "total_tokens": 68375,
+    "model_calls": 17,
+    "duration_seconds": 118.966,
+    "agent_duration_seconds": 8.261,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 852,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1096,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4033,
+        "output_tokens": 179
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4524,
+        "output_tokens": 21
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4339,
+        "output_tokens": 75
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2039,
+        "output_tokens": 114
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3360,
+        "output_tokens": 142
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5796,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5915,
+        "output_tokens": 440
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1772,
+        "output_tokens": 107
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3541,
+        "output_tokens": 286
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3845,
+        "output_tokens": 79
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4815,
+        "output_tokens": 370
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3432,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3579,
+        "output_tokens": 103
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2864,
+        "output_tokens": 1482
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6812,
+        "output_tokens": 1915
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 10123,
+      "read_file": 31230,
+      "list_files": 119,
+      "apply_patch": 59,
+      "get_git_diff": 1657
+    },
+    "tool_calls": 38,
+    "tool_calls_by_name": {
+      "search_code": 19,
+      "read_file": 15,
+      "list_files": 1,
+      "apply_patch": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 31954,
+        "output_tokens": 1404,
+        "model_calls": 9
+      },
+      "coder": {
+        "input_tokens": 20984,
+        "output_tokens": 960,
+        "model_calls": 6
+      },
+      "test_designer": {
+        "input_tokens": 2864,
+        "output_tokens": 1482,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6812,
+        "output_tokens": 1915,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch kennzeichnet beide Erzeugungspfade der FormSet-Fehlerliste mit `nonform`: die initiale Liste und die Ersatzliste nach einer `ValidationError`. Die internen Reproduktionen belegen die Verbesserung für fehlende Management-Daten und für einen Fehler aus `FormSet.clean()` mit einer benutzerdefinierten `ErrorList`.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf FormSet-weite Fehler und deren Dokumentation. Die Standardliste erhält `errorlist nonform`; eine benutzerdefinierte `ErrorList`, die die Standardsignatur unterstützt, kann die Kennzeichnung zur Unterscheidung von Feldfehlern und `nonfield`-Fehlern verwenden.",
+      "analyst_constraints": "Die zentrale Analystenwarnung ist berücksichtigt: Nur den Ausnahmezweig zu ändern, würde Fehler auf der initialen Liste nicht kennzeichnen; nur die Initialisierung zu ändern, würde die Kennzeichnung beim Ersetzen der Liste verlieren. Der Patch ändert beide Stellen, ohne die Validierungsentscheidungen oder den Renderer anzupassen.",
+      "regression_risks": "Der Diff ändert weder die Validierungsbedingungen noch die an `ErrorList` übergebenen Fehlerobjekte. Eine benutzerdefinierte Fehlerklasse mit einer engeren Konstruktorsignatur als `ErrorList` kann allerdings jetzt schon bei der Initialisierung mit `TypeError` scheitern, wenn sie `error_class` nicht akzeptiert. Der generierte Test deckt nur eine Unterklasse mit geerbter Standardsignatur ab; das Issue fordert keine Unterstützung für abweichende Signaturen.",
+      "counterexample": "Ein gebundenes FormSet mit gültigen Management-Daten, `validate_min=True` und weniger anrechenbaren Formularen als `min_num` muss auch dann `nonform` liefern, wenn `clean()` gar nicht erreicht wird. In `django/forms/formsets.py:374–383` löst die Mindestprüfung `ValidationError` mit dem Code `too_few_forms` aus; der gemeinsame Handler übernimmt `e.error_list` in die mit `nonform` markierte Ersatzliste.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved`. Der Custom-ErrorList-Test prüft Rückgabetyp, unveränderte Meldung und die Klassentokens. Die Baseline scheitert an der fehlenden Kennzeichnung (`{'errorlist'}`), der Patch besteht. Der Management-Test prüft den Fehlercode `missing_management_form` und die Klassentokens des gerenderten `<ul>`; auf der Baseline fehlt erwartungsgemäß `nonform`, mit Patch ist es vorhanden. Der Invariantentest prüft Fehlercodes und CSS-Klassen für einen Pflichtfeldfehler und einen Fehler aus `Form.clean()` im Mitgliedsformular. PASS/PASS belegt nur die erhaltene Abgrenzung, nicht die Reparatur. Mengenprüfungen, leeres Rendering und das konkrete Dokumentationsbeispiel wurden von diesen Tests nicht abgedeckt. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die Standard-ErrorList für FormSet-weite Fehler trägt zusätzlich zu `errorlist` die CSS-Klasse `nonform`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:336,383` übergibt `nonform`; `django/forms/utils.py:84–90` bildet daraus `errorlist nonform`. Der Management-Reproduktionstest bestätigt die Klasse im HTML.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine benutzerdefinierte ErrorList mit kompatibler Konstruktorsignatur kann FormSet-weite Fehler anhand von `nonform` unterscheiden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:336,383` übergibt das Schlüsselwortargument an `self.error_class` statt einen festen Listentyp zu erzeugen. Der Custom-ErrorList-Test prüft Unterklassentyp und auslesbare Klassentokens.",
+          "critical": true
+        },
+        {
+          "requirement": "Die neue Klasse ist in der FormSet-Dokumentation beschrieben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `docs/topics/forms/formsets.txt` ab Zeile 363 beschreibt die zusätzliche Klasse am Rückgabewert von `non_form_errors()` und zeigt die Ausgabe von `as_ul()`.",
+          "critical": true
+        },
+        {
+          "requirement": "Fehlende Management-Daten werden auf einer mit `nonform` markierten Liste ausgegeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:336` markiert die initiale Liste vor der Management-Prüfung ab Zeile 342. Der interne Management-Test bestätigt Fehlercode und gerendertes `nonform` für diesen Pfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Fehler aus dem FormSet-`clean()` behalten ihre Meldung und erhalten `nonform`, wenn die Fehlerliste ersetzt wird.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:380–383` fängt die Validierungsausnahme ab und übernimmt weiterhin `e.error_list`. Der Custom-ErrorList-Test bestätigt Meldung und Klasse.",
+          "critical": true
+        },
+        {
+          "requirement": "Fehler aus der Mindest- und Höchstmengenprüfung werden ebenfalls als `nonform` gekennzeichnet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Mengenfehler in `django/forms/formsets.py:369–379` gelangen in denselben `ValidationError`-Handler in Zeile 382–383. Dort wird die Ersatzliste mit `nonform` erzeugt.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Fehlerlisten erfolgreicher oder ungebundener FormSets erhalten intern die Kennzeichnung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:335–340` erzeugt die markierte Liste vor dem frühen Return für ungebundene FormSets; auch auf dem erfolgreichen Pfad bleibt diese initiale Liste erhalten.",
+          "critical": false
+        },
+        {
+          "requirement": "Leere Standard-Fehlerlisten rendern weiterhin kein HTML.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Diff ändert nur das Klassenargument und keinen Renderer. Der Leerlisten-Zweig von `ErrorList.as_ul()` liegt außerhalb des gezeigten Ausschnitts in `django/forms/utils.py`; kein generierter Test prüft leeres HTML.",
+          "critical": false
+        },
+        {
+          "requirement": "Feldfehler einzelner Formulare behalten `errorlist` ohne `nonfield` oder `nonform`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Produktionsdiff ändert nur `_non_form_errors` in `django/forms/formsets.py:336,383`. Der Invariantentest bestätigt für den Pflichtfeldfehler unveränderten Fehlercode und unveränderte Klassentokens.",
+          "critical": true
+        },
+        {
+          "requirement": "Formularweite Fehler einzelner Formulare behalten `nonfield` und erhalten nicht `nonform`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/forms.py:353–359` bleibt unverändert und verwendet für `NON_FIELD_ERRORS` weiterhin `error_class='nonfield'`. Der Invariantentest bestätigt diese Abgrenzung für einen Fehler aus `Form.clean()`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Kennzeichnung ändert keine Validierungsbedingungen, Fehlermeldungen oder Fehlercodes.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "In `django/forms/formsets.py:336,383` wird nur das Klassenargument ergänzt; insbesondere bleibt `e.error_list` unverändert. Die internen Reproduktionen prüfen zusätzlich die Meldung des `clean()`-Fehlers und den Management-Fehlercode.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/forms/formsets.py",
+        "django/forms/forms.py",
+        "django/forms/utils.py"
+      ],
+      "code_context_chars": 4739,
+      "code_context_sha256": "ac1be7299d64ede6b0b5c8465ed30933ac8cd3a32b0f9348a1b373394d507c88",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c8439a78cd582a3e",
+        "report_ids_in_prompt": [
+          "a1-c8439a78cd582a3e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2216,
+        "text_sha256": "47de45454c9965de7aab84b3a3512b370c4c1f56a49f57443c03eb11d44adf02",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "formset_clean_error_custom_errorlist_nonform",
+          "category": "reproduction",
+          "requirement": "Ein formularübergreifender Fehler aus FormSet.clean() muss für eine benutzerdefinierte ErrorList anhand der CSS-Klasse nonform erkennbar sein. Die Validierungsmeldung muss erhalten bleiben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-fvsokpry/check.py\", line 32, in <module>\n    assert {'errorlist', 'nonform'} <= classes and 'nonfield' not in classes, classes\nAssertionError: {'errorlist'}\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "missing_management_form_renders_nonform",
+          "category": "reproduction",
+          "requirement": "Fehlende Management-Daten erzeugen einen FormSet-weiten Fehler. Die HTML-Liste für diesen Fehler muss zusätzlich zu errorlist die CSS-Klasse nonform tragen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-k7oq__fn/check.py\", line 31, in <module>\n    assert {'errorlist', 'nonform'} <= classes and 'nonfield' not in classes, html\nAssertionError: <ul class=\"errorlist\"><li>ManagementForm data is missing or has been tampered with. Missing fields: form-TOTAL_FORMS, form-INITIAL_FORMS. You may need to file a bug report if the issue persists.</li></ul>\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "member_form_error_classes_unchanged",
+          "category": "invariant",
+          "requirement": "In einem einzelnen Formular innerhalb eines FormSets bleibt ein Pflichtfeldfehler bei errorlist ohne nonfield oder nonform. Ein Fehler aus Form.clean() behält nonfield und wird nicht als nonform gekennzeichnet.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:a8978401269f0ef58e8ddc42dae1ad21547a74d94551241c1754627dbc0d79b9",
+      "generated_tests": [
+        {
+          "name": "formset_clean_error_custom_errorlist_nonform",
+          "category": "reproduction",
+          "requirement": "Ein formularübergreifender Fehler aus FormSet.clean() muss für eine benutzerdefinierte ErrorList anhand der CSS-Klasse nonform erkennbar sein. Die Validierungsmeldung muss erhalten bleiben.",
+          "sha256": "8d9fdd8db5d1a576e1f9d669caf363e313df20d69d9d410ad124a0786acbb9d8",
+          "code": "import django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='test-key', USE_I18N=False)\ndjango.setup()\n\nfrom django import forms\nfrom django.core.exceptions import ValidationError\nfrom django.forms.utils import ErrorList\n\n\nclass CustomErrorList(ErrorList):\n    def css_classes(self):\n        return set(self.error_class.split())\n\n\nclass RejectingFormSet(forms.BaseFormSet):\n    def clean(self):\n        raise ValidationError('Cross-form validation failed.', code='cross_form')\n\n\nFormSet = forms.formset_factory(forms.Form, formset=RejectingFormSet)\nformset = FormSet(\n    data={'form-TOTAL_FORMS': '0', 'form-INITIAL_FORMS': '0'},\n    error_class=CustomErrorList,\n)\nerrors = formset.non_form_errors()\nassert isinstance(errors, CustomErrorList), type(errors)\nassert list(errors) == ['Cross-form validation failed.'], list(errors)\nclasses = errors.css_classes()\nassert {'errorlist', 'nonform'} <= classes and 'nonfield' not in classes, classes\n"
+        },
+        {
+          "name": "missing_management_form_renders_nonform",
+          "category": "reproduction",
+          "requirement": "Fehlende Management-Daten erzeugen einen FormSet-weiten Fehler. Die HTML-Liste für diesen Fehler muss zusätzlich zu errorlist die CSS-Klasse nonform tragen.",
+          "sha256": "f671c9b7936855a36b93842c213a736b214a9e0d3e11a126e924d55984ec147d",
+          "code": "from html.parser import HTMLParser\n\nimport django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='test-key', USE_I18N=False)\ndjango.setup()\n\nfrom django import forms\n\n\nclass ListClasses(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.classes = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag == 'ul':\n            self.classes.append(set(dict(attrs).get('class', '').split()))\n\n\nFormSet = forms.formset_factory(forms.Form)\nerrors = FormSet(data={}).non_form_errors()\nassert [error.code for error in errors.as_data()] == ['missing_management_form']\nhtml = errors.as_ul()\nparser = ListClasses()\nparser.feed(html)\nassert parser.classes, html\nclasses = parser.classes[0]\nassert {'errorlist', 'nonform'} <= classes and 'nonfield' not in classes, html\n"
+        },
+        {
+          "name": "member_form_error_classes_unchanged",
+          "category": "invariant",
+          "requirement": "In einem einzelnen Formular innerhalb eines FormSets bleibt ein Pflichtfeldfehler bei errorlist ohne nonfield oder nonform. Ein Fehler aus Form.clean() behält nonfield und wird nicht als nonform gekennzeichnet.",
+          "sha256": "eba30a89d88d7bca897569095a8f88105700599f7d3f8ab18619a6d9d015edaf",
+          "code": "import re\n\nimport django\nfrom django.conf import settings\n\nif not settings.configured:\n    settings.configure(SECRET_KEY='test-key', USE_I18N=False)\ndjango.setup()\n\nfrom django import forms\nfrom django.core.exceptions import ValidationError\n\n\nclass MemberForm(forms.Form):\n    title = forms.CharField()\n\n    def clean(self):\n        raise ValidationError('Member validation failed.', code='member_error')\n\n\ndef list_classes(errors):\n    html = errors.as_ul()\n    match = re.search(r'<ul\\b[^>]*\\bclass=\"([^\"]*)\"', html)\n    assert match is not None, html\n    return set(match.group(1).split())\n\n\nFormSet = forms.formset_factory(MemberForm)\nformset = FormSet(data={\n    'form-TOTAL_FORMS': '1',\n    'form-INITIAL_FORMS': '1',\n    'form-0-title': '',\n})\nassert not formset.is_valid()\nmember = formset.forms[0]\nfield_errors = member.errors['title']\nform_errors = member.non_field_errors()\nassert [error.code for error in field_errors.as_data()] == ['required']\nassert [error.code for error in form_errors.as_data()] == ['member_error']\nfield_classes = list_classes(field_errors)\nform_classes = list_classes(form_errors)\nassert 'errorlist' in field_classes and not {'nonfield', 'nonform'} & field_classes, field_classes\nassert {'errorlist', 'nonfield'} <= form_classes and 'nonform' not in form_classes, form_classes\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Baseline erzeugt die Fehlerliste auf zwei Wegen: Bei fehlenden Management-Daten ergänzt sie die initiale Liste, bei einer ValidationError aus clean() ersetzt sie diese. Zwei Reproduktionstests prüfen deshalb beide Wege: einmal das Standard-HTML und einmal die für eine benutzerdefinierte ErrorList nutzbare CSS-Kennzeichnung. Der Invariantentest stellt sicher, dass Feldfehler und formularweite Fehler eines einzelnen Formulars weiterhin unterschiedlich gekennzeichnet werden.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "28120c6f6a8b2a68dc45ba85d6154eb892ad4040da4961ffc4d8d34a60fd992e",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T201725Z_12d80366",
+    "official_report_path": "results/Archiv/django__django-14608_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-14608_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/forms/formsets.py b/django/forms/formsets.py\nindex a89c35599f..1b0d4554e0 100644\n--- a/django/forms/formsets.py\n+++ b/django/forms/formsets.py\n@@ -333,7 +333,7 @@ class BaseFormSet:\n         self._non_form_errors.\n         \"\"\"\n         self._errors = []\n-        self._non_form_errors = self.error_class()\n+        self._non_form_errors = self.error_class(error_class='nonform')\n         empty_forms_count = 0\n \n         if not self.is_bound:  # Stop further processing.\n@@ -380,7 +380,7 @@ class BaseFormSet:\n             # Give self.clean() a chance to do cross-form validation.\n             self.clean()\n         except ValidationError as e:\n-            self._non_form_errors = self.error_class(e.error_list)\n+            self._non_form_errors = self.error_class(e.error_list, error_class='nonform')\n \n     def clean(self):\n         \"\"\"\ndiff --git a/docs/topics/forms/formsets.txt b/docs/topics/forms/formsets.txt\nindex 1f2c7c3fad..cda607f005 100644\n--- a/docs/topics/forms/formsets.txt\n+++ b/docs/topics/forms/formsets.txt\n@@ -363,7 +363,11 @@ is where you define your own validation that works at the formset level::\n \n The formset ``clean`` method is called after all the ``Form.clean`` methods\n have been called. The errors will be found using the ``non_form_errors()``\n-method on the formset.\n+method on the formset. It returns an ``ErrorList`` with the additional CSS\n+class ``nonform``::\n+\n+    >>> print(formset.non_form_errors().as_ul())\n+    <ul class=\"errorlist nonform\"><li>Articles in a set must have distinct titles.</li></ul>\n \n Validating the number of forms in a formset\n ===========================================\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 42.696,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `BaseFormSet.full_clean()` erzeugt `_non_form_errors` an zwei Stellen ohne CSS-Kennzeichnung: beim Initialisieren der Liste und erneut beim Abfangen einer `ValidationError` (`django/forms/formsets.py:336,383`). `non_form_errors()` gibt diese Liste unverändert zurück (`:290–298`). Dagegen übergibt `Form.add_error()` für formularweite Fehler bereits `error_class='nonfield'` und lässt Feldfehler unmarkiert (`django/forms/forms.py:353–362`).\n\n**Reparaturplan:**\n- In `django/forms/formsets.py`, `BaseFormSet.full_clean()`, beide Konstruktoraufrufe ändern: `self.error_class(error_class='nonform')` bei der Initialisierung und `self.error_class(e.error_list, error_class='nonform')` im Ausnahmezweig. `ErrorList` ergänzt das Argument bereits zu `errorlist nonform` und verwendet es beim HTML-Rendering (`django/forms/utils.py:84–90,113–121`). Der Renderer muss daher nicht geändert werden. Das Konstruktorargument macht die Kennzeichnung auch für benutzerdefinierte `ErrorList`-Klassen verfügbar, die die bestehende Signatur unterstützen.\n- In `docs/topics/forms/formsets.txt`, Abschnitt „Custom formset validation“ (`:361–366`), dokumentieren, dass `non_form_errors()` eine `ErrorList` mit der zusätzlichen CSS-Klasse `nonform` liefert. Das vorhandene Beispiel kann den HTML-Unterschied mit `formset.non_form_errors().as_ul()` zeigen.\n\n**Randfälle:** Fehlende Management-Daten werden an die initiale Liste angehängt; Fehler aus `clean()` und aus der Prüfung der Mindest- oder Höchstzahl ersetzen sie. Deshalb sind beide Änderungen nötig. Auch leere Listen erfolgreicher oder ungebundener Formsets tragen die Kennzeichnung, rendern aber weiterhin kein HTML. Feldfehler bleiben `errorlist`, formularweite Fehler einzelner Formulare `errorlist nonfield`. Fehlermeldungen, Fehlercodes und Validierungsablauf bleiben unverändert.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "list_files",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c8439a78cd582a3e",
+          "status": "complete",
+          "summary_chars": 1837
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 64.014,
+        "agent": "coder",
+        "agent_message": "- `django/forms/formsets.py`: FormSet-weite Fehlerlisten erhalten jetzt die CSS-Klasse `nonform` – sowohl bei der Initialisierung als auch beim Abfangen eines `ValidationError`. Feldfehler und formularweite Fehler einzelner Formulare bleiben unverändert.\n- `docs/topics/forms/formsets.txt`: Die Dokumentation zeigt, wie `non_form_errors()` als `<ul class=\"errorlist nonform\">` gerendert wird.\n\nDiff geprüft; keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c8439a78cd582a3e",
+          "report_ids_in_prompt": [
+            "a1-c8439a78cd582a3e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2216,
+          "text_sha256": "47de45454c9965de7aab84b3a3512b370c4c1f56a49f57443c03eb11d44adf02",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 118.964,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch kennzeichnet beide Erzeugungspfade der FormSet-Fehlerliste mit `nonform`: die initiale Liste und die Ersatzliste nach einer `ValidationError`. Die internen Reproduktionen belegen die Verbesserung für fehlende Management-Daten und für einen Fehler aus `FormSet.clean()` mit einer benutzerdefinierten `ErrorList`.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c8439a78cd582a3e",
+          "report_ids_in_prompt": [
+            "a1-c8439a78cd582a3e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2216,
+          "text_sha256": "47de45454c9965de7aab84b3a3512b370c4c1f56a49f57443c03eb11d44adf02",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:17:25.405143+00:00"
+}

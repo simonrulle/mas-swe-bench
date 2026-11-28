@@ -1,0 +1,488 @@
+{
+  "run_id": "20261127T183143Z_25a42d4a",
+  "timestamp_utc": "2026-11-27T18:31:43.957775+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-12308",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "2e0f04507b17362239ba49830d26fec504d46978",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 47649,
+    "output_tokens": 4659,
+    "total_tokens": 52308,
+    "model_calls": 13,
+    "duration_seconds": 101.286,
+    "agent_duration_seconds": 4.154,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 816,
+        "output_tokens": 72
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1029,
+        "output_tokens": 128
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4321,
+        "output_tokens": 216
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7165,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7092,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4452,
+        "output_tokens": 424
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1690,
+        "output_tokens": 73
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1845,
+        "output_tokens": 111
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3555,
+        "output_tokens": 218
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3800,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3867,
+        "output_tokens": 120
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2306,
+        "output_tokens": 1185
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5711,
+        "output_tokens": 1951
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3049,
+      "read_file": 27836,
+      "replace_text": 71,
+      "get_git_diff": 800
+    },
+    "tool_calls": 22,
+    "tool_calls_by_name": {
+      "search_code": 8,
+      "read_file": 12,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 24875,
+        "output_tokens": 986,
+        "model_calls": 6
+      },
+      "coder": {
+        "input_tokens": 14757,
+        "output_tokens": 537,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2306,
+        "output_tokens": 1185,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5711,
+        "output_tokens": 1951,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die fehlerhafte Python-Darstellung im gemeinsamen Admin-Formatter: `display_for_field()` delegiert JSONField-Werte an `field.formfield().prepare_value(value)`, ohne die bestehenden Vorrangregeln zu ändern. Der interne Reproduktionstest belegt die Verbesserung auf Formatter-Ebene; die vollständige HTML-Ausgabe wurde nicht getestet.",
+    "review_checks": {
+      "issue_alignment": "Der Aufruf in `django/contrib/admin/helpers.py:218` verbindet den geänderten Formatter direkt mit der schreibgeschützten Admin-Anzeige konkreter Modellfelder. Das Diff ändert ausschließlich `django/contrib/admin/utils.py`. Andere Aufrufer desselben Formatters erhalten ebenfalls die neue JSON-Darstellung.",
+      "analyst_constraints": "Der Patch berücksichtigt die wesentlichen Warnungen: Er verwendet die Formularfeld-Aufbereitung statt eines direkten `json.dumps()`-Aufrufs, lässt Auswahlbezeichnungen und den Leerwert für `None` vorrangig und filtert gültige falsy JSON-Werte nicht aus. Die Weitergabe des Modell-Encoders ist im Quelltext sichtbar; der Fall mit eigenem Encoder wurde nicht separat getestet. Die bestehende HTML-Aufbereitung im Readonly-Aufrufer bleibt unverändert.",
+      "regression_risks": "Die vorhandenen Formatter-Zweige behalten ihre Reihenfolge und ihre Rückgaben. Nicht-JSON-Felder ohne Sonderbehandlung erreichen weiterhin denselben generischen Fallback. Für JSON-Felder fängt der neue Zweig `TypeError` sowohl bei der Formularfeld-Erzeugung als auch bei der Aufbereitung ab; andere Ausnahmen werden nicht abgefangen. Sonderverhalten überschriebenener Formularfelder und die vollständige Listenansicht sind nicht durch die vorgelegten Tests abgedeckt.",
+      "counterexample": "Ein Wert wie `{'text': '<b>\"Zitat\"</b>'}` braucht sowohl JSON-Escaping für die eingebetteten Anführungszeichen als auch HTML-Escaping für die Tags. Der JSON-Zweig überlässt die erste Aufgabe der Formularfeld-Aufbereitung; `AdminReadonlyField.contents()` führt anschließend unverändert `linebreaksbr()` und `conditional_escape()` aus. Der neue Zweig umgeht die HTML-Aufbereitung also nicht.",
+      "test_evidence_assessment": "reproduction_improved, begrenzt auf den Formatter. `readonly_json_round_trip` ist aussagekräftig: `json.loads()` prüft die Parsebarkeit, Typvergleich und Gleichheit prüfen Obertyp und Wert. Die Baseline scheitert bereits am Issue-Dictionary, dessen Python-Repräsentation kein gültiges JSON ist; der Patch besteht die Schleife einschließlich der falsy Werte. Der frühe Baseline-Abbruch belegt nicht separat, welche weiteren Eingaben vorher fehlschlugen. `invalid_json_input_stays_verbatim` prüft den genauen Originaltext nach `bound_data()`; PASS/PASS belegt die erhaltene Invariante, weil die Baseline den Text bereits unverändert anzeigte. `jsonfield_preserves_empty_and_choice_display` vergleicht die Rückgaben exakt mit dem konfigurierten Leerwert und dem passenden Label; PASS/PASS bestätigt deren bisherigen Vorrang, nicht die Reparatur. Keine offiziellen Tests und kein vollständiger Admin-Rendering-Test.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein schreibgeschütztes JSON-Modellfeld zeigt gültiges JSON statt der Python-Dictionary-Repräsentation an, ohne Struktur oder Wert zu verändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:214–220` ruft für konkrete Modellfelder den Formatter auf; `django/contrib/admin/utils.py:401–403` delegiert an die Formularfeld-Aufbereitung. Der interne Roundtrip wechselt von FAIL beim Issue-Dictionary zu PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Ungültigen Eingabetext aus `InvalidJSONInput` nicht nochmals als JSON-String kodieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/utils.py:401–403` verwendet `prepare_value()` statt direkter JSON-Kodierung. Der interne Test gewinnt den Wert über `bound_data()` und bestätigt auf beiden Ständen die exakte Rückgabe des ungültigen Originaltexts.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei `None` ohne vorrangige Choices-Behandlung den konfigurierten Admin-Leerwert zurückgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/utils.py:389–390` gibt den Leerwert vor dem neuen JSON-Zweig zurück; der interne Invariantentest bestätigt die exakte Rückgabe.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Choices-Behandlung bei JSONField nicht durch JSON-Serialisierung verdrängen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Choices-Rückgabe in `django/contrib/admin/utils.py:384` liegt vor dem neuen Zweig in Zeile 401; der interne Invariantentest bestätigt das passende Label.",
+          "critical": true
+        },
+        {
+          "requirement": "Leeres Objekt, leeres Array, `False` und leeren String als JSON-Werte behandeln, nicht als fehlenden Wert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/utils.py:389–390,401–403` prüft ausdrücklich auf `None` und setzt für JSON keine Wahrheitswertprüfung voraus. Der interne Roundtrip bestätigt typ- und wertgleiche Rückgaben für diese vier Eingaben.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Aufbereitung über das Formularfeld vornehmen, an das der Encoder des Modellfelds weitergegeben wird.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/utils.py:403` ruft `field.formfield().prepare_value(value)` auf; `django/db/models/fields/json.py:116–122` übergibt `self.encoder` an das Formularfeld. Ein eigener Encoder wurde nicht separat im Verhaltenstest geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Die bestehende HTML-Aufbereitung und das Escaping der schreibgeschützten Anzeige beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:218–220` verarbeitet den Formatter-Rückgabewert weiterhin mit `linebreaksbr()` und `conditional_escape()`; diese Stelle ist unverändert.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einem `TypeError` den bisherigen generischen Formatter als Fallback verwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/utils.py:402–406` fängt `TypeError` ab und fällt auf `display_for_value(value, empty_value_display)` zurück. Der Fehlerpfad ist nicht separat dynamisch getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bisherige Behandlung anderer Feldtypen und den generischen Fallback für Nicht-JSON-Werte unverändert lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Das Diff in `django/contrib/admin/utils.py:388–406` ändert keinen bestehenden Sonderzweig. Nicht-JSON-Felder, die vorher in den abschließenden `else`-Zweig fielen, erreichen weiterhin denselben Formatter mit denselben Argumenten.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Reichweite des gemeinsam genutzten Formatters auf die Admin-Listenansicht berücksichtigen.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Bericht nennt `django/contrib/admin/templatetags/admin_list.py:253`, aber der Aufruf und seine Ausgabeaufbereitung sind nicht im sichtbaren Produktionsausschnitt enthalten. Die Tests prüfen nur den Formatter, nicht die Listenansicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/contrib/admin/utils.py",
+        "django/contrib/admin/helpers.py",
+        "django/db/models/fields/json.py"
+      ],
+      "code_context_chars": 3191,
+      "code_context_sha256": "c9c2901bd551a7f0a4f79f4c05b17aace5bfacd087f5e20f5b5ea8b1d7047958",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-f4b5ca13c905bfc3",
+        "report_ids_in_prompt": [
+          "a1-f4b5ca13c905bfc3"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1989,
+        "text_sha256": "e233f4af92449a175337cd29645da105aec1704d687259aab13f7cc1f8e42690",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "readonly_json_round_trip",
+          "category": "reproduction",
+          "requirement": "Ein schreibgeschütztes JSONField muss gültiges JSON statt einer Python-Darstellung anzeigen. Beim Einlesen der Ausgabe müssen Struktur, Wert und JSON-Datentyp erhalten bleiben, auch bei leeren Werten und false. Auf der Baseline scheitert bereits das Parsen des Beispieldictionarys aus dem Issue.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9s1uz16k/check.py\", line 18, in <module>\n    decoded = json.loads(rendered)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.6/json/__init__.py\", line 354, in loads\n    return _default_decoder.decode(s)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.6/json/decoder.py\", line 339, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n  File \"/opt/miniconda3/envs/testbed/lib",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "invalid_json_input_stays_verbatim",
+          "category": "invariant",
+          "requirement": "Der im Issue genannte InvalidJSONInput-Fall muss den ungültigen Originaltext unverändert anzeigen. Eine zusätzliche JSON-Kodierung als String würde sichtbare Anführungszeichen und Escape-Zeichen hinzufügen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "jsonfield_preserves_empty_and_choice_display",
+          "category": "invariant",
+          "requirement": "Die vorhandenen Sonderfälle des Admin-Formatters bleiben erhalten: None ergibt bei einem JSONField ohne choices den konfigurierten Leerwert, und ein passender choice-Wert ergibt seine Auswahlbezeichnung statt serialisiertem JSON.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:6250d2a608d52b82cd4eb03eb33082bb9927397c01876025499430b782cce9a6",
+      "generated_tests": [
+        {
+          "name": "readonly_json_round_trip",
+          "category": "reproduction",
+          "requirement": "Ein schreibgeschütztes JSONField muss gültiges JSON statt einer Python-Darstellung anzeigen. Beim Einlesen der Ausgabe müssen Struktur, Wert und JSON-Datentyp erhalten bleiben, auch bei leeren Werten und false. Auf der Baseline scheitert bereits das Parsen des Beispieldictionarys aus dem Issue.",
+          "sha256": "e0f73cfeebaf10dd22113df1cf3d99377d68272fc5b9c74109819ccb14c890e7",
+          "code": "import json\n\nimport django\nfrom django.conf import settings\n\nsettings.configure(SECRET_KEY='test', INSTALLED_APPS=[\n    'django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.admin',\n])\ndjango.setup()\n\nfrom django.contrib.admin.utils import display_for_field\nfrom django.db import models\n\nfield = models.JSONField()\nfor value in ({'foo': 'bar'}, {'items': [False, None, 'text']}, {}, [], False, ''):\n    rendered = display_for_field(value, field, '<empty>')\n    try:\n        decoded = json.loads(rendered)\n    except (TypeError, ValueError) as exc:\n        raise AssertionError('Expected JSON for {!r}, got {!r}'.format(value, rendered)) from exc\n    assert type(decoded) is type(value) and decoded == value, (value, rendered)\n"
+        },
+        {
+          "name": "invalid_json_input_stays_verbatim",
+          "category": "invariant",
+          "requirement": "Der im Issue genannte InvalidJSONInput-Fall muss den ungültigen Originaltext unverändert anzeigen. Eine zusätzliche JSON-Kodierung als String würde sichtbare Anführungszeichen und Escape-Zeichen hinzufügen.",
+          "sha256": "aabefbf60d41a5e72564e52592b2fdeca5101b3c23f4af4cc07e62d422d05156",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(SECRET_KEY='test', INSTALLED_APPS=[\n    'django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.admin',\n])\ndjango.setup()\n\nfrom django.contrib.admin.utils import display_for_field\nfrom django.db import models\n\nfield = models.JSONField()\nraw = '{\"foo\": }'\nbound_value = field.formfield().bound_data(raw, None)\nrendered = display_for_field(bound_value, field, '<empty>')\nassert rendered == raw, (raw, rendered)\n"
+        },
+        {
+          "name": "jsonfield_preserves_empty_and_choice_display",
+          "category": "invariant",
+          "requirement": "Die vorhandenen Sonderfälle des Admin-Formatters bleiben erhalten: None ergibt bei einem JSONField ohne choices den konfigurierten Leerwert, und ein passender choice-Wert ergibt seine Auswahlbezeichnung statt serialisiertem JSON.",
+          "sha256": "fa7f96ea5baba9aa78ca260a8318f48b7dda143ae30086b5c512a0d3720cccd3",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(SECRET_KEY='test', INSTALLED_APPS=[\n    'django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.admin',\n])\ndjango.setup()\n\nfrom django.contrib.admin.utils import display_for_field\nfrom django.db import models\n\nempty = '<not set>'\nassert display_for_field(None, models.JSONField(null=True), empty) == empty\nfield = models.JSONField(choices=[('active', 'Active record')])\nassert display_for_field('active', field, empty) == 'Active record'\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests prüfen den im Issue benannten Formatter direkt, ohne Datenbank oder HTML-Rendering. Der Reproduktionstest prüft die Ausgabe durch erneutes JSON-Parsen: Entscheidend sind gültiges JSON und unveränderte Werte, nicht die Formatierung. Zwei Invarianten sichern den ausdrücklich erwähnten Umgang mit ungültigem Eingabetext sowie den Vorrang von Leerwert und Auswahlbezeichnung.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "3a5c42ef1352e5d34855a9b6efc54b08f2e6122a861306f8f47e323775851784",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T183327Z_f7760398",
+    "official_report_path": "results/Archiv/django__django-12308_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-12308_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py\nindex e4ddc8f017..9e4f303308 100644\n--- a/django/contrib/admin/utils.py\n+++ b/django/contrib/admin/utils.py\n@@ -398,8 +398,12 @@ def display_for_field(value, field, empty_value_display):\n         return formats.number_format(value)\n     elif isinstance(field, models.FileField) and value:\n         return format_html('<a href=\"{}\">{}</a>', value.url, value)\n-    else:\n-        return display_for_value(value, empty_value_display)\n+    elif isinstance(field, models.JSONField):\n+        try:\n+            return field.formfield().prepare_value(value)\n+        except TypeError:\n+            pass\n+    return display_for_value(value, empty_value_display)\n \n \n def display_for_value(value, empty_value_display, boolean=False):\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 27.954,
+        "agent": "analyst",
+        "agent_message": "Der Fehler liegt in `django/contrib/admin/utils.py`, in `display_for_field()`. `AdminReadonlyField.contents()` übergibt konkrete Modellfelder an diese Funktion (`django/contrib/admin/helpers.py:214–220`). Ohne JSON-Sonderfall landet ein `JSONField` in `display_for_value()`, das Dictionaries mit `str(value)` formatiert. So wird aus `{\"foo\": \"bar\"}` die Python-Darstellung `{'foo': 'bar'}`.\n\n**Reparatur:** In `display_for_field()` nach den bestehenden `choices`-, Boolean- und `None`-Prüfungen und vor dem generischen Fallback einen Zweig für `isinstance(field, models.JSONField)` ergänzen. Dort `field.formfield().prepare_value(value)` verwenden. Das Modellfeld gibt seinen Encoder an das Formularfeld weiter (`django/db/models/fields/json.py:116–121`); dessen `prepare_value()` serialisiert normale Werte als JSON und lässt `InvalidJSONInput` unverändert. Ein direkter Aufruf von `json.dumps()` würde einen solchen ungültigen Eingabetext stattdessen als JSON-String kodieren.\n\n**Randfälle und Reichweite:** `None` soll weiterhin den konfigurierten Leerwert anzeigen, und `choices` behalten Vorrang. Leere Objekte und Arrays (`{}`, `[]`), `False` und `\"\"` sind dagegen gültige JSON-Werte und sollen serialisiert werden. Das HTML-Escaping bleibt im bestehenden Aufrufer. Die Änderung betrifft nur `django/contrib/admin/utils.py`, wirkt aber auch in der Admin-Listenansicht, die denselben Formatter verwendet (`django/contrib/admin/templatetags/admin_list.py:253`). Für nicht serialisierbare Python-Werte außerhalb des beschriebenen Falls kann ein enger `TypeError`-Fallback die bisherige Textanzeige bewahren.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-f4b5ca13c905bfc3",
+          "status": "complete",
+          "summary_chars": 1610
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 45.149,
+        "agent": "coder",
+        "agent_message": "In `django/contrib/admin/utils.py` formatiert `display_for_field()` schreibgeschützte `JSONField`-Werte jetzt über `prepare_value()` des Formularfelds. Dadurch erscheint `{\"foo\": \"bar\"}` als gültiges JSON statt als Python-Dictionary. Der konfigurierte Encoder wird berücksichtigt, und `InvalidJSONInput` bleibt unverändert.\n\nDie Anzeige für `None` und Felder mit Auswahloptionen bleibt unverändert. Bei einem `TypeError` greift weiterhin die bisherige Textdarstellung. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f4b5ca13c905bfc3",
+          "report_ids_in_prompt": [
+            "a1-f4b5ca13c905bfc3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1989,
+          "text_sha256": "e233f4af92449a175337cd29645da105aec1704d687259aab13f7cc1f8e42690",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 101.285,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die fehlerhafte Python-Darstellung im gemeinsamen Admin-Formatter: `display_for_field()` delegiert JSONField-Werte an `field.formfield().prepare_value(value)`, ohne die bestehenden Vorrangregeln zu ändern. Der interne Reproduktionstest belegt die Verbesserung auf Formatter-Ebene; die vollständige HTML-Ausgabe wurde nicht getestet.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f4b5ca13c905bfc3",
+          "report_ids_in_prompt": [
+            "a1-f4b5ca13c905bfc3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1989,
+          "text_sha256": "e233f4af92449a175337cd29645da105aec1704d687259aab13f7cc1f8e42690",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T18:33:26.947785+00:00"
+}

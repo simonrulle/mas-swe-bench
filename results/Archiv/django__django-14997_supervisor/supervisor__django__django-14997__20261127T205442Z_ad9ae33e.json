@@ -1,0 +1,788 @@
+{
+  "run_id": "20261127T205442Z_ad9ae33e",
+  "timestamp_utc": "2026-11-27T20:54:42.875652+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-14997",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "0d4e575c96d408e0efb4dfd0cbfc864219776950",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 259378,
+    "output_tokens": 9556,
+    "total_tokens": 268934,
+    "model_calls": 36,
+    "duration_seconds": 210.939,
+    "agent_duration_seconds": 17.855,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 2701,
+        "output_tokens": 99
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2439,
+        "output_tokens": 101
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2900,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6562,
+        "output_tokens": 115
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7021,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8951,
+        "output_tokens": 204
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7624,
+        "output_tokens": 208
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 11836,
+        "output_tokens": 235
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 13407,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 12980,
+        "output_tokens": 218
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9693,
+        "output_tokens": 163
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8169,
+        "output_tokens": 201
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7750,
+        "output_tokens": 166
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8483,
+        "output_tokens": 256
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7497,
+        "output_tokens": 209
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9212,
+        "output_tokens": 115
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9004,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9937,
+        "output_tokens": 193
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7734,
+        "output_tokens": 144
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7496,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7633,
+        "output_tokens": 133
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8136,
+        "output_tokens": 166
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7799,
+        "output_tokens": 229
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7384,
+        "output_tokens": 165
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7910,
+        "output_tokens": 245
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8680,
+        "output_tokens": 764
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3326,
+        "output_tokens": 178
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3550,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4526,
+        "output_tokens": 118
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6477,
+        "output_tokens": 221
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6728,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5949,
+        "output_tokens": 108
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3495,
+        "output_tokens": 126
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3965,
+        "output_tokens": 1788
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7901,
+        "output_tokens": 1784
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 4523,
+        "output_tokens": 156
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 6625,
+      "read_file": 181896,
+      "replace_text": 78,
+      "get_git_diff": 683
+    },
+    "tool_calls": 128,
+    "tool_calls_by_name": {
+      "search_code": 43,
+      "read_file": 83,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 4,
+    "failed_tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 1
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "read_file",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 14045,
+        "output_tokens": 559,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 206237,
+        "output_tokens": 4926,
+        "model_calls": 25
+      },
+      "coder": {
+        "input_tokens": 27230,
+        "output_tokens": 499,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 3965,
+        "output_tokens": 1788,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 7901,
+        "output_tokens": 1784,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die belegte Ursache des SQLite-Absturzes: Beim Umbenennen der neu aufgebauten Tabelle setzt `Expressions.rename_table_references()` keinen Tabellenalias mehr auf zuvor unqualifizierte Spalten. Nur ein Alias, der dem alten Tabellennamen entspricht, wird umgeschrieben. Der interne Reproduktionstest meldet FAIL auf der Basis und PASS auf dem Patch.",
+    "review_checks": {
+      "issue_alignment": "Der Diff greift beim Umschreiben verzögerter DDL ein, nicht bei der Migration oder der Definition von `UniqueConstraint`. Damit erfasst er den gemeldeten Tabellenneuaufbau und den entsprechenden Rename-Pfad regulärer Ausdrucksindizes, ohne SQLite-spezifische Sonderlogik einzuführen.",
+      "analyst_constraints": "Die zentrale Warnung ist im Diff bestätigt: Zuvor erhielt jede von `_gen_cols()` gelieferte Spalte den neuen Tabellenalias. Jetzt bleiben aliaslose und anders qualifizierte Spalten unverändert. Der Tabellenbezug wird weiterhin an die Basisklasse delegiert. Reguläre und verschachtelte Ausdrucksindizes wurden nicht separat getestet.",
+      "regression_risks": "Der gemeinsam genutzte DDL-Code wirkt auch außerhalb des konkreten SQLite-Falls. Der Guard für nicht betroffene Tabellen und die Kopie des Ausdrucksbaums bleiben erhalten. Ein reiner Tabellenrename verwirft die beim Aufbau erfassten Spaltennamen nicht mehr; das vermeidet den Verlust dieser Referenzmetadaten. Der separate Spaltenrename und die Pfade für feldbasierte Constraints wurden nicht geändert.",
+      "counterexample": "Bei einem zweiten Rename desselben verzögerten Statements, von `tag` nach `archived_tag`, bleiben die von `_gen_cols()` gelieferten aliaslosen Spalten erneut unqualifiziert. Eine zuvor tatsächlich auf `tag` qualifizierte Spalte wird dagegen umgeschrieben. Der Patch unterdrückt also nicht pauschal jede Aliasänderung.",
+      "test_evidence_assessment": "reproduction_improved. Der Ausdruckstest misst den Issue-Fall konkret: `AlterField` muss ohne Ausnahme abschließen, `PRAGMA table_info` muss `varchar(150)` zeigen, die vorhandene Zeile samt Primärschlüssel muss erhalten bleiben, Wiederholungen jeder einzelnen Spalte müssen möglich sein und ein identisches Paar muss `IntegrityError` auslösen. Das gemeldete FAIL/PASS passt zur erwarteten Baseline, weil deren gekürzter Trace die Ausführung der verzögerten DDL in `_remake_table()` erreicht; der genaue SQLite-Fehlertext ist im Bericht abgeschnitten. Der feldbasierte Test meldet erwartungsgemäß PASS/PASS und belegt nur die erhaltene Invariante: Zeilenerhalt, wiederholter `name` bei anderem `value` und Ablehnung eines identischen Paars. Er prüft weder einen isoliert wiederholten `value` noch den resultierenden Spaltentyp. Es wurden keine offiziellen Tests ausgeführt.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein SQLite-Tabellenneuaufbau nach der Änderung von `max_length=200` auf `150` darf bei einer `UniqueConstraint` aus zwei `F()`-Ausdrücken nicht wegen qualifizierter Indexspalten scheitern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/backends/ddl_references.py:212–220` erhält aliaslose Spalten beim Rename. Der interne Reproduktionsfall meldet FAIL/PASS und prüft den neuen Spaltentyp.",
+          "critical": true
+        },
+        {
+          "requirement": "Vorhandene Zeilen und Primärschlüssel bleiben beim Tabellenneuaufbau erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `django/db/backends/ddl_references.py:212–220` betrifft nur das Umschreiben von DDL-Referenzen; der Reproduktionstest vergleicht nach dem Umbau die vorhandene Zeile einschließlich Primärschlüssel.",
+          "critical": true
+        },
+        {
+          "requirement": "Nach dem Neuaufbau bleibt das Spaltenpaar eindeutig, ohne eine der beiden Spalten einzeln eindeutig zu machen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/backends/ddl_references.py:215–219` erhält den Ausdrucksbaum und ändert nur passende Aliase. Im internen Patch-Lauf sind Wiederholungen beider Einzelwerte möglich, das identische Paar wird abgelehnt.",
+          "critical": true
+        },
+        {
+          "requirement": "Beim Tabellenrename werden nur Aliase der alten Tabelle umgeschrieben; `None` und fremde Aliase bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/backends/ddl_references.py:213–218` prüft zuerst die betroffene Tabelle und anschließend für jede gelieferte Spalte `col.alias == old_table`.",
+          "critical": true
+        },
+        {
+          "requirement": "Das verzögerte Statement referenziert nach dem Rename weiterhin den endgültigen Tabellennamen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/backends/ddl_references.py:220` behält die Delegation des Tabellenrenames bei. Der Reproduktionstest bestätigt, dass die Eindeutigkeit auf der endgültigen SQLite-Tabelle durchgesetzt wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Die erstmalige Anlage des Ausdrucksconstraints ohne Tabellenrename funktioniert weiterhin.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ist auf `Expressions.rename_table_references()` in `django/db/backends/ddl_references.py:212–220` beschränkt. Der Reproduktionstest führt die initiale Migration mit `AddConstraint` vor dem Umbau erfolgreich aus.",
+          "critical": false
+        },
+        {
+          "requirement": "Reguläre Ausdrucksindizes erhalten beim Tabellenrename denselben Schutz vor nachträglicher Spaltenqualifizierung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der gemeinsame DDL-Handler in `django/db/backends/ddl_references.py:212–220` unterscheidet nicht zwischen regulärem Index und Unique-Index. Der reguläre Indexpfad wurde im internen Bericht nicht separat getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch Spalten in verschachtelten Indexausdrücken bleiben nach dem Rename unqualifiziert, wenn sie zuvor keinen Alias hatten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/backends/ddl_references.py:215–218` übergibt den kopierten Ausdrucksbaum an denselben `_gen_cols()`-Aufruf wie zuvor. Die neue Aliasprüfung gilt für jede gelieferte Spalte unabhängig von ihrer Verschachtelung. Ein separater Laufzeitnachweis für diesen Randfall fehlt.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine feldbasierte `UniqueConstraint(fields=…)` behält beim Neuaufbau ihre bisherige paarweise Eindeutigkeit.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert ausschließlich den `Expressions`-Pfad in `django/db/backends/ddl_references.py:212–220`. Der feldbasierte Invariantentest meldet PASS/PASS und prüft Zeilenerhalt, Zulässigkeit eines wiederholten Namens mit anderem Wert und Ablehnung eines identischen Paars.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/backends/ddl_references.py",
+        "django/db/models/constraints.py",
+        "django/db/backends/base/schema.py"
+      ],
+      "code_context_chars": 3237,
+      "code_context_sha256": "9520da7f9bbc751d49a8d54b46f84ab3b9e0de8db7c512a96fa8a43b7762addf",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-6739261273ee0df4",
+        "report_ids_in_prompt": [
+          "a1-6739261273ee0df4"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2736,
+        "text_sha256": "637f752ca7ca03332608799a942adfd12d29673ccd035692db5591d5cc5453e9",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "sqlite_remake_preserves_expression_unique_pair",
+          "category": "reproduction",
+          "requirement": "Die in der Issue gezeigte Änderung von max_length=200 auf 150 muss auf SQLite mit UniqueConstraint(F('name'), F('value')) ohne OperationalError gelingen. Der vorhandene Datensatz muss erhalten bleiben; gleiche Einzelwerte sind zulässig, ein identisches Paar nicht.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ine 303, in _remake_table\n    self.execute(sql)\n  File \"/testbed/django/db/backends/base/schema.py\", line 151, in execute\n    cursor.execute(sql, params)\n  File \"/testbed/django/db/backends/utils.py\", line 66, in execute\n    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)\n  File \"/testbed/django/db/backends/utils.py\", line 75, in _execute_with_wrappers\n    return executor(sql, params, many, context)\n  File \"/te",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "sqlite_remake_preserves_field_unique_pair",
+          "category": "invariant",
+          "requirement": "Die im Analystenbericht abgegrenzte feldbasierte UniqueConstraint(fields=['name', 'value']) muss nach derselben Feldänderung weiterhin vorhandene Zeilen erhalten, einen wiederholten Einzelwert zulassen und ein identisches Paar ablehnen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:3472ddee294ea3d3fd4762c28a29c16afef9301b0cc0b0ae4cd5609bf4f23c97",
+      "generated_tests": [
+        {
+          "name": "sqlite_remake_preserves_expression_unique_pair",
+          "category": "reproduction",
+          "requirement": "Die in der Issue gezeigte Änderung von max_length=200 auf 150 muss auf SQLite mit UniqueConstraint(F('name'), F('value')) ohne OperationalError gelingen. Der vorhandene Datensatz muss erhalten bleiben; gleiche Einzelwerte sind zulässig, ein identisches Paar nicht.",
+          "sha256": "43f06e53aaa32cf9976f02f0311333b66ee85f5789c0f8a4fba78893c08e4afe",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY='test',\n    INSTALLED_APPS=[],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n)\ndjango.setup()\n\nfrom django.db import IntegrityError, connection, migrations, models\nfrom django.db.migrations.state import ProjectState\n\napp_label = 'myapp'\ninitial = migrations.Migration('0001_initial', app_label)\ninitial.initial = True\ninitial.operations = [\n    migrations.CreateModel(\n        name='Tag',\n        fields=[\n            ('id', models.BigAutoField(primary_key=True, auto_created=True, serialize=False)),\n            ('name', models.SlugField(help_text='The tag key.')),\n            ('value', models.CharField(max_length=200, help_text='The tag value.')),\n        ],\n        options={'ordering': ['name', 'value']},\n    ),\n    migrations.AddConstraint(\n        model_name='tag',\n        constraint=models.UniqueConstraint(models.F('name'), models.F('value'), name='unique_name_value'),\n    ),\n]\nchange = migrations.Migration('0002_alter_tag_value', app_label)\nchange.dependencies = [(app_label, initial.name)]\nchange.operations = [\n    migrations.AlterField(\n        model_name='tag', name='value',\n        field=models.CharField(max_length=150, help_text='The tag value.'),\n    ),\n]\n\nassert connection.features.supports_expression_indexes, 'SQLite must support expression indexes for this regression test'\nwith connection.schema_editor() as editor:\n    state = initial.apply(ProjectState(), editor)\nTag = state.apps.get_model(app_label, 'Tag')\nsaved = Tag.objects.create(name='color', value='red')\n\nwith connection.schema_editor() as editor:\n    state = change.apply(state, editor)\nTag = state.apps.get_model(app_label, 'Tag')\nassert list(Tag.objects.values_list('pk', 'name', 'value')) == [(saved.pk, 'color', 'red')]\nwith connection.cursor() as cursor:\n    cursor.execute('PRAGMA table_info(\"myapp_tag\")')\n    column_types = {row[1]: row[2].lower() for row in cursor.fetchall()}\nassert column_types['value'] == 'varchar(150)', column_types\n\nTag.objects.create(name='color', value='blue')\nTag.objects.create(name='other', value='red')\ntry:\n    Tag.objects.create(name='color', value='red')\nexcept IntegrityError:\n    pass\nelse:\n    assert False, 'The rebuilt table accepted a duplicate (name, value) pair'\nassert list(Tag.objects.values_list('name', 'value')) == [\n    ('color', 'blue'), ('color', 'red'), ('other', 'red'),\n]\n"
+        },
+        {
+          "name": "sqlite_remake_preserves_field_unique_pair",
+          "category": "invariant",
+          "requirement": "Die im Analystenbericht abgegrenzte feldbasierte UniqueConstraint(fields=['name', 'value']) muss nach derselben Feldänderung weiterhin vorhandene Zeilen erhalten, einen wiederholten Einzelwert zulassen und ein identisches Paar ablehnen.",
+          "sha256": "dc44862634d928d1fa2cbfa4e76f0539af4f274f01d01d247aafe054d6a73346",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY='test',\n    INSTALLED_APPS=[],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n)\ndjango.setup()\n\nfrom django.db import IntegrityError, connection, migrations, models\nfrom django.db.migrations.state import ProjectState\n\napp_label = 'myapp'\ninitial = migrations.Migration('0001_initial', app_label)\ninitial.operations = [\n    migrations.CreateModel(\n        name='Tag',\n        fields=[\n            ('id', models.AutoField(primary_key=True)),\n            ('name', models.SlugField()),\n            ('value', models.CharField(max_length=200)),\n        ],\n        options={'constraints': [\n            models.UniqueConstraint(fields=['name', 'value'], name='unique_name_value'),\n        ]},\n    ),\n]\nchange = migrations.Migration('0002_alter_tag_value', app_label)\nchange.dependencies = [(app_label, initial.name)]\nchange.operations = [\n    migrations.AlterField(model_name='tag', name='value', field=models.CharField(max_length=150)),\n]\nwith connection.schema_editor() as editor:\n    state = initial.apply(ProjectState(), editor)\nTag = state.apps.get_model(app_label, 'Tag')\nsaved = Tag.objects.create(name='color', value='red')\n\nwith connection.schema_editor() as editor:\n    state = change.apply(state, editor)\nTag = state.apps.get_model(app_label, 'Tag')\nassert list(Tag.objects.values_list('pk', 'name', 'value')) == [(saved.pk, 'color', 'red')]\nTag.objects.create(name='color', value='blue')\ntry:\n    Tag.objects.create(name='color', value='red')\nexcept IntegrityError:\n    pass\nelse:\n    assert False, 'The rebuilt table accepted a duplicate field-based unique pair'\nassert list(Tag.objects.order_by('value').values_list('name', 'value')) == [\n    ('color', 'blue'), ('color', 'red'),\n]\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionsfall führt die beiden Migrationen aus der Issue gegen eine SQLite-In-Memory-Datenbank aus. Er prüft nicht nur, dass der Tabellenneuaufbau gelingt, sondern auch, dass die vorhandenen Daten und die Eindeutigkeit des Spaltenpaars erhalten bleiben. Der Baseline-Code stützt die Analystenhypothese: Beim Umschreiben der Tabellenreferenz erhält jede Spaltenreferenz einen Tabellenalias, auch wenn sie zuvor keinen hatte. Die Tests prüfen das beobachtbare Verhalten statt des erzeugten Index-SQL. Der Invariantentest grenzt den Ausdrucksfall von einer feldbasierten UniqueConstraint ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "b66c3457bbb1111dff9ac300388e097ad618ac454581f5466b1150b7816d77c6",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T205815Z_53963710",
+    "official_report_path": "results/Archiv/django__django-14997_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-14997_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/backends/ddl_references.py b/django/db/backends/ddl_references.py\nindex c06386a2fa..6ea2976fc1 100644\n--- a/django/db/backends/ddl_references.py\n+++ b/django/db/backends/ddl_references.py\n@@ -213,9 +213,9 @@ class Expressions(TableColumns):\n         if self.table != old_table:\n             return\n         expressions = deepcopy(self.expressions)\n-        self.columns = []\n         for col in self.compiler.query._gen_cols([expressions]):\n-            col.alias = new_table\n+            if col.alias == old_table:\n+                col.alias = new_table\n         self.expressions = expressions\n         super().rename_table_references(old_table, new_table)\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.875,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Der Traceback zeigt, dass SQLite beim Tabellenneuaufbau das SQL für einen Ausdrucksindex wegen eines qualifizierten Spaltennamens ablehnt. Kläre, an welcher Stelle die F-Ausdrücke des UniqueConstraint beim Neuaufbau mit einem Tabellennamen versehen werden und ob normale Ausdrucksindizes bereits einen SQL-Erzeugungspfad nutzen, der diese Qualifizierung vermeidet.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 124.062,
+        "agent": "analyst",
+        "agent_message": "**Fehlerhypothese:** Die `F()`-Ausdrücke werden zunächst **ohne** Tabellenqualifizierung aufgelöst. `UniqueConstraint._get_index_expressions()` verwendet `Query(model, alias_cols=False)` (`django/db/models/constraints.py:175–185`). Der Schemaeditor legt die Ausdrücke anschließend als `Expressions`-Teil eines `CREATE UNIQUE INDEX`-Statements ab (`django/db/backends/base/schema.py:1264–1284`).\n\nDie wahrscheinliche Fehlerstelle ist das **Umschreiben dieses verzögerten Statements beim Tabellenrename**. SQLite erstellt zunächst `new__…`, benennt die Tabelle nach dem Kopieren der Daten um und führt erst danach `deferred_sql` aus (`django/db/backends/sqlite3/schema.py:265–303`). `BaseDatabaseSchemaEditor.alter_db_table()` ruft dabei `rename_table_references()` auf den verzögerten Statements auf (`django/db/backends/base/schema.py:468–481`); `Statement` delegiert den Aufruf an seine Teile (`django/db/backends/ddl_references.py:190–193`). Der konkrete Verdacht ist, dass `Expressions.rename_table_references()` dabei auch bislang aliaslose Spalten (`alias=None`) mit dem neuen Tabellennamen versieht. Die Delegationskette ist im Code belegt; der Methodenrumpf von `Expressions.rename_table_references()` wurde nicht mehr eingesehen.\n\n**Normale Ausdrucksindizes umgehen das nicht.** `Index.create_sql()` löst ihre Ausdrücke ebenfalls mit `alias_cols=False` auf (`django/db/models/indexes.py:90–111`), und `_create_index_sql()` verwendet denselben `Expressions`-Typ (`django/db/backends/base/schema.py:1049–1074`). Beide Pfade vermeiden die Qualifizierung *bei der Auflösung*, aber keiner hat einen separaten Schutz beim späteren Umschreiben.\n\n**Reparaturanweisung:** In `django/db/backends/ddl_references.py`, `Expressions.rename_table_references()` ab Zeile 204, sicherstellen, dass beim Rename nur tatsächlich auf die alte Tabelle gesetzte Aliase umgeschrieben werden und `None` unverändert bleibt. Der Tabellenbezug des Statements muss weiterhin auf den endgültigen Tabellennamen wechseln. Relevante Randfälle sind die erstmalige Anlage ohne Rename, der Neuaufbau mit mehreren `F()`-Ausdrücken wie im Issue, normale und verschachtelte Ausdrucksindizes sowie feldbasierte `UniqueConstraint(fields=…)`, deren Spalten nicht über `Expressions` gerendert werden.\n\n**Änderungsstand:** Keine Dateien geändert, kein Patch erstellt und keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-6739261273ee0df4",
+          "status": "complete",
+          "summary_chars": 2357
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 128.27,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-6739261273ee0df4] grenzt den Fehler auf das Umschreiben verzögerter Index-DDL beim SQLite-Tabellenneuaufbau ein: F()-Spalten werden zunächst ohne Tabellenalias aufgelöst, SQLite beanstandet aber beim Ausführen des umgeschriebenen Statements qualifizierte Spalten. Der Coder soll den Verdacht in Expressions.rename_table_references() prüfen und den Aliaswechsel so korrigieren, dass aliaslose Spalten unverändert bleiben, während das Index-Statement auf die endgültige Tabelle verweist. Ein SQLite-Regressionstest soll den Neuaufbau mit einer mehrspaltigen UniqueConstraint aus F()-Ausdrücken und die weiterhin wirksame Eindeutigkeit prüfen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6739261273ee0df4",
+          "report_ids_in_prompt": [
+            "a1-6739261273ee0df4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2736,
+          "text_sha256": "637f752ca7ca03332608799a942adfd12d29673ccd035692db5591d5cc5453e9",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 143.498,
+        "agent": "coder",
+        "agent_message": "Geändert: `django/db/backends/ddl_references.py`. Beim SQLite-Tabellenneuaufbau schreibt `Expressions.rename_table_references()` nur noch Spaltenaliase um, die tatsächlich auf die alte Tabelle verweisen. Aliaslose `F()`-Ausdrücke bleiben unqualifiziert, während das verzögerte `CREATE UNIQUE INDEX` weiterhin auf die endgültige Tabelle umgestellt wird. Die erfassten Spaltenreferenzen bleiben beim Umbenennen erhalten.\n\nKeine Tests hinzugefügt oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6739261273ee0df4",
+          "report_ids_in_prompt": [
+            "a1-6739261273ee0df4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2736,
+          "text_sha256": "637f752ca7ca03332608799a942adfd12d29673ccd035692db5591d5cc5453e9",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 147.216,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, ungeprüfte Patch setzt den Befund aus [a1-6739261273ee0df4] um: Beim Tabellenrename werden nur Aliase geändert, die dem alten Tabellennamen entsprechen; aliaslose F()-Spalten bleiben unqualifiziert. Der Reviewer soll den SQLite-Tabellenneuaufbau aus dem Issue nachstellen, die fortbestehende Durchsetzung der Eindeutigkeit prüfen und sicherstellen, dass das Beibehalten von self.columns keine Regression bei DDL-Referenzen verursacht.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6739261273ee0df4",
+          "report_ids_in_prompt": [
+            "a1-6739261273ee0df4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2736,
+          "text_sha256": "637f752ca7ca03332608799a942adfd12d29673ccd035692db5591d5cc5453e9",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 206.871,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die belegte Ursache des SQLite-Absturzes: Beim Umbenennen der neu aufgebauten Tabelle setzt `Expressions.rename_table_references()` keinen Tabellenalias mehr auf zuvor unqualifizierte Spalten. Nur ein Alias, der dem alten Tabellennamen entspricht, wird umgeschrieben. Der interne Reproduktionstest meldet FAIL auf der Basis und PASS auf dem Patch.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6739261273ee0df4",
+          "report_ids_in_prompt": [
+            "a1-6739261273ee0df4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2736,
+          "text_sha256": "637f752ca7ca03332608799a942adfd12d29673ccd035692db5591d5cc5453e9",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 210.938,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Der SQLite-Reproduktionstest scheitert ohne Patch und besteht mit Patch: Die Feldlänge wird geändert, die vorhandene Zeile samt Primärschlüssel bleibt erhalten, und nur ein identisches Wertepaar wird abgelehnt. Der Diff schreibt ausschließlich Aliase der alten Tabelle um und lässt unqualifizierte Spalten unverändert. Es gibt keinen konkreten Befund, der eine weitere Überarbeitung rechtfertigt.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6739261273ee0df4",
+          "report_ids_in_prompt": [
+            "a1-6739261273ee0df4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2736,
+          "text_sha256": "637f752ca7ca03332608799a942adfd12d29673ccd035692db5591d5cc5453e9",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:58:15.306744+00:00"
+}

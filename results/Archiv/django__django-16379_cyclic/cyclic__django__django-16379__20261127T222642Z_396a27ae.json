@@ -1,0 +1,467 @@
+{
+  "run_id": "20261127T222642Z_396a27ae",
+  "timestamp_utc": "2026-11-27T22:26:42.010153+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-16379",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "1d0fa848e084cad62d0bb6bde3b51e4862558e57",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 28481,
+    "output_tokens": 4267,
+    "total_tokens": 32748,
+    "model_calls": 10,
+    "duration_seconds": 74.372,
+    "agent_duration_seconds": 0.867,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1011,
+        "output_tokens": 64
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1178,
+        "output_tokens": 147
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3909,
+        "output_tokens": 332
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1820,
+        "output_tokens": 84
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3210,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3420,
+        "output_tokens": 159
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3608,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2410,
+        "output_tokens": 122
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2441,
+        "output_tokens": 1261
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5474,
+        "output_tokens": 2047
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 346,
+      "read_file": 14635,
+      "replace_text": 81,
+      "get_git_diff": 629
+    },
+    "tool_calls": 11,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 7,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 6098,
+        "output_tokens": 543,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 14468,
+        "output_tokens": 416,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2441,
+        "output_tokens": 1261,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5474,
+        "output_tokens": 2047,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch entfernt die Existenzprüfung vor dem Öffnen in `django/core/cache/backends/filebased.py:91–97`. Ist die Cache-Datei beim Öffnen nicht mehr vorhanden, gibt `has_key()` jetzt `False` zurück, statt `FileNotFoundError` weiterzugeben. Der bereitgestellte Reproduktionstest belegt genau diesen Unterschied zur Baseline.",
+    "review_checks": {
+      "issue_alignment": "Der Diff bleibt auf `FileBasedCache.has_key()` beschränkt. Er behebt die im Issue gezeigte Ausnahme an der Entstehungsstelle, sodass sie auf diesem Pfad nicht mehr über `add()` bis zu `get_or_set()` gelangt. Andere mögliche Race Conditions in diesen Methoden werden nicht behoben.",
+      "analyst_constraints": "Der Patch setzt den direkten Öffnungsversuch um, behandelt `FileNotFoundError` als Cache-Miss und lässt andere Ausnahmetypen passieren. Die Ablaufprüfung bleibt unverändert aufgerufen; der mitgelieferte Invariantentest stützt das Verhalten für abgelaufene und unbefristete Einträge. Die Warnung zur fehlenden Atomarität von `add()` bleibt zutreffend. Das Verhalten bei leeren Dateien ist mit dem sichtbaren Ausschnitt und den vorliegenden Tests nicht vollständig überprüfbar.",
+      "regression_risks": "Die Schlüssel- und Versionsauflösung bleibt unverändert und liegt außerhalb des Ausnahmehandlers. Der Handler umfasst auch die Ablaufprüfung und das Schließen der Datei, nicht nur `open()`. Im sichtbaren Löschpfad wird ein konkurrierendes Entfernen bereits lokal abgefangen; eine unbeabsichtigt unterdrückte Ausnahme ist dort nicht belegt. Bei einem nicht durchsuchbaren Elternverzeichnis kann `PermissionError` nun auch dort sichtbar werden, wo die frühere Existenzprüfung `False` geliefert hätte. Das betrifft einen Zugriffsfehler, nicht den gemeldeten Fall einer fehlenden Datei.",
+      "counterexample": "Öffnet ein Leser eine abgelaufene Datei noch erfolgreich und entfernt ein anderer Leser sie, bevor der erste `os.remove()` erreicht, fängt `_delete()` den dabei möglichen `FileNotFoundError` in Zeilen 84–88 bereits selbst ab. Der Patch ändert diesen zweiten Race-Pfad nicht; er sichert den früheren Fall ab, in dem schon `open()` scheitert.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved`. Der Reproduktionstest erzwingt das relevante Zeitfenster, indem er eine tatsächlich vorhandene Datei unmittelbar vor dem echten `open()` löscht. Er prüft sowohl die Löschung als auch die Rückgabe `False`. Baseline FAIL mit `FileNotFoundError` am Öffnen und Patch PASS messen damit die Issue-Anforderung direkt. Der erste Invariantentest prüft mit PASS/PASS die bisherigen Rückgaben für fehlende, unbefristete und abgelaufene Einträge sowie die gezielte Löschung nur des abgelaufenen Eintrags. Der zweite prüft mit PASS/PASS, dass derselbe simulierte `PermissionError` beim Öffnen einer vorhandenen Datei weitergegeben wird. Beide Invariantentests belegen Erhaltung, nicht Reparatur; sie decken weder leere Dateien noch den vollständigen `get_or_set()`-Aufrufpfad ab. Es handelt sich nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Verschwindet die Cache-Datei unmittelbar vor dem Öffnen, muss `has_key()` `False` zurückgeben, statt `FileNotFoundError` auszulösen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/core/cache/backends/filebased.py:93–97` öffnet ohne vorherige Existenzprüfung und fängt `FileNotFoundError` ab; der Reproduktionstest zeigt Baseline FAIL und Patch PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Der gemeldete Aufruf über `add()` und `get_or_set()` darf den `FileNotFoundError` aus dem Öffnen in `has_key()` nicht weitergeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Issue-Traceback lokalisiert die Ausnahme beim Öffnen in `has_key()`. An genau dieser Stelle liefern `django/core/cache/backends/filebased.py:93–97` jetzt `False`; der übergeordnete Aufrufpfad wurde nicht separat getestet.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine von Anfang an fehlende Cache-Datei muss als Cache-Miss (`False`) behandelt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/cache/backends/filebased.py:93–97` behandelt den fehlgeschlagenen Öffnungsversuch als Miss; der erste Invariantentest prüft den fehlenden Schlüssel explizit.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein fehlendes Cache-Verzeichnis muss für `has_key()` ebenfalls zu `False` führen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Kann der in `django/core/cache/backends/filebased.py:92` ermittelte Pfad wegen eines fehlenden Elternverzeichnisses nicht geöffnet werden, fangen Zeilen 93–97 den daraus entstehenden `FileNotFoundError` ab. Dieser Fall wurde nicht separat getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein gültiger Eintrag, auch ohne Ablaufdatum, muss weiterhin `True` liefern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/cache/backends/filebased.py:94–95` behält nach erfolgreichem Öffnen `not self._is_expired(f)` bei. Der erste Invariantentest bestätigt `True` für einen Eintrag mit `timeout=None` auf beiden Ständen.",
+          "critical": true
+        },
+        {
+          "requirement": "Abgelaufene Einträge müssen weiterhin `False` liefern und über die bestehende Ablaufprüfung entfernt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Aufruf von `_is_expired()` bleibt in `django/core/cache/backends/filebased.py:95` erhalten. Der erste Invariantentest prüft `False` für den abgelaufenen Eintrag und anhand der verbleibenden Dateien dessen selektive Entfernung.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Cache-Dateien müssen weiterhin als Miss behandelt und wie bisher zur Entfernung behandelt werden.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`django/core/cache/backends/filebased.py:95` delegiert weiterhin an `_is_expired()`. Dessen Behandlung leerer Dateien ist im Ausschnitt nicht enthalten, und kein bereitgestellter Test deckt sie ab. Der Diff zeigt keinen Eingriff in diese Methode.",
+          "critical": false
+        },
+        {
+          "requirement": "`PermissionError` und andere Ausnahmetypen außer `FileNotFoundError` dürfen nicht als Cache-Miss abgefangen werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/cache/backends/filebased.py:96–97` fängt nur `FileNotFoundError`. Der zweite Invariantentest bestätigt, dass der beim Öffnen ausgelöste `PermissionError` unverändert weitergereicht wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Schlüssel- und Versionsauflösung soll unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/core/cache/backends/filebased.py:91–92` behält Signatur und `_key_to_file(key, version)` unverändert bei; die Auflösung liegt weiterhin außerhalb des neuen Fehlerhandlers.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Reparatur soll auf `FileBasedCache.has_key()` begrenzt bleiben und weder `get()` noch `touch()` oder `base.py` ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk ändert `django/core/cache/backends/filebased.py:91–97`. Eine vollständige Gleichheit der Fehlerbehandlung mit `get()` und `touch()` ist für diesen Scope-Abgleich nicht erforderlich.",
+          "critical": false
+        },
+        {
+          "requirement": "Das separate Zeitfenster zwischen `has_key()` und `set()` in `add()` ist nicht Teil der Reparatur.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Der Diff ändert `add()` nicht. Das Issue betrifft die Ausnahme beim Öffnen in `has_key()`, nicht die Atomarität einer zusammengesetzten Schreiboperation.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/core/cache/backends/filebased.py"
+      ],
+      "code_context_chars": 1213,
+      "code_context_sha256": "3c5387fa5dab69fa47cdd008785cfb7bee80fbbd4e63cd6d00c5d6502fd3f0c4",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-dec061feb94b485b",
+        "report_ids_in_prompt": [
+          "a1-dec061feb94b485b"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1704,
+        "text_sha256": "728ea2967bde990ca8bd79fbf2937d7c40d4a16aaf77122e1cba890e17408d2d",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "has_key_behandelt_dateiverlust_beim_oeffnen_als_miss",
+          "category": "reproduction",
+          "requirement": "Verschwindet eine zuvor vorhandene Cache-Datei unmittelbar vor dem Öffnen, muss has_key() False zurückgeben, statt FileNotFoundError weiterzugeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-c31aubxf/check.py\", line 24, in <module>\n    result = cache.has_key('race-key')\n  File \"/testbed/django/core/cache/backends/filebased.py\", line 94, in has_key\n    with open(fname, \"rb\") as f:\n  File \"/tmp/mas-review-case-c31aubxf/check.py\", line 21, in open_after_removal\n    return real_open(filename, *args, **kwargs)\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpz",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "has_key_unterscheidet_gueltige_fehlende_und_abgelaufene_eintraege",
+          "category": "invariant",
+          "requirement": "Wie auf der Baseline muss has_key() einen Eintrag ohne Ablaufdatum als vorhanden melden und für eine fehlende oder abgelaufene Datei False liefern. Beim Erkennen des abgelaufenen Eintrags wird dessen Datei entfernt, ohne den gültigen Eintrag anzutasten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "has_key_verschluckt_keinen_permission_error",
+          "category": "invariant",
+          "requirement": "Die Issue betrifft eine verschwundene Datei. Scheitert das Öffnen einer vorhandenen Datei dagegen mit PermissionError, muss dieser Fehler wie auf der Baseline sichtbar bleiben und darf nicht in einen Cache-Miss umgewandelt werden.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:fda8360d05bd3691a88c9edb2aca5199e47129bb6d53fd5a128c46a6692de81a",
+      "generated_tests": [
+        {
+          "name": "has_key_behandelt_dateiverlust_beim_oeffnen_als_miss",
+          "category": "reproduction",
+          "requirement": "Verschwindet eine zuvor vorhandene Cache-Datei unmittelbar vor dem Öffnen, muss has_key() False zurückgeben, statt FileNotFoundError weiterzugeben.",
+          "sha256": "b845f3cdcd70d200c6d34bfbd8905959bc411de2d9f3f258b9b0b95689fd226d",
+          "code": "import os\nfrom tempfile import TemporaryDirectory\nfrom unittest.mock import patch\n\nfrom django.core.cache.backends import filebased\n\nwith TemporaryDirectory() as directory:\n    cache = filebased.FileBasedCache(directory, {})\n    cache.set('race-key', 'value', timeout=None)\n    assert cache.has_key('race-key') is True\n    filenames = os.listdir(directory)\n    assert len(filenames) == 1, filenames\n    cache_file = os.path.join(directory, filenames[0])\n    real_open = open\n    removed = []\n\n    def open_after_removal(filename, *args, **kwargs):\n        if filename == cache_file and not removed:\n            os.remove(cache_file)\n            removed.append(True)\n        return real_open(filename, *args, **kwargs)\n\n    with patch.object(filebased, 'open', open_after_removal, create=True):\n        result = cache.has_key('race-key')\n\n    assert removed, 'Die Cache-Datei muss unmittelbar vor dem Öffnen entfernt werden.'\n    assert result is False, result\n"
+        },
+        {
+          "name": "has_key_unterscheidet_gueltige_fehlende_und_abgelaufene_eintraege",
+          "category": "invariant",
+          "requirement": "Wie auf der Baseline muss has_key() einen Eintrag ohne Ablaufdatum als vorhanden melden und für eine fehlende oder abgelaufene Datei False liefern. Beim Erkennen des abgelaufenen Eintrags wird dessen Datei entfernt, ohne den gültigen Eintrag anzutasten.",
+          "sha256": "064aaafd71ccecbc29de52515a63c9e9457af15219af6bbd1127c4ad7ccfb5f8",
+          "code": "import os\nfrom tempfile import TemporaryDirectory\n\nfrom django.core.cache.backends.filebased import FileBasedCache\n\nwith TemporaryDirectory() as directory:\n    cache = FileBasedCache(directory, {})\n    assert cache.has_key('missing') is False\n\n    cache.set('valid', 'keep me', timeout=None)\n    valid_files = set(os.listdir(directory))\n    assert len(valid_files) == 1, valid_files\n    assert cache.has_key('valid') is True\n\n    cache.set('expired', 'discard me', timeout=-60)\n    files_with_expired = set(os.listdir(directory))\n    assert valid_files < files_with_expired and len(files_with_expired) == 2\n    assert cache.has_key('expired') is False\n    assert set(os.listdir(directory)) == valid_files\n    assert cache.has_key('valid') is True\n"
+        },
+        {
+          "name": "has_key_verschluckt_keinen_permission_error",
+          "category": "invariant",
+          "requirement": "Die Issue betrifft eine verschwundene Datei. Scheitert das Öffnen einer vorhandenen Datei dagegen mit PermissionError, muss dieser Fehler wie auf der Baseline sichtbar bleiben und darf nicht in einen Cache-Miss umgewandelt werden.",
+          "sha256": "ff71f1d7908554cea5aea786e304219d702901437071ca9cc2039248d32e223c",
+          "code": "from tempfile import TemporaryDirectory\nfrom unittest.mock import patch\n\nfrom django.core.cache.backends import filebased\n\nwith TemporaryDirectory() as directory:\n    cache = filebased.FileBasedCache(directory, {})\n    cache.set('protected', 'value', timeout=None)\n    assert cache.has_key('protected') is True\n\n    denied = PermissionError('simulated read denial')\n    with patch.object(filebased, 'open', side_effect=denied, create=True):\n        try:\n            result = cache.has_key('protected')\n        except PermissionError as exc:\n            assert exc is denied\n        else:\n            raise AssertionError('Expected PermissionError, got {!r}'.format(result))\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest löscht eine echte Cache-Datei unmittelbar vor dem Öffnen. Auf der Baseline geschieht das nach der erfolgreichen Existenzprüfung, sodass der gemeldete FileNotFoundError ohne Threads oder Wartezeiten reproduzierbar ist. Die Invarianten prüfen, dass Treffer und abgelaufene Einträge weiterhin korrekt behandelt werden und dass ein Zugriffsfehler nicht mit einer fehlenden Datei verwechselt wird.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9ec6e31650dde12f6f886056047263eae7259214462008bc3bc929a58ba50892",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T222757Z_3242a67c",
+    "official_report_path": "results/Archiv/django__django-16379_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-16379_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/core/cache/backends/filebased.py b/django/core/cache/backends/filebased.py\nindex 631da49444..215fefbcc0 100644\n--- a/django/core/cache/backends/filebased.py\n+++ b/django/core/cache/backends/filebased.py\n@@ -90,10 +90,11 @@ class FileBasedCache(BaseCache):\n \n     def has_key(self, key, version=None):\n         fname = self._key_to_file(key, version)\n-        if os.path.exists(fname):\n+        try:\n             with open(fname, \"rb\") as f:\n                 return not self._is_expired(f)\n-        return False\n+        except FileNotFoundError:\n+            return False\n \n     def _cull(self):\n         \"\"\"\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 12.042,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `FileBasedCache.has_key()` in `django/core/cache/backends/filebased.py:91–96` prüft zuerst `os.path.exists()` und öffnet die Datei danach ungeschützt. Ein anderer Aufruf kann die Datei dazwischen löschen, etwa wenn `_is_expired()` einen abgelaufenen Eintrag entfernt (Zeilen 147–159). Dann entweicht `FileNotFoundError` über `FileBasedCache.add()` bis zu `BaseCache.get_or_set()` (`base.py:225–232`).\n\n**Reparatur:** Nur `FileBasedCache.has_key()` ändern: Die Existenzprüfung entfernen, die Datei direkt mit `with open(fname, \"rb\")` öffnen und weiterhin `not self._is_expired(f)` zurückgeben. Bei `FileNotFoundError` `False` zurückgeben. Das entspricht dem Umgang mit fehlenden Dateien in `get()` und `touch()` desselben Backends. Andere Fehler, etwa `PermissionError`, nicht als Cache-Miss behandeln. `base.py` muss nicht geändert werden.\n\n**Randfälle:** Eine von Anfang an fehlende Datei, eine gleichzeitig gelöschte Datei und ein fehlendes Cache-Verzeichnis ergeben `False`. Abgelaufene und leere Dateien ergeben weiterhin `False` und werden wie bisher zur Löschung vorgemerkt beziehungsweise direkt entfernt; gültige Einträge, auch ohne Ablaufdatum, ergeben `True`. Der Fix behebt den gemeldeten Ausnahmeweg, macht aber `add()` nicht atomar: Zwischen `has_key()` und `set()` bleibt ein separates Zeitfenster.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-dec061feb94b485b",
+          "status": "complete",
+          "summary_chars": 1325
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 24.99,
+        "agent": "coder",
+        "agent_message": "In `django/core/cache/backends/filebased.py` öffnet `FileBasedCache.has_key()` die Cache-Datei jetzt direkt, statt vorher ihre Existenz zu prüfen. Fehlt die Datei beim Öffnen, gibt die Methode `False` zurück, statt `FileNotFoundError` weiterzugeben. Die Ablaufprüfung bleibt unverändert, und andere Fehler wie `PermissionError` werden weiterhin weitergegeben.\n\nDie Änderung behebt das gemeldete Race zwischen Existenzprüfung und Öffnen, macht `add()` aber nicht atomar. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-dec061feb94b485b",
+          "report_ids_in_prompt": [
+            "a1-dec061feb94b485b"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1704,
+          "text_sha256": "728ea2967bde990ca8bd79fbf2937d7c40d4a16aaf77122e1cba890e17408d2d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 74.372,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch entfernt die Existenzprüfung vor dem Öffnen in `django/core/cache/backends/filebased.py:91–97`. Ist die Cache-Datei beim Öffnen nicht mehr vorhanden, gibt `has_key()` jetzt `False` zurück, statt `FileNotFoundError` weiterzugeben. Der bereitgestellte Reproduktionstest belegt genau diesen Unterschied zur Baseline.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-dec061feb94b485b",
+          "report_ids_in_prompt": [
+            "a1-dec061feb94b485b"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1704,
+          "text_sha256": "728ea2967bde990ca8bd79fbf2937d7c40d4a16aaf77122e1cba890e17408d2d",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T22:27:57.419300+00:00"
+}

@@ -1,0 +1,542 @@
+{
+  "run_id": "20261127T223257Z_a42c725d",
+  "timestamp_utc": "2026-11-27T22:32:57.398149+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-16595",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "f9fe062de5fc0896d6bbbf3f260b5c44473b3c77",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 62336,
+    "output_tokens": 7631,
+    "total_tokens": 69967,
+    "model_calls": 17,
+    "duration_seconds": 136.28,
+    "agent_duration_seconds": 1.365,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1087,
+        "output_tokens": 53
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1192,
+        "output_tokens": 150
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4474,
+        "output_tokens": 222
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5915,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6651,
+        "output_tokens": 465
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1976,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2572,
+        "output_tokens": 84
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3737,
+        "output_tokens": 105
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3872,
+        "output_tokens": 100
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3406,
+        "output_tokens": 113
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2377,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2764,
+        "output_tokens": 94
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2758,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2823,
+        "output_tokens": 94
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2540,
+        "output_tokens": 1143
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6076,
+        "output_tokens": 2363
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8116,
+        "output_tokens": 2443
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 257,
+      "read_file": 28036,
+      "replace_text": 301,
+      "get_git_diff": 702
+    },
+    "tool_calls": 21,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 13,
+      "replace_text": 4,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "replace_text": 1
+    },
+    "patch_attempts": 4,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text ist leer oder identisch mit new_text"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 19319,
+        "output_tokens": 1003,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 26285,
+        "output_tokens": 679,
+        "model_calls": 9
+      },
+      "test_designer": {
+        "input_tokens": 2540,
+        "output_tokens": 1143,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14192,
+        "output_tokens": 4806,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den gemeldeten Fall: Aufeinanderfolgende AlterField-Operationen für dasselbe Feld werden ohne vorangestelltes AddField auf die letzte Operation reduziert. Die Nachlese zeigt, dass die neue Ersatzliste weiterhin den Links-/Rechtsprüfungen des Optimierers unterliegt. Eine konkrete Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff erweitert ausschließlich AlterField.reduce() um AlterField als Reduktionspartner. Er übernimmt die spätere Operation unverändert und wirkt innerhalb der an optimize() übergebenen Liste; er führt keine migrationsübergreifende Optimierung ein.",
+      "analyst_constraints": "Der Patch behält den vorhandenen Feldvergleich bei, übernimmt preserve_default unverändert und umgeht die Prüfungen für Zwischenoperationen nicht. Die Nachlese zeigt allerdings references_field(), nicht den Körper von is_same_field_operation(). Der vom Analysten behauptete schreibungsunabhängige Vergleich beider Namen bleibt daher ungeprüft. Auch die eigentliche Zuweisung der Felddefinition in ProjectState.alter_field() liegt außerhalb des sichtbaren Ausschnitts.",
+      "regression_risks": "Die Bedingungen für RemoveField und RenameField bleiben unverändert; für die gemeldete Folge mit vorangestelltem AddField wird weiterhin dessen eigene Reduktionsregel zuerst betrachtet. Bei nicht benachbarten AlterField-Operationen kann die neue Regel auch eine Linksreduktion auslösen, aber nur wenn jede Zwischenoperation gegenüber der späteren Änderung exakt True liefert. Der RunPython-Test deckt eine konkrete Barriere ab, nicht sämtliche Abhängigkeitskonstellationen oder Datenwirkungen entfallender Schema-Zwischenschritte.",
+      "counterexample": "Gedanklich geprüft: Zwischen zwei Änderungen an book.title liegt eine Operation, die eine Rechtsreduktion blockiert. Liefert deren reduce() gegenüber dem späteren AlterField ebenfalls nicht exakt True, verwirft optimizer.py:53–61 die Ersatzliste. Ein Treffer beim Feldvergleich allein reicht also nicht aus, um über diese Barriere hinweg zu reduzieren.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Reproduktionstest meldet FAIL auf der Basis, konkret mit drei statt einer Operation, und PASS auf dem Patch. Die Assertions prüfen Anzahl, Typ, Ziel und die deconstruct()-Ausgabe der letzten Felddefinition einschließlich help_text und default=None; preserve_default prüfen sie nicht gesondert. Der Modell-/Feldtest meldet PASS/PASS und prüft per sortiertem Vergleich, dass die drei Änderungen erhalten bleiben, nicht deren Reihenfolge. Der RunPython-Test meldet ebenfalls PASS/PASS und prüft Typ, Reihenfolge, Feldlängen und Identität des Callbacks; er führt den Callback nicht aus. Die beiden Invariantentests belegen keine Reparatur. Es liegen keine offiziellen Testergebnisse vor.",
+      "requirement_checks": [
+        {
+          "requirement": "Aufeinanderfolgende AlterField-Operationen desselben Felds ohne AddField auf eine Operation reduzieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/fields.py:249–254 gibt für ein passendes Paar eine einelementige Ersatzliste zurück. django/db/migrations/optimizer.py:48–63 übernimmt sie für benachbarte Operationen; Zeilen 32–38 wiederholen die Optimierung bis zum Fixpunkt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die vollständige letzte Felddefinition einschließlich help_text und explizitem default=None beibehalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/fields.py:254 gibt das spätere Objekt selbst zurück, statt Feldoptionen neu aufzubauen oder zu mischen. Der interne Reproduktionstest vergleicht zusätzlich die deconstruct()-Ausgabe.",
+          "critical": true
+        },
+        {
+          "requirement": "Das preserve_default-Flag der letzten Operation unverändert beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/fields.py:254 übernimmt dieselbe Operationsinstanz. django/db/migrations/state.py:265–270 zeigt, dass preserve_default=False bei der Zustandsänderung gesondert behandelt wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Gleichnamige Felder verschiedener Modelle nicht zusammenfassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die neue Regel ist in django/db/migrations/operations/fields.py:251–252 an is_same_field_operation() gebunden. Der interne Invariantentest bestätigt die Abgrenzung für book.title und author.title.",
+          "critical": true
+        },
+        {
+          "requirement": "Verschiedene Felder desselben Modells nicht zusammenfassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/fields.py:251–252 verlangt auch für den neuen Partnertyp is_same_field_operation(). Der interne Invariantentest bestätigt die Abgrenzung für author.title und author.subtitle.",
+          "critical": true
+        },
+        {
+          "requirement": "Die vorhandene Vergleichssemantik für Modell- und Feldnamen wiederverwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/fields.py:252 verwendet denselben Helfer wie zuvor der RemoveField-Zweig; der Diff ändert den Helfer nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Die vom Analysten behauptete Schreibungsunabhängigkeit für beide Namen bestätigen.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der nachgereichte Ausschnitt in django/db/migrations/operations/fields.py:37–67 zeigt references_field(), nicht is_same_field_operation(). Keiner der internen Tests variiert die Schreibweise.",
+          "critical": false
+        },
+        {
+          "requirement": "Reduktionen über Zwischenoperationen den bestehenden Links-/Rechtsprüfungen unterwerfen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/optimizer.py:47–66 übernimmt die Ersatzliste nur bei erlaubter Rechtsreduktion oder wenn alle Zwischenoperationen gegenüber der späteren Operation exakt True liefern. Der Patch ändert diesen Ablauf nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine nicht elidierbare RunPython-Operation zwischen den Feldänderungen nicht umgehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Invariantentest bestätigt für den geprüften Fall, dass beide AlterField-Operationen und der unveränderte Callback in ursprünglicher Reihenfolge erhalten bleiben. django/db/migrations/optimizer.py:53–61 zeigt, wie eine Zwischenoperation die Linksreduktion sperrt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die vorhandene Reduktion der im Issue gezeigten Folge mit vorangestelltem AddField beibehalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Laut Diff bleibt AddField.reduce() unverändert. django/db/migrations/optimizer.py:43–48 beginnt beim vorangestellten AddField und ruft dessen reduce() auf; der neue Zweig in fields.py:249–254 betrifft AlterField als linke Operation.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Reduktion von AlterField mit RemoveField beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/migrations/operations/fields.py:249–254 enthält RemoveField weiterhin mit demselben Feldvergleich und derselben Rückgabe [operation].",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Behandlung von RenameField einschließlich db_column-Prüfung beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "RenameField ist kein neuer Reduktionspartner im ersten Zweig und erreicht weiterhin die unveränderte Bedingung in django/db/migrations/operations/fields.py:255–259.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/migrations/operations/fields.py",
+        "django/db/migrations/state.py",
+        "django/db/migrations/optimizer.py"
+      ],
+      "code_context_chars": 3011,
+      "code_context_sha256": "e9d81e06bba8223946d406307b1a11eb2f8b062f7deb96eb25b8b88bf80ee53b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/db/migrations/operations/fields.py",
+        "django/db/migrations/optimizer.py"
+      ],
+      "requested_code_chars": 3526,
+      "requested_code_sha256": "9f305e93194558ff4a1879614603a285c2a33a542d7673b9b0678f30eb1ae80b",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/db/migrations/operations/fields.py",
+          "line": 49,
+          "reason": "Den Körper von is_same_field_operation() und den benachbarten Rückfall in FieldOperation.reduce() prüfen, insbesondere den Vergleich von Modell- und Feldnamen."
+        },
+        {
+          "path": "django/db/migrations/optimizer.py",
+          "line": 53,
+          "reason": "Prüfen, unter welchen Links-/Rechtsbedingungen optimize_inner() die neue Ersatzliste bei dazwischenliegenden Operationen annimmt oder verwirft."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-5759733feb5934a2",
+        "report_ids_in_prompt": [
+          "a1-5759733feb5934a2"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2168,
+        "text_sha256": "407e20f91b5d725e8c6c0bdbe7b6a67e12b5110d93ddba299e63fb98fe2a2ec7",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Drei AlterField werden zur letzten Felddefinition",
+          "category": "reproduction",
+          "requirement": "Die im Issue gezeigte Folge für book.title muss ohne vorangestelltes AddField zu genau einem AlterField werden. Dessen Felddefinition muss der letzten Änderung entsprechen, einschließlich help_text und des expliziten default=None.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-inx8sl0x/check.py\", line 12, in <module>\n    assert len(optimized) == 1, optimized\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: [<AlterField 'book', 'title', <django.db.models.fields.CharField>>, <AlterField 'book', 'title', <django.db.models.fields.CharField>>, <AlterField 'book', 'title', <django.db.models.fields.CharField>>]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Unterschiedliche Modell-Feld-Paare bleiben getrennt",
+          "category": "invariant",
+          "requirement": "Die Beschränkung auf dasselbe Feld desselben Modells muss erhalten bleiben: book.title, author.title und author.subtitle sind drei eigenständige Änderungen, auch wenn benachbarte Operationen jeweils einen Namen gemeinsam haben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "Datenmigration behält den Zwischenzustand",
+          "category": "invariant",
+          "requirement": "Eine nicht elidierbare RunPython-Operation kann den historischen Feldzustand beobachten. AlterField-Operationen davor und danach müssen getrennt und in ihrer ursprünglichen Reihenfolge bleiben, damit die Datenmigration weiterhin die zwischenzeitliche Feldlänge sieht.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:b67a9f061115dad809d38dcd6e2bac714dd222302fd59506b303606f582d36f7",
+      "generated_tests": [
+        {
+          "name": "Drei AlterField werden zur letzten Felddefinition",
+          "category": "reproduction",
+          "requirement": "Die im Issue gezeigte Folge für book.title muss ohne vorangestelltes AddField zu genau einem AlterField werden. Dessen Felddefinition muss der letzten Änderung entsprechen, einschließlich help_text und des expliziten default=None.",
+          "sha256": "2b65d2597fd0582d14ee4d68b15539970c471be19224123346ac21f58313955b",
+          "code": "from django.db import migrations, models\nfrom django.db.migrations.optimizer import MigrationOptimizer\n\noperations = [\n    migrations.AlterField('book', 'title', models.CharField(max_length=128, null=True)),\n    migrations.AlterField('book', 'title', models.CharField(max_length=128, null=True, help_text='help')),\n    migrations.AlterField('book', 'title', models.CharField(max_length=128, null=True, help_text='help', default=None)),\n]\nexpected_field = operations[-1].field.deconstruct()\noptimized = MigrationOptimizer().optimize(operations, 'books')\n\nassert len(optimized) == 1, optimized\nresult = optimized[0]\nassert isinstance(result, migrations.AlterField), result\nassert (result.model_name, result.name) == ('book', 'title')\nassert result.field.deconstruct() == expected_field, result.field.deconstruct()\n"
+        },
+        {
+          "name": "Unterschiedliche Modell-Feld-Paare bleiben getrennt",
+          "category": "invariant",
+          "requirement": "Die Beschränkung auf dasselbe Feld desselben Modells muss erhalten bleiben: book.title, author.title und author.subtitle sind drei eigenständige Änderungen, auch wenn benachbarte Operationen jeweils einen Namen gemeinsam haben.",
+          "sha256": "7ec128aad5076d11ccf492af462917c7080353a93e0d376d182751cc226a57d2",
+          "code": "from django.db import migrations, models\nfrom django.db.migrations.optimizer import MigrationOptimizer\n\noperations = [\n    migrations.AlterField('book', 'title', models.CharField(max_length=128)),\n    migrations.AlterField('author', 'title', models.CharField(max_length=96)),\n    migrations.AlterField('author', 'subtitle', models.CharField(max_length=64)),\n]\noptimized = MigrationOptimizer().optimize(operations, 'books')\n\nassert all(isinstance(op, migrations.AlterField) for op in optimized), optimized\nactual = [(op.model_name, op.name, op.field.max_length) for op in optimized]\nassert sorted(actual) == [\n    ('author', 'subtitle', 64),\n    ('author', 'title', 96),\n    ('book', 'title', 128),\n], actual\n"
+        },
+        {
+          "name": "Datenmigration behält den Zwischenzustand",
+          "category": "invariant",
+          "requirement": "Eine nicht elidierbare RunPython-Operation kann den historischen Feldzustand beobachten. AlterField-Operationen davor und danach müssen getrennt und in ihrer ursprünglichen Reihenfolge bleiben, damit die Datenmigration weiterhin die zwischenzeitliche Feldlänge sieht.",
+          "sha256": "77482575ad10c05f4d0195771f3e9411a7d3402190f311638a22126947757cd8",
+          "code": "from django.db import migrations, models\nfrom django.db.migrations.optimizer import MigrationOptimizer\n\n\ndef check_intermediate_state(apps, schema_editor):\n    book = apps.get_model('books', 'Book')\n    assert book._meta.get_field('title').max_length == 128\n\n\noperations = [\n    migrations.AlterField('book', 'title', models.CharField(max_length=128)),\n    migrations.RunPython(check_intermediate_state, elidable=False),\n    migrations.AlterField('book', 'title', models.CharField(max_length=64)),\n]\noptimized = MigrationOptimizer().optimize(operations, 'books')\n\nassert len(optimized) == 3, optimized\nbefore, middle, after = optimized\nassert isinstance(before, migrations.AlterField), before\nassert isinstance(middle, migrations.RunPython), middle\nassert isinstance(after, migrations.AlterField), after\nassert middle.code is check_intermediate_state\nassert (before.model_name, before.name, before.field.max_length) == ('book', 'title', 128)\nassert (after.model_name, after.name, after.field.max_length) == ('book', 'title', 64)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft das Issue direkt: Drei aufeinanderfolgende AlterField-Operationen ohne AddField müssen auf eine einzige Änderung mit der vollständigen letzten Felddefinition reduziert werden. Die Baseline hat für dieses Paar keine Reduktionsregel. Zwei Invarianten grenzen die erwartete Reduktion ein: Sie darf weder unterschiedliche Modell-Feld-Paare zusammenfassen noch eine nicht elidierbare Datenmigration übergehen.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9634961aa789b58bc0e66fae12245de8b9f826e5f69b752226458f5888fe2116",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T223514Z_84941e02",
+    "official_report_path": "results/Archiv/django__django-16595_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-16595_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/migrations/operations/fields.py b/django/db/migrations/operations/fields.py\nindex cd3aab43ad..4e065aa7e2 100644\n--- a/django/db/migrations/operations/fields.py\n+++ b/django/db/migrations/operations/fields.py\n@@ -247,8 +247,9 @@ class AlterField(FieldOperation):\n         return \"alter_%s_%s\" % (self.model_name_lower, self.name_lower)\n \n     def reduce(self, operation, app_label):\n-        if isinstance(operation, RemoveField) and self.is_same_field_operation(\n-            operation\n+        if (\n+            isinstance(operation, (AlterField, RemoveField))\n+            and self.is_same_field_operation(operation)\n         ):\n             return [operation]\n         elif (\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 22.473,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `django/db/migrations/operations/fields.py:249` behandelt `AlterField.reduce()` für dasselbe Feld nur `RemoveField` und `RenameField`, nicht aber ein weiteres `AlterField`. Der Rückfall auf `FieldOperation.reduce()` liefert für zwei nicht-elidierbare Änderungen am selben Feld keine Ersatzliste (`fields.py:45–72`). Mit vorangestelltem `AddField` greift dagegen dessen vorhandene Regel, die die Felddefinition aus dem nachfolgenden `AlterField` übernimmt (`fields.py:129–140`).\n\n**Reparatur:** In `AlterField.reduce()` die bestehende `RemoveField`-Bedingung auf `isinstance(operation, (AlterField, RemoveField))` erweitern und den Vergleich mit `self.is_same_field_operation(operation)` beibehalten. `[operation]` behält die letzte Operation unverändert, einschließlich `preserve_default`. Das passt zur Zustandslogik: `ProjectState.alter_field()` ersetzt die Felddefinition vollständig, statt Optionen mit der vorherigen Definition zusammenzuführen (`django/db/migrations/state.py:265–281`). Der Optimierer wiederholt Reduktionen bis zum Fixpunkt (`django/db/migrations/optimizer.py:32–38`), sodass die drei `AlterField`-Operationen aus dem Beispiel auf die letzte schrumpfen. **Nur `fields.py` muss geändert werden.**\n\n**Randfälle:** Gleichnamige Felder verschiedener Modelle und verschiedene Felder desselben Modells dürfen nicht zusammenfallen. Der vorhandene Vergleich berücksichtigt Modell- und Feldnamen ohne Beachtung der Groß-/Kleinschreibung. Bei dazwischenliegenden Operationen gelten unverändert die Links-/Rechtsprüfungen des Optimierers (`optimizer.py:40–66`); die neue Regel soll keine blockierende Operation umgehen. Der Zustandsvergleich belegt denselben Endzustand, nicht die Gleichwertigkeit beliebiger Datenwirkungen einer entfallenden Zwischenänderung.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-5759733feb5934a2",
+          "status": "complete",
+          "summary_chars": 1789
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 47.184,
+        "agent": "coder",
+        "agent_message": "In `django/db/migrations/operations/fields.py` reduziert `AlterField.reduce()` mehrere Änderungen am selben Feld auf die letzte `AlterField`-Operation – auch ohne vorangehendes `AddField`. Die letzte Operation bleibt unverändert, einschließlich `preserve_default`. Änderungen an anderen Feldern oder Modellen werden weiterhin nicht zusammengefasst; die bestehenden Optimierungsbarrieren bleiben unverändert.\n\nDen Diff geprüft, keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-5759733feb5934a2",
+          "report_ids_in_prompt": [
+            "a1-5759733feb5934a2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2168,
+          "text_sha256": "407e20f91b5d725e8c6c0bdbe7b6a67e12b5110d93ddba299e63fb98fe2a2ec7",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 136.279,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den gemeldeten Fall: Aufeinanderfolgende AlterField-Operationen für dasselbe Feld werden ohne vorangestelltes AddField auf die letzte Operation reduziert. Die Nachlese zeigt, dass die neue Ersatzliste weiterhin den Links-/Rechtsprüfungen des Optimierers unterliegt. Eine konkrete Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-5759733feb5934a2",
+          "report_ids_in_prompt": [
+            "a1-5759733feb5934a2"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2168,
+          "text_sha256": "407e20f91b5d725e8c6c0bdbe7b6a67e12b5110d93ddba299e63fb98fe2a2ec7",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T22:35:14.697333+00:00"
+}

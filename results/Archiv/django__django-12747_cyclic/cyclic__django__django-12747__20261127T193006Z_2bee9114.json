@@ -1,0 +1,535 @@
+{
+  "run_id": "20261127T193006Z_2bee9114",
+  "timestamp_utc": "2026-11-27T19:30:06.026516+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-12747",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "c86201b6ed4f8256b0a0520c08aa674f623d4127",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 72836,
+    "output_tokens": 5108,
+    "total_tokens": 77944,
+    "model_calls": 23,
+    "duration_seconds": 122.343,
+    "agent_duration_seconds": 4.986,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 933,
+        "output_tokens": 90
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1193,
+        "output_tokens": 79
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2787,
+        "output_tokens": 192
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3533,
+        "output_tokens": 140
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4934,
+        "output_tokens": 143
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3507,
+        "output_tokens": 79
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4013,
+        "output_tokens": 79
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2853,
+        "output_tokens": 44
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2777,
+        "output_tokens": 80
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3257,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4281,
+        "output_tokens": 177
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5089,
+        "output_tokens": 484
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1875,
+        "output_tokens": 19
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1985,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2788,
+        "output_tokens": 292
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3159,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3667,
+        "output_tokens": 60
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2951,
+        "output_tokens": 87
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2694,
+        "output_tokens": 87
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2190,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2477,
+        "output_tokens": 69
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2982,
+        "output_tokens": 1146
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6911,
+        "output_tokens": 1569
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1950,
+      "read_file": 40078,
+      "apply_patch": 285,
+      "replace_text": 210,
+      "get_git_diff": 1571
+    },
+    "tool_calls": 37,
+    "tool_calls_by_name": {
+      "search_code": 10,
+      "read_file": 22,
+      "apply_patch": 1,
+      "replace_text": 3,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "read_file": 1,
+      "apply_patch": 1
+    },
+    "patch_attempts": 4,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "read_file",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: django/db/models/deletion.py:395\nerror: django/db/models/deletion.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 39157,
+        "output_tokens": 1696,
+        "model_calls": 12
+      },
+      "coder": {
+        "input_tokens": 23786,
+        "output_tokens": 697,
+        "model_calls": 9
+      },
+      "test_designer": {
+        "input_tokens": 2982,
+        "output_tokens": 1146,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6911,
+        "output_tokens": 1569,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch verhindert in allen drei gezeigten Zählpfaden des Collectors, dass null gelöschte Zeilen einen Modelleintrag erzeugen. Damit liefern leere QuerySets unabhängig vom Löschpfad `(0, {})`; positive Löschzahlen werden weiterhin unverändert addiert.",
+    "review_checks": {
+      "issue_alignment": "Das Issue erlaubt beide einheitlichen Nullformate. Der Diff wählt das leere Dictionary und setzt diese Konvention im Collector um, ohne die Weitergabe des Ergebnisses oder die Cache-Invalidierung in `QuerySet.delete()` zu ändern. Bei einer Löschung mit positivem Gesamtergebnis entfallen ebenfalls Einträge für Modelle, für die keine Zeile gelöscht wurde.",
+      "analyst_constraints": "Die entscheidenden Analystenwarnungen sind berücksichtigt: Der Patch erfasst nicht nur `_raw_delete()`, sondern auch die reguläre Batch-Löschung und den Einzelinstanz-Schnellpfad. Maßgeblich ist der gewählte Löschpfad, nicht allein das Vorhandensein eines Fremdschlüssels. Im Einzelinstanzpfad bleibt das Zurücksetzen des Primärschlüssels auch bei null betroffenen Zeilen erhalten.",
+      "regression_risks": "Aufrufer, die sich auf bisherige Nullschlüssel verlassen, sehen diese Schlüssel nicht mehr, auch bei einer Kaskade mit positivem Gesamtergebnis. Die neuen Bedingungen steuern nur die Zähleraktualisierung, nicht die Löschaufrufe, Transaktionen, Feldaktualisierungen oder Signale. Das Verhalten anderer Collector-Aufrufer wurde nicht separat getestet.",
+      "counterexample": "Gedanklicher Gegenfall: Ein Elternobjekt mit kaskadierender Rückwärtsbeziehung wird gelöscht, hat aber keine Kindzeilen. Liefert die Fast-Delete-Abfrage für das Kindmodell `0` und der Batch für das Elternmodell `1`, überspringt `django/db/models/deletion.py:409–412` den Kindzähler, während Zeilen 429–431 den Elternzähler erhöhen. Zeile 447 gibt dann `(1, {Parent._meta.label: 1})` zurück.",
+      "test_evidence_assessment": "reproduction_improved. Der generierte SQLite-Reproduktionstest prüft Tupelform, Gesamtzahl null und beide laut Issue zulässigen einheitlichen Dictionary-Konventionen. Die Baseline scheitert an genau dieser Assertion mit `((0, {'contenttypes.Standalone': 0}), (0, {}))`; der Patch besteht einschließlich der nachfolgenden Bestandsprüfungen. Der Kaskadentest prüft exakt drei Löschungen, die Aufteilung 1/2 nach Modell und den Erhalt der nicht ausgewählten Zeilen. Sein PASS/PASS belegt nur die erhaltene Invariante. Weder der Nullfall im Einzelinstanzpfad noch weitere Datenbank-Backends wurden geprüft.",
+      "requirement_checks": [
+        {
+          "requirement": "Leere QuerySets müssen unabhängig vom Löschpfad dieselbe Nullkonvention liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Beim regulären Sammeln endet `django/db/models/deletion.py:243–246` der Pfad ohne neue Objekte. Ein vorgemerkter Fast Delete mit Ergebnis 0 erzeugt in Zeilen 409–412 keinen Zähler. Der unveränderte Rückgabepunkt in Zeile 447 liefert bei leerem Counter `(0, {})`.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis bleibt ein Tupel aus Gesamtzahl und einem Dictionary mit `_meta.label` als Schlüssel.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/deletion.py:398,412,431,447` behält Tupel, Dictionary und Modelllabels bei; `django/db/models/query.py:734–740` gibt die beiden Komponenten unverändert weiter.",
+          "critical": true
+        },
+        {
+          "requirement": "Erfolgreiche Kaskaden müssen alle tatsächlich gelöschten Zeilen in Gesamtzahl und Modellzählern berücksichtigen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/deletion.py:409–412,425–431` addiert positive Ergebnisse unverändert pro Modelllabel; Zeile 447 summiert die Modellzähler. Der generierte Kaskadentest zeigt für den geprüften Fall unverändert die Aufteilung 1/2.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Fast Delete mit null betroffenen Zeilen darf keinen Modelleintrag erzeugen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/deletion.py:409–412` prüft das Ergebnis von `_raw_delete()`, bevor auf den Zähler zugegriffen wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein regulärer `delete_batch()` mit Ergebnis null darf auch bei ansonsten erfolgreicher Löschung keinen Nullzähler anlegen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/deletion.py:425–431` überspringt bei null die Zähleraktualisierung. Bereits vorhandene positive Zähler desselben Modells bleiben erhalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Einzelinstanz-Schnellpfad soll bei null betroffenen Zeilen `(0, {})` zurückgeben und den Instanz-PK weiterhin zurücksetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/db/models/deletion.py:391–398` lässt `setattr(..., None)` vor der Rückgabe stehen und gibt bei `count == 0` ein leeres Dictionary zurück.",
+          "critical": false
+        },
+        {
+          "requirement": "`QuerySet.delete()` soll seine bestehende Validierung, Cache-Invalidierung und Ergebnisweitergabe beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert `django/db/models/query.py` nicht. Die gezeigte `TypeError`-Stelle in Zeile 720 sowie Collector-Aufruf, Cache-Invalidierung und Ergebnisweitergabe in Zeilen 734–740 bleiben unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Nullkonvention soll über den gemeinsamen Collector auch für `Model.delete()` gelten.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Die Nullkonvention ist in den gezeigten Collector-Rückgabepfaden (`django/db/models/deletion.py:398,447`) umgesetzt. Die Implementierung von `Model.delete()` und ihre Ergebnisweitergabe sind nicht gezeigt; ein separater Verhaltenstest fehlt.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/deletion.py",
+        "django/db/models/query.py"
+      ],
+      "code_context_chars": 6905,
+      "code_context_sha256": "25cc23b04c946a54aaf44cea7def09fc8033689cc323783b0d4486fbdfb3e161",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-b6664551831f1e09",
+        "report_ids_in_prompt": [
+          "a1-b6664551831f1e09"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2290,
+        "text_sha256": "c9253afd0f0ddd8a8caaefd87156ef50e67c491c8a5d02af62e5689b18f1673d",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "leere_queryset_loeschungen_brauchen_einheitliche_zaehler",
+          "category": "reproduction",
+          "requirement": "Wenn kein Datensatz dem Filter entspricht, muss QuerySet.delete() für beide Modellarten die Gesamtzahl 0 und dieselbe Zählerkonvention liefern: entweder zwei leere Dictionaries oder jeweils einen Nulleintrag unter dem Label des abgefragten Modells.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-guqocu7_/check.py\", line 51, in <module>\n    ), (plain, related)\nAssertionError: ((0, {'contenttypes.Standalone': 0}), (0, {}))\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "kaskadenloeschung_zaehlt_nur_betroffene_datensaetze",
+          "category": "invariant",
+          "requirement": "Beim Löschen eines ausgewählten Elternobjekts mit zwei abhängigen Objekten muss QuerySet.delete() insgesamt 3 Löschungen melden, davon 1 für das Elternmodell und 2 für das Kindmodell. Nicht ausgewählte Objekte bleiben erhalten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:c123a35429aa06d0bac81cb71288e01389d816d6e461e9695684dedb30de941c",
+      "generated_tests": [
+        {
+          "name": "leere_queryset_loeschungen_brauchen_einheitliche_zaehler",
+          "category": "reproduction",
+          "requirement": "Wenn kein Datensatz dem Filter entspricht, muss QuerySet.delete() für beide Modellarten die Gesamtzahl 0 und dieselbe Zählerkonvention liefern: entweder zwei leere Dictionaries oder jeweils einen Nulleintrag unter dem Label des abgefragten Modells.",
+          "sha256": "32ee220389d7e230a72801e038180428a8e8bbae2dbe2150156d778d1e7f966b",
+          "code": "from django.conf import settings\n\nsettings.configure(\n    INSTALLED_APPS=['django.contrib.contenttypes'],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n)\n\nimport django\ndjango.setup()\n\nfrom django.db import connection, models\n\n\nclass Standalone(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Parent(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Child(models.Model):\n    parent = models.ForeignKey(Parent, on_delete=models.CASCADE)\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Standalone)\n    editor.create_model(Parent)\n    editor.create_model(Child)\n\nStandalone.objects.create(pk=1)\nparent = Parent.objects.create(pk=1)\nChild.objects.create(pk=1, parent=parent)\n\nplain = Standalone.objects.filter(pk=2).delete()\nrelated = Parent.objects.filter(pk=2).delete()\n\nfor result in (plain, related):\n    assert isinstance(result, tuple) and len(result) == 2, result\n    assert result[0] == 0 and isinstance(result[1], dict), result\n\ncounters = (plain[1], related[1])\nassert counters in (\n    ({}, {}),\n    ({Standalone._meta.label: 0}, {Parent._meta.label: 0}),\n), (plain, related)\n\nassert list(Standalone.objects.values_list('pk', flat=True)) == [1]\nassert list(Parent.objects.values_list('pk', flat=True)) == [1]\nassert list(Child.objects.values_list('pk', flat=True)) == [1]\n"
+        },
+        {
+          "name": "kaskadenloeschung_zaehlt_nur_betroffene_datensaetze",
+          "category": "invariant",
+          "requirement": "Beim Löschen eines ausgewählten Elternobjekts mit zwei abhängigen Objekten muss QuerySet.delete() insgesamt 3 Löschungen melden, davon 1 für das Elternmodell und 2 für das Kindmodell. Nicht ausgewählte Objekte bleiben erhalten.",
+          "sha256": "74ab57b183a5bdaad9d1323a73e8a6c77ec3cff26a9c8d4efba1a05ad964170f",
+          "code": "from django.conf import settings\n\nsettings.configure(\n    INSTALLED_APPS=['django.contrib.contenttypes'],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n)\n\nimport django\ndjango.setup()\n\nfrom django.db import connection, models\n\n\nclass Parent(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Child(models.Model):\n    parent = models.ForeignKey(Parent, on_delete=models.CASCADE)\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nwith connection.schema_editor() as editor:\n    editor.create_model(Parent)\n    editor.create_model(Child)\n\nremoved = Parent.objects.create(pk=1)\nretained = Parent.objects.create(pk=2)\nChild.objects.create(pk=11, parent=removed)\nChild.objects.create(pk=12, parent=removed)\nChild.objects.create(pk=21, parent=retained)\n\nresult = Parent.objects.filter(pk=1).delete()\nassert result == (3, {Parent._meta.label: 1, Child._meta.label: 2}), result\nassert list(Parent.objects.values_list('pk', flat=True)) == [2]\nassert list(Child.objects.values_list('pk', 'parent_id')) == [(21, 2)]\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest vergleicht zwei Filter ohne Treffer: einen auf einem eigenständigen Modell und einen auf einem Modell, das über einen Fremdschlüssel mit Kaskadenlöschung referenziert wird. Beide in der Issue genannten Nullformate sind zulässig, aber nicht innerhalb desselben Vergleichs. Der Invariantentest sichert die Gesamtzahl, die Modellzähler und die tatsächliche Wirkung einer erfolgreichen Kaskadenlöschung ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "cbaa2457cae8ee1c6770238650d6ad8f57d6ccc31c21ce2aafd5d2c2d27611c2",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T193210Z_8a9e0787",
+    "official_report_path": "results/Archiv/django__django-12747_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-12747_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py\nindex 16dff6a1cd..533ddd4dd2 100644\n--- a/django/db/models/deletion.py\n+++ b/django/db/models/deletion.py\n@@ -395,7 +395,7 @@ class Collector:\n                 with transaction.mark_for_rollback_on_error():\n                     count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)\n                 setattr(instance, model._meta.pk.attname, None)\n-                return count, {model._meta.label: count}\n+                return count, {model._meta.label: count} if count else {}\n \n         with transaction.atomic(using=self.using, savepoint=False):\n             # send pre_delete signals\n@@ -408,7 +408,8 @@ class Collector:\n             # fast deletes\n             for qs in self.fast_deletes:\n                 count = qs._raw_delete(using=self.using)\n-                deleted_counter[qs.model._meta.label] += count\n+                if count:\n+                    deleted_counter[qs.model._meta.label] += count\n \n             # update fields\n             for model, instances_for_fieldvalues in self.field_updates.items():\n@@ -426,7 +427,8 @@ class Collector:\n                 query = sql.DeleteQuery(model)\n                 pk_list = [obj.pk for obj in instances]\n                 count = query.delete_batch(pk_list, self.using)\n-                deleted_counter[model._meta.label] += count\n+                if count:\n+                    deleted_counter[model._meta.label] += count\n \n                 if not model._meta.auto_created:\n                     for obj in instances:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 50.023,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `QuerySet.delete()` gibt das Ergebnis von `Collector.delete()` unverändert zurück (`django/db/models/query.py:734–740`). Bei einem leeren QuerySet hängt der Inhalt des Ergebnis-Dictionarys deshalb vom Löschpfad ab:\n\n- **Fast Delete:** `Collector.collect()` nimmt das QuerySet ohne vorherige Leerheitsprüfung in `fast_deletes` auf (`django/db/models/deletion.py:240–242`). `_raw_delete()` liefert bei null betroffenen Zeilen `0`. Das anschließende `deleted_counter[label] += count` legt trotzdem einen Eintrag mit Wert `0` an (`deletion.py:408–411`).\n- **Regulärer Pfad:** Ohne gefundene Instanzen kehrt `collect()` vor der Verarbeitung der Beziehungen zurück (`deletion.py:243–246`). Es wird kein Modellzähler angelegt. Entscheidend ist also die Fast-Delete-Eignung, nicht allein, ob das Modell einen Fremdschlüssel hat.\n\n**Reparatur:** In `django/db/models/deletion.py`, `Collector.delete()`, Modellzähler nur erhöhen, wenn der jeweilige Löschvorgang tatsächlich Zeilen gelöscht hat. Das gilt für die Fast-Delete-Schleife und für `delete_batch()` im regulären Pfad (`deletion.py:425–429`). Auch der separate Einzelinstanz-Schnellpfad (`deletion.py:391–398`) sollte bei `count == 0` `(0, {})` zurückgeben, ohne das bisherige Zurücksetzen des Primärschlüssels zu ändern. `QuerySet.delete()` selbst muss nicht geändert werden.\n\n**Randfälle und Vertragsentscheidung:** Die Issue lässt beide einheitlichen Nullformate zu. `(0, {})` ist naheliegend, weil das Dictionary damit nur Modelle enthält, für die tatsächlich Zeilen gelöscht wurden. Ein leerer Filter muss mit und ohne Fast Delete dasselbe Ergebnis liefern. Bei einer erfolgreichen Kaskade müssen Gesamtzahl und positive Modellzähler unverändert bleiben; ein beteiligtes Modell ohne gelöschte Zeilen erhält keinen Eintrag. Die Änderung im Collector vereinheitlicht damit auch den Nullfall für `Model.delete()`, das denselben Collector verwendet.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-b6664551831f1e09",
+          "status": "complete",
+          "summary_chars": 1911
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 74.593,
+        "agent": "coder",
+        "agent_message": "Updated `django/db/models/deletion.py` so `QuerySet.delete()` consistently returns `(0, {})` when no rows are deleted, regardless of the deletion path. The per-model dictionary now includes only models for which rows were deleted; positive counts and cascade totals are unchanged.\n\nReviewed the diff. No tests were run.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-b6664551831f1e09",
+          "report_ids_in_prompt": [
+            "a1-b6664551831f1e09"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2290,
+          "text_sha256": "c9253afd0f0ddd8a8caaefd87156ef50e67c491c8a5d02af62e5689b18f1673d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 122.343,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch verhindert in allen drei gezeigten Zählpfaden des Collectors, dass null gelöschte Zeilen einen Modelleintrag erzeugen. Damit liefern leere QuerySets unabhängig vom Löschpfad `(0, {})`; positive Löschzahlen werden weiterhin unverändert addiert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-b6664551831f1e09",
+          "report_ids_in_prompt": [
+            "a1-b6664551831f1e09"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2290,
+          "text_sha256": "c9253afd0f0ddd8a8caaefd87156ef50e67c491c8a5d02af62e5689b18f1673d",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T19:32:09.998302+00:00"
+}

@@ -1,0 +1,765 @@
+{
+  "run_id": "20261127T193323Z_3f4b8d8f",
+  "timestamp_utc": "2026-11-27T19:33:23.930230+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-12747",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "c86201b6ed4f8256b0a0520c08aa674f623d4127",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 172604,
+    "output_tokens": 8132,
+    "total_tokens": 180736,
+    "model_calls": 34,
+    "duration_seconds": 201.925,
+    "agent_duration_seconds": 21.299,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1291,
+        "output_tokens": 91
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1021,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1342,
+        "output_tokens": 155
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3212,
+        "output_tokens": 240
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4727,
+        "output_tokens": 244
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7558,
+        "output_tokens": 247
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7034,
+        "output_tokens": 212
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8477,
+        "output_tokens": 263
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6534,
+        "output_tokens": 198
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7521,
+        "output_tokens": 168
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6455,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7106,
+        "output_tokens": 153
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6722,
+        "output_tokens": 174
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6071,
+        "output_tokens": 128
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5930,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6904,
+        "output_tokens": 256
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7431,
+        "output_tokens": 168
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7487,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6347,
+        "output_tokens": 158
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7771,
+        "output_tokens": 153
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7033,
+        "output_tokens": 131
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6566,
+        "output_tokens": 204
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4984,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5505,
+        "output_tokens": 229
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5537,
+        "output_tokens": 618
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1917,
+        "output_tokens": 150
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2113,
+        "output_tokens": 33
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2793,
+        "output_tokens": 78
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2897,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3049,
+        "output_tokens": 113
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2041,
+        "output_tokens": 126
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2551,
+        "output_tokens": 1094
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5880,
+        "output_tokens": 1503
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2797,
+        "output_tokens": 99
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 9619,
+      "read_file": 134996,
+      "list_files": 424,
+      "replace_text": 67,
+      "get_git_diff": 432
+    },
+    "tool_calls": 125,
+    "tool_calls_by_name": {
+      "search_code": 59,
+      "read_file": 63,
+      "list_files": 1,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 5,
+    "failed_tool_calls_by_name": {
+      "search_code": 5
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 8046,
+        "output_tokens": 466,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 145275,
+        "output_tokens": 4830,
+        "model_calls": 24
+      },
+      "coder": {
+        "input_tokens": 10852,
+        "output_tokens": 239,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2551,
+        "output_tokens": 1094,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5880,
+        "output_tokens": 1503,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die Inkonsistenz an der Rückgabegrenze von QuerySet.delete(): Meldet der Collector insgesamt null Löschungen, gibt die Methode nach dem Leeren des Ergebnis-Caches stets (0, {}) zurück. Bei positiver Gesamtzahl reicht sie beide Werte unverändert weiter.",
+    "review_checks": {
+      "issue_alignment": "Das Issue lässt ein leeres Dictionary ebenso zu wie einheitlich verwendete Modell-Label-Einträge mit Nullwert. Der Diff wählt das leere Dictionary und beschränkt die Änderung auf das Ergebnis von QuerySet.delete() bei Gesamtzahl null. Er ändert weder die Ermittlung der Gesamtzahl noch die Zählung erfolgreicher Kaskaden.",
+      "analyst_constraints": "Die zentrale Analystenwarnung ist berücksichtigt: Der Patch entscheidet anhand der Gesamtzahl und nicht anhand der Modellbeziehungen oder eines bestimmten Collector-Pfads. Er entfernt keine einzelnen Nullzähler aus positiven Ergebnissen. Die Ausschnitte zeigen nicht jede vom Analysten genannte Stelle, an der ein Nullzähler entstehen kann; für die Wirkung der Normalisierung ist das unerheblich, weil sie nach jeder erfolgreichen Rückkehr aus Collector.delete() greift.",
+      "regression_risks": "Aufrufer, die bei null Löschungen bisher direkt auf den gelegentlich vorhandenen Modellschlüssel zugegriffen haben, erhalten diesen Schlüssel nicht mehr. Das ist die beabsichtigte Vertragsänderung. Bei positiver Gesamtzahl bleibt das ursprüngliche Dictionary einschließlich etwaiger Nullzähler erhalten. Validierung, Collector-Aufrufe, Ausnahmeweitergabe und Cache-Invalidierung bleiben unverändert.",
+      "counterexample": "Ein QuerySet hat bereits ein Objekt im Ergebnis-Cache, dessen Datenbankzeile vor dem anschließenden delete()-Aufruf anderweitig entfernt wurde. Wenn der Collector dadurch null Löschungen meldet, leert query.py:739 trotzdem den Cache, bevor Zeilen 740–741 (0, {}) zurückgeben. Der neue Zweig lässt in diesem Fall keine veraltete Cache-Kopie zurück.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Reproduktionstest prüft für beide trefferlosen Abfragen Tupelform, Gesamtzahl null und Dictionary-Typ; die Baseline erreicht den abschließenden Vergleich und scheitert dort genau an der gemeldeten Inkonsistenz. Der Kandidat besteht. Der vollständige Gleichheitsvergleich ist allerdings enger als das Issue: Modellbezogene Null-Dictionaries mit unterschiedlichen Labels könnten die vom Issue zugelassene Alternative umsetzen und dennoch am Vergleich scheitern. Für die hier gewählte Variante mit leerem Dictionary ist der beobachtete Unterschied aussagekräftig. Der Invariantentest prüft mit dem exakten Rückgabetupel und den verbleibenden Zeilen sowohl die Kaskadenzählung als auch den Erhalt nicht ausgewählter Objekte. PASS/PASS belegt nur den Erhalt dieses konkreten Kaskadenfalls, nicht die Reparatur des Nullfalls oder das Verhalten bei gemischten positiven und Nullzählern. Es handelt sich um generierte SQLite-Verhaltenstests, nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei insgesamt null Löschungen muss QuerySet.delete() unabhängig vom Löschpfad dieselbe Rückgabeform liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/query.py:734–742 vereinheitlicht jede erfolgreiche Collector-Rückgabe mit Gesamtzahl null zu (0, {}), unabhängig davon, ob das ursprüngliche Dictionary leer ist oder Modell-Labels enthält.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Rückgabe bleibt ein Zweiertupel aus Gesamtzahl und Dictionary; positive Löschungen enthalten weiterhin die Zähler pro Modell-Label einschließlich Kaskadenlöschungen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/query.py:736–742 gibt im Nullzweig ein Zweiertupel aus Ganzzahl und Dictionary zurück und reicht bei positiver Gesamtzahl das Collector-Ergebnis unverändert weiter. Der generierte Kaskadenfall prüft explizit die Gesamtzahl und beide _meta.label-Schlüssel.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch eine ausgeführte Löschung mit null betroffenen Zeilen ist zu normalisieren, nicht nur ein QuerySet ohne anfängliche Treffer.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/query.py:736,740–741 prüft erst die vom Collector gemeldete Gesamtzahl; weder die anfängliche Treffermenge noch der Fast-, Einzelobjekt- oder Batch-Pfad sind Bedingungen der Normalisierung.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei positiver Gesamtzahl dürfen etwaige einzelne Nullzähler nicht herausgefiltert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/query.py:740–742 ersetzt das Dictionary nur bei Gesamtzahl null; ansonsten wird _rows_count ohne Filterung oder Kopie zurückgegeben.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Ergebnis-Cache muss auch bei einer Nullrückgabe geleert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/query.py:739 setzt _result_cache vor der neuen Verzweigung in Zeilen 740–741 auf None.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung muss auf die Rückgabe von QuerySet.delete() beschränkt bleiben; SQL, Signale und Model.delete() sollen unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ergänzt ausschließlich django/db/models/query.py:740–741 nach den unveränderten Collector-Aufrufen in Zeilen 734–736. Er ändert keine Collector-Implementierung und keinen Model.delete()-Code.",
+          "critical": true
+        },
+        {
+          "requirement": "Bestehende Eingabevalidierung und Löschfehler dürfen durch die Normalisierung nicht umgangen oder unterdrückt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert keine Validierung; der gezeigte TypeError für values()/values_list() in django/db/models/query.py:720 liegt vor der Löschung. Die Collector-Aufrufe in Zeilen 734–736 bleiben vor dem neuen Zweig und werden von keinem neuen Ausnahmehandler umgeben.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/query.py",
+        "django/db/models/deletion.py"
+      ],
+      "code_context_chars": 3363,
+      "code_context_sha256": "9ee9851353cbf6716bbf42af7be6b1af897047d20986de4790a1689f52cbea3e",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-7b398951ea2e3d99",
+        "report_ids_in_prompt": [
+          "a1-7b398951ea2e3d99"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2582,
+        "text_sha256": "645dc908d911ff2f3931ed58f21a364d0885ad698eab2d7985cbc24900299ba3",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "gleiche_rueckgabe_bei_null_loeschungen",
+          "category": "reproduction",
+          "requirement": "Wenn kein Objekt zum Filter passt, müssen beide QuerySet.delete()-Aufrufe ein Tupel aus Gesamtzahl 0 und demselben Zähler-Dictionary liefern. Auf der Baseline enthält nur die Rückgabe des unabhängigen Modells einen Eintrag mit Zähler 0. Der Vergleich akzeptiert beide im Issue genannten einheitlichen Rückgabeformen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-c8a06arc/check.py\", line 42, in <module>\n    assert standalone == with_cascade, (standalone, with_cascade)\nAssertionError: ((0, {'contenttypes.Standalone': 0}), (0, {}))\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "positive_kaskade_zaehlt_beide_modelle",
+          "category": "invariant",
+          "requirement": "Beim Löschen eines ausgewählten Elternobjekts mit einem abhängigen Objekt muss QuerySet.delete() insgesamt zwei Löschungen und für jedes der beiden Modell-Labels genau eine Löschung melden. Ein nicht ausgewähltes Elternobjekt und sein abhängiges Objekt müssen erhalten bleiben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:c123a35429aa06d0bac81cb71288e01389d816d6e461e9695684dedb30de941c",
+      "generated_tests": [
+        {
+          "name": "gleiche_rueckgabe_bei_null_loeschungen",
+          "category": "reproduction",
+          "requirement": "Wenn kein Objekt zum Filter passt, müssen beide QuerySet.delete()-Aufrufe ein Tupel aus Gesamtzahl 0 und demselben Zähler-Dictionary liefern. Auf der Baseline enthält nur die Rückgabe des unabhängigen Modells einen Eintrag mit Zähler 0. Der Vergleich akzeptiert beide im Issue genannten einheitlichen Rückgabeformen.",
+          "sha256": "05dbc9d6ff5b28c530fd377203fce67f9d82fe4a87be76db78dd6946fb797f21",
+          "code": "from django.conf import settings\n\nsettings.configure(\n    SECRET_KEY='delete-test',\n    INSTALLED_APPS=['django.contrib.contenttypes'],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n)\n\nimport django\ndjango.setup()\nfrom django.db import connection, models\n\n\nclass Standalone(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Parent(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Child(models.Model):\n    parent = models.ForeignKey(Parent, on_delete=models.CASCADE)\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nwith connection.schema_editor() as schema:\n    schema.create_model(Standalone)\n    schema.create_model(Parent)\n    schema.create_model(Child)\n\nstandalone = Standalone.objects.filter(pk=999).delete()\nwith_cascade = Parent.objects.filter(pk=999).delete()\n\nfor result in (standalone, with_cascade):\n    assert isinstance(result, tuple) and len(result) == 2, result\n    assert result[0] == 0 and isinstance(result[1], dict), result\nassert standalone == with_cascade, (standalone, with_cascade)\n"
+        },
+        {
+          "name": "positive_kaskade_zaehlt_beide_modelle",
+          "category": "invariant",
+          "requirement": "Beim Löschen eines ausgewählten Elternobjekts mit einem abhängigen Objekt muss QuerySet.delete() insgesamt zwei Löschungen und für jedes der beiden Modell-Labels genau eine Löschung melden. Ein nicht ausgewähltes Elternobjekt und sein abhängiges Objekt müssen erhalten bleiben.",
+          "sha256": "105092732158134fb7b21cf2b483711fcaa0868ccc305ef0969f7b807300d4c2",
+          "code": "from django.conf import settings\n\nsettings.configure(\n    SECRET_KEY='delete-test',\n    INSTALLED_APPS=['django.contrib.contenttypes'],\n    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},\n)\n\nimport django\ndjango.setup()\nfrom django.db import connection, models\n\n\nclass Parent(models.Model):\n    class Meta:\n        app_label = 'contenttypes'\n\n\nclass Child(models.Model):\n    parent = models.ForeignKey(Parent, on_delete=models.CASCADE)\n\n    class Meta:\n        app_label = 'contenttypes'\n\n\nwith connection.schema_editor() as schema:\n    schema.create_model(Parent)\n    schema.create_model(Child)\n\nselected = Parent.objects.create()\nChild.objects.create(parent=selected)\nother = Parent.objects.create()\nother_child = Child.objects.create(parent=other)\n\nresult = Parent.objects.filter(pk=selected.pk).delete()\nassert result == (2, {Parent._meta.label: 1, Child._meta.label: 1}), result\nassert list(Parent.objects.values_list('pk', flat=True)) == [other.pk]\nassert list(Child.objects.values_list('pk', 'parent_id')) == [(other_child.pk, other.pk)]\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Das Issue verlangt dieselbe Rückgabe für beide Leerfälle, legt aber nicht fest, ob das Zähler-Dictionary leer sein muss. Der Reproduktionstest vergleicht daher die vollständigen Rückgaben eines unabhängigen Modells und eines Modells mit eingehender CASCADE-Relation. Der Invariantentest prüft, dass eine tatsächliche Kaskadenlöschung weiterhin beide Modelle korrekt zählt und nicht ausgewählte Zeilen verschont.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "cbaa2457cae8ee1c6770238650d6ad8f57d6ccc31c21ce2aafd5d2c2d27611c2",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T193647Z_b5a2c769",
+    "official_report_path": "results/Archiv/django__django-12747_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-12747_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/query.py b/django/db/models/query.py\nindex d9c9b0db04..007f2bfbeb 100644\n--- a/django/db/models/query.py\n+++ b/django/db/models/query.py\n@@ -737,6 +737,8 @@ class QuerySet:\n \n         # Clear the result cache, in case this QuerySet gets reused.\n         self._result_cache = None\n+        if deleted == 0:\n+            return 0, {}\n         return deleted, _rows_count\n \n     delete.alters_data = True\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 4.241,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Das Issue zeigt zwei unterschiedliche Rückgaben für dieselbe Löschanzahl, legt aber keine der beiden als verbindlich fest. Kläre, welche Pfade in QuerySet.delete() und Collector.delete() den leeren bzw. den mit einem Nullzähler befüllten Zähler erzeugen und welche Rückgabe durch bestehende Tests oder Dokumentation gestützt wird.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 133.519,
+        "agent": "analyst",
+        "agent_message": "**Empfehlung:** `QuerySet.delete()` soll bei insgesamt null gelöschten Objekten einheitlich `(0, {})` zurückgeben. Bei einer positiven Gesamtzahl bleibt das bisherige Zähler-Dictionary unverändert.\n\n**Ursache und Codebelege:**\n- `django/db/models/query.py:734–740`: `QuerySet.delete()` ruft `Collector.collect()` und `Collector.delete()` auf, leert den Ergebnis-Cache und reicht das Tupel unverändert weiter.\n- `django/db/models/deletion.py:240–246, 388–389, 408–411, 445`: Ein fast löschbares QuerySet wird auch ohne Treffer in `fast_deletes` eingereiht. Liefert `_raw_delete()` null, legt `deleted_counter[label] += count` trotzdem den Label-Eintrag an. Beim regulären Sammelpfad endet `collect()` ohne gefundene Objekte dagegen vor der Kaskadensuche; ohne vorgemerkte Löschungen bleibt der Zähler leer. Entscheidend ist also der gewählte Löschpfad, nicht pauschal das Vorhandensein eines Fremdschlüssels.\n- `django/db/models/deletion.py:391–398, 424–429`: Auch der separate Einzelobjekt-Kurzpfad und die reguläre Batch-Löschung können bei einem SQL-Zähler von null einen Label-Eintrag erzeugen.\n\n**Reparaturanweisung:** In `QuerySet.delete()` unmittelbar nach dem Leeren des Caches (`query.py:738–740`) bei `deleted == 0` `(0, {})` zurückgeben, andernfalls das Collector-Ergebnis unverändert weiterreichen. Damit sind beide gemeldeten Leerfälle und ausgeführte Löschungen ohne betroffene Zeilen abgedeckt, ohne SQL, Signale oder `Model.delete()` zu verändern. Nicht sämtliche Nullzähler aus erfolgreichen Kaskaden herausfiltern: Das wäre eine zusätzliche Verhaltensänderung.\n\n**Test- und Dokumentationsbefund:** `tests/delete/tests.py:507–531` prüft die Gesamtzahl beim einfachen Löschen und greift bei einer Kaskade direkt auf erwartete Modellschlüssel zu. Der Test legt die Rückgabe bei **insgesamt null** Löschungen nicht fest. Ob seine Kaskadendaten tatsächlich einen Nullzähler erwarten, wurde nicht abschließend verifiziert. Eine ausdrückliche Dokumentationsvorgabe für den Nullfall wurde nicht gefunden. `(0, {})` ist daher eine begründete Reparaturentscheidung, kein nachgewiesener bestehender Vertrag.\n\n**Änderungsstand:** Kein Patch erstellt, keine Dateien geändert, keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "list_files",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-7b398951ea2e3d99",
+          "status": "complete",
+          "summary_chars": 2203
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 137.208,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-7b398951ea2e3d99] erklärt die Abweichung konkret: Der Fast-Delete-Pfad legt auch bei null betroffenen Zeilen einen Modellschlüssel an, der reguläre Sammelpfad ohne Treffer dagegen nicht. Da noch kein Patch vorliegt, soll der Coder die Rückgabe von QuerySet.delete() nach dem Leeren des Caches bei einer Gesamtsumme von null auf (0, {}) vereinheitlichen und beide Löschpfade mit Regressionstests abdecken. Rückgaben bei positiver Gesamtsumme und Model.delete() sollen unverändert bleiben.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7b398951ea2e3d99",
+          "report_ids_in_prompt": [
+            "a1-7b398951ea2e3d99"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2582,
+          "text_sha256": "645dc908d911ff2f3931ed58f21a364d0885ad698eab2d7985cbc24900299ba3",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 147.496,
+        "agent": "coder",
+        "agent_message": "`django/db/models/query.py` geändert: `QuerySet.delete()` gibt nach dem Leeren des Ergebnis-Caches einheitlich `(0, {})` zurück, wenn insgesamt keine Objekte gelöscht wurden. Das gilt sowohl für den Fast-Delete-Pfad als auch für den regulären Sammelpfad.\n\nBei einer positiven Gesamtzahl bleibt das bisherige Zähler-Dictionary unverändert. `Model.delete()` ist nicht betroffen.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurden keine Regressionstests hinzugefügt oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7b398951ea2e3d99",
+          "report_ids_in_prompt": [
+            "a1-7b398951ea2e3d99"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2582,
+          "text_sha256": "645dc908d911ff2f3931ed58f21a364d0885ad698eab2d7985cbc24900299ba3",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 150.725,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, ungeprüfte Patch setzt die Empfehlung aus [a1-7b398951ea2e3d99] um: Nach dem Leeren des QuerySet-Caches vereinheitlicht er nur bei insgesamt null Löschungen die Rückgabe auf (0, {}). Der Reviewer soll unabhängig prüfen, dass leere QuerySets sowohl im Fast-Delete- als auch im regulären Collector-Pfad dieses Ergebnis liefern und dass erfolgreiche einfache und kaskadierende Löschungen ihre bisherigen Zähler behalten.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7b398951ea2e3d99",
+          "report_ids_in_prompt": [
+            "a1-7b398951ea2e3d99"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2582,
+          "text_sha256": "645dc908d911ff2f3931ed58f21a364d0885ad698eab2d7985cbc24900299ba3",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 198.863,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die Inkonsistenz an der Rückgabegrenze von QuerySet.delete(): Meldet der Collector insgesamt null Löschungen, gibt die Methode nach dem Leeren des Ergebnis-Caches stets (0, {}) zurück. Bei positiver Gesamtzahl reicht sie beide Werte unverändert weiter.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7b398951ea2e3d99",
+          "report_ids_in_prompt": [
+            "a1-7b398951ea2e3d99"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2582,
+          "text_sha256": "645dc908d911ff2f3931ed58f21a364d0885ad698eab2d7985cbc24900299ba3",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 201.924,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den aktuellen Patch akzeptiert. Der Diff vereinheitlicht die Rückgabe von QuerySet.delete() nach dem Leeren des Ergebnis-Caches für alle Löschpfade mit insgesamt null Löschungen auf (0, {}). Bei positiver Gesamtzahl bleiben die Modellzähler unverändert. Diff und Review zeigen keinen konkreten weiteren Änderungsbedarf.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7b398951ea2e3d99",
+          "report_ids_in_prompt": [
+            "a1-7b398951ea2e3d99"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2582,
+          "text_sha256": "645dc908d911ff2f3931ed58f21a364d0885ad698eab2d7985cbc24900299ba3",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T19:36:47.137777+00:00"
+}

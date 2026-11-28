@@ -1,0 +1,445 @@
+{
+  "run_id": "20261127T210843Z_7c686068",
+  "timestamp_utc": "2026-11-27T21:08:43.478269+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-15400",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "4c76ffc2d6c77c850b4bef8d9acc197d11c47937",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 31655,
+    "output_tokens": 3045,
+    "total_tokens": 34700,
+    "model_calls": 11,
+    "duration_seconds": 64.968,
+    "agent_duration_seconds": 2.506,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 889,
+        "output_tokens": 54
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1036,
+        "output_tokens": 107
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3076,
+        "output_tokens": 66
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3506,
+        "output_tokens": 33
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3775,
+        "output_tokens": 423
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1766,
+        "output_tokens": 78
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3236,
+        "output_tokens": 119
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3381,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3566,
+        "output_tokens": 95
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2376,
+        "output_tokens": 726
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5048,
+        "output_tokens": 1329
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 520,
+      "read_file": 13816,
+      "replace_text": 68,
+      "get_git_diff": 577
+    },
+    "tool_calls": 12,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 7,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 12282,
+        "output_tokens": 683,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 11949,
+        "output_tokens": 307,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2376,
+        "output_tokens": 726,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5048,
+        "output_tokens": 1329,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch ergänzt die fehlende Rechtsaddition in SimpleLazyObject. Die Methode initialisiert den gekapselten Wert bei Bedarf und überlässt die Addition mit unveränderter Operandenreihenfolge Python. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich `SimpleLazyObject.__radd__` in `django/utils/functional.py:408–411`. Das entspricht dem angefragten Verhalten für `links + proxy`; weder `proxy + rechts` noch andere Wrapper oder Sondermethoden werden erweitert.",
+      "analyst_constraints": "Die wesentlichen Analystenwarnungen sind im Code berücksichtigt: Die Initialisierung ist an `empty` gebunden, der linke Operand bleibt links, und die Methode ruft weder ein nicht vorhandenes `operator.radd` noch direkt `__radd__` am gekapselten Wert auf. Die innere Addition behält damit die normale Python-Methodenauflösung und deren Fehlerverhalten bei.",
+      "regression_risks": "Der Diff ändert weder die Factory-Speicherung noch `__repr__` oder die bestehende Stringkonvertierung. Die neue Methode greift nur, wenn Python die reflektierte Addition aufruft; verarbeitet der linke Operand den Proxy bereits selbst, erzwingt der Patch keine Auswertung. Fehler der Factory oder der inneren Addition werden nicht abgefangen.",
+      "counterexample": "Bei `1 + SimpleLazyObject(lambda: [])` initialisiert die neue Methode den Proxy beim ersten reflektierten Aufruf und wertet anschließend `1 + []` aus. Diese Addition löst den üblichen `TypeError` aus, nicht einen `AttributeError` wegen eines fehlenden `list.__radd__`. Die bereits erfolgreich erzeugte Liste bleibt gespeichert; ein weiterer Versuch ruft die Factory nicht erneut auf.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Zahlentest prüft mit den Ergebnis- und Zähler-Assertions die verzögerte Initialisierung, beide Summen und die Wiederverwendung des Werts; der Baseline-TypeError beim ersten Ausdruck reproduziert die fehlende Rechtsaddition, der Kandidat besteht. Der Stringtest prüft mit der exakten Gleichheit zu `prefix-suffix` sowohl die Reihenfolge als auch die Verkettung mit einem gekapselten Typ ohne `__radd__`; der Baseline-TypeError passt zum fehlenden Proxy-Einstieg, der Kandidat besteht. Der `repr`/`str`-Test prüft mit Zähler- und Wert-Assertions, dass `repr()` nicht auswertet und `str()` den Wert einmal erzeugt und wiederverwendet. Sein PASS/PASS belegt nur diese Invariante, nicht die Reparatur. Der Fall inkompatibler Operanden ist statisch beurteilt, nicht durch diese internen Tests abgedeckt.",
+      "requirement_checks": [
+        {
+          "requirement": "SimpleLazyObject stellt für `links + proxy` eine reflektierte Additionsmethode bereit.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/utils/functional.py:408–411` definiert `__radd__` direkt auf `SimpleLazyObject`; beide internen Reproduktionen scheitern auf der Baseline und bestehen auf dem Kandidaten.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Addition funktioniert auch ohne `__radd__` am gekapselten Typ, wenn der linke Operand dessen Wert addieren kann.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/utils/functional.py:411` verwendet den Additionsoperator statt eines direkten Attributzugriffs auf den gekapselten Wert; die String-Reproduktion deckt diesen Fall ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein noch nicht ausgewerteter Proxy wird beim reflektierten Aufruf initialisiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/utils/functional.py:409–410` ruft `_setup()` bei `_wrapped is empty` auf; Zeile 406 speichert den Factory-Rückgabewert.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei weiteren Additionen mit einem bereits gespeicherten Wert wird die Factory nicht erneut aufgerufen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/utils/functional.py:409–411` überspringt `_setup()` für einen Wert ungleich dem Sentinel und verwendet `_wrapped` direkt; der Zahlentest prüft den Aufrufzähler nach beiden Additionen.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei nicht kommutativer Addition bleibt der ursprüngliche linke Operand links.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/utils/functional.py:411` berechnet `other + self._wrapped`; der Stringtest prüft die konkrete Präfix-Suffix-Reihenfolge.",
+          "critical": true
+        },
+        {
+          "requirement": "Inkompatible Operanden lösen den normalen Additionsfehler aus, nicht einen Attributfehler wegen einer fehlenden reflektierten Methode.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/utils/functional.py:411` führt die innere Addition ohne Attributabfrage oder Ausnahmeumwandlung aus. Ist die Operation wie bei `1 + []` nicht unterstützt, folgt daraus der normale `TypeError`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reparatur bleibt auf die Rechtsaddition von SimpleLazyObject beschränkt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Block fügt `django/utils/functional.py:408–411` in `SimpleLazyObject` hinzu. `LazyObject`, `lazy()` und eine Implementierung von `__add__` sind nicht Teil der Änderung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/utils/functional.py"
+      ],
+      "code_context_chars": 1278,
+      "code_context_sha256": "8dcb063f29f1a7c9f42aed974d4125c8e0004c1bf96e2ae59e345fd2491ed91e",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-f13f4c95e4d8d772",
+        "report_ids_in_prompt": [
+          "a1-f13f4c95e4d8d772"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1936,
+        "text_sha256": "15cc11994662248fa0a880753a2920c4979f6d683c4b017c8289f24ab3a91e29",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "rechtsaddition_initialisiert_einmal",
+          "category": "reproduction",
+          "requirement": "Die Issue verlangt, dass ein SimpleLazyObject als rechter Operand zur Addition beiträgt. Bei einem gekapselten Wert von 7 müssen `5 + proxy` und `20 + proxy` die Ergebnisse 12 und 27 liefern; die Factory darf dabei insgesamt nur einmal laufen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-vv61ev5n/check.py\", line 11, in <module>\n    assert 5 + proxy == 12\nTypeError: unsupported operand type(s) for +: 'int' and 'SimpleLazyObject'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "stringverkettung_bewahrt_operandenreihenfolge",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss die Rechtsaddition auch funktionieren, wenn der gekapselte Typ kein `__radd__` bereitstellt. Bei Stringverkettung muss der linke String vor dem gekapselten String stehen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ma37dz03/check.py\", line 4, in <module>\n    result = 'prefix-' + proxy\nTypeError: can only concatenate str (not \"SimpleLazyObject\") to str\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "repr_bleibt_lazy_und_str_nutzt_gespeicherten_wert",
+          "category": "invariant",
+          "requirement": "Der Baseline-Code beschreibt `repr()` ausdrücklich als auswertungsfrei. Die bestehende Stringkonvertierung soll anschließend den gekapselten Wert liefern und bei Wiederholung keine weitere Factory-Auswertung auslösen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e91a8c4d0fe261a474724be9453c6ea2a81b582f643aba6c180cfacfb3ce26f6",
+      "generated_tests": [
+        {
+          "name": "rechtsaddition_initialisiert_einmal",
+          "category": "reproduction",
+          "requirement": "Die Issue verlangt, dass ein SimpleLazyObject als rechter Operand zur Addition beiträgt. Bei einem gekapselten Wert von 7 müssen `5 + proxy` und `20 + proxy` die Ergebnisse 12 und 27 liefern; die Factory darf dabei insgesamt nur einmal laufen.",
+          "sha256": "5ece08bac381f2f6682055d64513b412cd268ccd309303f926c7c52661668b4a",
+          "code": "from django.utils.functional import SimpleLazyObject\n\ncalls = []\n\ndef make_value():\n    calls.append('called')\n    return 7\n\nproxy = SimpleLazyObject(make_value)\nassert calls == []\nassert 5 + proxy == 12\nassert calls == ['called']\nassert 20 + proxy == 27\nassert calls == ['called']\n"
+        },
+        {
+          "name": "stringverkettung_bewahrt_operandenreihenfolge",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss die Rechtsaddition auch funktionieren, wenn der gekapselte Typ kein `__radd__` bereitstellt. Bei Stringverkettung muss der linke String vor dem gekapselten String stehen.",
+          "sha256": "7824a8ae664be6eaa6e20720482250cb28d3c1ad04218ad6157524e84f16390c",
+          "code": "from django.utils.functional import SimpleLazyObject\n\nproxy = SimpleLazyObject(lambda: 'suffix')\nresult = 'prefix-' + proxy\nassert result == 'prefix-suffix', result\n"
+        },
+        {
+          "name": "repr_bleibt_lazy_und_str_nutzt_gespeicherten_wert",
+          "category": "invariant",
+          "requirement": "Der Baseline-Code beschreibt `repr()` ausdrücklich als auswertungsfrei. Die bestehende Stringkonvertierung soll anschließend den gekapselten Wert liefern und bei Wiederholung keine weitere Factory-Auswertung auslösen.",
+          "sha256": "c914725a55f4ad5a50cd2fb3b73bf31237c15cfd6360a78977c5838c3049dbf5",
+          "code": "from django.utils.functional import SimpleLazyObject\n\ncalls = []\n\ndef make_value():\n    calls.append('called')\n    return 'payload'\n\nproxy = SimpleLazyObject(make_value)\nrepr(proxy)\nassert calls == []\nassert str(proxy) == 'payload'\nassert calls == ['called']\nassert str(proxy) == 'payload'\nassert calls == ['called']\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Beide Reproduktionen prüfen den öffentlichen Ausdruck `links + proxy`. Der Zahlenfall prüft das Ergebnis und die einmalige Initialisierung. Die Stringverkettung prüft zusätzlich die Operandenreihenfolge und zeigt, dass die Addition auch dann funktionieren muss, wenn der gekapselte Typ kein eigenes `__radd__` hat. Der Invariantentest schützt die bestehende verzögerte Initialisierung bei `repr()` und `str()`.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "a3e87eef5ab79ca19147a359c2ab74998463f280d994f7cc7c60e0896b47c70d",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T210950Z_49733064",
+    "official_report_path": "results/Archiv/django__django-15400_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-15400_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/utils/functional.py b/django/utils/functional.py\nindex 9e1be0fe0f..d1b0d98ea7 100644\n--- a/django/utils/functional.py\n+++ b/django/utils/functional.py\n@@ -405,6 +405,11 @@ class SimpleLazyObject(LazyObject):\n     def _setup(self):\n         self._wrapped = self._setupfunc()\n \n+    def __radd__(self, other):\n+        if self._wrapped is empty:\n+            self._setup()\n+        return other + self._wrapped\n+\n     # Return a meaningful representation of the lazy object for debugging\n     # without evaluating the wrapped object.\n     def __repr__(self):\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 19.771,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `django/utils/functional.py` definiert weder `SimpleLazyObject` noch seine Basisklasse `LazyObject` ein `__radd__`. Bei `links + proxy` sucht Python die reflektierte Sondermethode am Typ des Proxys. Die allgemeine Weiterleitung über `LazyObject.__getattr__` (Zeile 289) greift dabei nicht. Das vorhandene `__radd__` in Zeile 197 gehört zur separaten Implementierung von `lazy()`.\n\n**Reparatur:** `__radd__` direkt in `SimpleLazyObject` ergänzen. Wie `new_method_proxy` (Zeilen 263–269) soll die Methode `_setup()` nur aufrufen, wenn `_wrapped is empty`. Anschließend soll sie die Addition in der ursprünglichen Operandenreihenfolge ausführen:\n\n```python\ndef __radd__(self, other):\n    if self._wrapped is empty:\n        self._setup()\n    return other + self._wrapped\n```\n\n`operator.radd` existiert nicht, und ein direkter Zugriff auf `self._wrapped.__radd__` würde die normale Additionsauflösung umgehen. Der Ausdruck `other + self._wrapped` funktioniert auch dann, wenn der gekapselte Typ kein `__radd__` hat, aber der linke Operand die Addition unterstützt.\n\n**Randfälle:** Der erste reflektierte Aufruf initialisiert den Proxy; weitere Aufrufe verwenden den bereits gespeicherten Wert. Bei nicht kommutativen Operationen wie String- oder Listenverkettung muss der linke Operand links bleiben. Nicht unterstützte Operanden sollen den üblichen `TypeError` der Addition auslösen, keinen `AttributeError` wegen eines fehlenden `__radd__`. Die Issue verlangt weder `proxy + rechts` noch eine Erweiterung von `LazyObject` für alle Unterklassen.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-f13f4c95e4d8d772",
+          "status": "complete",
+          "summary_chars": 1557
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 31.066,
+        "agent": "coder",
+        "agent_message": "`SimpleLazyObject` implementiert jetzt `__radd__` in `django/utils/functional.py`. Bei `links + proxy` initialisiert die Methode den Proxy nur bei Bedarf und wertet anschließend `links + self._wrapped` aus. Dadurch bleiben die Operandenreihenfolge und das normale Python-Verhalten bei nicht unterstützten Additionen erhalten.\n\n`LazyObject` blieb unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f13f4c95e4d8d772",
+          "report_ids_in_prompt": [
+            "a1-f13f4c95e4d8d772"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1936,
+          "text_sha256": "15cc11994662248fa0a880753a2920c4979f6d683c4b017c8289f24ab3a91e29",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 64.967,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch ergänzt die fehlende Rechtsaddition in SimpleLazyObject. Die Methode initialisiert den gekapselten Wert bei Bedarf und überlässt die Addition mit unveränderter Operandenreihenfolge Python. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f13f4c95e4d8d772",
+          "report_ids_in_prompt": [
+            "a1-f13f4c95e4d8d772"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1936,
+          "text_sha256": "15cc11994662248fa0a880753a2920c4979f6d683c4b017c8289f24ab3a91e29",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T21:09:50.332271+00:00"
+}

@@ -1,0 +1,445 @@
+{
+  "run_id": "20261127T214658Z_7bb18c2b",
+  "timestamp_utc": "2026-11-27T21:46:58.380249+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-16041",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "6df9398cce063874ae4d59db126d4adacb0fa8d3",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 30747,
+    "output_tokens": 4100,
+    "total_tokens": 34847,
+    "model_calls": 11,
+    "duration_seconds": 85.632,
+    "agent_duration_seconds": 3.649,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1018,
+        "output_tokens": 92
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1261,
+        "output_tokens": 85
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2330,
+        "output_tokens": 180
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2819,
+        "output_tokens": 76
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3946,
+        "output_tokens": 442
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1922,
+        "output_tokens": 33
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2908,
+        "output_tokens": 196
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3130,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3328,
+        "output_tokens": 80
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2458,
+        "output_tokens": 993
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5627,
+        "output_tokens": 1908
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1159,
+      "read_file": 12896,
+      "replace_text": 66,
+      "get_git_diff": 722
+    },
+    "tool_calls": 13,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 5,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 11374,
+        "output_tokens": 875,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 11288,
+        "output_tokens": 324,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2458,
+        "output_tokens": 993,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5627,
+        "output_tokens": 1908,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die doppelte Übergabe von `empty_permitted` ist behoben: `BaseFormSet.empty_form` entfernt den Schlüssel aus einer lokalen Kopie der Formularargumente und übergibt dem Konstruktor genau einmal `empty_permitted=True` (`django/forms/formsets.py:259–269`). Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf `BaseFormSet.empty_form`. Er ignoriert beide expliziten Werte nur für das Vorlagenformular. Reguläre Formulare sind vom Diff nicht betroffen. `BaseModelFormSet` erbt von `BaseFormSet`; der konkrete Factory-Aufruf aus dem Issue wurde im internen Reproduktionstest jedoch nicht verwendet.",
+      "analyst_constraints": "Die Warnung vor der Mutation eines von `get_form_kwargs(None)` wiederverwendeten Mappings ist berücksichtigt: `dict(...)` erzeugt vor `pop()` eine lokale Kopie. Die Baseline übergibt bei beiden expliziten Werten dasselbe Schlüsselwort doppelt, was beim Python-Aufruf einen `TypeError` auslöst. Der sichtbare Template-Ausschnitt fängt zwar einen `KeyError` beim Indexzugriff ab, belegt ihn aber nicht als eigentliche Absturzursache.",
+      "regression_risks": "Ohne den Schlüssel ändert `pop(..., None)` nichts. Die flache Kopie erhält die übrigen Werte unverändert; Platzhalterpräfix, Renderer, deaktiviertes HTML-Pflichtattribut und Feldaufbau bleiben erhalten. Der reguläre Konstruktionspfad wird nicht geändert. Der interne Invariantentest deckt davon gezielt die Validierung eines gebundenen Zusatzformulars ab, nicht sämtliche regulären Formularvarianten.",
+      "counterexample": "Wenn ein überschriebenes `get_form_kwargs()` für `None` und `0` dasselbe Mapping mit `empty_permitted=False` zurückgibt, entfernt der Zugriff auf `empty_form` den Schlüssel nur aus der Kopie. Das Vorlagenformular erhält `True`, und das ursprüngliche Mapping enthält für das reguläre Formular weiterhin `False`. Das folgt aus dem sichtbaren Kontrollfluss und wurde nicht eigens getestet.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Reproduktionstest rendert `{{ formset.empty_form }}` für `False` und `True` und prüft jeweils den Feldnamen mit `__prefix__`, den weitergereichten Initialwert und `empty_permitted is True`. FAIL auf der Baseline passt zur statisch belegten doppelten Schlüsselwortübergabe; der gekürzte Traceback allein bestätigt den Ausnahmetyp nicht. Die Baseline bricht beim ersten Wert (`False`) ab, während der Kandidat laut Bericht beide Iterationen besteht. Der interne Invariantentest prüft für ein unverändertes gebundenes Zusatzformular den Pflichtfeldfehler bei `False` und die Fehlerfreiheit bei `True`. PASS/PASS belegt den Erhalt dieser Invariante, nicht die Reparatur. Die Reproduktion verwendet ein normales Formset, keinen ModelFormSet-End-to-End-Fall.",
+      "requirement_checks": [
+        {
+          "requirement": "`formset.empty_form` lässt sich sowohl mit `form_kwargs={'empty_permitted': True}` als auch mit `False` rendern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:260–269` beseitigt die Schlüsselwortkollision für beide Werte; der interne Kandidatenlauf prüft erfolgreiches Template-Rendering für beide.",
+          "critical": true
+        },
+        {
+          "requirement": "Der vom Aufrufer gesetzte Wert wird für das Vorlagenformular ignoriert; dieses erhält weiterhin `empty_permitted=True`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:261` entfernt den Aufruferwert unabhängig von seinem Inhalt; Zeile 265 setzt `True` fest.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reparatur greift im gemeinsam genutzten `empty_form`-Pfad auch für ModelFormSets.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Die Korrektur liegt in `BaseFormSet.empty_form` (`django/forms/formsets.py:258–271`); `BaseModelFormSet` erbt von `BaseFormSet` (`django/forms/models.py:647`). Die Factory-Verdrahtung ist im Ausschnitt nicht sichtbar, und der interne Test verwendet ein normales Formset.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein fehlender `empty_permitted`-Schlüssel bleibt zulässig.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:261` verwendet einen Default für `pop()`; der Konstruktor erhält in Zeile 265 weiterhin `True`.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein von `get_form_kwargs(None)` zurückgegebenes, wiederverwendetes Mapping wird nicht mutiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:260–261` kopiert das Mapping vor dem Entfernen des Schlüssels.",
+          "critical": false
+        },
+        {
+          "requirement": "Andere über `get_form_kwargs(None)` gelieferte Formularargumente werden unverändert weitergereicht.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:260–267` entfernt nur `empty_permitted` und expandiert die restliche Kopie; der interne Reproduktionstest prüft dies konkret anhand von `initial`.",
+          "critical": false
+        },
+        {
+          "requirement": "Das Vorlagenformular behält den `__prefix__`-Platzhalter.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:264` behält `self.add_prefix(\"__prefix__\")` bei; der interne Reproduktionstest prüft den resultierenden HTML-Feldnamen.",
+          "critical": false
+        },
+        {
+          "requirement": "`add_fields(form, None)` wird weiterhin aufgerufen, und die Property gibt das erzeugte Formular zurück.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/forms/formsets.py:270–271` enthält unverändert den Feldaufbau und die Rückgabe.",
+          "critical": false
+        },
+        {
+          "requirement": "Reguläre Formulare berücksichtigen weiterhin explizite `empty_permitted`-Werte.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk betrifft `empty_form` (`django/forms/formsets.py:258–271`). Der interne PASS/PASS-Invariantentest bestätigt für ein unverändertes gebundenes Zusatzformular den Pflichtfeldfehler bei `False` und die Fehlerfreiheit bei `True`.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/forms/formsets.py",
+        "django/template/base.py",
+        "django/forms/models.py"
+      ],
+      "code_context_chars": 2682,
+      "code_context_sha256": "418961006cec6f4a0cbe03e3b2e544f8be67699a8f1b336136a8ff5ce9ab087b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-4ac2c383d4f5520f",
+        "report_ids_in_prompt": [
+          "a1-4ac2c383d4f5520f"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2060,
+        "text_sha256": "5e1339f64cb9b85ba01e124eda8263221bc23c68cec72f23499d04b0a9d361d0",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "empty_form_ignoriert_beide_expliziten_werte",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss sich `formset.empty_form` mit `empty_permitted=True` und mit `empty_permitted=False` rendern lassen. Das Vorlagenformular bleibt in beiden Fällen leer erlaubt, behält den `__prefix__`-Platzhalter und erhält weiterhin andere Formularargumente.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": " _render\n    return self.nodelist.render(context)\n  File \"/testbed/django/template/base.py\", line 1005, in render\n    return SafeString(\"\".join([node.render_annotated(context) for node in self]))\n  File \"/testbed/django/template/base.py\", line 1005, in <listcomp>\n    return SafeString(\"\".join([node.render_annotated(context) for node in self]))\n  File \"/testbed/django/template/base.py\", line 966, in render_annotated\n    return self.render(context)",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "regulaeres_zusatzformular_beachtet_empty_permitted",
+          "category": "invariant",
+          "requirement": "Die Issue-Erwartung gilt nur für `empty_form`. Bei einem regulären gebundenen Zusatzformular ohne Eingabe muss `empty_permitted=False` zur Pflichtfeldvalidierung führen, während `empty_permitted=True` das unveränderte leere Formular erlaubt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:02bf0d9ff07608b9aea501380f294e5330ae6ffec2bc2c611503654bfa0fa7a0",
+      "generated_tests": [
+        {
+          "name": "empty_form_ignoriert_beide_expliziten_werte",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss sich `formset.empty_form` mit `empty_permitted=True` und mit `empty_permitted=False` rendern lassen. Das Vorlagenformular bleibt in beiden Fällen leer erlaubt, behält den `__prefix__`-Platzhalter und erhält weiterhin andere Formularargumente.",
+          "sha256": "c319f887009b66c750dcc87ab3d6decc6cdf96f7f03914e46c1d70e3757bc870",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(SECRET_KEY='test-key', USE_I18N=False)\ndjango.setup()\n\nfrom django import forms\nfrom django.forms import formset_factory\nfrom django.template import Context, Engine\n\n\nclass TitleForm(forms.Form):\n    title = forms.CharField()\n\n\nFormSet = formset_factory(TitleForm)\ntemplate = Engine().from_string('{{ formset.empty_form }}')\n\nfor explicit_value in (False, True):\n    formset = FormSet(prefix='items', form_kwargs={\n        'empty_permitted': explicit_value,\n        'initial': {'title': 'Template title'},\n    })\n    html = template.render(Context({'formset': formset}))\n    assert 'name=\"items-__prefix__-title\"' in html, html\n    assert 'value=\"Template title\"' in html, html\n    assert formset.empty_form.empty_permitted is True, explicit_value\n"
+        },
+        {
+          "name": "regulaeres_zusatzformular_beachtet_empty_permitted",
+          "category": "invariant",
+          "requirement": "Die Issue-Erwartung gilt nur für `empty_form`. Bei einem regulären gebundenen Zusatzformular ohne Eingabe muss `empty_permitted=False` zur Pflichtfeldvalidierung führen, während `empty_permitted=True` das unveränderte leere Formular erlaubt.",
+          "sha256": "dabe5e4f6519bb69f06ed4b56f318f64e2443a2d0bd738281c2916281b27033f",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(SECRET_KEY='test-key', USE_I18N=False)\ndjango.setup()\n\nfrom django import forms\nfrom django.forms import formset_factory\n\n\nclass TitleForm(forms.Form):\n    title = forms.CharField()\n\n\nFormSet = formset_factory(TitleForm, extra=1)\ndata = {'items-TOTAL_FORMS': '1', 'items-INITIAL_FORMS': '0',\n        'items-0-title': ''}\n\nstrict = FormSet(data=data, prefix='items', form_kwargs={'empty_permitted': False})\nassert not strict.is_valid()\nassert strict.forms[0].has_error('title', 'required'), strict.forms[0].errors\n\npermissive = FormSet(data=data, prefix='items', form_kwargs={'empty_permitted': True})\nassert permissive.is_valid(), permissive.errors\nassert not permissive.forms[0].errors, permissive.forms[0].errors\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest rendert `formset.empty_form` über ein Django-Template. Ein normales Formset genügt, weil der fehlerhafte Aufruf in `BaseFormSet.empty_form` liegt. Der Baseline-Code übergibt `empty_permitted` für beide expliziten Werte doppelt; der Test prüft deshalb erfolgreiches Rendering statt des im Issue genannten Ausnahmetyps. Der Invariantentest stellt sicher, dass die Einstellung bei regulären Formularen weiterhin die Validierung steuert.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "b978b40baeda7843f5e01540928e4c1a2b195f4f3268163e03dac937c4954235",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T214825Z_a1eb038d",
+    "official_report_path": "results/Archiv/django__django-16041_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-16041_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/forms/formsets.py b/django/forms/formsets.py\nindex 57676428ff..3849433c7f 100644\n--- a/django/forms/formsets.py\n+++ b/django/forms/formsets.py\n@@ -257,12 +257,14 @@ class BaseFormSet(RenderableFormMixin):\n \n     @property\n     def empty_form(self):\n+        form_kwargs = dict(self.get_form_kwargs(None))\n+        form_kwargs.pop(\"empty_permitted\", None)\n         form = self.form(\n             auto_id=self.auto_id,\n             prefix=self.add_prefix(\"__prefix__\"),\n             empty_permitted=True,\n             use_required_attribute=False,\n-            **self.get_form_kwargs(None),\n+            **form_kwargs,\n             renderer=self.renderer,\n         )\n         self.add_fields(form, None)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 23.559,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `BaseFormSet.empty_form` in `django/forms/formsets.py:258–269` übergibt `empty_permitted=True` fest an den Formularkonstruktor und expandiert zusätzlich `**self.get_form_kwargs(None)`. Da `get_form_kwargs()` standardmäßig `form_kwargs` kopiert, wird dasselbe Schlüsselwort bei `True` wie bei `False` doppelt übergeben. Python löst dabei einen `TypeError` aus, bevor der Konstruktor läuft. Der gemeldete `KeyError` ist anhand der Issue allein nicht eindeutig zuzuordnen: Die Template-Auflösung fängt einen `KeyError` beim Indexzugriff ab und versucht danach den Attributzugriff, der die Property auswertet (`django/template/base.py:879–894`).\n\n**Reparatur:** Nur `BaseFormSet.empty_form` ändern. Das Ergebnis von `get_form_kwargs(None)` lokal kopieren und daraus `empty_permitted` mit `pop(\"empty_permitted\", None)` entfernen. Dann wie bisher `empty_permitted=True` und die übrigen Formularargumente übergeben. Die lokale Kopie verhindert auch bei überschriebenem `get_form_kwargs()`, dass ein wiederverwendetes Mapping verändert wird. `modelformset_factory()` verwendet standardmäßig `BaseModelFormSet`, das von `BaseFormSet` erbt (`django/forms/models.py:647, 999–1004`); dort ist keine separate Änderung nötig.\n\n**Randfälle:** Bei `True`, `False` oder fehlendem Schlüssel soll `empty_form` mit `empty_permitted=True` erzeugt werden. Andere Formularargumente, der `__prefix__`-Platzhalter und `add_fields(form, None)` bleiben unverändert. Reguläre Formulare müssen die explizite Einstellung weiterhin berücksichtigen: Ihr separater Pfad ruft `get_form_kwargs(i)` auf und übernimmt die Werte mit `defaults.update(kwargs)` (`django/forms/formsets.py:201–208, 239–245`).",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-4ac2c383d4f5520f",
+          "status": "complete",
+          "summary_chars": 1681
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 34.841,
+        "agent": "coder",
+        "agent_message": "Fixed `BaseFormSet.empty_form` in `django/forms/formsets.py`. It now removes `empty_permitted` from a local copy of the form kwargs before passing `empty_permitted=True` to the constructor. This prevents the duplicate-keyword crash whether the caller supplies `True` or `False`.\n\nRegular forms still honor the caller’s setting. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ac2c383d4f5520f",
+          "report_ids_in_prompt": [
+            "a1-4ac2c383d4f5520f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "5e1339f64cb9b85ba01e124eda8263221bc23c68cec72f23499d04b0a9d361d0",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 85.631,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die doppelte Übergabe von `empty_permitted` ist behoben: `BaseFormSet.empty_form` entfernt den Schlüssel aus einer lokalen Kopie der Formularargumente und übergibt dem Konstruktor genau einmal `empty_permitted=True` (`django/forms/formsets.py:259–269`). Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ac2c383d4f5520f",
+          "report_ids_in_prompt": [
+            "a1-4ac2c383d4f5520f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "5e1339f64cb9b85ba01e124eda8263221bc23c68cec72f23499d04b0a9d361d0",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T21:48:25.755010+00:00"
+}

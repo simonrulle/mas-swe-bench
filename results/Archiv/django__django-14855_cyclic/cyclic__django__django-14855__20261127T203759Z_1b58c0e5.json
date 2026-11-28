@@ -1,0 +1,474 @@
+{
+  "run_id": "20261127T203759Z_1b58c0e5",
+  "timestamp_utc": "2026-11-27T20:37:59.095182+00:00",
+  "architecture": "cyclic",
+  "instance_id": "django__django-14855",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 43838,
+    "output_tokens": 6737,
+    "total_tokens": 50575,
+    "model_calls": 12,
+    "duration_seconds": 118.148,
+    "agent_duration_seconds": 2.914,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 928,
+        "output_tokens": 72
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1167,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3415,
+        "output_tokens": 90
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3840,
+        "output_tokens": 53
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3990,
+        "output_tokens": 379
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1786,
+        "output_tokens": 140
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3768,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3875,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4065,
+        "output_tokens": 88
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2426,
+        "output_tokens": 1954
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6240,
+        "output_tokens": 1834
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8338,
+        "output_tokens": 1922
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 794,
+      "read_file": 17321,
+      "replace_text": 73,
+      "get_git_diff": 698
+    },
+    "tool_calls": 16,
+    "tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 9,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 13340,
+        "output_tokens": 704,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 13494,
+        "output_tokens": 323,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2426,
+        "output_tokens": 1954,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14578,
+        "output_tokens": 3756,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den Namespace-Fehler für eingebundene Custom-Admin-Sites: `django/contrib/admin/helpers.py:212–216` übergibt den Namen der Site des Formulars. `django/urls/base.py:54–74` wählt diesen registrierten Instanznamespace, auch wenn parallel eine Standardinstanz namens `admin` existiert. Eine konkrete Abweichung ist nicht belegt; die Reparatur ist statisch nachvollziehbar, aber nicht durch Verhaltenstests bestätigt.",
+    "review_checks": {
+      "issue_alignment": "Der einzige Diff-Hunk betrifft `AdminReadonlyField.get_admin_url()`. Der nicht leere schreibgeschützte Fremdschlüssel erreicht diesen Helper über `django/contrib/admin/helpers.py:246–250`. Die Änderungsroute des Zielmodells bleibt gleich; nur die Wahl der Admin-Site wird präzisiert. Der URL-Präfix ergibt sich weiterhin aus dem URLconf.",
+      "analyst_constraints": "Die Nachlese bestätigt die Wahl der Standardinstanz, den Ausschluss leerer Fremdschlüssel vom Helper-Aufruf und den Wechsel in den Resolver der ausgewählten Site. Fehlt dort die Zielroute und meldet der Resolver `NoReverseMatch`, greift der unveränderte Text-Fallback. Der Routenabgleich innerhalb von `_reverse_with_prefix()` ist nicht im Detail gezeigt. Die Aussage zum Fallback gilt für eine tatsächlich ausgewählte Instanz: Ein unbekannter `current_app`-Name erzwingt laut `django/urls/base.py:56–63` keine Site-Bindung.",
+      "regression_risks": "Für die eingebundene Standard-Site namens `admin` stimmen alte implizite und neue explizite Auswahl überein. Quoting, Linkformatierung und der Ausnahmehandler bleiben unverändert. Dieselbe Site-Auswahl gilt für alle Relationen, die den Helper im gemeinsamen Zweig aufrufen; der separate Many-to-many-Zweig, Widget-Ausgaben und die Darstellung leerer Werte werden nicht geändert.",
+      "counterexample": "Das Zielobjekt existiert, aber sein Modell ist nur auf der Standard-Site registriert. Wird das schreibgeschützte Feld auf der eingebundenen Custom-Site angezeigt, wählt `reverse()` zunächst deren Namespace und wechselt in deren Resolver (`django/urls/base.py:54–74`). Der sichtbare Kontrollfluss probiert danach nicht die Standard-Site. Meldet die Routensuche `NoReverseMatch`, liefert der Helper den Objekttext statt eines Links (`django/contrib/admin/helpers.py:218–219`).",
+      "test_evidence_assessment": "not_verified. `readonly_fk_links_to_custom_site` prüft den richtigen Fehler: Beide Sites bieten dieselbe Zielroute an, und die Assertion verlangt den Custom-Präfix. Ohne `current_app` ist die Standard-URL hier eine plausible Baseline-Abweichung, weil `admin` als Standardinstanz registriert ist. `readonly_fk_preserves_standard_link_and_escaping` prüft eine plausible Baseline-Invariante: Standard-URL, Quoting von `ref/7` und Escaping von `A & B`. Selbst ein bestandener Invariantentest würde die Reparatur nicht nachweisen. Beide Tests brechen auf Baseline und Patch beim Import von `django.conf.urls.url` ab, bevor sie eine Assertion erreichen. Das belegt weder eine Reparatur noch eine Regression.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein nicht leerer schreibgeschützter Fremdschlüssel verlinkt auf die Änderungsseite des Zielobjekts auf der eingebundenen Custom-Site, wenn diese die Zielroute anbietet, auch wenn dieselbe Route auf der Standard-Site existiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:246–250` ruft den Helper auf, der in Z. 212–216 den Site-Namen übergibt. `django/contrib/admin/sites.py:301–303` veröffentlicht ihn als Instanznamespace; `django/urls/base.py:54–74` bevorzugt ihn und wechselt in den zugehörigen Resolver.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Site-Auswahl verwendet den Instanznamen und keinen fest verdrahteten URL-Präfix.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:207–216` behält den Anwendungsnamespace `admin` bei und übergibt `self.model_admin.admin_site.name`; `django/urls/base.py:70–74` übernimmt das URL-Muster aus dem ausgewählten Namespace.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung bleibt auf die URL-Erzeugung im Readonly-Helper beschränkt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk ändert den `reverse()`-Aufruf in `django/contrib/admin/helpers.py:212–216`. Der Widget-Zweig in Z. 233–234 und der Many-to-many-Zweig in Z. 244–245 bleiben unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Die eingebundene Standard-Site namens `admin` behält ihre bisherige Änderungs-URL.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/urls/base.py:54–63` wählt bei explizitem `current_app='admin'` die Instanz `admin`; ohne den Hinweis bleibt derselbe Namespace bestehen, weil `admin` in `app_list` enthalten ist.",
+          "critical": true
+        },
+        {
+          "requirement": "Der URL-Name bezeichnet weiterhin die Änderungsroute des Zielmodells.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:207–210` bildet unverändert `admin:<app_label>_<model_name>_change` aus den Metadaten des Zielmodells.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Primärschlüssel des Zielobjekts wird vor der URL-Auflösung weiterhin gequotet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:214` behält `args=[quote(remote_obj.pk)]` unverändert bei.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei erfolgreicher Auflösung bleiben das HTML-Linkformat und das Escaping des Linktexts unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:217` verwendet denselben `format_html()`-Aufruf mit URL und Zielobjekt; die anschließende Verarbeitung in Z. 253–254 ist unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei `NoReverseMatch` gibt der Helper den Objekttext statt eines Links zurück.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:218–219` fängt die Ausnahme unverändert ab und gibt `str(remote_obj)` zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Fehlt die Zielroute auf der ausgewählten Admin-Site, wird kein Link zu einer anderen Admin-Site erzeugt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/urls/base.py:54–74` wählt einen einzelnen Instanznamespace und wechselt in dessen Resolver; der ausgewiesene Rückgabepunkt in Z. 86 führt die Routensuche darüber aus. Der Helper fängt `NoReverseMatch` ab, ohne eine andere Site zu versuchen (`django/contrib/admin/helpers.py:218–219`).",
+          "critical": true
+        },
+        {
+          "requirement": "Ein leerer Fremdschlüssel erreicht `get_admin_url()` nicht.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`django/contrib/admin/helpers.py:246–252` setzt für den Helper-Aufruf `value is not None` voraus; bei `None` verwendet der sichtbare Zweig `display_for_field()`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/contrib/admin/helpers.py",
+        "django/contrib/admin/sites.py",
+        "django/urls/base.py"
+      ],
+      "code_context_chars": 3054,
+      "code_context_sha256": "39134a30d6c7d64a2a169d09804238de554589fd250c9438fa75256084a3dee2",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "django/urls/base.py",
+        "django/contrib/admin/helpers.py"
+      ],
+      "requested_code_chars": 3970,
+      "requested_code_sha256": "c37681c71f469287451d408afeb025a8ab3b71e50cb657074e9f1c8a6186dc7b",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "django/urls/base.py",
+          "line": 63,
+          "reason": "Die Auswahl mit und ohne `current_app` sowie den anschließenden Resolver-Wechsel prüfen: Custom-Site, unveränderte Standard-Site und Verhalten bei fehlender Zielroute."
+        },
+        {
+          "path": "django/contrib/admin/helpers.py",
+          "line": 245,
+          "reason": "Den Aufruf von `get_admin_url()` aus dem Readonly-Fremdschlüsselzweig und den vorgelagerten Umgang mit leeren Werten prüfen."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "not_verified",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-2557d7ffbe567067",
+        "report_ids_in_prompt": [
+          "a1-2557d7ffbe567067"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1928,
+        "text_sha256": "110d846e9e590326102cfc1ee33384a071b1b5c25d15a1c585c35c818bdf59a6",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "inconclusive",
+      "evidence_level": "not_verified",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "readonly_fk_links_to_custom_site",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss der Link eines schreibgeschützten Fremdschlüssels zur Änderungsseite derselben Admin-Site führen. Wenn beide Sites das Zielmodell registrieren, muss das Feld der Custom-Site /custom-admin/auth/linktarget/42/change/ statt /admin/auth/linktarget/42/change/ ausgeben.",
+          "baseline": "environment_error",
+          "candidate": "environment_error",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-skrvee8e/check.py\", line 15, in <module>\n    from django.conf.urls import url\nImportError: cannot import name 'url' from 'django.conf.urls' (/testbed/django/conf/urls/__init__.py)\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-7sbkqju6/check.py\", line 15, in <module>\n    from django.conf.urls import url\nImportError: cannot import name 'url' from 'django.conf.urls' (/testbed/django/conf/urls/__init__.py)\n",
+          "comparison": "inconclusive_environment"
+        },
+        {
+          "name": "readonly_fk_preserves_standard_link_and_escaping",
+          "category": "invariant",
+          "requirement": "Die Baseline verwendet quote() für den Zielprimärschlüssel und format_html() für den Link. Auf der Standard-Site muss der Fremdschlüssel mit PK ref/7 daher weiterhin auf /admin/auth/linktarget/ref_2F7/change/ zeigen und den Objekttext A & B als A &amp; B ausgeben.",
+          "baseline": "environment_error",
+          "candidate": "environment_error",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-m4d41b_s/check.py\", line 15, in <module>\n    from django.conf.urls import url\nImportError: cannot import name 'url' from 'django.conf.urls' (/testbed/django/conf/urls/__init__.py)\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-qfo8zk4q/check.py\", line 15, in <module>\n    from django.conf.urls import url\nImportError: cannot import name 'url' from 'django.conf.urls' (/testbed/django/conf/urls/__init__.py)\n",
+          "comparison": "inconclusive_environment"
+        }
+      ],
+      "image_id": "sha256:11c07ee9d97e0d9d7ed2766de8bd3f961825ffa9113bd154a7e8780b459d41cc",
+      "generated_tests": [
+        {
+          "name": "readonly_fk_links_to_custom_site",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss der Link eines schreibgeschützten Fremdschlüssels zur Änderungsseite derselben Admin-Site führen. Wenn beide Sites das Zielmodell registrieren, muss das Feld der Custom-Site /custom-admin/auth/linktarget/42/change/ statt /admin/auth/linktarget/42/change/ ausgeben.",
+          "sha256": "983a780fee8366ac62af65708fb5569d9bb95c5db1010f687e7e5838f631b1ca",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY='readonly-link-test',\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[\n        'django.contrib.contenttypes', 'django.contrib.auth',\n        'django.contrib.admin',\n    ],\n)\ndjango.setup()\n\nfrom django import forms\nfrom django.conf.urls import url\nfrom django.contrib.admin import AdminSite, ModelAdmin\nfrom django.contrib.admin.helpers import AdminReadonlyField\nfrom django.db import models\n\n\nclass LinkTarget(models.Model):\n    class Meta:\n        app_label = 'auth'\n\n    def __str__(self):\n        return 'Related object'\n\n\nclass LinkSource(models.Model):\n    target = models.ForeignKey(LinkTarget, on_delete=models.CASCADE)\n\n    class Meta:\n        app_label = 'auth'\n\n\nclass LinkSourceAdmin(ModelAdmin):\n    readonly_fields = ('target',)\n\n\nclass LinkSourceForm(forms.ModelForm):\n    class Meta:\n        model = LinkSource\n        fields = []\n\n\ndefault_site = AdminSite(name='admin')\ncustom_site = AdminSite(name='review_backend')\nfor site in (default_site, custom_site):\n    site.register(LinkTarget)\n    site.register(LinkSource, LinkSourceAdmin)\n\nurlpatterns = [\n    url(r'^admin/', default_site.urls),\n    url(r'^custom-admin/', custom_site.urls),\n]\n\nsource = LinkSource(target=LinkTarget(pk=42))\nmodel_admin = LinkSourceAdmin(LinkSource, custom_site)\nfield = AdminReadonlyField(LinkSourceForm(instance=source), 'target', True, model_admin)\nactual = str(field.contents())\nassert actual == '<a href=\"/custom-admin/auth/linktarget/42/change/\">Related object</a>', actual\n"
+        },
+        {
+          "name": "readonly_fk_preserves_standard_link_and_escaping",
+          "category": "invariant",
+          "requirement": "Die Baseline verwendet quote() für den Zielprimärschlüssel und format_html() für den Link. Auf der Standard-Site muss der Fremdschlüssel mit PK ref/7 daher weiterhin auf /admin/auth/linktarget/ref_2F7/change/ zeigen und den Objekttext A & B als A &amp; B ausgeben.",
+          "sha256": "1e45888912b6cda562ec87a78b404bbe1a10d7ae4c06045e19a76e7186317a07",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(\n    SECRET_KEY='readonly-link-test',\n    ROOT_URLCONF=__name__,\n    INSTALLED_APPS=[\n        'django.contrib.contenttypes', 'django.contrib.auth',\n        'django.contrib.admin',\n    ],\n)\ndjango.setup()\n\nfrom django import forms\nfrom django.conf.urls import url\nfrom django.contrib.admin import AdminSite, ModelAdmin\nfrom django.contrib.admin.helpers import AdminReadonlyField\nfrom django.db import models\n\n\nclass LinkTarget(models.Model):\n    key = models.CharField(primary_key=True, max_length=30)\n\n    class Meta:\n        app_label = 'auth'\n\n    def __str__(self):\n        return 'A & B'\n\n\nclass LinkSource(models.Model):\n    target = models.ForeignKey(LinkTarget, on_delete=models.CASCADE)\n\n    class Meta:\n        app_label = 'auth'\n\n\nclass LinkSourceAdmin(ModelAdmin):\n    readonly_fields = ('target',)\n\n\nclass LinkSourceForm(forms.ModelForm):\n    class Meta:\n        model = LinkSource\n        fields = []\n\n\ndefault_site = AdminSite(name='admin')\ncustom_site = AdminSite(name='review_backend')\nfor site in (default_site, custom_site):\n    site.register(LinkTarget)\n    site.register(LinkSource, LinkSourceAdmin)\n\nurlpatterns = [\n    url(r'^admin/', default_site.urls),\n    url(r'^custom-admin/', custom_site.urls),\n]\n\nsource = LinkSource(target=LinkTarget(pk='ref/7'))\nmodel_admin = LinkSourceAdmin(LinkSource, default_site)\nfield = AdminReadonlyField(LinkSourceForm(instance=source), 'target', True, model_admin)\nactual = str(field.contents())\nassert actual == '<a href=\"/admin/auth/linktarget/ref_2F7/change/\">A &amp; B</a>', actual\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Beide Tests rendern das schreibgeschützte Fremdschlüsselfeld mit echten ModelAdmin- und AdminSite-Instanzen. Da das Zielmodell auf beiden Sites registriert ist, deckt der erste Test eine falsche, aber gültige URL zur Standard-Site auf. Der Instanzname der Custom-Site unterscheidet sich bewusst von ihrem URL-Präfix. Der zweite Test sichert die Standard-URL sowie das bestehende Quoting des Primärschlüssels und das HTML-Escaping des Linktexts ab. Die im Analystenbericht beschriebene Ausweichanzeige bei fehlender Zielroute ist für die Reproduktion nicht erforderlich.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "7c113fe11bfa67ad47de43ed350aab131ae71456dec54707251ac2e79d5de7b9",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "inconclusive",
+    "review_execution_integrity": "test_plan_invalid",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T203958Z_453880a8",
+    "official_report_path": "results/Archiv/django__django-14855_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-14855_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/contrib/admin/helpers.py b/django/contrib/admin/helpers.py\nindex dd154f72ee..dae626b550 100644\n--- a/django/contrib/admin/helpers.py\n+++ b/django/contrib/admin/helpers.py\n@@ -209,7 +209,11 @@ class AdminReadonlyField:\n             remote_field.model._meta.model_name,\n         )\n         try:\n-            url = reverse(url_name, args=[quote(remote_obj.pk)])\n+            url = reverse(\n+                url_name,\n+                args=[quote(remote_obj.pk)],\n+                current_app=self.model_admin.admin_site.name,\n+            )\n             return format_html('<a href=\"{}\">{}</a>', url, remote_obj)\n         except NoReverseMatch:\n             return str(remote_obj)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 21.263,
+        "agent": "analyst",
+        "agent_message": "Ja, der vorgeschlagene `current_app`-Parameter ist die passende Korrektur. Geändert werden muss nur `django/contrib/admin/helpers.py`, in `AdminReadonlyField.get_admin_url()`.\n\n**Ursache:** `AdminSite.urls` verwendet `admin` als Anwendungsnamespace und `self.name` als Instanznamespace (`django/contrib/admin/sites.py:301–303`). Der Aufruf `reverse('admin:…', ...)` in `helpers.py:206–215` gibt keine Instanz vor. Wenn die Standardinstanz `admin` parallel eingebunden ist, kann der Resolver deshalb deren URL liefern, obwohl das Formular zur benutzerdefinierten Site gehört (`django/urls/base.py:50–63`).\n\n**Reparatur:** Den bestehenden Aufruf wie vorgeschlagen ergänzen:\n\n```python\nurl = reverse(\n    url_name,\n    args=[quote(remote_obj.pk)],\n    current_app=self.model_admin.admin_site.name,\n)\n```\n\nDamit wird die Site des Formulars gewählt, ohne den URL-Präfix fest zu verdrahten. `ModelAdmin.response_add()` verwendet dasselbe Muster (`django/contrib/admin/options.py:1185–1195`). URL-Name, Primärschlüssel-Quoting und `NoReverseMatch`-Fallback bleiben unverändert.\n\n**Randfälle:** Ist das Zielmodell auf beiden Sites registriert, soll der Link aus der benutzerdefinierten Site auf deren Änderungsseite führen; auf der Standard-Site bleibt er unverändert. Fehlt die Zielroute auf der ausgewählten Site, zeigt der bestehende Fallback den Objekttext statt eines Links zur anderen Site. Ein leerer Fremdschlüssel erreicht `get_admin_url()` nicht (`helpers.py:239–248`). Die Analyse beruht auf dem Repository-Code; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-2557d7ffbe567067",
+          "status": "complete",
+          "summary_chars": 1549
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 33.098,
+        "agent": "coder",
+        "agent_message": "In `django/contrib/admin/helpers.py`, `AdminReadonlyField.get_admin_url()` now passes the current admin site’s name to `reverse()`. Read-only foreign key links therefore point to the related object’s change page on the custom admin site instead of the default admin site.\n\nPrimary-key quoting and the plain-text fallback when the change URL cannot be resolved are unchanged. The diff was reviewed; no tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2557d7ffbe567067",
+          "report_ids_in_prompt": [
+            "a1-2557d7ffbe567067"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1928,
+          "text_sha256": "110d846e9e590326102cfc1ee33384a071b1b5c25d15a1c585c35c818bdf59a6",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 118.148,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den Namespace-Fehler für eingebundene Custom-Admin-Sites: `django/contrib/admin/helpers.py:212–216` übergibt den Namen der Site des Formulars. `django/urls/base.py:54–74` wählt diesen registrierten Instanznamespace, auch wenn parallel eine Standardinstanz namens `admin` existiert. Eine konkrete Abweichung ist nicht belegt; die Reparatur ist statisch nachvollziehbar, aber nicht durch Verhaltenstests bestätigt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "inconclusive",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "not_verified",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2557d7ffbe567067",
+          "report_ids_in_prompt": [
+            "a1-2557d7ffbe567067"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1928,
+          "text_sha256": "110d846e9e590326102cfc1ee33384a071b1b5c25d15a1c585c35c818bdf59a6",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:39:58.740114+00:00"
+}

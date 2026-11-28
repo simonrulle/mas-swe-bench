@@ -1,0 +1,460 @@
+{
+  "run_id": "20261127T200743Z_23ea7e72",
+  "timestamp_utc": "2026-11-27T20:07:43.296159+00:00",
+  "architecture": "sequential",
+  "instance_id": "django__django-14238",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "30e123ed351317b7527f632b3b7dc4e81e850449",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 28584,
+    "output_tokens": 3949,
+    "total_tokens": 32533,
+    "model_calls": 9,
+    "duration_seconds": 82.215,
+    "agent_duration_seconds": 1.918,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1409,
+        "output_tokens": 56
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1521,
+        "output_tokens": 83
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3531,
+        "output_tokens": 454
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2315,
+        "output_tokens": 83
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3366,
+        "output_tokens": 76
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3472,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3683,
+        "output_tokens": 113
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2916,
+        "output_tokens": 1027
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6371,
+        "output_tokens": 2042
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 137,
+      "read_file": 10669,
+      "replace_text": 77,
+      "get_git_diff": 651
+    },
+    "tool_calls": 8,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 4,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 6461,
+        "output_tokens": 593,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 12836,
+        "output_tokens": 287,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2916,
+        "output_tokens": 1027,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6371,
+        "output_tokens": 2042,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die zu enge Prüfung in `AutoFieldMeta.__subclasscheck__`: Statt nur `BigAutoField` und `SmallAutoField` selbst anzuerkennen, akzeptiert er auch deren Unterklassen. Der bisherige Rückfall auf den Standardcheck bleibt erhalten. Die beiden internen Reproduktionstests stützen die Reparatur.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich `django/db/models/fields/__init__.py:2527`. Die Korrektur greift an der im Issue genannten Ursache und deckt direkte wie indirekte Unterklassen beider Feldtypen ab, ohne die Auswahl oder Erzeugung des Primärschlüssels umzuschreiben.",
+      "analyst_constraints": "Die eigenständige Instanzprüfung bleibt unverändert, reguläre AutoField-Unterklassen bleiben über den Standardcheck zulässig, und die Grenze zu gewöhnlichen IntegerField-Klassen bleibt bestehen. Das AppConfig-Override nutzt die gemeinsame Klassenauswahl; für diesen Pfad und für fehlerhafte Importpfade liegt jedoch kein eigener Verhaltenstest vor.",
+      "regression_risks": "Die Änderung betrifft auch andere `issubclass(..., AutoField)`-Aufrufer: Sie erkennen nun ebenfalls Unterklassen der beiden alternativen Auto-Feldtypen. Das entspricht der im Issue geforderten Typbeziehung. Der Diff ändert weder die Instanzprüfung noch die Konfigurations- und Importlogik. Der interne Invariantentest zeigt für die geprüften Klassen keine Regression.",
+      "counterexample": "Für `class CustomAutoField(AutoField): pass` liefert die neue Tupelprüfung `False`, weil die Klasse weder von `BigAutoField` noch von `SmallAutoField` erbt. Der unveränderte Standardcheck liefert anschließend `True`. Die Korrektur verdrängt damit reguläre AutoField-Unterklassen nicht.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `default_auto_field_big_unterklasse` prüft die exakte konfigurierte Klasse am erzeugten `id`-Feld sowie dessen Primärschlüssel- und Auto-Erzeugungsmerkmale. `default_auto_field_small_indirekte_unterklasse` prüft dieselben Merkmale für eine zweistufige SmallAutoField-Ableitung. Bei beiden ist FAIL auf der Baseline plausibel, weil die alte Tupel-Mitgliedschaft nur die eingebauten Klassen selbst erfasste; die gekürzten Tracebacks führen bis `_get_default_pk_class`, zeigen aber nicht den abschließenden Ausnahmetext. Auf dem Patch bestehen beide Tests. `default_auto_field_akzeptanzgrenze` prüft die exakte Feldklasse für alle drei eingebauten Typen und verlangt bei `IntegerField` einen `ValueError` mit Bezug zum konfigurierten Pfad und zu AutoField. PASS/PASS entspricht hier der erwarteten Baseline und belegt nur den Erhalt dieser Invariante. Die Reproduktionen verwenden die globale Einstellung, kein AppConfig-Override. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine direkte Unterklasse von BigAutoField ist als DEFAULT_AUTO_FIELD zulässig.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/__init__.py:2519–2527 prüft mit `issubclass` gegen das Tupel, das BigAutoField enthält. Der interne BigAutoField-Reproduktionstest wechselt von FAIL zu PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Unterklassen von SmallAutoField sind als DEFAULT_AUTO_FIELD zulässig.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/__init__.py:2521–2527 schließt SmallAutoField in dieselbe Unterklassenprüfung ein. Der interne Test mit einer indirekten Ableitung wechselt von FAIL zu PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Anerkennung ist nicht auf die erste Vererbungsstufe begrenzt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/__init__.py:2527 verwendet `issubclass` statt einer Gleichheitsprüfung per Tupel-Mitgliedschaft. Der interne SmallAutoField-Test prüft zwei Vererbungsstufen.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Modell ohne expliziten Primärschlüssel erhält ein automatisch erzeugtes `id`-Feld exakt der konfigurierten Klasse.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Rückgabemarkierung in django/db/models/options.py:250 nennt `return pk_class`; der Diff ersetzt die Klasse nicht. Beide internen Reproduktionstests prüfen auf dem Patch die exakte Klasse, den Namen `id`, `primary_key` und `auto_created`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die korrigierte Akzeptanz gilt auch für `AppConfig.default_auto_field`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/options.py:221–226 wählt das AppConfig-Attribut mit der globalen Einstellung als Fallback in derselben Methode. Die Änderung in django/db/models/fields/__init__.py:2527 bewertet die Klasse unabhängig von ihrer Konfigurationsquelle. Das Override wurde nicht separat im Verhaltenstest abgedeckt.",
+          "critical": true
+        },
+        {
+          "requirement": "AutoField, BigAutoField und SmallAutoField bleiben als eingebaute Standardfeldklassen zulässig.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Prüfung in django/db/models/fields/__init__.py:2519–2527 erkennt BigAutoField und SmallAutoField weiterhin jeweils als Unterklasse ihrer selbst und behält für AutoField den Standardcheck bei. Der interne Invariantentest prüft für alle drei die exakte Feldklasse und besteht auf Basis und Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Reguläre Unterklassen von AutoField bleiben zulässig.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/__init__.py:2527 behält `super().__subclasscheck__(subclass)` bei, wenn die Prüfung gegen das Tupel negativ ausfällt.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein fachfremdes Feld wie IntegerField bleibt als Standardprimärschlüssel unzulässig und löst ValueError aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die neue Prüfung in django/db/models/fields/__init__.py:2527 akzeptiert IntegerField nicht als Unterklasse der alternativen Auto-Feldtypen. Der interne Invariantentest bestätigt auf Basis und Patch den ValueError mit Bezug zum konfigurierten Pfad und zu AutoField.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere Konfigurationspfade behalten ihre bisherige Fehlerbehandlung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die gezeigte Ausnahmestelle in django/db/models/options.py:236 meldet leere Pfade als ImproperlyConfigured. Der Diff ändert nur die nachgelagerte Metaklassenprüfung; dieser Fehlerfall wurde nicht separat getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "Nicht importierbare Konfigurationspfade behalten ihre bisherige Fehlerbehandlung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Ausnahmemarkierung in django/db/models/options.py:244 zeigt `raise ImproperlyConfigured(msg) from e`. Der Diff berührt den Importpfad nicht; ein fehlgeschlagener Import liefert keine Klasse für die geänderte Unterklassenprüfung.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Instanzprüfung bleibt unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/__init__.py:2523–2524 bleibt laut Diff unverändert und verwendet bereits `isinstance(instance, self._subclasses)` mit anschließendem Rückfall auf den Standardcheck.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/fields/__init__.py",
+        "django/db/models/options.py"
+      ],
+      "code_context_chars": 2178,
+      "code_context_sha256": "dec383a3e2b36fa29f81b35caa3b1c1e17750209bbba313b4fae2c22cfbbdf7d",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-f0156547b9264c78",
+        "report_ids_in_prompt": [
+          "a1-f0156547b9264c78"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2085,
+        "text_sha256": "33f11ac368c413d203f65c300e23ff6f98acfc67a442e31da0759230385b17ad",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "default_auto_field_big_unterklasse",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben, muss DEFAULT_AUTO_FIELD eine direkte Unterklasse von BigAutoField akzeptieren. Ein Modell ohne expliziten Primärschlüssel muss ein automatisch erzeugtes id-Feld genau dieser Klasse erhalten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-ponexp1q/check.py\", line 14, in <module>\n    class Example(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 320, in __new__\n    new_class._prepare()\n  File \"/testbed/django/db/models/base.py\", line 333, in _prepare\n    opts._prepare(cls)\n  File \"/testbed/django/db/models/options.py\", line 285, in _prepare\n    pk_class = self._get_default_pk_class()\n  File \"/testbed/dja",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "default_auto_field_small_indirekte_unterklasse",
+          "category": "reproduction",
+          "requirement": "Das Issue umfasst auch Unterklassen von SmallAutoField. Eine indirekte Unterklasse ist ebenfalls eine Unterklasse und muss als DEFAULT_AUTO_FIELD unverändert für den automatisch erzeugten Primärschlüssel verwendet werden.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-guy8a9rh/check.py\", line 18, in <module>\n    class Example(models.Model):\n  File \"/testbed/django/db/models/base.py\", line 320, in __new__\n    new_class._prepare()\n  File \"/testbed/django/db/models/base.py\", line 333, in _prepare\n    opts._prepare(cls)\n  File \"/testbed/django/db/models/options.py\", line 285, in _prepare\n    pk_class = self._get_default_pk_class()\n  File \"/testbed/dja",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "default_auto_field_akzeptanzgrenze",
+          "category": "invariant",
+          "requirement": "Die Baseline akzeptiert AutoField, BigAutoField und SmallAutoField als DEFAULT_AUTO_FIELD und verwendet jeweils die konfigurierte Klasse. Ein gewöhnliches IntegerField erfüllt die AutoField-Anforderung weiterhin nicht und muss bei der Modellerstellung einen ValueError auslösen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:ce30418a2b0599fa84ce4541450586010fab2d23a5da4cfe70770f304d289780",
+      "generated_tests": [
+        {
+          "name": "default_auto_field_big_unterklasse",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben, muss DEFAULT_AUTO_FIELD eine direkte Unterklasse von BigAutoField akzeptieren. Ein Modell ohne expliziten Primärschlüssel muss ein automatisch erzeugtes id-Feld genau dieser Klasse erhalten.",
+          "sha256": "4cf24ca895377f76117e8123f053b7cb062d06e5c04d9d2261fd117dcb38033d",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=[], DEFAULT_AUTO_FIELD='__main__.MyBigAutoField')\ndjango.setup()\n\nfrom django.db import models\n\n\nclass MyBigAutoField(models.BigAutoField):\n    pass\n\n\nclass Example(models.Model):\n    class Meta:\n        app_label = 'auto_field_example'\n\n\npk = Example._meta.pk\nassert type(pk) is MyBigAutoField, type(pk)\nassert pk.name == 'id' and pk.primary_key and pk.auto_created, pk\n"
+        },
+        {
+          "name": "default_auto_field_small_indirekte_unterklasse",
+          "category": "reproduction",
+          "requirement": "Das Issue umfasst auch Unterklassen von SmallAutoField. Eine indirekte Unterklasse ist ebenfalls eine Unterklasse und muss als DEFAULT_AUTO_FIELD unverändert für den automatisch erzeugten Primärschlüssel verwendet werden.",
+          "sha256": "0c8da0d5c3ee43fa82c489b4b0c0c4ada97ffeaf8efecb87d899bf8898fe02b8",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=[], DEFAULT_AUTO_FIELD='__main__.MySmallAutoField')\ndjango.setup()\n\nfrom django.db import models\n\n\nclass SmallAutoFieldBase(models.SmallAutoField):\n    pass\n\n\nclass MySmallAutoField(SmallAutoFieldBase):\n    pass\n\n\nclass Example(models.Model):\n    class Meta:\n        app_label = 'auto_field_example'\n\n\npk = Example._meta.pk\nassert type(pk) is MySmallAutoField, type(pk)\nassert pk.name == 'id' and pk.primary_key and pk.auto_created, pk\n"
+        },
+        {
+          "name": "default_auto_field_akzeptanzgrenze",
+          "category": "invariant",
+          "requirement": "Die Baseline akzeptiert AutoField, BigAutoField und SmallAutoField als DEFAULT_AUTO_FIELD und verwendet jeweils die konfigurierte Klasse. Ein gewöhnliches IntegerField erfüllt die AutoField-Anforderung weiterhin nicht und muss bei der Modellerstellung einen ValueError auslösen.",
+          "sha256": "ddebbdef16afb87680e0f117393236a530a8dae02be6dbea832d7ff1fe93e667",
+          "code": "import django\nfrom django.conf import settings\n\nsettings.configure(INSTALLED_APPS=[])\ndjango.setup()\n\nfrom django.db import models\nfrom django.test.utils import override_settings\n\n\nfor field_class in (models.AutoField, models.BigAutoField, models.SmallAutoField):\n    path = 'django.db.models.' + field_class.__name__\n    with override_settings(DEFAULT_AUTO_FIELD=path):\n        meta = type('Meta', (), {'app_label': 'auto_field_example'})\n        model = type('Uses' + field_class.__name__, (models.Model,), {\n            '__module__': __name__,\n            'Meta': meta,\n        })\n        assert type(model._meta.pk) is field_class, type(model._meta.pk)\n\n\ninvalid_path = 'django.db.models.IntegerField'\nwith override_settings(DEFAULT_AUTO_FIELD=invalid_path):\n    try:\n        class InvalidExample(models.Model):\n            class Meta:\n                app_label = 'auto_field_example'\n    except ValueError as exc:\n        message = str(exc)\n        assert invalid_path in message and 'AutoField' in message, message\n    else:\n        raise AssertionError('IntegerField was accepted as DEFAULT_AUTO_FIELD')\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Reproduktionstests prüfen den im Issue beschriebenen Konfigurationspfad bis zum tatsächlich erzeugten Primärschlüssel. Die Baseline erkennt BigAutoField und SmallAutoField selbst an, aber nicht deren Unterklassen. Die Tests prüfen daher die konfigurierte Feldklasse am Modell statt eine bestimmte Implementierung des Unterklassenchecks. Der Invariantentest stellt sicher, dass eingebaute Auto-Feldklassen weiterhin akzeptiert und gewöhnliche IntegerField-Klassen weiterhin abgelehnt werden.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ee71cd2bf018f9b6642fe511b99cd64cebaf60a85abc709d87d65ee2c97a2ffd",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T200907Z_27d00fc3",
+    "official_report_path": "results/Archiv/django__django-14238_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-14238_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py\nindex 0f53d9c30b..0ce7de02c6 100644\n--- a/django/db/models/fields/__init__.py\n+++ b/django/db/models/fields/__init__.py\n@@ -2524,7 +2524,7 @@ class AutoFieldMeta(type):\n         return isinstance(instance, self._subclasses) or super().__instancecheck__(instance)\n \n     def __subclasscheck__(self, subclass):\n-        return subclass in self._subclasses or super().__subclasscheck__(subclass)\n+        return issubclass(subclass, self._subclasses) or super().__subclasscheck__(subclass)\n \n \n class AutoField(AutoFieldMixin, IntegerField, metaclass=AutoFieldMeta):\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 15.012,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `Options._get_default_pk_class()` importiert die konfigurierte Klasse und prüft sie mit `issubclass(pk_class, AutoField)` (`django/db/models/options.py:221–250`). Diese Prüfung ruft `AutoFieldMeta.__subclasscheck__()` auf. Dort akzeptiert `subclass in self._subclasses` nur `BigAutoField` und `SmallAutoField` selbst. Deren Unterklassen fallen auch beim anschließenden Standardcheck durch, weil beide Feldtypen nicht von `AutoField` erben (`django/db/models/fields/__init__.py:2519–2548`).\n\n**Reparatur:** Nur `AutoFieldMeta.__subclasscheck__()` in `django/db/models/fields/__init__.py:2526–2527` ändern:\n\n```python\ndef __subclasscheck__(self, subclass):\n    return issubclass(subclass, self._subclasses) or super().__subclasscheck__(subclass)\n```\n\nDamit werden auch indirekte Unterklassen von `BigAutoField` und `SmallAutoField` akzeptiert. Der Aufruf von `super()` erhält das Verhalten für `AutoField` und seine regulären Unterklassen. `__instancecheck__()` prüft bereits mit `isinstance(instance, self._subclasses)` und muss nicht geändert werden. `options.py` ist der Aufrufer, aber keine Reparaturstelle.\n\n**Randfälle:** Modelle ohne expliziten Primärschlüssel sollen die jeweilige benutzerdefinierte Feldklasse als automatischen Primärschlüssel erhalten, sowohl über `DEFAULT_AUTO_FIELD` als auch über `AppConfig.default_auto_field`. Die eingebauten Auto-Feldklassen müssen weiter akzeptiert und fachfremde Feldklassen wie `IntegerField` weiterhin mit `ValueError` abgelehnt werden. Leere oder nicht importierbare Pfade werden wie bisher vor der Unterklassenprüfung behandelt.\n\nDie Analyse beruht auf dem gelesenen Repository-Code; es wurden keine Dateien geändert oder Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-f0156547b9264c78",
+          "status": "complete",
+          "summary_chars": 1706
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 25.79,
+        "agent": "coder",
+        "agent_message": "In `django/db/models/fields/__init__.py` verwendet `AutoFieldMeta.__subclasscheck__()` jetzt `issubclass()` statt eines direkten Klassenvergleichs. Dadurch akzeptieren `DEFAULT_AUTO_FIELD` und `AppConfig.default_auto_field` auch indirekte Unterklassen von `BigAutoField` und `SmallAutoField`. Reguläre `AutoField`-Unterklassen bleiben gültig; fachfremde Feldklassen werden weiterhin abgelehnt.\n\nDer Diff wurde geprüft. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f0156547b9264c78",
+          "report_ids_in_prompt": [
+            "a1-f0156547b9264c78"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2085,
+          "text_sha256": "33f11ac368c413d203f65c300e23ff6f98acfc67a442e31da0759230385b17ad",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 82.215,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die zu enge Prüfung in `AutoFieldMeta.__subclasscheck__`: Statt nur `BigAutoField` und `SmallAutoField` selbst anzuerkennen, akzeptiert er auch deren Unterklassen. Der bisherige Rückfall auf den Standardcheck bleibt erhalten. Die beiden internen Reproduktionstests stützen die Reparatur.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-f0156547b9264c78",
+          "report_ids_in_prompt": [
+            "a1-f0156547b9264c78"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2085,
+          "text_sha256": "33f11ac368c413d203f65c300e23ff6f98acfc67a442e31da0759230385b17ad",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:09:07.373121+00:00"
+}

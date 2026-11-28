@@ -1,0 +1,436 @@
+{
+  "run_id": "20261127T203156Z_cac40350",
+  "timestamp_utc": "2026-11-27T20:31:56.984053+00:00",
+  "architecture": "supervisor",
+  "instance_id": "django__django-14672",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "django/django",
+  "base_commit": "00ea883ef56fb5e092cbe4a6f7ff2e7470886ac4",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 38711,
+    "output_tokens": 3390,
+    "total_tokens": 42101,
+    "model_calls": 10,
+    "duration_seconds": 70.658,
+    "agent_duration_seconds": 0.88,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 3,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 2861,
+        "output_tokens": 116
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3021,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3136,
+        "output_tokens": 69
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4317,
+        "output_tokens": 75
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4422,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4467,
+        "output_tokens": 91
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2993,
+        "output_tokens": 97
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3429,
+        "output_tokens": 1601
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6544,
+        "output_tokens": 1194
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3521,
+        "output_tokens": 111
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2452,
+      "read_file": 2361,
+      "replace_text": 84,
+      "get_git_diff": 512
+    },
+    "tool_calls": 5,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 1,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 9375,
+        "output_tokens": 324,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 19363,
+        "output_tokens": 271,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 3429,
+        "output_tokens": 1601,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6544,
+        "output_tokens": 1194,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch beseitigt die belegte Ursache des TypeError: `ManyToManyRel.identity` übernimmt `through_fields` nicht mehr unverändert in das gehashte Tupel, sondern verwendet `make_hashable(self.through_fields)`. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung sitzt in der Beziehungsidentität und wirkt damit sowohl beim Proxy-Modellcheck als auch beim direkten Hashen der Relation. Sie ist nicht an Proxy-Modelle oder an eine bestimmte Anzahl von Modellchecks gebunden. `through` und `db_constraint` bleiben Bestandteile der Identität.",
+      "analyst_constraints": "Es liegt kein abgeschlossener Analystenbericht vor. Daher gibt es keine eigenständigen Analystenanforderungen oder Warnungen zu bewerten.",
+      "regression_risks": "Die Normalisierung betrifft nur den Identitätswert. Der Konstruktor speichert `through_fields` weiterhin unverändert; `get_related_field()` liest bei einer nichtleeren Sequenz weiterhin deren ersten Eintrag. Da die Identität auch dem Vergleich dient, ist die Gleichheit zweier separat erzeugter Relationen mit inhaltsgleicher Liste und inhaltsgleichem Tupel ein nicht direkt getesteter Nachbarfall. Der Tupeltest sichert nur die Verwendbarkeit als Wörterbuchschlüssel ab.",
+      "counterexample": "Bei einer Relation mit `through_fields=None` bleibt der Zweig mit `self.through_fields[0]` unerreichbar: Zeile 304 speichert weiterhin `None`, und die Bedingung in Zeile 323 führt wie zuvor in den `else`-Zweig. Die Änderung in Zeile 313 schreibt das Attribut nicht um. Das ist eine statische Kontrollflussprüfung, kein ausgeführter Test.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `proxy_check_mit_through_fields_liste` verlangt für das gültige Modell `ProxyParent.check() == []`. Der gekürzte Baseline-Trace erreicht den im Issue beschriebenen Pfad über `_check_field_name_clashes()` und `__hash__`; der Kandidat erfüllt die Assertion. `listenrelation_als_dict_schluessel` prüft Einfügen und Wiederfinden derselben Relation als Schlüssel; der explizite Baseline-TypeError `unhashable type: 'list'` und der erfolgreiche Kandidatenlauf belegen die Reparatur unabhängig vom Proxy. `tupelrelation_als_dict_schluessel` prüft dieselbe Schlüsseloperation mit einem bereits hashbaren Tupel. PASS/PASS belegt nur, dass dieses Verhalten erhalten bleibt, nicht die Reparatur oder die Gleichheit verschiedener Relationen. Die Ergebnisse stammen aus intern erzeugten Verhaltenstests, nicht aus offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Listenförmige `through_fields` in der Identität von `ManyToManyRel` mit `make_hashable` normalisieren, damit die Relation gehasht werden kann.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/reverse_related.py:310–315 wendet `make_hashable` auf den betroffenen Tupelbestandteil an. Der interne Wörterbuchtest wechselt vom expliziten Listen-TypeError zu PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Modellcheck eines gültigen Proxy-Modells darf bei einer eingehenden Many-to-Many-Beziehung mit `through_fields` als Liste nicht abstürzen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Die Änderung in django/db/models/fields/reverse_related.py:310–315 greift beim Hashen auf dem betroffenen Kontrollpfad. Im internen Proxy-Fall scheitert die Baseline in `__hash__`, während der Kandidat `ProxyParent.check() == []` erfüllt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bereits hashbare `through_fields`-Tupel müssen weiterhin als Teil einer hashbaren Beziehungsidentität verwendbar sein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/reverse_related.py:310–315 behält die Tupelstruktur der Identität bei; der interne Tupelfall kann die Relation sowohl auf der Baseline als auch auf dem Kandidaten als Wörterbuchschlüssel verwenden.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Normalisierung für die Identität darf weder die Vorbedingung eines Zwischenmodells für nichtleere `through_fields` noch die gespeicherte Feldsequenz oder deren Verwendung bei der Feldauflösung ändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "django/db/models/fields/reverse_related.py:302–304 behält den ValueError und die unveränderte Zuweisung bei. Zeile 313 normalisiert nur den Identitätswert; Zeilen 322–326 verwenden weiterhin das gespeicherte Attribut zur Feldauflösung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "django/db/models/fields/reverse_related.py"
+      ],
+      "code_context_chars": 1216,
+      "code_context_sha256": "4e64842b4ba57ac230569187e8ca01564a8c0e8bf945616c45d1fe263eca71ff",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "missing",
+        "latest_report_id": "",
+        "report_ids_in_prompt": [],
+        "last_analyst_attempt_status": "missing",
+        "text_chars": 171,
+        "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "proxy_check_mit_through_fields_liste",
+          "category": "reproduction",
+          "requirement": "Ein Proxy-Modell darf beim Modellcheck nicht abstürzen, wenn eine gültige eingehende Many-to-Many-Beziehung ihre beiden Fremdschlüssel über eine through_fields-Liste auswählt. Für das gültige Modell wird eine leere Befundliste erwartet.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3w7e2eip/check.py\", line 54, in <module>\n    issues = ProxyParent.check()\n  File \"/testbed/django/db/models/base.py\", line 1281, in check\n    *cls._check_field_name_clashes(),\n  File \"/testbed/django/db/models/base.py\", line 1471, in _check_field_name_clashes\n    if f not in used_fields:\n  File \"/testbed/django/db/models/fields/reverse_related.py\", line 139, in __hash__\n    return ha",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "listenrelation_als_dict_schluessel",
+          "category": "reproduction",
+          "requirement": "Die von ManyToManyField erzeugte Relation muss auch mit einer through_fields-Liste als Wörterbuchschlüssel verwendbar sein. Der Baseline-Code übernimmt die Liste unverändert in die gehashte Identität.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-qkb29q0w/check.py\", line 8, in <module>\n    lookup = {relation: marker}\n  File \"/testbed/django/db/models/fields/reverse_related.py\", line 139, in __hash__\n    return hash(self.identity)\nTypeError: unhashable type: 'list'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "tupelrelation_als_dict_schluessel",
+          "category": "invariant",
+          "requirement": "Eine Many-to-Many-Relation mit einem bereits hashbaren through_fields-Tupel bleibt als Wörterbuchschlüssel verwendbar; die Baseline kann dieses Tupel direkt in die Identität aufnehmen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:6900fe10a2c481ffb016364ed17041f8f51af554b9ee0f9ac3340e97434362c6",
+      "generated_tests": [
+        {
+          "name": "proxy_check_mit_through_fields_liste",
+          "category": "reproduction",
+          "requirement": "Ein Proxy-Modell darf beim Modellcheck nicht abstürzen, wenn eine gültige eingehende Many-to-Many-Beziehung ihre beiden Fremdschlüssel über eine through_fields-Liste auswählt. Für das gültige Modell wird eine leere Befundliste erwartet.",
+          "sha256": "133a835b2ab94fe5e0f4697b1198c7c99df7b5477925dd8535977fb77016e035",
+          "code": "import os\nimport sys\nfrom tempfile import TemporaryDirectory\n\nimport django\nfrom django.conf import settings\nfrom django.db import models\n\nwith TemporaryDirectory() as scratch:\n    app_label = 'm2m_proxy_issue_app'\n    app_path = os.path.join(scratch, app_label)\n    os.mkdir(app_path)\n    with open(os.path.join(app_path, '__init__.py'), 'w'):\n        pass\n    sys.path.insert(0, scratch)\n    try:\n        settings.configure(\n            INSTALLED_APPS=[app_label],\n            DEFAULT_AUTO_FIELD='django.db.models.AutoField',\n        )\n        django.setup()\n\n        class Parent(models.Model):\n            name = models.CharField(max_length=256)\n\n            class Meta:\n                app_label = 'm2m_proxy_issue_app'\n\n        class ProxyParent(Parent):\n            class Meta:\n                app_label = 'm2m_proxy_issue_app'\n                proxy = True\n\n        class Child(models.Model):\n            parent = models.ForeignKey(Parent, on_delete=models.CASCADE)\n            many_to_many_field = models.ManyToManyField(\n                Parent,\n                through='ManyToManyModel',\n                through_fields=['child', 'parent'],\n                related_name='something',\n            )\n\n            class Meta:\n                app_label = 'm2m_proxy_issue_app'\n\n        class ManyToManyModel(models.Model):\n            parent = models.ForeignKey(Parent, on_delete=models.CASCADE, related_name='+')\n            child = models.ForeignKey(Child, on_delete=models.CASCADE, related_name='+')\n            second_child = models.ForeignKey(Child, on_delete=models.CASCADE, null=True)\n\n            class Meta:\n                app_label = 'm2m_proxy_issue_app'\n\n        issues = ProxyParent.check()\n        assert issues == [], issues\n    finally:\n        sys.path.remove(scratch)\n"
+        },
+        {
+          "name": "listenrelation_als_dict_schluessel",
+          "category": "reproduction",
+          "requirement": "Die von ManyToManyField erzeugte Relation muss auch mit einer through_fields-Liste als Wörterbuchschlüssel verwendbar sein. Der Baseline-Code übernimmt die Liste unverändert in die gehashte Identität.",
+          "sha256": "c53d0efc294d77d291724ebc643677440680edda22e85c3e3b01c2ecc0770915",
+          "code": "from django.db import models\n\nfield = models.ManyToManyField(\n    'Parent', through='Membership', through_fields=['child', 'parent'],\n)\nrelation = field.remote_field\nmarker = object()\nlookup = {relation: marker}\nassert lookup[relation] is marker\n"
+        },
+        {
+          "name": "tupelrelation_als_dict_schluessel",
+          "category": "invariant",
+          "requirement": "Eine Many-to-Many-Relation mit einem bereits hashbaren through_fields-Tupel bleibt als Wörterbuchschlüssel verwendbar; die Baseline kann dieses Tupel direkt in die Identität aufnehmen.",
+          "sha256": "e9483cada89b48467e3171d7f97efd1ef5fb113d8ca9cfcd764d637fd817c476",
+          "code": "from django.db import models\n\nfield = models.ManyToManyField(\n    'Parent', through='Membership', through_fields=('child', 'parent'),\n)\nrelation = field.remote_field\nmarker = object()\nlookup = {relation: marker}\nassert lookup[relation] is marker\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Proxy-Modellcheck prüft den im Issue beschriebenen Absturzpfad, ohne eine bestimmte Anzahl von Modellchecks vorauszusetzen. Der direkte Wörterbuchtest prüft denselben Hash-Vertrag unabhängig vom Proxy. Der Tupelfall sichert eine bereits funktionierende Eingabeform ab. Kein Test schreibt vor, wie Django die Beziehungsidentität intern bildet.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ff82815c7599ddedc3670e83f2a86a3ddb817a5697c861baed4cd27146e51f62",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261127T203308Z_229dddce",
+    "official_report_path": "results/Archiv/django__django-14672_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/django__django-14672_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/django/db/models/fields/reverse_related.py b/django/db/models/fields/reverse_related.py\nindex ccc2223a5f..65950590e2 100644\n--- a/django/db/models/fields/reverse_related.py\n+++ b/django/db/models/fields/reverse_related.py\n@@ -310,7 +310,7 @@ class ManyToManyRel(ForeignObjectRel):\n     def identity(self):\n         return super().identity + (\n             self.through,\n-            self.through_fields,\n+            make_hashable(self.through_fields),\n             self.db_constraint,\n         )\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.606,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Traceback endet bei `hash(self.identity)`, und der Reproduktionsfall übergibt `through_fields` als Liste. Der Fix ist damit hinreichend konkret: `ManyToManyRel.identity` soll `make_hashable(self.through_fields)` verwenden, ohne den gespeicherten Wert zu ändern. Ergänze einen Regressionstest, der den Modellcheck für ein Proxy-Modell mit listenbasiertem `through_fields` abdeckt.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 16.108,
+        "agent": "coder",
+        "agent_message": "In `django/db/models/fields/reverse_related.py` verwendet `ManyToManyRel.identity` jetzt `make_hashable(self.through_fields)`. Dadurch lässt sich die Relation auch dann hashen, wenn `through_fields` als Liste übergeben wurde. Der gespeicherte Wert bleibt unverändert.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest hinzugefügt. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 19.525,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der ungeprüfte Patch behebt die im Traceback gezeigte Ursache direkt: `ManyToManyRel.identity` verwendet nun `make_hashable(self.through_fields)`, ohne den gespeicherten Feldwert zu ändern. Der Reviewer soll den Proxy-Modell-Check mit listenförmigen `through_fields` nachvollziehen und prüfen, dass Tupel und `None` weiterhin funktionieren.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 67.831,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch beseitigt die belegte Ursache des TypeError: `ManyToManyRel.identity` übernimmt `through_fields` nicht mehr unverändert in das gehashte Tupel, sondern verwendet `make_hashable(self.through_fields)`. Eine konkrete Abweichung vom Issue ist nicht erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 70.658,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der geprüfte Patch wendet `make_hashable` nur in `ManyToManyRel.identity` auf `through_fields` an und lässt den gespeicherten Wert unverändert. Im unabhängigen Review reproduzierte der Modellcheck den `TypeError` ohne Patch; mit Patch lieferte `ProxyParent.check()` keine Fehler. Auch der Tupelfall blieb hashbar. Der Review ist akzeptiert, und es gibt keinen konkreten offenen Änderungsbedarf.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-27T20:33:08.769207+00:00"
+}
