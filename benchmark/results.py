@@ -1,8 +1,9 @@
 """Store each run safely; archive the three JSON reports as one bundle.
 
 The benchmark JSON remains in results/ until the independent SWE-bench
-harness has finished. After a valid official evaluation, the benchmark JSON,
-instance report and evaluation summary move into a per-run archive directory.
+harness has finished, or a completed attempt has no patch to submit. An
+official evaluation is archived with its two harness reports; a no-patch
+attempt is archived as one JSON without fictional official reports.
 Incomplete runs remain in results/. Dev archives stay under Vorstudie/.
 
 One-off migration (dry run first):
@@ -22,7 +23,7 @@ from pathlib import Path
 import re
 from typing import Any, Iterator
 
-from benchmark.communication import official_result_complete
+from benchmark.communication import official_result_complete, no_patch_result_complete
 
 
 RESULTS_DIRECTORY = Path(__file__).resolve().parents[1] / "results"
@@ -91,7 +92,7 @@ def save_result(result: dict[str, Any]) -> Path:
 
 
 def archive_result(path: Path, *, dev: bool = False) -> Path:
-    """Bundle the three *existing* JSON reports without overwriting any run.
+    """Archive an evaluated result (three JSONs) or no-patch failure (one JSON).
 
     The bundle directory is named ``<instance_id>_<architecture>`` for the
     first run; repeat dev runs get a ``__<run_id>`` suffix. Preparation uses
@@ -110,8 +111,10 @@ def archive_result(path: Path, *, dev: bool = False) -> Path:
         if not isinstance(component, str) or not _SAFE_COMPONENT.fullmatch(component):
             raise ValueError(f"Ungültiger Archivnamenbestandteil: {component!r}")
     evaluation = result.get("evaluation") or {}
+    if no_patch_result_complete(result):
+        return _archive_no_patch_result(source, result, dev=dev)
     if not official_result_complete(result):
-        raise ValueError("Nur vollständig offiziell evaluierte Läufe erhalten ein Dreier-Archiv")
+        raise ValueError("Nur offiziell evaluierte Läufe oder klassifizierte No-Patch-Versuche archivieren")
 
     eval_id = evaluation.get("official_run_id")
     if not isinstance(eval_id, str) or not _SAFE_COMPONENT.fullmatch(eval_id):
@@ -199,6 +202,43 @@ def archive_result(path: Path, *, dev: bool = False) -> Path:
                 print(f"[ARCHIV] Hinweis: Quelldatei konnte nicht entfernt werden: {old_path} ({exc})")
     return archived_result
 
+
+
+def _archive_no_patch_result(source: Path, result: dict[str, Any], *, dev: bool) -> Path:
+    """Ein JSON archivieren, ohne fiktive offizielle SWE-bench-Berichte.
+
+    Die Zielordner folgen demselben Schema wie das reguläre Dreier-Archiv.
+    Bei einer zweiten Datei für dieselbe Kombination bleibt der alte Stand
+    unangetastet; es wird kein Ergebnis überschrieben.
+    """
+    if not no_patch_result_complete(result):
+        raise ValueError("Kein vollständig klassifizierter No-Patch-Versuch")
+    instance_id = result["instance_id"]
+    arch = result["architecture"]
+    run_id = result["run_id"]
+    with _archive_lock():
+        target_root = ARCHIVE_DIRECTORY / "Vorstudie" if dev else ARCHIVE_DIRECTORY
+        target_root.mkdir(parents=True, exist_ok=True)
+        basename = f"{instance_id}_{arch}"
+        target_dir = target_root / basename
+        if target_dir.exists():
+            target_dir = target_root / f"{basename}__{run_id}"
+        if target_dir.exists():
+            raise FileExistsError(f"Archivordner existiert bereits: {target_dir}")
+        staging = Path(tempfile.mkdtemp(prefix=f".{basename}.staging-", dir=target_root))
+        committed = False
+        try:
+            shutil.copy2(source, staging / source.name)
+            staging.rename(target_dir)
+            committed = True
+        finally:
+            if not committed:
+                shutil.rmtree(staging, ignore_errors=True)
+        try:
+            source.unlink()
+        except OSError as exc:
+            print(f"[ARCHIV] Hinweis: Quelldatei konnte nicht entfernt werden: {source} ({exc})")
+    return target_dir / source.name
 
 def _run_time(path: Path) -> float:
     """Use agent-run timestamps, NOT file mtimes changed by official evaluation."""

@@ -170,7 +170,7 @@ class OfficialHarnessAndArchive(unittest.TestCase):
     def test_policy_runner_dispatch_uses_common_gate(self):
         runner = (Path(__file__).resolve().parents[1] / "benchmark" / "runner.py").read_text(encoding="utf-8")
         self.assertIn("if can_evaluate_patch(result) and not args.no_official_evaluation:", runner)
-        self.assertIn("if officially_evaluated:", runner)
+        self.assertIn("if officially_evaluated or without_patch:", runner)
         self.assertIn("archive_result(result_path", runner)
         self.assertNotIn('result["run_status"] = "completed"', runner)
 

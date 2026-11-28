@@ -52,7 +52,10 @@ from benchmark.metrics import TokenLimitExceeded, collect_metrics
 from benchmark.termination_policy import resolve_termination_reason
 from benchmark.review_integrity import classify_review_execution, infrastructure_problem
 from benchmark.results import RESULTS_DIRECTORY, ARCHIVE_DIRECTORY, save_result, archive_result
-from benchmark.communication import event_from_update, official_result_complete, can_evaluate_patch
+from benchmark.communication import (
+    event_from_update, official_result_complete, can_evaluate_patch,
+    classify_no_patch_result, no_patch_result_complete, main_study_result_complete,
+)
 from benchmark.terminal import terminal_lines_for_event, terminal_route_after_review
 from core.console_output import unified_console_stream
 from benchmark.test_preflight import load_selection
@@ -363,6 +366,10 @@ def run_benchmark(
         result["termination_reason"] = "setup_error"
         result["error"] = f"{type(exc).__name__}: {exc}"
 
+    # Ein regulärer No-Patch-Abschluss ist ein gültiger erfolgloser Versuch,
+    # auch wenn keine offizielle SWE-bench-Patchprüfung möglich ist.
+    # Technische Fehler und Unterbrechungen bleiben ungeklärt.
+    classify_no_patch_result(result)
     result["timestamp_completed_utc"] = datetime.now(timezone.utc).isoformat()
     path = save_result(result)
     print(f"[BENCHMARK] Ergebnis gespeichert: {path}")
@@ -514,7 +521,8 @@ def main() -> None:
         f"Architektur={result['architecture']} "
         f"Status={result['run_status']} "
         f"Grund={result['termination_reason']} "
-        f"Reparaturerfolg={result['evaluation']['swe_bench_resolved']} "
+        f"Reparaturerfolg={metrics['repair_success']} "
+        f"OffiziellResolved={result['evaluation']['swe_bench_resolved']} "
         f"Modellaufrufe={metrics['model_calls']} "
         f"Tokens={metrics['total_tokens']} "
         f"CPU-Zeit={metrics['agent_duration_seconds']}s "
@@ -527,34 +535,38 @@ def main() -> None:
             "[BENCHMARK] Letzter Werkzeugfehler: "
             f"{last_error['name']}: {last_error['message'][:500]}"
         )
-    # Nur ein gültiges offizielles Ergebnis (True ODER False) wird für die
-    # Hauptuntersuchung archiviert. Null ist ein unvollständiger Versuch.
+    # Offizieller boolescher Erfolg oder eindeutig kein Patch: beides ist
+    # wertbar; bei no_patch bleibt swe_bench_resolved ausdrücklich null.
     officially_evaluated = official_result_complete(result)
-    if officially_evaluated:
+    without_patch = no_patch_result_complete(result)
+    if main_study_result_complete(result):
         try:
             archived_path = archive_result(result_path, dev=(resolved_split == "dev"))
         except (OSError, ValueError, json.JSONDecodeError) as exc:
-            # Never silently lose an officially evaluated benchmark result.
-            print(f"[ARCHIV] Fehler beim Bündeln der drei JSON-Berichte: {exc}", file=sys.stderr)
+            # Keinen vollständig wertbaren Versuch bei Archivproblemen verlieren.
+            print(f"[ARCHIV] Fehler beim Archivieren: {exc}", file=sys.stderr)
             print(f"[ARCHIV] Original-Ergebnis bleibt erhalten: {result_path}", file=sys.stderr)
             raise SystemExit(5) from exc
-        print(f"[ARCHIV] Drei JSON-Berichte im Ordner: {archived_path.parent}")
+        if without_patch:
+            print(f"[ARCHIV] No-Patch-Versuch (ein JSON-Bericht): {archived_path.parent}")
+        else:
+            print(f"[ARCHIV] Drei JSON-Berichte im Ordner: {archived_path.parent}")
     else:
         print(f"[ARCHIV] Unvollständiger Lauf bleibt zur Prüfung in: {result_path}")
 
     if official_evaluation_failed:
         # Das Agentenergebnis ist gespeichert; eine Nachbewertung bleibt möglich.
         raise SystemExit(3)
-    if officially_evaluated:
+    if officially_evaluated or without_patch:
         # Exit-Code 0 bezeichnet eine erfolgreich abgeschlossene Auswertung,
-        # NICHT einen regulär abgeschlossenen Agentengraphen.
+        # NICHT einen erfolgreichen Patch. No-Patch ist ebenfalls wertbar.
         # Bei Tokenlimit bleiben run_status/termination_reason unverändert.
         return
     if result["run_status"] != "completed":
         raise SystemExit(2)
     if resolved_split == "test":
-        # Auch ohne Patch oder mit --no-official-evaluation nicht als
-        # vollständigen Haupterhebungs-Durchlauf melden.
+        # Nur andere Fälle ohne gültigen Abschluss (z. B. übersprungene
+        # offizielle Evaluation eines vorhandenen Patches) sind ungeklärt.
         raise SystemExit(4)
 
 

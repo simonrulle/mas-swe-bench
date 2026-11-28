@@ -124,6 +124,72 @@ def can_evaluate_patch(result: dict[str, Any]) -> bool:
     return agent_run_evaluable(result) and isinstance(patch, str) and bool(patch.strip())
 
 
+def no_patch_result_eligible(result: dict[str, Any]) -> bool:
+    """Kein exportierter Patch nach regulärem Ende/Tokenbudget-Abbruch.
+
+    Ungültige oder fehlerhafte Läufe werden nie nachträglich zu einem
+    wissenschaftlichen Misserfolg umgedeutet. Keine offizielle Bewertung
+    erfinden und bereits bestehende Bewertungen nicht überschreiben.
+    """
+    if not agent_run_evaluable(result):
+        return False
+    patch = result.get("patch")
+    evaluation = result.get("evaluation")
+    metrics = result.get("metrics")
+    if not (isinstance(patch, str) and not patch.strip()):
+        return False
+    if not isinstance(evaluation, dict) or not isinstance(metrics, dict):
+        return False
+    if (evaluation.get("swe_bench_resolved") is not None
+            or evaluation.get("official_run_id")
+            or evaluation.get("official_report_path")):
+        return False
+    if evaluation.get("status") not in {"not_evaluated", "no_patch"}:
+        return False
+    if metrics.get("repair_success") is not None and metrics.get("repair_success") is not False:
+        return False
+    if evaluation.get("patch_applicable") is True:
+        return False
+    if result.get("run_status") == "completed" and result.get("error"):
+        return False
+    # Ein Tokenlimit-Abbruch, bei dem der Patch-Export selbst fehlschlug,
+    # ist kein nachgewiesener No-Patch-Versuch.
+    if "Patch-Export:" in str(result.get("error") or ""):
+        return False
+    return True
+
+
+def classify_no_patch_result(result: dict[str, Any]) -> bool:
+    """Kennzeichne einen wertbaren No-Patch-Versuch ohne Harness-Ergebnis.
+
+    Idempotent; verändert keine Agentenmetriken, Protokolle, Run-Status oder
+    offiziellen Felder. Liefert False bei ungeeigneten Ergebnissen.
+    """
+    if not no_patch_result_eligible(result):
+        return False
+    result["evaluation"]["status"] = "no_patch"
+    result["evaluation"]["repair_success_basis"] = "no_patch_submission"
+    result["metrics"]["repair_success"] = False
+    return True
+
+
+def no_patch_result_complete(result: dict[str, Any]) -> bool:
+    """Erfolgloser Versuch ohne Patch; ausdrücklich KEIN offizielles resolved."""
+    evaluation = result.get("evaluation") or {}
+    metrics = result.get("metrics") or {}
+    return (
+        no_patch_result_eligible(result)
+        and evaluation.get("status") == "no_patch"
+        and evaluation.get("repair_success_basis") == "no_patch_submission"
+        and metrics.get("repair_success") is False
+    )
+
+
+def main_study_result_complete(result: dict[str, Any]) -> bool:
+    """Offiziell bewertet ODER regulär ohne Patch; niemals Technikfehler."""
+    return official_result_complete(result) or no_patch_result_complete(result)
+
+
 def official_result_complete(result: dict[str, Any]) -> bool:
     """Wertung ausschließlich anhand einer tatsächlich erfolgten offiziellen Prüfung.
 
