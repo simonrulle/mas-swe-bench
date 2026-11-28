@@ -1,0 +1,456 @@
+{
+  "run_id": "20261128T081111Z_1796a6a9",
+  "timestamp_utc": "2026-11-28T08:11:11.138664+00:00",
+  "architecture": "cyclic",
+  "instance_id": "matplotlib__matplotlib-22835",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "matplotlib/matplotlib",
+  "base_commit": "c33557d120eefe3148ebfcf2e758ff2357966000",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 50289,
+    "output_tokens": 5328,
+    "total_tokens": 55617,
+    "model_calls": 12,
+    "duration_seconds": 99.745,
+    "agent_duration_seconds": 1.106,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1222,
+        "output_tokens": 108
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1443,
+        "output_tokens": 83
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3482,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5111,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5818,
+        "output_tokens": 513
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2192,
+        "output_tokens": 101
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4208,
+        "output_tokens": 117
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5935,
+        "output_tokens": 625
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6588,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5108,
+        "output_tokens": 161
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2882,
+        "output_tokens": 799
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6300,
+        "output_tokens": 2547
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 852,
+      "read_file": 26684,
+      "replace_text": 66,
+      "get_git_diff": 2151
+    },
+    "tool_calls": 19,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 11,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 17076,
+        "output_tokens": 963,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 24031,
+        "output_tokens": 1019,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2882,
+        "output_tokens": 799,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6300,
+        "output_tokens": 2547,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch umgeht den im Issue belegten `ValueError`: Für `BoundaryNorm` bestimmt `Artist.format_cursor_data` die Anzeigepräzision aus den Bin-Grenzen, ohne `norm.inverse()` aufzurufen. Im gezeigten Diff ist keine konkrete Abweichung von den wesentlichen Anforderungen erkennbar.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung sitzt an der vom Mouseover aufgerufenen Formatiermethode, nicht im Event-Handler oder in der Norm selbst. Sie behebt den Absturz für skalare Bildwerte mit `BoundaryNorm`, ohne eine approximative Inverse einzuführen. Die Wahl der Bin-Breite bestimmt nur die Anzeigepräzision; das Issue fordert keine feste Stellenzahl.",
+      "analyst_constraints": "Die zentralen Warnungen sind berücksichtigt: Die Bin-Suche verwendet den ursprünglichen Datenwert statt des Farbindex, nichtendliche Rohwerte umgehen die Suche, und die Indexbegrenzung hält die Auswahl am oberen Endpunkt und außerhalb des Bereichs in einem realen Intervall. Maskierte Werte werden weiterhin vor jeder Normverarbeitung behandelt.",
+      "regression_risks": "Für andere Normen bleibt der bisherige Inverspfad erhalten; der nichtskalare Formatierzweig ist vom Diff nicht betroffen. Im neuen Zweig werden nichtpositive oder nichtendliche Bin-Breiten nicht an den Präzisionshelfer übergeben. Die internen Tests decken weder kontinuierliche Normen noch ungewöhnliche numerische Datentypen ab.",
+      "counterexample": "Gedanklich geprüft: Bei Grenzen `[0, 1, 10]`, acht Farben und `extend='both'` würde der innere Grenzwert `1` durch `searchsorted(..., side='right') - 1` dem Intervall `[1, 10]` zugeordnet. Für `12` wird der zunächst zu große Index auf dasselbe letzte reale Intervall begrenzt. In beiden Fällen dient die Breite `9` nur der Präzisionswahl; formatiert wird der jeweilige Rohwert, nicht der Farbindex oder die Grenze `10`.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `boundarynorm_cursor_formats_scalar_values` prüft direkt die im Stacktrace betroffene Methode. Die Assertions auf einen String in eckigen Klammern und den numerisch richtigen Inhalt messen für die bewusst exakt darstellbaren Werte den relevanten Vertrag, ohne eine bestimmte Stellenzahl vorzugeben. Der Baseline-Fehler tritt wie erwartet in `BoundaryNorm.inverse()` auf; der Kandidat besteht für den Innenwert, den oberen Endpunkt und beide außerhalb liegenden Werte. `boundarynorm_cursor_keeps_masked_scalar_empty` prüft mit `label == '[]'` den bestehenden Maskenpfad; PASS/PASS belegt nur dessen Erhalt. Die internen Tests lösen kein Mouseover-Ereignis aus und sind keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die skalare Cursorformatierung mit BoundaryNorm darf nicht an der nicht implementierten Inverse scheitern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1304–1323: Der BoundaryNorm-Zweig enthält keinen Inversaufruf; dieser steht nur im alternativen Zweig. lib/matplotlib/backend_bases.py:3012–3016 zeigt, dass der Mouseover genau diese Formatiermethode aufruft.",
+          "critical": true
+        },
+        {
+          "requirement": "Die skalare Anzeige muss den ursprünglichen Datenwert als String in eckigen Klammern ausgeben, nicht einen Farbindex oder einen auf die Grenzen beschnittenen Wert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1308–1313 begrenzt nur den Intervallindex; Zeile 1323 formatiert weiterhin `data`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Präzision bei BoundaryNorm soll aus der lokalen Bin-Breite bestimmt werden, unabhängig von der Farbindexabbildung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1307–1313 sucht anhand von `data` in `self.norm.boundaries` und verwendet bei positiver endlicher Breite `upper - lower`.",
+          "critical": false
+        },
+        {
+          "requirement": "Maskierte Skalare müssen weiterhin als `[]` erscheinen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1301–1302 gibt `[]` vor der Auswahl des Normzweigs zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "NaN und ±inf als unmaskierte Rohwerte müssen die Bin-Suche umgehen und den Formatierungsfallback verwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1303–1307 setzt drei signifikante Stellen als Standard und betritt die Bin-Suche nur bei `np.isfinite(data)`; Zeile 1323 verwendet den verbleibenden Standard.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Wert auf einer inneren Bin-Grenze muss für die Präzisionswahl dem rechten Intervall zugeordnet werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1308 verwendet `searchsorted(..., side='right') - 1`.",
+          "critical": false
+        },
+        {
+          "requirement": "Am oberen Endpunkt, unterhalb und oberhalb der Grenzen sowie bei nur einem Bin muss die Präzisionswahl ein gültiges reales Intervall verwenden, unabhängig von `clip` und `extend`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1307–1310 begrenzt den Index auf `0` bis `len(boundaries) - 2`, bei genau zwei Grenzen also auf `0`. Es werden weder `clip` noch `extend` noch der normierte Farbindex verwendet.",
+          "critical": true
+        },
+        {
+          "requirement": "Der bisherige Inverspfad für kontinuierliche Normen muss unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "lib/matplotlib/artist.py:1303 und 1314–1323 erhalten im alternativen Zweig die Normierung, Endlichkeitsprüfung, inverse Nachbarberechnung und den bisherigen Drei-Stellen-Fallback.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Vertrag von `BoundaryNorm.inverse` darf durch die Reparatur nicht geändert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ändert ausschließlich lib/matplotlib/artist.py. Die Baseline-Reproduktion belegt die Ausnahme in lib/matplotlib/colors.py:1912; diese Methode wird vom Patch nicht angetastet.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/matplotlib/artist.py",
+        "lib/matplotlib/colors.py",
+        "lib/matplotlib/backend_bases.py"
+      ],
+      "code_context_chars": 3567,
+      "code_context_sha256": "f6487933664a197a5f2c2f375345fd76bc374fe15a350e13abb91941eaa58d0e",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-702fbdf3a555ee0e",
+        "report_ids_in_prompt": [
+          "a1-702fbdf3a555ee0e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2344,
+        "text_sha256": "49a4c765792535faa6611277c81d16fbbb56165528f3969a8f495ff7b3ecd650",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "boundarynorm_cursor_formats_scalar_values",
+          "category": "reproduction",
+          "requirement": "Die Cursorformatierung eines mit BoundaryNorm dargestellten Bildes darf für endliche Pixelwerte nicht mit ValueError abbrechen. Sie soll den numerischen Pixelwert in der dokumentierten eckigen Klammerform anzeigen, auch am oberen Rand und außerhalb der Normgrenzen. Die gewählten Werte sind bereits mit einer signifikanten Stelle exakt darstellbar.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-tez6hgyg/check.py\", line 12, in <module>\n    label = image.format_cursor_data(value)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/artist.py\", line 1307, in format_cursor_data\n    neighbors = self.norm.inverse(\n                ^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/colors.py\", line 1912, in inverse\n    raise ValueError(\"BoundaryNorm is not in",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "boundarynorm_cursor_keeps_masked_scalar_empty",
+          "category": "invariant",
+          "requirement": "Ein maskierter skalarer Pixelwert wird weiterhin als '[]' angezeigt. Die Baseline gibt diese Darstellung bereits vor dem Aufruf der Norm zurück.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:ffe240330bab2ef382e4aba3e09fd624dccef459312defe3c815a58c4a0edd47",
+      "generated_tests": [
+        {
+          "name": "boundarynorm_cursor_formats_scalar_values",
+          "category": "reproduction",
+          "requirement": "Die Cursorformatierung eines mit BoundaryNorm dargestellten Bildes darf für endliche Pixelwerte nicht mit ValueError abbrechen. Sie soll den numerischen Pixelwert in der dokumentierten eckigen Klammerform anzeigen, auch am oberen Rand und außerhalb der Normgrenzen. Die gewählten Werte sind bereits mit einer signifikanten Stelle exakt darstellbar.",
+          "sha256": "0b822ef997c5e55e668d2fb9c63a8156cd69970c4ceae74344c111b5aca45efd",
+          "code": "import matplotlib as mpl\nmpl.use('Agg')\nimport matplotlib.pyplot as plt\nimport numpy as np\n\npixels = np.array([[0.5, 4.0], [-8.0, 8.0]])\nfig, ax = plt.subplots()\ntry:\n    image = ax.imshow(pixels, cmap='RdBu_r',\n                      norm=mpl.colors.BoundaryNorm(np.linspace(-4, 4, 5), 256))\n    for value in pixels.flat:\n        label = image.format_cursor_data(value)\n        assert isinstance(label, str) and label.startswith('[') and label.endswith(']'), label\n        assert float(label[1:-1]) == value, (value, label)\nfinally:\n    plt.close(fig)\n"
+        },
+        {
+          "name": "boundarynorm_cursor_keeps_masked_scalar_empty",
+          "category": "invariant",
+          "requirement": "Ein maskierter skalarer Pixelwert wird weiterhin als '[]' angezeigt. Die Baseline gibt diese Darstellung bereits vor dem Aufruf der Norm zurück.",
+          "sha256": "26923e5366c310e9247767a718ccc7154cda1a590a304b10127619d5df8dca41",
+          "code": "import matplotlib as mpl\nmpl.use('Agg')\nimport matplotlib.pyplot as plt\nimport numpy as np\n\npixels = np.ma.array([[0.5, 1.5]], mask=[[True, False]])\nfig, ax = plt.subplots()\ntry:\n    image = ax.imshow(pixels, norm=mpl.colors.BoundaryNorm([0, 1, 2], 256))\n    label = image.format_cursor_data(image.get_array()[0, 0])\n    assert label == '[]', label\nfinally:\n    plt.close(fig)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest ruft mit einem wie im Issue konfigurierten Bild genau die öffentliche Formatiermethode auf, an der der Mouseover scheitert. Er prüft einen Bin-Innenwert, den oberen Grenzwert und Werte außerhalb der Grenzen. Die Ausgabe muss den jeweiligen Datenwert statt eines Farbindex oder einer beschnittenen Grenze anzeigen; eine bestimmte Stellenzahl oder Reparaturstrategie wird nicht vorausgesetzt. Der Invariantentest sichert den im Baseline-Code belegten Sonderfall für maskierte Skalare.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "5f633b51d4b95f87893a9bcd2c0b531415ec0e6326145acfd7cde3af7019570f",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T081252Z_d3165421",
+    "official_report_path": "results/Archiv/matplotlib__matplotlib-22835_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/matplotlib__matplotlib-22835_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/lib/matplotlib/artist.py b/lib/matplotlib/artist.py\nindex 1f33b9d3ec..340a97cd02 100644\n--- a/lib/matplotlib/artist.py\n+++ b/lib/matplotlib/artist.py\n@@ -1298,18 +1298,28 @@ class Artist:\n             # from Artist first and from ScalarMappable second, so\n             # Artist.format_cursor_data would always have precedence over\n             # ScalarMappable.format_cursor_data.\n-            n = self.cmap.N\n             if np.ma.getmask(data):\n                 return \"[]\"\n-            normed = self.norm(data)\n-            if np.isfinite(normed):\n-                # Midpoints of neighboring color intervals.\n-                neighbors = self.norm.inverse(\n-                    (int(self.norm(data) * n) + np.array([0, 1])) / n)\n-                delta = abs(neighbors - data).max()\n-                g_sig_digits = cbook._g_sig_digits(data, delta)\n+            g_sig_digits = 3  # Consistent with default below.\n+            if isinstance(self.norm, mpl.colors.BoundaryNorm):\n+                # BoundaryNorm is not invertible; use the width of the bin.\n+                if np.isfinite(data):\n+                    boundaries = self.norm.boundaries\n+                    i = boundaries.searchsorted(data, side='right') - 1\n+                    i = min(max(i, 0), len(boundaries) - 2)\n+                    lower, upper = boundaries[i:i + 2].tolist()\n+                    delta = upper - lower\n+                    if delta > 0 and np.isfinite(delta):\n+                        g_sig_digits = cbook._g_sig_digits(data, delta)\n             else:\n-                g_sig_digits = 3  # Consistent with default below.\n+                n = self.cmap.N\n+                normed = self.norm(data)\n+                if np.isfinite(normed):\n+                    # Midpoints of neighboring color intervals.\n+                    neighbors = self.norm.inverse(\n+                        (int(self.norm(data) * n) + np.array([0, 1])) / n)\n+                    delta = abs(neighbors - data).max()\n+                    g_sig_digits = cbook._g_sig_digits(data, delta)\n             return \"[{:-#.{}g}]\".format(data, g_sig_digits)\n         else:\n             try:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 19.961,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `Artist.format_cursor_data` (`lib/matplotlib/artist.py:1295–1313`) berechnet die Anzeigepräzision skalarer `ScalarMappable`-Werte über `self.norm.inverse(...)`. Die Prüfung `np.isfinite(normed)` verhindert den Aufruf bei `BoundaryNorm` nicht: Deren `__call__` liefert ganzzahlige Farbindizes, auch für Werte außerhalb der Grenzen. `BoundaryNorm.inverse` ist dagegen ausdrücklich nicht definiert und wirft immer `ValueError` (`lib/matplotlib/colors.py:1862–1912`). Der Aufruf aus dem Mouseover-Handler lässt diese Ausnahme durch (`lib/matplotlib/backend_bases.py:3012–3016`).\n\n**Reparaturvorschlag:** Nur `lib/matplotlib/artist.py`, in `Artist.format_cursor_data`, ändern. Für `BoundaryNorm` die Anzeigepräzision direkt aus den Bin-Grenzen bestimmen, ohne `inverse` aufzurufen: Den Bin anhand des ursprünglichen Datenwerts mit `searchsorted(..., side=\"right\") - 1` suchen, den Index auf das erste bzw. letzte reale Intervall begrenzen und dessen Breite als `delta` für `cbook._g_sig_digits` verwenden. Der normierte Farbindex eignet sich dafür nicht, da `BoundaryNorm` ihn bei zusätzlichen Farben oder Erweiterungs-Bins umrechnet. Den Originalwert formatieren, nicht auf eine Bin-Grenze beschneiden. Den Inverspfad für kontinuierliche Normen und den dokumentierten Vertrag von `BoundaryNorm.inverse` unverändert lassen.\n\n**Randfälle:** Maskierte Skalare weiterhin als `[]` ausgeben. Nichtendliche Rohwerte (`NaN`, `±inf`) vor der Bin-Suche über den bestehenden Formatierungsfallback behandeln; ein endlicher Farbindex beweist hier nicht, dass der Rohwert endlich ist. Innere Grenzwerte gehören wie bei `np.digitize` zum rechten Bin. Am oberen Endpunkt, außerhalb des Bereichs und bei nur einem Bin muss die begrenzte Suche ein gültiges Intervall liefern, unabhängig von `clip` oder `extend`.\n\nDie Issue legt keine exakte Stellenzahl fest. Die lokale Bin-Breite ist ein Vorschlag für eine zur Farbauflösung passende Anzeige, keine neue Semantik der Norm.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-702fbdf3a555ee0e",
+          "status": "complete",
+          "summary_chars": 1965
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 40.639,
+        "agent": "coder",
+        "agent_message": "Geändert wurde nur `lib/matplotlib/artist.py`: `Artist.format_cursor_data` bestimmt bei `BoundaryNorm` die Anzeigepräzision aus der Breite des passenden Bins, statt die nicht unterstützte Methode `inverse()` aufzurufen. Für Werte außerhalb der Grenzen wird das nächste Randintervall verwendet, ohne den angezeigten Wert zu beschneiden.\n\nMaskierte Werte werden weiterhin als `[]` angezeigt. Für nichtendliche Werte bleibt die Standardformatierung erhalten; der Formatierungspfad für andere Normen ist unverändert.\n\nDer Diff wurde geprüft. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-702fbdf3a555ee0e",
+          "report_ids_in_prompt": [
+            "a1-702fbdf3a555ee0e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2344,
+          "text_sha256": "49a4c765792535faa6611277c81d16fbbb56165528f3969a8f495ff7b3ecd650",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 99.744,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch umgeht den im Issue belegten `ValueError`: Für `BoundaryNorm` bestimmt `Artist.format_cursor_data` die Anzeigepräzision aus den Bin-Grenzen, ohne `norm.inverse()` aufzurufen. Im gezeigten Diff ist keine konkrete Abweichung von den wesentlichen Anforderungen erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-702fbdf3a555ee0e",
+          "report_ids_in_prompt": [
+            "a1-702fbdf3a555ee0e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2344,
+          "text_sha256": "49a4c765792535faa6611277c81d16fbbb56165528f3969a8f495ff7b3ecd650",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T08:12:51.936738+00:00"
+}

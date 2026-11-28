@@ -1,0 +1,581 @@
+{
+  "run_id": "20261128T085429Z_4655fd46",
+  "timestamp_utc": "2026-11-28T08:54:29.850969+00:00",
+  "architecture": "sequential",
+  "instance_id": "matplotlib__matplotlib-23299",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "matplotlib/matplotlib",
+  "base_commit": "3eadeacc06c9f2ddcdac6ae39819faa9fbee9e39",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 110279,
+    "output_tokens": 7463,
+    "total_tokens": 117742,
+    "model_calls": 22,
+    "duration_seconds": 161.388,
+    "agent_duration_seconds": 5.548,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1197,
+        "output_tokens": 73
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1775,
+        "output_tokens": 250
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6400,
+        "output_tokens": 221
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7783,
+        "output_tokens": 213
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9847,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5494,
+        "output_tokens": 108
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4740,
+        "output_tokens": 237
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6027,
+        "output_tokens": 211
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6215,
+        "output_tokens": 181
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8164,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4389,
+        "output_tokens": 183
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7822,
+        "output_tokens": 199
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5857,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6751,
+        "output_tokens": 581
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2200,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2273,
+        "output_tokens": 117
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3506,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3616,
+        "output_tokens": 85
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3657,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2637,
+        "output_tokens": 102
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3281,
+        "output_tokens": 1376
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6648,
+        "output_tokens": 2879
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 5483,
+      "read_file": 69789,
+      "replace_text": 136,
+      "get_git_diff": 653
+    },
+    "tool_calls": 64,
+    "tool_calls_by_name": {
+      "search_code": 26,
+      "read_file": 35,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "search_code": 2
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 82461,
+        "output_tokens": 2787,
+        "model_calls": 14
+      },
+      "coder": {
+        "input_tokens": 17889,
+        "output_tokens": 421,
+        "model_calls": 6
+      },
+      "test_designer": {
+        "input_tokens": 3281,
+        "output_tokens": 1376,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6648,
+        "output_tokens": 2879,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "needs_revision",
+    "review_feedback": "Der Patch soll den richtigen Schlüssel aus der Wiederherstellung ausschließen, bricht aber in beiden Vergleichsläufen bereits beim Eintritt in `rc_context` ab: Der Traceback endet am neu eingeführten `orig.pop('backend', None)` in `lib/matplotlib/__init__.py:1093`. Der Invariantentest erreicht seinen Kontext auf der Baseline erfolgreich. Der genaue Ausnahmetyp ist im gekürzten Bericht nicht sichtbar.\nKonkrete Korrektur: Ersetze in `lib/matplotlib/__init__.py:1093` den Aufruf `orig.pop('backend', None)` durch `dict.pop(orig, 'backend', None)`, damit der Schlüssel direkt aus dem Dictionary-Snapshot entfernt wird, ohne eine Methode von `RcParams` aufzurufen.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ist auf `rc_context` beschränkt und setzt an der Ursache an: Ein Snapshot mit dem alten Backend-Sentinel darf ein inzwischen aufgelöstes Backend nicht überschreiben. Der aktuelle Patch kommt jedoch nicht bis zur Figurenerzeugung im Kontext. Damit ist die Reparatur des ursprünglichen Figurenverlusts nicht nachgewiesen.",
+      "analyst_constraints": "Der sichtbare Code bestätigt, dass `RcParams.copy()` den rohen Backend-Wert kopiert und ein späterer Zugriff auf den Sentinel erneut `switch_backend()` aufruft. Der Analyst hat aber nicht berücksichtigt, dass der vorgeschlagene Methodenaufruf auf einer `RcParams`-Instanz in den Vergleichsläufen scheitert. Der direkte `dict`-Zugriff entspricht dem bereits in `copy()` und bei der Wiederherstellung verwendeten Zugriffsmuster. Die Position des Managers im Register ist nicht die auslösende Bedingung; eine generelle Wirkung von `ion()` ist nicht belegt.",
+      "regression_risks": "Zeile 1093 läuft bedingungslos vor `try`, vor der Verarbeitung von `rc` und `fname` und vor `yield`. Der belegte Eintrittsfehler betrifft damit nicht nur die automatische Backend-Auflösung, sondern auch den getesteten Kontrollfall mit bereits ausgewähltem Agg-Backend und einer gewöhnlichen temporären Einstellung. Der Diff ändert weder `switch_backend` noch das Figurenregister direkt.",
+      "counterexample": "Ein äußerer `rc_context` wird betreten, bevor ein Backend ausgewählt ist. Ein innerer Kontext erzeugt die erste Figur und verlässt seinen Block anschließend per Ausnahme; der äußere Block fängt sie ab. Beide Snapshots können ursprünglich den Sentinel enthalten. Werden die Backend-Schlüssel wie beabsichtigt direkt entfernt, kann keiner der beiden `finally`-Blöcke den Sentinel zurückschreiben. Im vorliegenden Kandidaten scheitert dieser Ablauf bereits am Eintritt in den äußeren Kontext, noch bevor die Verschachtelung eine Rolle spielt.",
+      "test_evidence_assessment": "Nachweisgrad: `no_repair_demonstrated`. Reproduktion: Die Figurenliste vor und nach `get_backend()` misst den gemeldeten Registerverlust; das anschließende `close(fig)` prüft zusätzlich die erwartete Schließbarkeit. Die Baseline zeigt den erwarteten Verlust `[1] -> []`. Der Kandidat erreicht diese Assertion nicht, sondern scheitert beim Kontexteintritt. FAIL/FAIL bedeutet hier also nicht, dass `get_backend()` im Kandidaten nachweislich weiterhin Figuren löscht. Invariante: Die Assertions zu temporärer und wiederhergestellter Linienbreite, zu beiden registrierten Figuren und zum gezielten Schließen passen zum Kontrollfall mit bereits ausgewähltem Backend, der auf der Baseline funktionieren soll und dort besteht. PASS/FAIL belegt hier die Regression beim Kontexteintritt, nicht eine falsche Linienbreite oder einen Figurenverlust nach erfolgreichem Kontext. Die gekürzten Tracebacks erlauben keine Aussage über den genauen Ausnahmetyp. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein regulärer `rc_context` muss sich betreten lassen, damit darin eine Figur erzeugt werden kann.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "Beide Kandidatenläufe brechen an `lib/matplotlib/__init__.py:1093` ab, vor `yield` in Zeile 1099. Der Kontrollfall mit explizitem Agg-Backend besteht auf der Baseline.",
+          "critical": true
+        },
+        {
+          "requirement": "`get_backend()` darf die erste bei automatischer Backend-Wahl in `rc_context` erzeugte Figur nicht aus dem Register entfernen.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "Der Reproduktionstest bestätigt den Verlust auf der Baseline; im Kandidaten verhindert `__init__.py:1093` die Figurenerzeugung im Kontext, sodass die Vorher-nachher-Assertion nicht erreicht wird.",
+          "critical": true
+        },
+        {
+          "requirement": "`plt.close(fig)` muss die Figur nach `get_backend()` weiterhin anhand ihres Objekts schließen können.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "Der Kandidatenlauf erreicht wegen des Eintrittsfehlers in `__init__.py:1093` weder `get_backend()` noch die anschließende Schließprüfung.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Backend-Sentinel darf nach erfolgreicher Auflösung nicht aus dem Kontext-Snapshot zurückgeschrieben werden.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`__init__.py:722–726` kopiert Rohwerte, und Zeile 1101 stellt die verbliebenen Snapshot-Einträge wieder her. Das Entfernen in Zeile 1093 ist richtig platziert, scheitert aber in beiden Kandidatenläufen; eine erfolgreiche Wiederherstellung wird nicht erreicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Mit bereits aufgelöstem Backend muss der Kontrollfall mit einer vorherigen und einer im Kontext erzeugten Figur weiterhin funktionieren.",
+          "source": "issue",
+          "status": "violated",
+          "evidence": "Der Invariantentest besteht auf der Baseline. Im Kandidaten existiert die erste Figur bereits, aber der Eintritt in den Kontext für die zweite scheitert in `__init__.py:1093`.",
+          "critical": true
+        },
+        {
+          "requirement": "Andere temporäre rc-Einstellungen müssen normal angewendet und beim Verlassen zurückgesetzt werden.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "Im getesteten Fall mit `lines.linewidth` bricht `__init__.py:1093` bereits vor `rcParams.update(rc)` in Zeile 1098 ab. Der unveränderte `finally`-Block selbst ist nicht als fehlerhaft belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch bei verschachtelten Kontexten darf kein äußerer Snapshot den Backend-Sentinel zurückschreiben.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`__init__.py:1092–1101` legt pro Kontext einen eigenen Snapshot an. Eine erfolgreiche Entfernung in jedem Snapshot würde den Randfall abdecken; der vorliegende Kandidat scheitert bereits beim ersten Eintritt.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einer Ausnahme im Kontextkörper darf das Aufräumen das aufgelöste Backend nicht zurücksetzen.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der `finally`-Block in `__init__.py:1100–1101` deckt Ausnahmen aus dem Kontextkörper ab. Der belegte Fehler in Zeile 1093 tritt aber schon vor `try` und vor dem Kontextkörper auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausnahme von der Wiederherstellung gilt auch für gültige explizite Backend-Angaben über `rc`.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`__init__.py:1097–1098` belässt den direkten Update-Pfad unverändert; ob ein dort gesetztes Backend beim Austritt erhalten bleibt, ist am aktuellen Kandidaten wegen des vorgelagerten Eintrittsfehlers nicht überprüft.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine über `fname` tatsächlich angewendete Backend-Einstellung soll ebenfalls von der Wiederherstellung ausgenommen sein.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`__init__.py:1095–1096` behält den Aufruf von `rc_file` bei. Zeilen 1049–1054 zeigen eine Filterung über `STYLE_BLACKLIST`; deren Inhalt ist nicht sichtbar. Daher ist nicht belegt, dass eine Backend-Angabe aus der Datei hier überhaupt angewendet wird.",
+          "critical": false
+        },
+        {
+          "requirement": "Das Schließverhalten bei einem expliziten Backend-Wechsel darf nicht direkt geändert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ändert ausschließlich `rc_context` in `lib/matplotlib/__init__.py`; `pyplot.switch_backend` und `Gcf` bleiben unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Sonderbehandlung von `backend` beim Verlassen des Kontexts muss dokumentiert sein.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Docstring nennt die Ausnahme ausdrücklich in `lib/matplotlib/__init__.py:1062`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/matplotlib/__init__.py"
+      ],
+      "code_context_chars": 3968,
+      "code_context_sha256": "cd63d0c571dc1f1e2f2961c61fd6ce6d6889487218ee143e643fb8590cd4c57f",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "regression_observed",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-86cbee188922e43b",
+        "report_ids_in_prompt": [
+          "a1-86cbee188922e43b"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2566,
+        "text_sha256": "4c887288eaed676ce3c2aae4d13ef2e17719486dd008fe92f6fc37752fd02e92",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "regression_detected",
+      "evidence_level": "regression_observed",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "get_backend_erhaelt_erste_figur_aus_rc_context",
+          "category": "reproduction",
+          "requirement": "Laut Issue darf get_backend() eine Figur nicht aus der pyplot-Verwaltung entfernen, wenn sie als erste Figur innerhalb eines rc_context bei automatischer Backend-Auswahl erzeugt wurde. Die Figur muss danach weiterhin mit plt.close(fig) geschlossen werden können.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-kddaho01/check.py\", line 23, in <module>\n    assert after == before, 'get_backend() changed registered figures: {!r} -> {!r}'.format(before, after)\n           ^^^^^^^^^^^^^^^\nAssertionError: get_backend() changed registered figures: [1] -> []\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6anfni7c/check.py\", line 17, in <module>\n    with mpl.rc_context():\n  File \"/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/__init__.py\", line 1093, in rc_context\n    orig.pop('backend', None)  # Do not restore the backend after resolution.\n    ^^^^^^^^^^^^^^^^^^^^^^",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "aufgeloestes_backend_und_rc_wiederherstellung",
+          "category": "invariant",
+          "requirement": "Der Kontrollfall aus dem Issue muss weiterhin funktionieren: Ist das Backend bereits durch eine frühere Figur aufgelöst, bleiben sowohl diese Figur als auch die im Kontext erzeugte Figur nach get_backend() registriert. Eine gewöhnliche temporäre rc-Einstellung wird beim Verlassen des Kontexts zurückgesetzt.",
+          "baseline": "passed",
+          "candidate": "failed",
+          "baseline_error": "",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6tz5n8zi/check.py\", line 14, in <module>\n    with mpl.rc_context({'lines.linewidth': temporary}):\n  File \"/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/__init__.py\", line 1093, in rc_context\n    orig.pop('backend', None)  # Do not restore the backend after resoluti",
+          "comparison": "regression"
+        }
+      ],
+      "image_id": "sha256:1f27ebe052c091ba64a9ac0dcafe15ff402a1e5eddf3b41d429b284385e7028f",
+      "generated_tests": [
+        {
+          "name": "get_backend_erhaelt_erste_figur_aus_rc_context",
+          "category": "reproduction",
+          "requirement": "Laut Issue darf get_backend() eine Figur nicht aus der pyplot-Verwaltung entfernen, wenn sie als erste Figur innerhalb eines rc_context bei automatischer Backend-Auswahl erzeugt wurde. Die Figur muss danach weiterhin mit plt.close(fig) geschlossen werden können.",
+          "sha256": "cbd6551b4f2e8017d8b507a490ec732cd74188b458ab1eed3eb499fdad916316",
+          "code": "import os\nfrom tempfile import TemporaryDirectory\nfrom unittest.mock import patch\n\nwith TemporaryDirectory() as scratch:\n    previous_cwd = os.getcwd()\n    try:\n        os.chdir(scratch)\n        with patch.dict(os.environ, {'MPLCONFIGDIR': scratch, 'MATPLOTLIBRC': scratch}):\n            os.environ.pop('MPLBACKEND', None)\n            import matplotlib as mpl\n            import matplotlib.pyplot as plt\n\n            with patch('matplotlib.cbook._get_running_interactive_framework', return_value='headless'):\n                try:\n                    assert plt.get_fignums() == []\n                    with mpl.rc_context():\n                        fig = plt.figure()\n                    before = plt.get_fignums()\n                    assert before == [fig.number]\n                    mpl.get_backend()\n                    after = plt.get_fignums()\n                    assert after == before, 'get_backend() changed registered figures: {!r} -> {!r}'.format(before, after)\n                    plt.close(fig)\n                    assert plt.get_fignums() == []\n                finally:\n                    plt.close('all')\n    finally:\n        os.chdir(previous_cwd)\n"
+        },
+        {
+          "name": "aufgeloestes_backend_und_rc_wiederherstellung",
+          "category": "invariant",
+          "requirement": "Der Kontrollfall aus dem Issue muss weiterhin funktionieren: Ist das Backend bereits durch eine frühere Figur aufgelöst, bleiben sowohl diese Figur als auch die im Kontext erzeugte Figur nach get_backend() registriert. Eine gewöhnliche temporäre rc-Einstellung wird beim Verlassen des Kontexts zurückgesetzt.",
+          "sha256": "90005d9caeb68d5892735a33718c9798c77bc8b3c3fbe419ff5e4c8656642db9",
+          "code": "import os\nfrom tempfile import TemporaryDirectory\nfrom unittest.mock import patch\n\nwith TemporaryDirectory() as scratch:\n    with patch.dict(os.environ, {'MPLCONFIGDIR': scratch, 'MPLBACKEND': 'Agg'}):\n        import matplotlib as mpl\n        import matplotlib.pyplot as plt\n\n        try:\n            first = plt.figure(1)\n            original = mpl.rcParams['lines.linewidth']\n            temporary = original + 1.0\n            with mpl.rc_context({'lines.linewidth': temporary}):\n                second = plt.figure(2)\n                assert mpl.rcParams['lines.linewidth'] == temporary\n            assert mpl.rcParams['lines.linewidth'] == original\n            mpl.get_backend()\n            assert plt.get_fignums() == [first.number, second.number]\n            plt.close(second)\n            assert plt.get_fignums() == [first.number]\n        finally:\n            plt.close('all')\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 1,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest startet ohne fest konfiguriertes Backend und simuliert eine Umgebung ohne GUI. Die erste Figur entsteht im rc_context; die öffentliche Figurenliste wird unmittelbar vor und nach get_backend() geprüft. Anschließend zeigt plt.close(fig), dass die Figur weiterhin anhand ihres Objekts geschlossen werden kann. Der Invariantentest deckt den im Issue genannten Kontrollfall mit einer bereits vorhandenen Figur ab und prüft zusätzlich, dass rc_context gewöhnliche Einstellungen weiterhin zurücksetzt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "e09f2f06fba2878eb83a9b899e7f51c5053caf050a9e1ccaa56a015edf027cc6",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "regression_detected",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T085713Z_1ecc1186",
+    "official_report_path": "results/Archiv/matplotlib__matplotlib-23299_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/matplotlib__matplotlib-23299_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": null,
+  "error": null,
+  "patch": "diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py\nindex c268a56724..dcb5413d3b 100644\n--- a/lib/matplotlib/__init__.py\n+++ b/lib/matplotlib/__init__.py\n@@ -1059,6 +1059,8 @@ def rc_context(rc=None, fname=None):\n     \"\"\"\n     Return a context manager for temporarily changing rcParams.\n \n+    The 'backend' rcParam is not reset when the context exits.\n+\n     Parameters\n     ----------\n     rc : dict\n@@ -1088,6 +1090,7 @@ def rc_context(rc=None, fname=None):\n \n     \"\"\"\n     orig = rcParams.copy()\n+    orig.pop('backend', None)  # Do not restore the backend after resolution.\n     try:\n         if fname:\n             rc_file(fname)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 66.441,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `rc_context()` setzt beim Verlassen nicht nur die temporären Einstellungen zurück, sondern überschreibt auch das inzwischen aufgelöste Backend. Die erste Figure löst das Backend über `pyplot._get_backend_mod()` auf. Wurde sie im Kontext erzeugt, enthält dessen Snapshot noch den ursprünglichen `_auto_backend_sentinel`: `RcParams.copy()` kopiert den Rohwert, und `rc_context()` schreibt ihn im `finally` per `dict.update()` zurück (`lib/matplotlib/__init__.py:722–726, 1090–1098`). Das bereits geladene Backend-Modul bleibt dabei bestehen.\n\nDer nächste Aufruf von `get_backend()` liest den Backend-Parameter. Beim Sentinel stößt `RcParams.__getitem__()` erneut `pyplot.switch_backend()` an (`lib/matplotlib/__init__.py:673–679`). Diese Funktion ruft vor der Backend-Auswahl bedingungslos `close(\"all\")` auf (`lib/matplotlib/pyplot.py:209–227`). `Gcf.destroy_all()` zerstört die Manager und leert das bestehende Register (`lib/matplotlib/_pylab_helpers.py:83–92`). Das erklärt sowohl die unveränderte `Gcf`-Identität als auch, warum `plt.close(fig2)` die Figure anschließend nicht mehr findet.\n\n**Reparatur:** Nur `lib/matplotlib/__init__.py`, Funktion `rc_context()`, ändern: Nach `orig = rcParams.copy()` den Schlüssel `backend` mit `orig.pop(\"backend\", None)` aus dem Wiederherstellungs-Snapshot entfernen. Die übrigen Parameter weiterhin im `finally` zurücksetzen und in der Docstring festhalten, dass `backend` nicht zurückgesetzt wird. `switch_backend()` und `Gcf` müssen nicht geändert werden; das Schließen bei einem expliziten Backend-Wechsel bleibt unverändert.\n\n**Randfälle:** Entscheidend ist, ob das Backend beim Eintritt noch unaufgelöst ist, nicht die Position eines Managers in `Gcf.figs`. Eine vorher erzeugte Figure löst das Backend bereits auf. Der berichtete `ion()`-Workaround ist mit einer früheren Auflösung vereinbar, aber nicht als Garantie für jede Umgebung belegt. Auch bei verschachtelten Kontexten oder einem Ausnahmeausstieg darf kein äußerer Snapshot den Sentinel zurückschreiben. Die vorgeschlagene Ausnahme gilt ebenfalls für explizite Backend-Angaben über `rc` oder `fname`; andere Einstellungen werden weiterhin wie zuvor wiederhergestellt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-86cbee188922e43b",
+          "status": "complete",
+          "summary_chars": 2187
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 82.913,
+        "agent": "coder",
+        "agent_message": "In `lib/matplotlib/__init__.py` stellt `rc_context()` beim Verlassen alle bisherigen Einstellungen außer `backend` wieder her. Dadurch bleibt das bereits ausgewählte Backend erhalten, und ein anschließender Aufruf von `get_backend()` löst keinen erneuten Backend-Wechsel aus, der die registrierten Figures schließen würde.\n\nDie Ausnahme für `backend` ist in der Docstring dokumentiert. Explizite Backend-Wechsel bleiben unverändert. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-86cbee188922e43b",
+          "report_ids_in_prompt": [
+            "a1-86cbee188922e43b"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2566,
+          "text_sha256": "4c887288eaed676ce3c2aae4d13ef2e17719486dd008fe92f6fc37752fd02e92",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 161.387,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch soll den richtigen Schlüssel aus der Wiederherstellung ausschließen, bricht aber in beiden Vergleichsläufen bereits beim Eintritt in `rc_context` ab: Der Traceback endet am neu eingeführten `orig.pop('backend', None)` in `lib/matplotlib/__init__.py:1093`. Der Invariantentest erreicht seinen Kontext auf der Baseline erfolgreich. Der genaue Ausnahmetyp ist im gekürzten Bericht nicht sichtbar.\nKonkrete Korrektur: Ersetze in `lib/matplotlib/__init__.py:1093` den Aufruf `orig.pop('backend', None)` durch `dict.pop(orig, 'backend', None)`, damit der Schlüssel direkt aus dem Dictionary-Snapshot entfernt wird, ohne eine Methode von `RcParams` aufzurufen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "regression_detected",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "regression_observed",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-86cbee188922e43b",
+          "report_ids_in_prompt": [
+            "a1-86cbee188922e43b"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2566,
+          "text_sha256": "4c887288eaed676ce3c2aae4d13ef2e17719486dd008fe92f6fc37752fd02e92",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T08:57:13.389864+00:00"
+}

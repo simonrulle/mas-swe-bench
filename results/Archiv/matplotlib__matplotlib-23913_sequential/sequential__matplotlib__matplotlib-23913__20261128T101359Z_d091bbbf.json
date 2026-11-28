@@ -1,0 +1,517 @@
+{
+  "run_id": "20261128T101359Z_d091bbbf",
+  "timestamp_utc": "2026-11-28T10:13:59.724336+00:00",
+  "architecture": "sequential",
+  "instance_id": "matplotlib__matplotlib-23913",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "matplotlib/matplotlib",
+  "base_commit": "5c4595267ccd3daf78f5fd05693b7ecbcd575c1e",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 66924,
+    "output_tokens": 6733,
+    "total_tokens": 73657,
+    "model_calls": 13,
+    "duration_seconds": 124.064,
+    "agent_duration_seconds": 2.237,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 861,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1105,
+        "output_tokens": 210
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6069,
+        "output_tokens": 201
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7932,
+        "output_tokens": 148
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9585,
+        "output_tokens": 373
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1715,
+        "output_tokens": 145
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5104,
+        "output_tokens": 82
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6295,
+        "output_tokens": 267
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6578,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3504,
+        "output_tokens": 84
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2813,
+        "output_tokens": 1351
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6646,
+        "output_tokens": 1848
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8717,
+        "output_tokens": 1896
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 473,
+      "read_file": 44734,
+      "apply_patch": 25,
+      "get_git_diff": 1125
+    },
+    "tool_calls": 26,
+    "tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 19,
+      "apply_patch": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 25552,
+        "output_tokens": 1045,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 23196,
+        "output_tokens": 593,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2813,
+        "output_tokens": 1351,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 15363,
+        "output_tokens": 3744,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch ergänzt das verlangte Erstellungskeyword und delegiert die Aktivierung an den vorhandenen Drag-Helfer. Die Nachlese bestätigt die Initialisierung von `_draggable` vor dem Aufruf sowie die unveränderten Setter-Defaults. Es ist keine konkrete Abweichung belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die Konstruktoroption, ihre Dokumentation und einen bedingten Setter-Aufruf. Damit kann `Legend` direkt mit `draggable=True` erzeugt werden, ohne dass der Aufrufer anschließend `set_draggable()` aufrufen muss. Die beiden unveränderten `legend()`-Wrapper zeigen in den internen Kandidatentests ebenfalls die erwartete Wirkung.",
+      "analyst_constraints": "Die Warnungen zum Initialisierungszeitpunkt und zu den Defaults sind für `_draggable` und den Setter durch die Nachlese geklärt. Der simulierte Mauszug stützt die Funktionsfähigkeit der Hooks für die geprüften Axes- und Figure-Pfade. Die genauen Zuweisungen von Figure und Legendenbox, der vollständige Konstruktorfluss und die Einbindung des gemeinsamen Dokumentationsblocks in die Wrapper sind nicht sichtbar.",
+      "regression_risks": "Bei ausgelassenem oder explizit falschem Keyword wird der Setter nicht aufgerufen. Der bestehende Setter einschließlich Rückgabe und Disconnect bleibt unverändert. Gezeigte Validierungsfehler treten weiterhin vor der Aktivierung auf. Die internen Tests erfassen weder alle Konstruktorvarianten noch andere Backends.",
+      "counterexample": "Wird eine mit `draggable=True` erzeugte Legende nachträglich erneut mit `set_draggable(True)` aktiviert, legt der Setter keinen zweiten Helfer an: `_draggable` ist bereits gesetzt, daher wird der Erzeugungszweig in `lib/matplotlib/legend.py:1109–1113` übersprungen und der vorhandene Helfer zurückgegeben. Ein anschließendes `set_draggable(False)` trennt ihn und setzt den Zustand auf `None` (Z. 1114–1118).",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der direkte Konstruktortest prüft `get_draggable() is True` ohne separaten Setter-Aufruf. Der Baseline-TypeError wegen des unbekannten Keywords ist der erwartete Fehler; der Kandidaten-PASS belegt die unmittelbare Aktivierung, noch keinen Mauszug. Der Agg-Test prüft für beide Wrapper tatsächlich den Positionswechsel um (40, 25) bei `True` und Stillstand bei `False`. Ein Baseline-Abbruch beim Erzeugen mit dem neuen Keyword ist erwartbar, aber der gekürzte Traceback zeigt den genauen Ausnahmetyp nicht; der Kandidaten-PASS stützt das Verhalten für alle vier geprüften Kombinationen. Der Invariantentest prüft ohne neues Keyword die Zustandsfolge `False → True → False`. PASS/PASS belegt nur deren Erhalt, nicht die Reparatur. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "`Legend` akzeptiert `draggable=True` als Keyword bei direkter Konstruktion.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:347–350` ergänzt `draggable=False` hinter dem Keyword-only-Trenner.",
+          "critical": true
+        },
+        {
+          "requirement": "`draggable=True` aktiviert das Ziehen bereits bei der Erzeugung, ohne separaten Setter-Aufruf durch den Nutzer.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:581–582` ruft den Setter im Konstruktor auf; Z. 1109–1113 erzeugen den Helfer. Der direkte interne Test bestätigt den unmittelbar aktivierten Zustand.",
+          "critical": true
+        },
+        {
+          "requirement": "`_draggable` ist vor der Konstruktoraktivierung initialisiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:544` setzt `_draggable = None` vor dem Aufruf in Z. 581–582 und erfüllt damit die Voraussetzung der Prüfung in Z. 1110.",
+          "critical": true
+        },
+        {
+          "requirement": "Figure, Legendenbox und Canvas stehen bei der Aktivierung bereit; eine bereits beim Parent registrierte Legende ist nicht erforderlich.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Aufruf steht am Konstruktorende (`lib/matplotlib/legend.py:581–582`), aber die Zuweisungen von Figure und Box sowie der Helferkonstruktor wurden nicht gezeigt. Der direkte Test ohne Registrierung und die beiden Mauszugpfade stützen die Annahme für die geprüften Fälle, nicht für alle gültigen Konstruktorpfade.",
+          "critical": true
+        },
+        {
+          "requirement": "Ohne das Keyword bleibt eine Legende standardmäßig nicht verschiebbar.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:348,544,581–582,1120–1122`: Der Standardwert überspringt die Aktivierung, und der initiale Zustand `None` wird als `False` gemeldet.",
+          "critical": true
+        },
+        {
+          "requirement": "Explizites `draggable=False` aktiviert das Ziehen nicht.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:544,581–582` belässt `_draggable` bei `None`. Der interne Kandidatentest beobachtet bei beiden Wrappern keinen Positionswechsel.",
+          "critical": true
+        },
+        {
+          "requirement": "`Axes.legend()` unterstützt `draggable` ohne Wrapper-Änderung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur `lib/matplotlib/legend.py`. Der interne Kandidatentest über `Axes.legend()` misst die erwartete Verschiebung bei `True` und Stillstand bei `False`; die Weitergabestelle selbst ist nicht im Ausschnitt.",
+          "critical": true
+        },
+        {
+          "requirement": "`Figure.legend()` unterstützt `draggable` ohne Wrapper-Änderung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der interne Kandidatentest über das unveränderte `Figure.legend()` misst die erwartete Verschiebung bei `True` und Stillstand bei `False`; die Weitergabestelle selbst ist nicht im Ausschnitt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Konstruktoraktivierung verwendet den bestehenden Helfer mit `use_blit=False` und `update='loc'`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:582` übergibt nur den Zustand. Die Setter-Signatur in Z. 1086 setzt beide Defaults, und Z. 1111–1113 reichen sie an `DraggableLegend` weiter.",
+          "critical": true
+        },
+        {
+          "requirement": "Nachträgliches Aktivieren und Deaktivieren sowie das Rückgabeverhalten von `set_draggable()` bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:1109–1118` behält Helfer-Erzeugung, Disconnect, Reset und Rückgabe bei. Der interne Invariantentest bestätigt die Zustandsfolge für eine standardmäßig erzeugte Legende.",
+          "critical": true
+        },
+        {
+          "requirement": "Das neue Keyword ist im gemeinsamen Legenden-Dokumentationsblock als bool mit Standardwert `False` beschrieben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`lib/matplotlib/legend.py:290–292` dokumentiert Typ, Standardwert und Mausverhalten.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Wrapper-Docstrings binden den gemeinsamen Legenden-Dokumentationsblock ein.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Die Docstring-Einbindung in `lib/matplotlib/axes/_axes.py` und `lib/matplotlib/figure.py` ist nicht gezeigt. Der Mauszugtest prüft keine Dokumentation.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "lib/matplotlib/legend.py"
+      ],
+      "code_context_chars": 4949,
+      "code_context_sha256": "c3fec0b5fbe5643f7923c3f5425e2fd93387e9ea6dd9c35d138980b7fd834adf",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "lib/matplotlib/legend.py"
+      ],
+      "requested_code_chars": 3757,
+      "requested_code_sha256": "1c1a3beb44bd9e4b9670b7d408f8c842b40464cb399373b213c39257d5a793c9",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "lib/matplotlib/legend.py",
+          "line": 538,
+          "reason": "Die Initialisierung von _draggable, Figure und Legendenbox sowie mögliche frühe Rückgaben vor dem neuen Konstruktoraufruf prüfen."
+        },
+        {
+          "path": "lib/matplotlib/legend.py",
+          "line": 1108,
+          "reason": "Signatur, Defaults und Helfer-Erzeugung in set_draggable prüfen, insbesondere die Voraussetzungen für den Aufruf während der Konstruktion."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c37debe5e9693d7b",
+        "report_ids_in_prompt": [
+          "a1-c37debe5e9693d7b"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1823,
+        "text_sha256": "de75dc9862b24dfa55f063d8466984d1d7042136a2b7baae4aa752594c572c05",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "direkter_konstruktor_aktiviert_drag",
+          "category": "reproduction",
+          "requirement": "Das im Issue verlangte Keyword draggable=True wird von Legend.__init__ akzeptiert. get_draggable() meldet unmittelbar nach der Erzeugung True, ohne dass set_draggable() separat aufgerufen wird.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-arq00tyu/check.py\", line 9, in <module>\n    legend = Legend(ax, [line], ['series'], draggable=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/matplotlib/_api/deprecation.py\", line 454, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: Legend.__init__() got an unexpected keyword argument 'draggable'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "axes_und_figure_legend_reagieren_auf_mauszug",
+          "category": "reproduction",
+          "requirement": "Die laut Analystenbefund weitergereichten Keywords wirken auch über Axes.legend() und Figure.legend(): Mit draggable=True folgt die erzeugte Legende einem Mauszug, mit draggable=False bleibt sie an ihrer Position.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nx89_ce5/check.py\", line 32, in <module>\n    dx, dy = legend_displacement(use_figure, draggable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mas-review-case-nx89_ce5/check.py\", line 14, in legend_displacement\n    legend = parent.legend([line], ['series'], loc='lower left',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/lib/m",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "standard_und_nachtraegliches_umschalten",
+          "category": "invariant",
+          "requirement": "Ohne neues Keyword bleibt die Legende zunächst nicht verschiebbar. Der bisherige öffentliche Aufruf set_draggable() kann sie weiterhin aktivieren und wieder deaktivieren.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:120ede7d6c997ba6c5ed2f0dba1f2d541d429bf0c6541962b08da51d0d412665",
+      "generated_tests": [
+        {
+          "name": "direkter_konstruktor_aktiviert_drag",
+          "category": "reproduction",
+          "requirement": "Das im Issue verlangte Keyword draggable=True wird von Legend.__init__ akzeptiert. get_draggable() meldet unmittelbar nach der Erzeugung True, ohne dass set_draggable() separat aufgerufen wird.",
+          "sha256": "b98b8f924b8e10eec136a5570c7ea21951bf98203febd694de230078408ef583",
+          "code": "from matplotlib.backends.backend_agg import FigureCanvasAgg\nfrom matplotlib.figure import Figure\nfrom matplotlib.legend import Legend\n\nfig = Figure()\nFigureCanvasAgg(fig)\nax = fig.add_subplot(111)\nline, = ax.plot([0, 1], [0, 1])\nlegend = Legend(ax, [line], ['series'], draggable=True)\nassert legend.get_draggable() is True\n"
+        },
+        {
+          "name": "axes_und_figure_legend_reagieren_auf_mauszug",
+          "category": "reproduction",
+          "requirement": "Die laut Analystenbefund weitergereichten Keywords wirken auch über Axes.legend() und Figure.legend(): Mit draggable=True folgt die erzeugte Legende einem Mauszug, mit draggable=False bleibt sie an ihrer Position.",
+          "sha256": "ee4780f269fb5424a66c797cce36902d0c065e521a0ddfc038ac5ec5c57bccd3",
+          "code": "from math import isclose\n\nfrom matplotlib.backend_bases import MouseEvent\nfrom matplotlib.backends.backend_agg import FigureCanvasAgg\nfrom matplotlib.figure import Figure\n\n\ndef legend_displacement(use_figure, draggable):\n    fig = Figure(figsize=(5, 4), dpi=100)\n    canvas = FigureCanvasAgg(fig)\n    ax = fig.add_subplot(111)\n    line, = ax.plot([0, 1], [0, 1])\n    parent = fig if use_figure else ax\n    legend = parent.legend([line], ['series'], loc='lower left',\n                           draggable=draggable)\n    canvas.draw()\n    before = legend.get_window_extent(canvas.get_renderer()).frozen()\n    x = int((before.x0 + before.x1) / 2)\n    y = int((before.y0 + before.y1) / 2)\n    press = MouseEvent('button_press_event', canvas, x, y, button=1)\n    fig.pick(press)\n    for name in ('motion_notify_event', 'button_release_event'):\n        event = MouseEvent(name, canvas, x + 40, y + 25, button=1)\n        canvas.callbacks.process(name, event)\n    canvas.draw()\n    after = legend.get_window_extent(canvas.get_renderer())\n    return after.x0 - before.x0, after.y0 - before.y0\n\n\nfor use_figure in (False, True):\n    for draggable in (True, False):\n        dx, dy = legend_displacement(use_figure, draggable)\n        expected = (40, 25) if draggable else (0, 0)\n        assert isclose(dx, expected[0], abs_tol=0.5), (use_figure, draggable, dx)\n        assert isclose(dy, expected[1], abs_tol=0.5), (use_figure, draggable, dy)\n"
+        },
+        {
+          "name": "standard_und_nachtraegliches_umschalten",
+          "category": "invariant",
+          "requirement": "Ohne neues Keyword bleibt die Legende zunächst nicht verschiebbar. Der bisherige öffentliche Aufruf set_draggable() kann sie weiterhin aktivieren und wieder deaktivieren.",
+          "sha256": "2a90a52fc8371ae1e0cffd6189278144853a66f123402c3f487222eae40758a3",
+          "code": "from matplotlib.backends.backend_agg import FigureCanvasAgg\nfrom matplotlib.figure import Figure\n\nfig = Figure()\nFigureCanvasAgg(fig)\nax = fig.add_subplot(111)\nax.plot([0, 1], [1, 0], label='series')\nlegend = ax.legend()\nassert legend.get_draggable() is False\nlegend.set_draggable(True)\nassert legend.get_draggable() is True\nlegend.set_draggable(False)\nassert legend.get_draggable() is False\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Das Issue verlangt, dass die Legende schon beim Erzeugen verschiebbar ist. Der direkte Konstruktortest prüft deshalb den öffentlichen Zustand unmittelbar nach der Erzeugung. Der zweite Test prüft die vom Analysten beschriebene Weitergabe über beide legend()-Methoden und beobachtet auf dem Agg-Canvas, ob eine simulierte Mausbewegung die Legende tatsächlich versetzt. Der Invariantentest schützt den bisherigen Standard und das nachträgliche Umschalten.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "5e53ab839e6af2d17a853b5b6608a2a30348e31f44c17aac9081e2dc5f34f099",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T101606Z_4fddee34",
+    "official_report_path": "results/Archiv/matplotlib__matplotlib-23913_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/matplotlib__matplotlib-23913_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py\nindex 9e5b903d59..4f5515316a 100644\n--- a/lib/matplotlib/legend.py\n+++ b/lib/matplotlib/legend.py\n@@ -286,6 +286,9 @@ handler_map : dict or None\n     The custom dictionary mapping instances or types to a legend\n     handler. This *handler_map* updates the default handler map\n     found at `matplotlib.legend.Legend.get_legend_handler_map`.\n+\n+draggable : bool, default: False\n+    Whether the legend can be dragged with the mouse.\n \"\"\")\n \n \n@@ -342,6 +345,7 @@ class Legend(Artist):\n         title_fontproperties=None,  # properties for the legend title\n         alignment=\"center\",       # control the alignment within the legend box\n         *,\n+        draggable=False,\n         ncol=1  # synonym for ncols (backward compatibility)\n     ):\n         \"\"\"\n@@ -574,6 +578,9 @@ class Legend(Artist):\n         else:\n             raise ValueError(f\"Invalid labelcolor: {labelcolor!r}\")\n \n+        if draggable:\n+            self.set_draggable(True)\n+\n     def _set_artist_props(self, a):\n         \"\"\"\n         Set the boilerplate props for artists added to axes.\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 21.343,
+        "agent": "analyst",
+        "agent_message": "`draggable=True` lässt sich direkt in `Legend.__init__` ergänzen. Es fehlt nur der Konstruktorparameter, nicht die Drag-Funktion: `Legend.set_draggable()` richtet den vorhandenen `DraggableLegend`-Helfer bereits ein (`lib/matplotlib/legend.py:1079–1115`).\n\n**Reparatur:** In `lib/matplotlib/legend.py` den reinen Keyword-Parameter `draggable=False` ergänzen und ihn in `_legend_kw_doc` dokumentieren. `self._draggable = None` beibehalten und am Ende von `__init__` bei `draggable=True` `self.set_draggable(True)` aufrufen. Dort sind Figure und Legendenbox bereits gesetzt. Der Helfer benötigt die Box und den Figure-Canvas, aber keine bereits bei `Axes` oder `Figure` registrierte Legende (`legend.py:451–457, 516–540`; `offsetbox.py:1508–1519`).\n\n`Axes.legend()` und `Figure.legend()` reichen das Keyword bereits über `**kwargs` weiter und verwenden denselben Dokumentationsblock. In `axes/_axes.py`, `figure.py` und `offsetbox.py` sind daher keine Änderungen nötig.\n\n**Erwartetes Verhalten:** Ohne Keyword oder mit `draggable=False` bleibt die Legende nicht verschiebbar. Mit `draggable=True` ist sie sowohl bei direkter Konstruktion als auch über `ax.legend()` und `fig.legend()` sofort verschiebbar, mit denselben Defaults wie beim nachträglichen `set_draggable(True)` (`use_blit=False`, `update='loc'`). Nachträgliches Deaktivieren bleibt unverändert möglich. Das ist aus dem Code abgeleitet; interaktives Verhalten wurde nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c37debe5e9693d7b",
+          "status": "complete",
+          "summary_chars": 1444
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 38.569,
+        "agent": "coder",
+        "agent_message": "Added and documented the keyword-only `draggable=False` option in `lib/matplotlib/legend.py`. Passing `draggable=True` to `Legend`, `ax.legend()`, or `fig.legend()` now enables dragging at creation using the existing `set_draggable()` behavior. The default is unchanged.\n\nOnly `lib/matplotlib/legend.py` was modified. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c37debe5e9693d7b",
+          "report_ids_in_prompt": [
+            "a1-c37debe5e9693d7b"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1823,
+          "text_sha256": "de75dc9862b24dfa55f063d8466984d1d7042136a2b7baae4aa752594c572c05",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 124.064,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch ergänzt das verlangte Erstellungskeyword und delegiert die Aktivierung an den vorhandenen Drag-Helfer. Die Nachlese bestätigt die Initialisierung von `_draggable` vor dem Aufruf sowie die unveränderten Setter-Defaults. Es ist keine konkrete Abweichung belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c37debe5e9693d7b",
+          "report_ids_in_prompt": [
+            "a1-c37debe5e9693d7b"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1823,
+          "text_sha256": "de75dc9862b24dfa55f063d8466984d1d7042136a2b7baae4aa752594c572c05",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T10:16:05.999688+00:00"
+}
