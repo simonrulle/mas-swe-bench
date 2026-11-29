@@ -1,0 +1,809 @@
+{
+  "run_id": "20261128T215721Z_2d412eb7",
+  "timestamp_utc": "2026-11-28T21:57:21.674301+00:00",
+  "architecture": "sequential",
+  "instance_id": "sympy__sympy-14308",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "fb536869fb7aa28b2695ad7a3b70949926b291c4",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 272916,
+    "output_tokens": 16014,
+    "total_tokens": 288930,
+    "model_calls": 49,
+    "duration_seconds": 287.769,
+    "agent_duration_seconds": 10.494,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 843,
+        "output_tokens": 135
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1056,
+        "output_tokens": 124
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2913,
+        "output_tokens": 112
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3774,
+        "output_tokens": 151
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7806,
+        "output_tokens": 210
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8521,
+        "output_tokens": 121
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10188,
+        "output_tokens": 100
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6577,
+        "output_tokens": 57
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4771,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3125,
+        "output_tokens": 22
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2523,
+        "output_tokens": 89
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3009,
+        "output_tokens": 89
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3313,
+        "output_tokens": 104
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5051,
+        "output_tokens": 122
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6122,
+        "output_tokens": 151
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8743,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7857,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6609,
+        "output_tokens": 185
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5269,
+        "output_tokens": 208
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7368,
+        "output_tokens": 176
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9279,
+        "output_tokens": 103
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8080,
+        "output_tokens": 218
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7636,
+        "output_tokens": 120
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7465,
+        "output_tokens": 89
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7006,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5315,
+        "output_tokens": 119
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3968,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4870,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5780,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5462,
+        "output_tokens": 151
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7272,
+        "output_tokens": 161
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8285,
+        "output_tokens": 102
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9070,
+        "output_tokens": 671
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1882,
+        "output_tokens": 87
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4031,
+        "output_tokens": 70
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4584,
+        "output_tokens": 947
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5549,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4436,
+        "output_tokens": 1086
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5022,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4496,
+        "output_tokens": 1164
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4642,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4551,
+        "output_tokens": 1032
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5229,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4712,
+        "output_tokens": 984
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4678,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4530,
+        "output_tokens": 215
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2938,
+        "output_tokens": 1351
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7513,
+        "output_tokens": 2280
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9197,
+        "output_tokens": 2278
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 21524,
+      "read_file": 169259,
+      "apply_patch": 359,
+      "replace_text": 240,
+      "get_git_diff": 3776
+    },
+    "tool_calls": 107,
+    "tool_calls_by_name": {
+      "search_code": 38,
+      "read_file": 63,
+      "apply_patch": 3,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 7,
+    "failed_tool_calls_by_name": {
+      "search_code": 3,
+      "apply_patch": 3,
+      "replace_text": 1
+    },
+    "patch_attempts": 5,
+    "failed_patch_attempts": 4,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text nicht exakt gefunden. Lies den aktuellen Dateiausschnitt erneut mit read_file und übernimm Text, Leerzeichen und Einrückung exakt (ohne Zeilennummern)."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: sympy/printing/pretty/pretty.py:895\nerror: sympy/printing/pretty/pretty.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 194926,
+        "output_tokens": 4357,
+        "model_calls": 33
+      },
+      "coder": {
+        "input_tokens": 58342,
+        "output_tokens": 5748,
+        "model_calls": 13
+      },
+      "test_designer": {
+        "input_tokens": 2938,
+        "output_tokens": 1351,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 16710,
+        "output_tokens": 4558,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die beiden gemeldeten Unicode-Probleme im gezeigten Layoutpfad: Er hängt den Basisnamen einmal rechts an den bereits geklammerten Koeffizienten und richtet ihn an dessen Mittelzeile aus. Beim Zusammensetzen bleibt die gemeinsame Grundlinie Teil der zurückgegebenen `prettyForm`. Eine konkrete Abweichung, die eine Revision rechtfertigt, ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ist auf `_print_BasisDependent` begrenzt. Er ersetzt sowohl die textbasierte Platzierung des Basisnamens als auch die manuelle zeilenweise Verkettung der Summanden. Generisches Bruch-, Potenz- und Layoutverhalten bleibt unverändert; die Wahl der unteren Mittelzeile bei gerader Höhe widerspricht keiner Vorgabe des Issues.",
+      "analyst_constraints": "Die wesentlichen Warnungen sind adressiert: Der Patch sucht nicht mehr nach Unicode-Klammerzeichen, entfernt keinen Basistext aus dem Koeffizienten und reicht die zusammengesetzte Grundlinie weiter. Der Analyst beschreibt den alten Aufrufpfad allerdings ungenau: Der entfernte Code verkettete die Zeilen manuell und konstruierte die abschließende `prettyForm` ohne explizite Grundlinie; er übergab die mehrzeiligen Komponenten nicht an `stringPict.next`. Die konkrete Tupelausgabe und die erwähnten bestehenden Unicode-Sollstrings sind nicht verifiziert.",
+      "regression_risks": "Nullausgabe, Formatierung von `1` und `-1`, Gruppierung, Sortierung und ASCII-Ausnahme bleiben im gezeigten Code unverändert. Mehrzeilige Dyaden nutzen bewusst das neue Layout mit; ihre konkrete Ausgabe ist nicht separat geprüft. Alte Sollstrings mit oberer Ausrichtung können durch die beabsichtigte Ausgabeänderung betroffen sein; welche das sind, geht aus dem Material nicht hervor.",
+      "counterexample": "Gedanklicher Randfall: Eine Vektorsumme enthält einen vierzeiligen Potenzkoeffizienten, einen dreizeiligen Bruchkoeffizienten und einen einzeiligen `-1`-Term. Die Teilbilder haben die Grundlinien 2, 1 und 0. Das gezeigte Padding setzt den Bruch eine Zeile und den einzeiligen Term sowie die Pluszeichen zwei Zeilen tiefer. Damit liegen beide Basisnamen der mehrzeiligen Terme, der `-1`-Term und die Trenner auf Zeile 2, der unteren Mittelzeile des vierzeiligen Gesamtbilds.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Potenzbruch-Test prüft Mehrzeiligkeit, genau ein `e_j` auf einer der beiden möglichen Mittelzeilen und dessen Position nach dem rechten Klammerstück ohne nachfolgenden sichtbaren Text. Das misst den konkreten Ausgabefehler; das Baseline-FAIL passt zur im Issue gezeigten Duplizierung. Der Summen-Test prüft beim dreizeiligen Bruch, dass `e_i`, `+` und `e_j` jeweils genau einmal auf der eindeutigen Mittelzeile stehen; das Baseline-FAIL passt zur alten Verkettung in der obersten Zeile. Beide Reproduktionen melden FAIL/PASS. Die Protokollauszüge enthalten Warnungen, aber keine vollständigen Assertion-Tracebacks. Der exakte Vergleich für `e.i - e.j` meldet erwartungsgemäß PASS/PASS und belegt nur die erhaltene einzeilige Konvention. Die Tests prüfen weder Tupel noch Dyaden und sind keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Der gemeldete Potenzbruch zeigt `e_j` genau einmal rechts außerhalb der äußeren Klammer.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:913–916` klammert zuerst und hängt den Basisnamen in einem einzigen `right`-Aufruf an. Der interne Reproduktionstest meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Basisname eines mehrzeiligen Vektorterms steht auf einer Mittelzeile.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:913–916` setzt die Grundlinie des geklammerten Koeffizienten vor dem Anhängen auf `height() // 2`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein- und mehrzeilige Summanden sowie Pluszeichen werden an derselben Grundlinie ausgerichtet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:905–919` übergibt die Termbilder und Trenner gemeinsam an `stringPict.next`. Das Padding in `sympy/printing/pretty/stringpict.py:75–86` richtet die Bilder an der gemeinsamen Grundlinie aus. Der interne Bruchsummen-Test meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Die zurückgegebene `prettyForm` enthält die berechnete Grundlinie und nicht die Standardgrundlinie eines nackten Strings.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/stringpict.py:86` gibt Bildtext und `newBaseline` zurück; `sympy/printing/pretty/pretty.py:919` reicht beides an `prettyForm` weiter.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei Einbettung in ein Tupel wird die mittige Vektorgrundlinie für die Ausrichtung verwendet.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Die Grundlinie wird an der Rückgabegrenze in `sympy/printing/pretty/pretty.py:919` erhalten. Der konsumierende Tupel-Druckpfad ist nicht gezeigt, und keiner der internen Tests prüft eine Einbettung.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei gerader Koeffizientenhöhe wird entsprechend der vorgeschlagenen Konvention die untere Mittelzeile gewählt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:914–915` wählt den nullbasierten Index `height() // 2`. Das Issue legt bei gerader Höhe keine der beiden Mittelzeilen fest.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Nullausgabe bleibt unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:895–896` behält die frühe Rückgabe von `prettyForm(expr.zero._pretty_form)` bei.",
+          "critical": false
+        },
+        {
+          "requirement": "Koeffizient `1` wird ausgelassen und `-1` als `(-1)` vor dem Basisnamen dargestellt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:908–911` erhält beide Formate. Der interne exakte Stringvergleich für `e.i - e.j` meldet PASS/PASS.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Basisname bleibt unverändert, und gleichlautender Text im Koeffizienten wird nicht entfernt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:908–916` verwendet `k._pretty_form` direkt; der Diff entfernt die globale Textersetzung im zusammengesetzten Term.",
+          "critical": false
+        },
+        {
+          "requirement": "Gruppierung nach Koordinatensystem und Komponentensortierung bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:898–905` behält die Iteration über `expr.separate().items()` und die Sortierung nach der Stringdarstellung der Basis bei.",
+          "critical": false
+        },
+        {
+          "requirement": "Dyaden bleiben im gemeinsamen Layoutpfad für basisabhängige Ausdrücke.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:898–919` behält den Nicht-Vektor-Zweig bei und verarbeitet dessen Komponenten mit derselben Layoutlogik. Die konkrete Dyadenausgabe ist nicht separat getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "ASCII bleibt in diesem Pfad nicht implementiert und löst weiterhin dieselbe Ausnahme aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:892–893` behält den `NotImplementedError` vor der Layoutlogik bei.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/pretty/stringpict.py"
+      ],
+      "code_context_chars": 3777,
+      "code_context_sha256": "41a6f4360977f9a77ffde220270295840b00efc9d961bb767ef6a075fe6895f9",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sympy/printing/pretty/stringpict.py"
+      ],
+      "requested_code_chars": 1438,
+      "requested_code_sha256": "0f468c9e93e1605258c9a14760725380e409fb487224e83bb84241dc5ccd7e81",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sympy/printing/pretty/stringpict.py",
+          "line": 83,
+          "reason": "Den vollständigen Layout-Kontrollfluss von `next` und den angrenzenden Aufrufpfad von `right` prüfen: Wie werden einzeilige Strings behandelt, und welche Baseline wird beim Anhängen des Basisnamens und beim Zusammensetzen unterschiedlich hoher Komponenten zurückgegeben?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-af3de5cd90d2ef9e",
+        "report_ids_in_prompt": [
+          "a1-af3de5cd90d2ef9e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2639,
+        "text_sha256": "70aacf2b86fc4f0f65ef57fd218761d42245f8005b84ea68df90b004a6945ad9",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Potenzbruch mit genau einem aussenstehenden Basisnamen",
+          "category": "reproduction",
+          "requirement": "Für das konkrete Issue-Beispiel (x/y)**t * e.j muss die Unicode-Ausgabe den Basisnamen e_j genau einmal zeigen, rechts von der äußeren schließenden Klammer auf einer Mittelzeile.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": " # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/vector/coordsysrect.py:171: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if transformation.name is 'spherical':\n/testbed/sympy/vector/coordsysrect.py:173: Syntax",
+          "candidate_error": "ed since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from",
+          "comparison": "improved"
+        },
+        {
+          "name": "Vektorsumme auf der Mittelzeile des Bruchs",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte mittige Grundlinie muss in einer Vektorsumme sichtbar sein: Der einzeilige Summand e_i, das Pluszeichen und e_j stehen auf der Bruchstrichzeile des Koeffizienten x/y.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/vector/coordsysrect.py:171: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if transformation.name is 'spherical':\n/testbed/sympy/vector/coordsysrect.py:173: SyntaxWarning: \"is\" with a literal. Did you mean \"",
+          "candidate_error": "ed since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from",
+          "comparison": "improved"
+        },
+        {
+          "name": "Einzeilige Vektorsumme mit Einheitskoeffizienten",
+          "category": "invariant",
+          "requirement": "Die Korrektur mehrzeiliger Ausgaben ändert die bestehende einzeilige Konvention nicht: 1 wird ausgelassen und -1 als (-1) vor dem Basisnamen ausgegeben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "ed since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from",
+          "candidate_error": "ed since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:df074e8d710af0dd9b9ebe856211c83ec13759699d0854e390ab794e355494ea",
+      "generated_tests": [
+        {
+          "name": "Potenzbruch mit genau einem aussenstehenden Basisnamen",
+          "category": "reproduction",
+          "requirement": "Für das konkrete Issue-Beispiel (x/y)**t * e.j muss die Unicode-Ausgabe den Basisnamen e_j genau einmal zeigen, rechts von der äußeren schließenden Klammer auf einer Mittelzeile.",
+          "sha256": "961551afdb837b5c3fb9559def0601b9151fbb24a69f292cb1148db7b6ad19d6",
+          "code": "from sympy import pretty, symbols\nfrom sympy.vector import CoordSysCartesian\n\nx, y, t = symbols('x y t')\ne = CoordSysCartesian('e')\nshown = pretty((x / y)**t * e.j, use_unicode=True)\nrows = shown.splitlines()\nassert len(rows) >= 3, repr(shown)\nassert shown.count('e_j') == 1, repr(shown)\nindex = next(i for i, row in enumerate(rows) if 'e_j' in row)\nassert index in ((len(rows) - 1) // 2, len(rows) // 2), repr(shown)\nleft, right = rows[index].split('e_j')\nassert left.rstrip().endswith('\\u239f') and not right.strip(), repr(shown)\n"
+        },
+        {
+          "name": "Vektorsumme auf der Mittelzeile des Bruchs",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte mittige Grundlinie muss in einer Vektorsumme sichtbar sein: Der einzeilige Summand e_i, das Pluszeichen und e_j stehen auf der Bruchstrichzeile des Koeffizienten x/y.",
+          "sha256": "5d816e169201cfb75c33eb46dba48ce89b45554270f17e91f185c8b8ef9e8faf",
+          "code": "from sympy import pretty, symbols\nfrom sympy.vector import CoordSysCartesian\n\nx, y = symbols('x y')\ne = CoordSysCartesian('e')\nshown = pretty(e.i + (x / y) * e.j, use_unicode=True)\nrows = shown.splitlines()\nassert len(rows) == 3, repr(shown)\nassert 'x' in rows[0] and 'y' in rows[2], repr(shown)\nfor marker in ('e_i', '+', 'e_j'):\n    assert shown.count(marker) == 1 and marker in rows[1], (marker, repr(shown))\n"
+        },
+        {
+          "name": "Einzeilige Vektorsumme mit Einheitskoeffizienten",
+          "category": "invariant",
+          "requirement": "Die Korrektur mehrzeiliger Ausgaben ändert die bestehende einzeilige Konvention nicht: 1 wird ausgelassen und -1 als (-1) vor dem Basisnamen ausgegeben.",
+          "sha256": "1f50186f4b9ef08c4463941a64ddfa06b9ba67a03017a55d7ca19d5f12018361",
+          "code": "from sympy import pretty\nfrom sympy.vector import CoordSysCartesian\n\ne = CoordSysCartesian('e')\nshown = pretty(e.i - e.j, use_unicode=True)\nassert shown == 'e_i + (-1) e_j', repr(shown)\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Test reproduziert den gemeldeten Potenzbruch und prüft, dass der Basisname genau einmal rechts außerhalb der Klammer steht. Bei gerader Höhe sind beide Mittelzeilen zulässig, weil das Issue keine davon vorgibt. Der zweite Test macht die Grundlinie unabhängig von verschachtelten Klammern sichtbar: In einer Summe mit einem dreizeiligen Bruch müssen der einzeilige Summand, das Pluszeichen und beide Basisnamen auf der eindeutigen Mittelzeile stehen. Der dritte Test sichert die bestehende einzeilige Darstellung der Koeffizienten 1 und -1.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "14c4d526bfcb6ad8e56c47f4f82d42db5842d2c17885157cbafb821f4f83606f",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T220210Z_8d9efcb1",
+    "official_report_path": "results/Archiv/sympy__sympy-14308_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-14308_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py\nindex 09e2b00735..4b2ebf6f7e 100644\n--- a/sympy/printing/pretty/pretty.py\n+++ b/sympy/printing/pretty/pretty.py\n@@ -894,8 +894,7 @@ def _print_BasisDependent(self, expr):\n \n         if expr == expr.zero:\n             return prettyForm(expr.zero._pretty_form)\n-        o1 = []\n-        vectstrs = []\n+        parts = []\n         if isinstance(expr, Vector):\n             items = expr.separate().items()\n         else:\n@@ -904,64 +903,20 @@ def _print_BasisDependent(self, expr):\n             inneritems = list(vect.components.items())\n             inneritems.sort(key = lambda x: x[0].__str__())\n             for k, v in inneritems:\n-                #if the coef of the basis vector is 1\n-                #we skip the 1\n+                if parts:\n+                    parts.append(u' + ')\n                 if v == 1:\n-                    o1.append(u\"\" +\n-                              k._pretty_form)\n-                #Same for -1\n+                    term = prettyForm(k._pretty_form)\n                 elif v == -1:\n-                    o1.append(u\"(-1) \" +\n-                              k._pretty_form)\n-                #For a general expr\n+                    term = prettyForm(u'(-1) ' + k._pretty_form)\n                 else:\n-                    #We always wrap the measure numbers in\n-                    #parentheses\n-                    arg_str = self._print(\n-                        v).parens()[0]\n-\n-                    o1.append(arg_str + ' ' + k._pretty_form)\n-                vectstrs.append(k._pretty_form)\n-\n-        #outstr = u(\"\").join(o1)\n-        if o1[0].startswith(u\" + \"):\n-            o1[0] = o1[0][3:]\n-        elif o1[0].startswith(\" \"):\n-            o1[0] = o1[0][1:]\n-        #Fixing the newlines\n-        lengths = []\n-        strs = ['']\n-        for i, partstr in enumerate(o1):\n-            # XXX: What is this hack?\n-            if '\\n' in partstr:\n-                tempstr = partstr\n-                tempstr = tempstr.replace(vectstrs[i], '')\n-                tempstr = tempstr.replace(u'\\N{RIGHT PARENTHESIS UPPER HOOK}',\n-                                          u'\\N{RIGHT PARENTHESIS UPPER HOOK}'\n-                                          + ' ' + vectstrs[i])\n-                o1[i] = tempstr\n-        o1 = [x.split('\\n') for x in o1]\n-        n_newlines = max([len(x) for x in o1])\n-        for parts in o1:\n-            lengths.append(len(parts[0]))\n-            for j in range(n_newlines):\n-                if j+1 <= len(parts):\n-                    if j >= len(strs):\n-                        strs.append(' ' * (sum(lengths[:-1]) +\n-                                           3*(len(lengths)-1)))\n-                    if j == 0:\n-                        strs[0] += parts[0] + ' + '\n-                    else:\n-                        strs[j] += parts[j] + ' '*(lengths[-1] -\n-                                                   len(parts[j])+\n-                                                   3)\n-                else:\n-                    if j >= len(strs):\n-                        strs.append(' ' * (sum(lengths[:-1]) +\n-                                           3*(len(lengths)-1)))\n-                    strs[j] += ' '*(lengths[-1]+3)\n+                    coeff = prettyForm(*self._print(v).parens())\n+                    # Use the lower middle row when the height is even.\n+                    coeff.baseline = coeff.height() // 2\n+                    term = prettyForm(*coeff.right(u' ' + k._pretty_form))\n+                parts.append(term)\n \n-        return prettyForm(u'\\n'.join([s[:-3] for s in strs]))\n+        return prettyForm(*stringPict.next(*parts))\n \n     def _print_NDimArray(self, expr):\n         from sympy import ImmutableMatrix\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 115.906,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sympy/printing/pretty/pretty.py:889–958` (`PrettyPrinter._print_BasisDependent`) wird der geklammerte Koeffizient mit `.parens()[0]` in einen String umgewandelt; dabei geht seine Baseline verloren. Der Drucker hängt den Basisnamen zunächst ans Stringende und fügt ihn anschließend über eine zeilenweise Suche nach `⎜` oder `⎟` erneut ein. Bei `(x/y)**t` enthalten sowohl die inneren Bruchklammern als auch die äußeren Klammern solche Zeichen. Die Heuristik kann deshalb `e_j` an mehreren Stellen einfügen, auch innerhalb des Ausdrucks. Beim abschließenden Zusammensetzen werden die mehrzeiligen Komponenten als Strings übergeben. `stringPict.next` behandelt Strings als Bilder mit Baseline `0`, weshalb auch ` + ` und benachbarte Ausdrücke an der obersten statt an der mittleren Zeile ausgerichtet werden (`sympy/printing/pretty/stringpict.py:57–103`).\n\n**Reparatur:** Nur `_print_BasisDependent` muss produktiv geändert werden. Den geklammerten Koeffizienten als `prettyForm` behalten, seine Baseline auf `height() // 2` setzen (bei gerader Höhe ausdrücklich die untere Mittelzeile) und den Basisnamen genau einmal mit `.right(' ' + k._pretty_form)` anhängen. Die fertigen Komponenten als `prettyForm`-Objekte mit `stringPict.next` und ` + ` verbinden und die resultierende Baseline übernehmen. Damit entfällt die gesamte Klammerzeichen-Heuristik; die generischen Bruch-, Potenz- und Layoutfunktionen müssen nicht geändert werden. Null, Koeffizienten `1` und `-1`, Basisnamen und bestehende Sortierung unverändert lassen.\n\n**Randfälle und Umfang:** Der reproduzierte Potenzbruch muss den Basisnamen genau einmal, außerhalb der äußeren Klammer und auf der Mittelzeile zeigen. Bei Summen aus ein- und mehrzeiligen Komponenten müssen Basisnamen und Pluszeichen auf derselben Zeile stehen; bei Einbettung etwa in ein Tupel muss die mittige Baseline erhalten bleiben. Der Druckpfad gilt auch für Dyaden. Einige Unicode-Sollstrings in `sympy/vector/tests/test_printing.py` schreiben derzeit die alte obere Ausrichtung fest und wären entsprechend anzupassen. ASCII ist in diesem Pfad ausdrücklich nicht implementiert und ist kein notwendiger Teil der Reparatur. Die Wahl der Mittelzeile bei gerader Höhe ist aus der Issue nicht eindeutig vorgegeben.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-af3de5cd90d2ef9e",
+          "status": "complete",
+          "summary_chars": 2260
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 203.334,
+        "agent": "coder",
+        "agent_message": "In `sympy/printing/pretty/pretty.py` verwendet `_print_BasisDependent` jetzt die vorhandenen Layoutfunktionen statt einer zeilenweisen Klammerheuristik. Dadurch erscheint `e_j` bei `(x/y)**t * e.j` genau einmal, außerhalb der äußeren Klammer und auf der mittleren Zeile. Bei gerader Höhe ist das die untere der beiden Mittelzeilen. Pluszeichen und benachbarte Komponenten werden an derselben Grundlinie ausgerichtet.\n\nNur Produktionscode wurde geändert. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-af3de5cd90d2ef9e",
+          "report_ids_in_prompt": [
+            "a1-af3de5cd90d2ef9e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2639,
+          "text_sha256": "70aacf2b86fc4f0f65ef57fd218761d42245f8005b84ea68df90b004a6945ad9",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 287.768,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die beiden gemeldeten Unicode-Probleme im gezeigten Layoutpfad: Er hängt den Basisnamen einmal rechts an den bereits geklammerten Koeffizienten und richtet ihn an dessen Mittelzeile aus. Beim Zusammensetzen bleibt die gemeinsame Grundlinie Teil der zurückgegebenen `prettyForm`. Eine konkrete Abweichung, die eine Revision rechtfertigt, ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-af3de5cd90d2ef9e",
+          "report_ids_in_prompt": [
+            "a1-af3de5cd90d2ef9e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2639,
+          "text_sha256": "70aacf2b86fc4f0f65ef57fd218761d42245f8005b84ea68df90b004a6945ad9",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T22:02:10.457890+00:00"
+}

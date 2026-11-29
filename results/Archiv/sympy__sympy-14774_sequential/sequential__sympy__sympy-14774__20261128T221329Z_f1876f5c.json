@@ -1,0 +1,468 @@
+{
+  "run_id": "20261128T221329Z_f1876f5c",
+  "timestamp_utc": "2026-11-28T22:13:29.138826+00:00",
+  "architecture": "sequential",
+  "instance_id": "sympy__sympy-14774",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "8fc63c2d71752389a44367b8ef4aba8a91af6a45",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 36599,
+    "output_tokens": 3540,
+    "total_tokens": 40139,
+    "model_calls": 13,
+    "duration_seconds": 76.73,
+    "agent_duration_seconds": 2.528,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 897,
+        "output_tokens": 62
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1068,
+        "output_tokens": 83
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2995,
+        "output_tokens": 167
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3419,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4919,
+        "output_tokens": 427
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1783,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2643,
+        "output_tokens": 22
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2715,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2974,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2223,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2358,
+        "output_tokens": 101
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2456,
+        "output_tokens": 636
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6149,
+        "output_tokens": 1730
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1165,
+      "read_file": 14958,
+      "replace_text": 65,
+      "get_git_diff": 588
+    },
+    "tool_calls": 17,
+    "tool_calls_by_name": {
+      "search_code": 7,
+      "read_file": 8,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 13298,
+        "output_tokens": 885,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 14696,
+        "output_tokens": 289,
+        "model_calls": 6
+      },
+      "test_designer": {
+        "input_tokens": 2456,
+        "output_tokens": 636,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6149,
+        "output_tokens": 1730,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die Ergänzung in sympy/printing/latex.py:743 behebt die konkrete Ursache: `acsc` und `asec` erreichen jetzt den `full`-Zweig, der sie zu `arccsc` und `arcsec` umschreibt. Der interne Reproduktionstest meldet für beide vollständigen LaTeX-Ausgaben gemeinsam FAIL auf der Baseline und PASS auf dem Patch. Eine relevante Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff setzt die im Issue vorgeschlagene Tabellenänderung im Standard-LaTeX-Drucker um. Beide gemeldeten Funktionsnamen werden erfasst; der separate Vektordrucker bleibt unverändert. Die gemeinsame Tabelle aktiviert für beide Namen auch den bestehenden `power`-Zweig.",
+      "analyst_constraints": "Die Analyse zur fehlenden Tabellenzuordnung, zur Namensumschreibung und zum unveränderten Kurzstil stimmt mit dem Diff überein. `accepted_latex_functions` wird nicht geändert; die erwartete `\\operatorname`-Darstellung ist für die gemeldeten Aufrufe durch den internen Test gestützt. Der Analyst beschreibt die `power`-Ausgabe und das Verhalten mit äußerem Exponenten plausibel, doch der Ausschnitt endet vor der endgültigen Formatierung und die Tests decken diese Fälle nicht ab.",
+      "regression_risks": "Die vier bisherigen Tabelleneinträge und die Stilzweige bleiben unverändert. Für `acsc` und `asec` ändert `abbreviated` den Namen weiterhin nicht; `power` ändert die Darstellung bewusst als Folge der gemeinsamen Tabelle. Argumentrekursion und die anfängliche Prüfung auf faltbare Klammern bleiben unverändert. Die endgültige Formatierung mit äußerem Exponenten ist nicht direkt verifiziert.",
+      "counterexample": "Gedanklicher Randfall: Bei `latex(acsc(x + y), inv_trig_style='full', fold_func_brackets=False)` wird das zusammengesetzte Argument weiterhin rekursiv gedruckt (sympy/printing/latex.py:732), und die Klammerfaltung ist bereits durch die Einstellung deaktiviert (Z. 739–741). Der neu erreichte `full`-Zweig ändert nur den Namen zu `arccsc` (Z. 749–750); er überschreibt weder das Argument noch die Faltungsentscheidung.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `vollstaendige_namen_fuer_acsc_und_asec` vergleicht beide Rückgabestrings exakt, einschließlich `\\operatorname` und Argumentklammern. FAIL/PASS passt zur Baseline-Tabelle, die beide Namen vom `full`-Zweig ausschließt. Der gekürzte Baseline-Log zeigt nur Warnungen, nicht den Assertion-Traceback; die Fehlerursache wird daher durch den Diff gestützt, nicht durch den Log allein. `vollstaendiger_name_von_asin_bleibt_erhalten` prüft exakt die laut Issue schon auf der Baseline korrekte Ausgabe; PASS/PASS stützt nur deren Erhalt. `kurzformen_von_acsc_und_asec_bleiben_erhalten` prüft beide exakten Kurzformen; PASS auf der Baseline passt zum damaligen Überspringen des Stilzweigs, PASS auf dem Patch zum unveränderten Namen im `abbreviated`-Zweig. Auch das ist nur Invarianzevidenz. Keine offiziellen Tests; keine Testevidenz für `power`, äußere Exponenten oder `vlatex()`.",
+      "requirement_checks": [
+        {
+          "requirement": "`latex(acsc(x), inv_trig_style='full')` liefert `\\operatorname{arccsc}{\\left (x \\right )}`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/latex.py:743,746–750 nimmt `acsc` auf und bildet `arccsc`; der interne Reproduktionstest vergleicht den vollständigen Rückgabestring.",
+          "critical": true
+        },
+        {
+          "requirement": "`latex(asec(x), inv_trig_style='full')` liefert entsprechend `\\operatorname{arcsec}{\\left (x \\right )}`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/latex.py:743,746–750 nimmt `asec` auf und bildet `arcsec`; dieselbe Reproduktionsassertion prüft auch diesen vollständigen Rückgabestring.",
+          "critical": true
+        },
+        {
+          "requirement": "`asin(x)` behält im `full`-Stil die Ausgabe `\\arcsin{\\left (x \\right )}`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`asin` bleibt in sympy/printing/latex.py:743, und die Umschreibung in Z. 749–750 bleibt unverändert. Die exakte Invariante meldet PASS/PASS.",
+          "critical": false
+        },
+        {
+          "requirement": "`accepted_latex_functions` bleibt unverändert; die neuen vollständigen Namen werden als Operatornamen ausgegeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert ausschließlich sympy/printing/latex.py:743, nicht `accepted_latex_functions`. Die Reproduktionsassertion prüft `\\operatorname` für beide Zielnamen; der Helper selbst ist nicht abgebildet.",
+          "critical": false
+        },
+        {
+          "requirement": "`abbreviated` behält für `acsc` und `asec` die bisherige Ausgabe bei.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/latex.py:746–748 weist `func` unverändert zu und lässt das in Z. 737 gesetzte Power-Flag unverändert. Die exakte Invariante für beide Kurzformen meldet PASS/PASS.",
+          "critical": false
+        },
+        {
+          "requirement": "`power` verwendet für die beiden neuen Tabelleneinträge `\\csc^{-1}` beziehungsweise `\\sec^{-1}`.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "sympy/printing/latex.py:751–753 bildet `csc` und `sec` und setzt das Power-Flag. Die nachgelagerte Verwendung des Flags und die endgültige LaTeX-Formatierung fehlen im Ausschnitt; kein Verhaltenstest prüft sie.",
+          "critical": false
+        },
+        {
+          "requirement": "Im `power`-Stil bleiben bei zusätzlichem äußerem Exponenten die Argumentklammern erhalten.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "sympy/printing/latex.py:755–756 zeigt den Kommentar und die Bedingung `if exp is not None`, aber nicht den Zweigkörper oder die spätere Klammerausgabe. Ein entsprechender Verhaltenstest fehlt.",
+          "critical": false
+        },
+        {
+          "requirement": "Dieselben vollständigen Namen gegebenenfalls auch über `vlatex()` unterstützen.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Das Issue betrifft `latex()`. sympy/physics/vector/printing.py:89 zeigt eine separate, unveränderte Tabelle, in der `acsc` und `asec` weiterhin fehlen.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/printing/latex.py",
+        "sympy/physics/vector/printing.py"
+      ],
+      "code_context_chars": 2854,
+      "code_context_sha256": "0c644deff22446c16075deb09591e5b452c4aeffe3dfdf93df36f0cbcbd296ea",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-3e122b72436f87ab",
+        "report_ids_in_prompt": [
+          "a1-3e122b72436f87ab"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1801,
+        "text_sha256": "f492102e18c78bf869a8de93f2942503588dfada60f9b911e9f4b14201cd61e1",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "vollstaendige_namen_fuer_acsc_und_asec",
+          "category": "reproduction",
+          "requirement": "Mit inv_trig_style='full' muss latex() acsc(x) als arccsc und asec(x) als arcsec ausgeben, jeweils in \\operatorname mit dem formatierten Argument. Die Baseline gibt stattdessen beide unveränderten Kurznamen aus.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ns.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import defaultdict, Iterable\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. ",
+          "candidate_error": "ctions.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import defaultdict, Iterable\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing th",
+          "comparison": "improved"
+        },
+        {
+          "name": "vollstaendiger_name_von_asin_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Das in der Issue als bereits funktionierend gezeigte latex(asin(x), inv_trig_style='full') muss weiterhin \\arcsin mit derselben Argumentformatierung ausgeben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "ctions.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import defaultdict, Iterable\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing th",
+          "candidate_error": "ctions.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import defaultdict, Iterable\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing th",
+          "comparison": "preserved"
+        },
+        {
+          "name": "kurzformen_von_acsc_und_asec_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Die Issue betrifft den vollständigen Stil. Bei explizitem inv_trig_style='abbreviated' müssen die Baseline-Kurznamen acsc und asec weiterhin in \\operatorname erscheinen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "ctions.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import defaultdict, Iterable\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing th",
+          "candidate_error": "ctions.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import defaultdict, Iterable\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing th",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:1c3e7e826b3d32c7f2dc155470ace96063278ed78af91b9f0c8268824053779e",
+      "generated_tests": [
+        {
+          "name": "vollstaendige_namen_fuer_acsc_und_asec",
+          "category": "reproduction",
+          "requirement": "Mit inv_trig_style='full' muss latex() acsc(x) als arccsc und asec(x) als arcsec ausgeben, jeweils in \\operatorname mit dem formatierten Argument. Die Baseline gibt stattdessen beide unveränderten Kurznamen aus.",
+          "sha256": "d4c9d9a1ce8d499bb4309a9a0806ccd87af8095d7ef9cc3bccd28daf0cd025b4",
+          "code": "from sympy import Symbol, acsc, asec, latex\n\nx = Symbol('x')\nactual = tuple(latex(expr, inv_trig_style='full') for expr in (acsc(x), asec(x)))\nexpected = (\n    r'\\operatorname{arccsc}{\\left (x \\right )}',\n    r'\\operatorname{arcsec}{\\left (x \\right )}',\n)\nassert actual == expected, actual\n"
+        },
+        {
+          "name": "vollstaendiger_name_von_asin_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Das in der Issue als bereits funktionierend gezeigte latex(asin(x), inv_trig_style='full') muss weiterhin \\arcsin mit derselben Argumentformatierung ausgeben.",
+          "sha256": "6bd452b1fc72b0e4f9b84b7eb20624cbc35f06f209852dc17412234a6b4956a0",
+          "code": "from sympy import Symbol, asin, latex\n\nx = Symbol('x')\nactual = latex(asin(x), inv_trig_style='full')\nassert actual == r'\\arcsin{\\left (x \\right )}', actual\n"
+        },
+        {
+          "name": "kurzformen_von_acsc_und_asec_bleiben_erhalten",
+          "category": "invariant",
+          "requirement": "Die Issue betrifft den vollständigen Stil. Bei explizitem inv_trig_style='abbreviated' müssen die Baseline-Kurznamen acsc und asec weiterhin in \\operatorname erscheinen.",
+          "sha256": "a7882c158c312b573a8fc636c78a54ca992da20dc63fa86270566c35d71d69bf",
+          "code": "from sympy import Symbol, acsc, asec, latex\n\nx = Symbol('x')\nactual = tuple(latex(expr, inv_trig_style='abbreviated') for expr in (acsc(x), asec(x)))\nexpected = (\n    r'\\operatorname{acsc}{\\left (x \\right )}',\n    r'\\operatorname{asec}{\\left (x \\right )}',\n)\nassert actual == expected, actual\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft über die öffentliche latex()-API die vollständigen Namen beider in der Issue genannten Funktionen samt unveränderter Argumentformatierung. Die Invarianten sichern den bereits funktionierenden vollständigen Namen von asin und die unveränderten Kurzformen von acsc und asec. Der Power-Stil und vlatex() sind nicht Teil der gemeldeten Anforderung.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "0dbbe7a36ff54be79355909d4d0ad9dbb6083b282520cb66562e68198a1c3f1c",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T221447Z_707b4aa9",
+    "official_report_path": "results/Archiv/sympy__sympy-14774_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-14774_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py\nindex a3ead157c1..f3b7669e96 100644\n--- a/sympy/printing/latex.py\n+++ b/sympy/printing/latex.py\n@@ -740,7 +740,7 @@ def _print_Function(self, expr, exp=None):\n                 len(args) == 1 and \\\n                 not self._needs_function_brackets(expr.args[0])\n \n-            inv_trig_table = [\"asin\", \"acos\", \"atan\", \"acot\"]\n+            inv_trig_table = [\"asin\", \"acos\", \"atan\", \"acsc\", \"asec\", \"acot\"]\n \n             # If the function is an inverse trig function, handle the style\n             if func in inv_trig_table:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 20.313,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sympy/printing/latex.py:743` erfasst `LatexPrinter._print_Function` nur `asin`, `acos`, `atan` und `acot` als inverse trigonometrische Funktionen. `acsc` und `asec` überspringen deshalb den Zweig für `inv_trig_style=\"full\"` und werden unter ihrem unveränderten Namen ausgegeben.\n\n**Reparatur:** `acsc` und `asec` in `inv_trig_table` ergänzen, wie in der Issue vorgeschlagen. Die vorhandene Umschreibung `\"arc\" + func[1:]` erzeugt dann `arccsc` und `arcsec`. `accepted_latex_functions` sollte unverändert bleiben: `_hprint_Function` setzt die beiden Namen dadurch wie gewünscht in `\\operatorname{...}`.\n\n**Erwartete Ausgaben und Randfälle:**\n- `full`: `\\operatorname{arccsc}{\\left (x \\right )}` bzw. `\\operatorname{arcsec}{\\left (x \\right )}`; `asin` bleibt `\\arcsin{\\left (x \\right )}`.\n- `abbreviated`: Die Ausgabe für beide Funktionen bleibt unverändert. `power` greift durch dieselbe Tabellenergänzung nun ebenfalls und verwendet `\\csc^{-1}` bzw. `\\sec^{-1}`. Bei einem zusätzlichen äußeren Exponenten behält der vorhandene Zweig die Argumentklammern bei.\n\n**Abgrenzung:** `VectorLatexPrinter._print_Function` in `sympy/physics/vector/printing.py:89` enthält dieselbe unvollständige Tabelle. Für das gemeldete `latex()`-Beispiel genügt die Änderung in `latex.py`; soll `vlatex()` dieselben Namen unterstützen, muss seine Tabelle ebenfalls ergänzt werden. Die Befunde beruhen auf statischer Codeanalyse.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-3e122b72436f87ab",
+          "status": "complete",
+          "summary_chars": 1422
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 35.168,
+        "agent": "coder",
+        "agent_message": "Updated `sympy/printing/latex.py` so `latex()` recognizes `acsc` and `asec` as inverse trig functions. With `inv_trig_style=\"full\"`, they now render as `\\operatorname{arccsc}` and `\\operatorname{arcsec}`, respectively.\n\nThe abbreviated style is unchanged, and both functions now use the existing `power` style logic. The vector LaTeX printer was left unchanged. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3e122b72436f87ab",
+          "report_ids_in_prompt": [
+            "a1-3e122b72436f87ab"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1801,
+          "text_sha256": "f492102e18c78bf869a8de93f2942503588dfada60f9b911e9f4b14201cd61e1",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 76.729,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die Ergänzung in sympy/printing/latex.py:743 behebt die konkrete Ursache: `acsc` und `asec` erreichen jetzt den `full`-Zweig, der sie zu `arccsc` und `arcsec` umschreibt. Der interne Reproduktionstest meldet für beide vollständigen LaTeX-Ausgaben gemeinsam FAIL auf der Baseline und PASS auf dem Patch. Eine relevante Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-3e122b72436f87ab",
+          "report_ids_in_prompt": [
+            "a1-3e122b72436f87ab"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1801,
+          "text_sha256": "f492102e18c78bf869a8de93f2942503588dfada60f9b911e9f4b14201cd61e1",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T22:14:47.009656+00:00"
+}

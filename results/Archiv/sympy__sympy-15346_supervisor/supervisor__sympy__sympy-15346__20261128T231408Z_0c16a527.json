@@ -1,0 +1,854 @@
+{
+  "run_id": "20261128T231408Z_0c16a527",
+  "timestamp_utc": "2026-11-28T23:14:08.376749+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sympy__sympy-15346",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 259500,
+    "output_tokens": 10060,
+    "total_tokens": 269560,
+    "model_calls": 39,
+    "duration_seconds": 211.054,
+    "agent_duration_seconds": 13.827,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1535,
+        "output_tokens": 97
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1269,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1584,
+        "output_tokens": 154
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5860,
+        "output_tokens": 122
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6977,
+        "output_tokens": 172
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9741,
+        "output_tokens": 175
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7690,
+        "output_tokens": 136
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8972,
+        "output_tokens": 162
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7855,
+        "output_tokens": 138
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8806,
+        "output_tokens": 273
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9370,
+        "output_tokens": 185
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10695,
+        "output_tokens": 162
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9725,
+        "output_tokens": 134
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9334,
+        "output_tokens": 246
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8703,
+        "output_tokens": 341
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9816,
+        "output_tokens": 274
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10392,
+        "output_tokens": 153
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 11409,
+        "output_tokens": 227
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8360,
+        "output_tokens": 140
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6694,
+        "output_tokens": 119
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5411,
+        "output_tokens": 119
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7624,
+        "output_tokens": 188
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7189,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6176,
+        "output_tokens": 217
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6391,
+        "output_tokens": 156
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8704,
+        "output_tokens": 214
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7718,
+        "output_tokens": 208
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9759,
+        "output_tokens": 258
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6649,
+        "output_tokens": 627
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2087,
+        "output_tokens": 155
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2292,
+        "output_tokens": 69
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2744,
+        "output_tokens": 140
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5649,
+        "output_tokens": 212
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5891,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5645,
+        "output_tokens": 138
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2265,
+        "output_tokens": 138
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2865,
+        "output_tokens": 651
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6155,
+        "output_tokens": 2786
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3499,
+        "output_tokens": 140
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 12588,
+      "read_file": 174354,
+      "replace_text": 68,
+      "get_git_diff": 520
+    },
+    "tool_calls": 133,
+    "tool_calls_by_name": {
+      "search_code": 56,
+      "read_file": 75,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 8,
+    "failed_tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 2
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "read_file",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "read_file",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 9386,
+        "output_tokens": 530,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 218873,
+        "output_tokens": 5519,
+        "model_calls": 28
+      },
+      "coder": {
+        "input_tokens": 22221,
+        "output_tokens": 574,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2865,
+        "output_tokens": 651,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6155,
+        "output_tokens": 2786,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch ergänzt `TR10i` als eigenständige Alternative zur bisherigen Umformungskette. Die internen Vergleichstests zeigen für beide gemeldeten Fehlerbilder FAIL auf der Basis und PASS auf dem Patch. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung sitzt in `_futrig`, nicht in `Matrix.dot`, `Rational` oder `acos`. Sie behebt damit den gemeinsamen Vereinfachungsschritt für den direkt gebildeten Ausdruck und das skalare Matrix-Skalarprodukt. Der getestete `acos`-Aufruf liefert nach `.simplify()` den exakten Hauptwert; eine Änderung des Ergebnisses von `acos(r)` ohne `.simplify()` ist nicht Gegenstand des Patches.",
+      "analyst_constraints": "Die entscheidende Warnung wird behandelt: `TR10i` steht in `sympy/simplify/trigsimp.py:1165–1168` außerhalb des bisherigen Tupels und kann auf dem Eingang der Kandidatenauswahl arbeiten, ohne dass dieser zuerst die alte Kette durchläuft. Die alte Kette bleibt erhalten. Der sichtbare Ausschnitt und die Verhaltenstests belegen dagegen nicht, dass `TRmorrie` im Basislauf tatsächlich die entscheidende Umformung vorgenommen hat. Der Patch führt keine allgemeine Kürzung von `acos(cos(t))` ein.",
+      "regression_risks": "Der neue Kandidat gilt auch für nicht rationale Ausdrücke und kann deren gewählte Darstellungsform ändern. Der bisherige Zweig, das Auswahlziel `Lops` und die Rückgabe `coeff*e` bleiben unverändert (`sympy/simplify/trigsimp.py:1165–1169`). Der symbolische Kontrollfall bleibt erhalten; andere trigonometrische Muster, Gleichstände bei der Auswahl und zusätzlicher Rechenaufwand wurden nicht getestet.",
+      "counterexample": "Für exakte Winkel `a = 81/20` und `b = 1/20` beträgt die Differenz `4`. Wenn `TR10i` die Summe zu `cos(4)` zusammenfasst, muss der Hauptwert von `acos` gleich `2*pi - 4` sein, nicht `4`. Der neue Zweig erzeugt höchstens den Kosinuskandidaten und enthält keine unzulässige Wegkürzung von `acos`. Ob die vorhandene Auswertung diesen konkreten Hauptwert liefert, ist mit dem sichtbaren Code und den vorliegenden Tests nicht verifiziert.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `rationale_kosinusdifferenz` verlangt für den direkten Ausdruck und das Matrix-Skalarprodukt jeweils exakt `cos(1/50)`. Das ist wegen der Differenz `-1/50` und der Geradheit des Kosinus sachlich richtig; die Basis liefert beide Summen unverändert, der Patch erfüllt beide Assertions. `arccos_hauptwert_der_rationalen_winkeldifferenz` prüft exakt `Rational(1, 50)`, den Hauptwert im Intervall `[0, pi]`; die Basis lässt den verschachtelten Ausdruck stehen, der Patch erfüllt die Assertion. `symbolische_kosinusdifferenz_bleibt_erhalten` prüft die laut Issue bereits funktionierende Ausgabe `cos(x - y)` für zwei unabhängige reelle Symbole; PASS/PASS belegt nur den Erhalt dieses Falls. Die in beiden Läufen auftretende Syntaxwarnung ist nicht die Ursache der Assertion-Fehler. Es handelt sich um interne Vergleichstests, nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die direkt gebildete rationale Sinus-Kosinus-Summe vereinfacht sich exakt zu `cos(1/50)`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/simplify/trigsimp.py:1165–1168` ergänzt den direkten `TR10i`-Kandidaten; die Skalar-Assertion des internen Vergleichs schlägt auf der Basis fehl und besteht auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Das gemeldete Skalarprodukt der beiden dreikomponentigen Vektoren vereinfacht sich zu demselben skalaren Ausdruck.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur die Kandidatenauswahl in `sympy/simplify/trigsimp.py:1165–1169`, nicht die Matrix-API. Die exakte Assertion für `dot.simplify()` reproduziert den Fehler auf der Basis und besteht auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "`acos(r).simplify()` liefert für den gemeldeten rationalen Ausdruck den exakten Hauptwert `1/50`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der zusätzliche Kandidat in `sympy/simplify/trigsimp.py:1165–1168` ermöglicht die Vereinfachung der inneren Summe. Die interne Hauptwert-Assertion zeigt FAIL/PASS für den vollständigen öffentlichen Aufruf.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Kosinus-Differenzformel für zwei unabhängige reelle Symbole bleibt erhalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In `sympy/simplify/trigsimp.py:1165–1168` bleibt der bisherige Zweig erhalten; der interne Invariantentest erwartet exakt `cos(x - y)` und besteht auf Basis und Patch.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Reparatur ändert nicht die exakte Arithmetik reiner Rational-Zahlen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff in `sympy/simplify/trigsimp.py:1165–1169` betrifft einen trigonometrischen Kandidaten und ändert weder Konstruktion noch Subtraktion von Rational-Zahlen. Das rationale Rechenbeispiel wurde nicht separat nachgetestet.",
+          "critical": false
+        },
+        {
+          "requirement": "`TR10i` erhält das ursprüngliche Produktmuster als eigenen Kandidaten, unabhängig von den Umformungen in der bisherigen Kette.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/simplify/trigsimp.py:1165` schließt das Tupel der bestehenden Kette; `TR10i` steht in Zeile 1166 als Geschwistereintrag der äußeren Liste. Beide Alternativen gehen in `greedy(..., objective=Lops)` ein (Zeile 1168).",
+          "critical": true
+        },
+        {
+          "requirement": "Die bisherige Umformungskette einschließlich `TRmorrie` wird weder entfernt noch durch einen Rational-Sonderfall ersetzt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `sympy/simplify/trigsimp.py:1165–1169` ändert nur den Abschluss der Kandidatenliste und fügt `TR10i` hinzu; er entfernt keine Transformation und prüft keinen Argumenttyp.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reparatur führt keine pauschale Kürzung `acos(cos(t)) → t` für symbolische Winkel ohne nachgewiesene Intervallzugehörigkeit ein.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `sympy/simplify/trigsimp.py:1165–1168` ergänzt ausschließlich die vorhandene Summenregel `TR10i` (`sympy/simplify/fu.py:810–811`); er verändert keine `acos`-Regel.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine negative Winkeldifferenz von `-1/50` führt zum positiven Hauptwert `1/50`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Differenz der Winkel im internen Hauptwerttest ist bereits `-1/50`; die vollständige Assertion verlangt auf dem Patch exakt den positiven Wert `1/50`. Ein isolierter Aufruf von `acos(cos(-1/50))` wurde nicht separat getestet.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine Winkeldifferenz von `4` wird auf den Hauptwert `2*pi - 4` zurückgeführt.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Diff verändert die inverse Trigonometrie nicht. Die dafür zuständige `acos`-Auswertung in `sympy/functions/elementary/trigonometric.py` ist nicht gezeigt, und kein vorliegender Test deckt eine Differenz oberhalb von `pi` ab.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Hauptwertgrenzen `0` und `pi` werden korrekt ausgewertet.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Weder die Auswertungszweige für die Endpunkte noch ein Vergleichstest für Ausdrücke mit diesen Winkeldifferenzen liegen vor. Der Diff enthält keine Änderung an den Hauptwertgrenzen.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/simplify/trigsimp.py",
+        "sympy/simplify/fu.py"
+      ],
+      "code_context_chars": 1904,
+      "code_context_sha256": "cd37afe5208e57662479508d1547b5634638fac4df7e1965a4e00d9e97dd3378",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-8bb43961d6fb4702",
+        "report_ids_in_prompt": [
+          "a1-8bb43961d6fb4702"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2065,
+        "text_sha256": "6441ad954eece1686dc258d82fa422ed472bb0480da1e87ad062b66049f40137",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "rationale_kosinusdifferenz",
+          "category": "reproduction",
+          "requirement": "Sowohl die direkt gebildete Sinus-Kosinus-Summe als auch das gemeldete Matrix-Skalarprodukt sollen sich exakt zu cos(1/50) vereinfachen. Die Winkeldifferenz ist -1/50, und der Kosinus ist gerade.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\nTraceback (most recent call last):\n  File \"/tmp/mas-review-case-g9f02zxn/check.py\", line 10, in <module>\n    assert (actual_scalar, actual_dot) == (expected, expected), (actual_scalar, actual_dot)\nAssertionError: (sin(1/50)*sin(1/25) + cos(1/50)*cos(1/25), sin(1/50)*sin(1/25) + cos(1/50)*cos(1/25))\n",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "arccos_hauptwert_der_rationalen_winkeldifferenz",
+          "category": "reproduction",
+          "requirement": "Für den im Issue gezeigten Aufruf acos(r).simplify() ist der exakte Hauptwert 1/50: Die innere Summe ist cos(-1/50), und 1/50 liegt im Hauptwertintervall [0, pi].",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\nTraceback (most recent call last):\n  File \"/tmp/mas-review-case-_fzce_qy/check.py\", line 7, in <module>\n    assert actual == Rational(1, 50), actual\nAssertionError: acos(sin(1/50)*sin(1/25) + cos(1/50)*cos(1/25))\n",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "symbolische_kosinusdifferenz_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Die laut Issue bereits funktionierende Vereinfachung für zwei unabhängige reelle Symbole soll weiterhin cos(x - y) ergeben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:543331a88d9bae6df0eb50f0167c32b07648dc106d1fd815ed62a0ad5e5fa046",
+      "generated_tests": [
+        {
+          "name": "rationale_kosinusdifferenz",
+          "category": "reproduction",
+          "requirement": "Sowohl die direkt gebildete Sinus-Kosinus-Summe als auch das gemeldete Matrix-Skalarprodukt sollen sich exakt zu cos(1/50) vereinfachen. Die Winkeldifferenz ist -1/50, und der Kosinus ist gerade.",
+          "sha256": "bf7f3baa6ec9f3fbf0777ce23c38153fa4d1f36d000c24371d3949dcd51b5a69",
+          "code": "from sympy import Matrix, Rational, cos, sin\n\na = Rational(1, 50)\nb = Rational(1, 25)\nscalar = sin(a)*sin(b) + cos(a)*cos(b)\ndot = Matrix([sin(a), cos(a), 0]).dot(Matrix([sin(b), cos(b), 0]))\nexpected = cos(a)\nactual_scalar = scalar.simplify()\nactual_dot = dot.simplify()\nassert (actual_scalar, actual_dot) == (expected, expected), (actual_scalar, actual_dot)\n"
+        },
+        {
+          "name": "arccos_hauptwert_der_rationalen_winkeldifferenz",
+          "category": "reproduction",
+          "requirement": "Für den im Issue gezeigten Aufruf acos(r).simplify() ist der exakte Hauptwert 1/50: Die innere Summe ist cos(-1/50), und 1/50 liegt im Hauptwertintervall [0, pi].",
+          "sha256": "e4e30fb18e3633f4932c8cf3ab851a807fc0dd426418c030831c22742c3200fb",
+          "code": "from sympy import Rational, acos, cos, sin\n\na = Rational(1, 50)\nb = Rational(1, 25)\nr = sin(a)*sin(b) + cos(a)*cos(b)\nactual = acos(r).simplify()\nassert actual == Rational(1, 50), actual\n"
+        },
+        {
+          "name": "symbolische_kosinusdifferenz_bleibt_erhalten",
+          "category": "invariant",
+          "requirement": "Die laut Issue bereits funktionierende Vereinfachung für zwei unabhängige reelle Symbole soll weiterhin cos(x - y) ergeben.",
+          "sha256": "75c798ea5e807c9d49dd6432e6446813e14008383d533f43d34434d7dc784721",
+          "code": "from sympy import cos, sin, symbols\n\nx, y = symbols('x y', real=True)\nr = sin(x)*sin(y) + cos(x)*cos(y)\nactual = r.simplify()\nassert actual == cos(x - y), actual\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Reproduktionstests prüfen die öffentlich sichtbaren Ergebnisse von `.simplify()` für die gemeldeten rationalen Winkel, ohne eine bestimmte Reihenfolge interner Umformungsregeln vorauszusetzen. Der symbolische Kontrollfall sichert die laut Issue bereits funktionierende Kosinus-Differenzformel ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "2156c59d79d24e0f908b32abcfdbb7c0a1db6bf187369ce69403b443c12c50e1",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T231740Z_e8f149fb",
+    "official_report_path": "results/Archiv/sympy__sympy-15346_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-15346_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/simplify/trigsimp.py b/sympy/simplify/trigsimp.py\nindex 8ba346adbe..20d69a24a3 100644\n--- a/sympy/simplify/trigsimp.py\n+++ b/sympy/simplify/trigsimp.py\n@@ -1162,7 +1162,9 @@ def _futrig(e, **kwargs):\n         TR1, TR2, TR2i,\n         [identity, lambda x: _eapply(\n             factor_terms, TR12(x), trigs)],  # expand tan of sum\n-        )]\n+        ),\n+        TR10i,  # match products in the original expression before rewrites\n+    ]\n     e = greedy(tree, objective=Lops)(e)\n     return coeff*e\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 2.925,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Der Ausdruck bleibt auch ohne Matrix unverändert, während die symbolische Variante vereinfacht wird. Kläre, welche Regel in der trigonometrischen Vereinfachung bei den rationalen Argumenten nicht greift und ob ihre Korrektur auch acos(cos(1/50)) zu 1/50 vereinfacht, ohne den Hauptwert von acos für andere Winkel zu verletzen.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 125.621,
+        "agent": "analyst",
+        "agent_message": "**Fehlerhypothese:** Nicht `Matrix.dot` und nicht `Rational` selbst sind das Problem. Die zuständige Regel ist `TR10i` in `sympy/simplify/fu.py:810–839`: Sie fasst `cos(a)*cos(b) + sin(a)*sin(b)` zu `cos(a-b)` zusammen. Im gemeldeten Beispiel ist `b = 2*a`. Damit kann `TRmorrie` das Kosinusprodukt vor dem Musterabgleich in `sin(4*a)/(4*sin(a))` umformen (`fu.py:1310–1333`). Danach fehlt `TR10i` das benötigte Produktmuster. Der gelesene Matcher (`fu.py:1918–1957`) zerlegt Sinus- und Kosinusfaktoren, ohne rationale Winkel an dieser Stelle auszuschließen. Dass der Standardpfad im konkreten Fall tatsächlich zuerst `TRmorrie` anwendet, ist die verbleibende Unsicherheit.\n\n**Reparaturanweisung:** Im Standardpfad der trigonometrischen Vereinfachung `TR10i` auch auf der unveränderten Summe versuchen, bevor `TRmorrie` das Produkt umformt. Das Ergebnis als zusätzlichen Kandidaten in die bestehende Auswahl aufnehmen, statt `TRmorrie` zu entfernen oder rationale Argumente speziell zu behandeln. Für den Skalar und das Matrix-Skalarprodukt ist das erwartete Ergebnis `cos(1/50)`.\n\n**`acos` und Hauptwert:** Wenn der vereinfachte Unterausdruck als `acos(cos(1/50))` neu aufgebaut wird, sollte die vorhandene Hauptwertauswertung in `sympy/functions/elementary/trigonometric.py` `1/50` liefern, denn `0 < 1/50 < pi`. Dafür keine allgemeine Kürzung `acos(cos(t)) → t` einführen. Relevante Randfälle sind negative Winkel (`-1/50` ergibt den Hauptwert `1/50`), Winkel oberhalb von `pi` (`4` ergibt `2*pi - 4`), die Grenzen `0` und `pi` sowie symbolische Winkel ohne nachgewiesene Intervallzugehörigkeit.\n\n**Coder-Status:** Keine Dateien geändert, kein Patch erstellt, keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-8bb43961d6fb4702",
+          "status": "complete",
+          "summary_chars": 1686
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 128.702,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-8bb43961d6fb4702] liefert eine konkrete, prüfbare Hypothese: TRmorrie kann das Produktmuster umformen, bevor TR10i die Kosinus-Differenz erkennt. Der Coder soll die Regelreihenfolge am Reproduktionsfall prüfen und bei Bestätigung TR10i auf der ursprünglichen Summe als zusätzlichen Kandidaten zulassen. Regressionstests sollen für die skalare Summe und das Matrix-Skalarprodukt cos(1/50) sowie für acos den Hauptwert 1/50 absichern, ohne eine allgemeine Kürzung von acos(cos(t)) einzuführen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8bb43961d6fb4702",
+          "report_ids_in_prompt": [
+            "a1-8bb43961d6fb4702"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2065,
+          "text_sha256": "6441ad954eece1686dc258d82fa422ed472bb0480da1e87ad062b66049f40137",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 146.254,
+        "agent": "coder",
+        "agent_message": "In `sympy/simplify/trigsimp.py` versucht der Standardpfad `TR10i` jetzt zusätzlich auf dem unveränderten Ausdruck. So kann die Regel das Produktmuster erkennen, auch wenn `TRmorrie` es im bisherigen Pfad umformt. Der bisherige Pfad bleibt erhalten.\n\nDamit sollen sowohl die direkte Summe als auch das Matrix-Skalarprodukt zu `cos(1/50)` vereinfacht werden. Für `acos` bleibt die vorhandene Hauptwertauswertung unverändert; sie liefert für `acos(cos(1/50))` den Wert `1/50`.\n\nKeine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8bb43961d6fb4702",
+          "report_ids_in_prompt": [
+            "a1-8bb43961d6fb4702"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2065,
+          "text_sha256": "6441ad954eece1686dc258d82fa422ed472bb0480da1e87ad062b66049f40137",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 149.39,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, ungeprüfte Patch führt TR10i vor späteren Umformungen im Standardpfad aus und setzt damit die Hypothese aus [a1-8bb43961d6fb4702] um. Der Reviewer soll unabhängig testen, ob der Skalarausdruck und das Matrix-Skalarprodukt zu cos(1/50) und der acos-Ausdruck zu 1/50 vereinfacht werden. Zudem soll er prüfen, ob der frühe TR10i-Schritt bestehende Vereinfachungen beeinträchtigt oder den acos-Hauptwert in Randfällen verändert.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8bb43961d6fb4702",
+          "report_ids_in_prompt": [
+            "a1-8bb43961d6fb4702"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2065,
+          "text_sha256": "6441ad954eece1686dc258d82fa422ed472bb0480da1e87ad062b66049f40137",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 207.976,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch ergänzt `TR10i` als eigenständige Alternative zur bisherigen Umformungskette. Die internen Vergleichstests zeigen für beide gemeldeten Fehlerbilder FAIL auf der Basis und PASS auf dem Patch. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8bb43961d6fb4702",
+          "report_ids_in_prompt": [
+            "a1-8bb43961d6fb4702"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2065,
+          "text_sha256": "6441ad954eece1686dc258d82fa422ed472bb0480da1e87ad062b66049f40137",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 211.053,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Die Vergleichstests schlagen auf der Basis fehl und bestehen mit dem Patch: Die rationale Summe und das Matrix-Skalarprodukt vereinfachen sich zu cos(1/50), und acos(r).simplify() liefert exakt 1/50. Der symbolische Fall bleibt unverändert. Der Patch ergänzt TR10i als eigenständigen Kandidaten, ohne die bisherige Umformungskette oder die acos-Auswertung zu ändern. Die nicht separat geprüften Hauptwert-Randfälle belegen keine konkrete Regression.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8bb43961d6fb4702",
+          "report_ids_in_prompt": [
+            "a1-8bb43961d6fb4702"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2065,
+          "text_sha256": "6441ad954eece1686dc258d82fa422ed472bb0480da1e87ad062b66049f40137",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T23:17:40.481601+00:00"
+}

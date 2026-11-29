@@ -1,0 +1,819 @@
+{
+  "run_id": "20261128T212318Z_7f0abaed",
+  "timestamp_utc": "2026-11-28T21:23:18.821294+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sympy__sympy-13647",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "67e3c956083d0128a621f65ee86a7dacd4f9f19f",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 144468,
+    "output_tokens": 7365,
+    "total_tokens": 151833,
+    "model_calls": 36,
+    "duration_seconds": 180.773,
+    "agent_duration_seconds": 16.383,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1735,
+        "output_tokens": 119
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1486,
+        "output_tokens": 71
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1684,
+        "output_tokens": 177
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3879,
+        "output_tokens": 213
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7170,
+        "output_tokens": 103
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7517,
+        "output_tokens": 138
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5976,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4422,
+        "output_tokens": 191
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4250,
+        "output_tokens": 200
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5842,
+        "output_tokens": 164
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4762,
+        "output_tokens": 209
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6568,
+        "output_tokens": 156
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4599,
+        "output_tokens": 107
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4227,
+        "output_tokens": 154
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3653,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4314,
+        "output_tokens": 193
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4527,
+        "output_tokens": 103
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3604,
+        "output_tokens": 182
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3016,
+        "output_tokens": 131
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3662,
+        "output_tokens": 104
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3543,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3760,
+        "output_tokens": 194
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4020,
+        "output_tokens": 196
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4953,
+        "output_tokens": 190
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5047,
+        "output_tokens": 71
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3620,
+        "output_tokens": 441
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2243,
+        "output_tokens": 144
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2432,
+        "output_tokens": 22
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2509,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3316,
+        "output_tokens": 54
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3397,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3499,
+        "output_tokens": 133
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2394,
+        "output_tokens": 111
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2909,
+        "output_tokens": 752
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6623,
+        "output_tokens": 1695
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3310,
+        "output_tokens": 124
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 11292,
+      "read_file": 54736,
+      "replace_text": 66,
+      "get_git_diff": 531
+    },
+    "tool_calls": 127,
+    "tool_calls_by_name": {
+      "search_code": 85,
+      "read_file": 40,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 16,
+    "failed_tool_calls_by_name": {
+      "search_code": 16
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 9682,
+        "output_tokens": 498,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 110101,
+        "output_tokens": 4115,
+        "model_calls": 25
+      },
+      "coder": {
+        "input_tokens": 15153,
+        "output_tokens": 305,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2909,
+        "output_tokens": 752,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6623,
+        "output_tokens": 1695,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Indexfehler in `sympy/matrices/common.py:89`. Rechts vom Einfügeblock muss von der Ausgabespalte nur dessen Breite abgezogen werden, nicht zusätzlich die Einfügeposition. Im Issue-Beispiel werden damit wieder die Originalspalten 3–5 statt 0–2 gelesen. Der Zeilenindex bleibt unverändert.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich den Zugriff auf Originalspalten rechts vom eingefügten Block. Linker Block, Einfügeblock und Ergebniskonstruktion bleiben unverändert. Der vollständige Sollwert des gemeldeten dichten Matrixfalls wird von einem internen Reproduktionstest geprüft.",
+      "analyst_constraints": "Die Ursachenanalyse und die Warnung vor einem reinen Randpositionstest sind durch Diff und Kontrollfluss belegt. Die Aliasbeziehung ist sichtbar. Die Vererbung von `ImmutableDenseMatrix` ist belegt, ihr konkreter Hook-Dispatch aber nicht vollständig sichtbar. Die Sparse-Implementierung wurde nicht geändert; die Aussage über ihre bereits korrekte Spaltenabbildung lässt sich ohne den referenzierten Ausschnitt nicht unabhängig bestätigen.",
+      "regression_risks": "Bei Position 0 sind alte und neue Indexformel identisch; beim Anhängen wird der geänderte Zweig nicht erreicht. Für eine gültige innere Position bildet der rechte Zweig die Ausgabespalten lückenlos auf die Originalspalten ab Position `pos` ab. Der Diff ändert weder den Konstruktoraufruf noch die öffentliche Positions- oder Shape-Validierung; deren genauer Kontrollfluss ist nicht im Ausschnitt enthalten.",
+      "counterexample": "Gedanklicher Randfall im Hook: Für eine 2×3-Matrix und einen gleich hohen Einfügeblock der Breite 0 an Position 1 muss die Ergebnismatrix unverändert bleiben. Der mittlere Zweig ist leer; für `j >= 1` liest der Patch `self[i, j - 0]`. Zuvor hätte der Hook dort `self[i, j - 1]` gelesen und damit die erste Spalte wiederholt und die letzte ausgelassen. Ob die öffentliche Methode diesen Fall vor dem Hook abfängt, ist nicht sichtbar.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `issue_rechter_einheitsblock_bleibt_unten` vergleicht die vollständige 6×8-Matrix. FAIL/PASS ist fachlich plausibel, weil die alte Formel rechts die Originalspalten 0–2 statt 3–5 auswählt. `einzelspalte_in_rechteckiger_matrix` vergleicht ebenfalls die vollständige Matrix; die verschiedenen Spaltenwerte machen sichtbar, dass die Baseline rechts mit der ersten statt der zweiten Originalspalte beginnt. Auch hier passt FAIL/PASS zum Diff. `spaltenblock_am_anfang` prüft den vollständigen Sollwert für Position 0; dort sind beide Formeln gleich, sodass PASS/PASS nur die Randinvariante stützt und keine Reparatur nachweist. Die gekürzten Baseline-Logs zeigen Warnungen, aber keinen Assertion-Trace. Die gemeldeten Ergebnisse sind deshalb mit der statischen Analyse konsistent, nicht unabhängig aus den Logs verifizierbar. Es wurden keine offiziellen Tests ausgeführt.",
+      "requirement_checks": [
+        {
+          "requirement": "Originalspalten rechts vom Einfügeblock müssen ihre Reihenfolge und Zeilenzuordnung behalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/matrices/common.py:89` liest `self[i, j - other.cols]`. Im Issue-Fall werden die Ausgabespalten 5–7 auf die Originalspalten 3–5 abgebildet; `i` bleibt gleich.",
+          "critical": true
+        },
+        {
+          "requirement": "Originalspalten vor der Einfügeposition bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/matrices/common.py:85–86` liest unverändert `self[i, j]` für `j < pos`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Spalten des Einfügeblocks stehen ab `pos` in ihrer ursprünglichen Reihenfolge und in den ursprünglichen Zeilen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/matrices/common.py:87–88` liest im Intervall `[pos, pos + other.cols)` unverändert `other[i, j - pos]`.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Ergebnis behält die Zeilenzahl und gewinnt genau `other.cols` Spalten; die Ergebniskonstruktion bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff lässt `self._new(self.rows, self.cols + other.cols, ...)` in `sympy/matrices/common.py:91–92` unverändert.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Fix greift im dichten `Matrix`-Fall des Issues und damit für dessen mutable Aliase.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/matrices/__init__.py:9–15` importiert `Matrix` aus `dense` und weist beide Aliase direkt zu. Der interne Reproduktionsbericht für die öffentliche dichte API ist mit der Änderung in `sympy/matrices/common.py:89` konsistent.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine Reproduktion muss eine echte innere Einfügeposition prüfen und im Issue-Fall alle 6×8 Ergebniswerte vergleichen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`issue_rechter_einheitsblock_bleibt_unten` vergleicht die gesamte Sollmatrix für Position 3; der separate rechteckige Fall prüft eine innere Position mit einer eingefügten Spalte.",
+          "critical": false
+        },
+        {
+          "requirement": "Einfügen am Anfang und Anhängen am Ende behalten ihr Verhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/matrices/common.py:85–92`: Bei `pos == 0` fällt der entfernte Term ohnehin weg. Bei `pos == self.cols` liegt keine gültige Ausgabespalte rechts vom Einfügeblock.",
+          "critical": false
+        },
+        {
+          "requirement": "`ImmutableDenseMatrix` soll als zusätzlicher Regressionsfall berücksichtigt werden.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`sympy/matrices/immutable.py:16` zeigt die Basisklasse `DenseMatrix`; der effektive Hook-Dispatch und die Ergebniskonstruktion für den unveränderlichen Typ sind nicht vollständig sichtbar, und kein gemeldeter Test verwendet diesen Typ.",
+          "critical": false
+        },
+        {
+          "requirement": "Die separate Sparse-Implementierung darf für diesen Fix nicht geändert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur `sympy/matrices/common.py:89`. Der referenzierte Sparse-Hook und der Dispatch von `ImmutableSparseMatrix` sind nicht gezeigt; daraus folgt keine unabhängige Bestätigung des Sparse-Verhaltens.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/matrices/common.py",
+        "sympy/matrices/__init__.py",
+        "sympy/matrices/immutable.py"
+      ],
+      "code_context_chars": 2286,
+      "code_context_sha256": "8282f9e6d022bd690263f630f4acb278857391a35e75b6c8b614fd4d97405ff2",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-7124bbc37722c74e",
+        "report_ids_in_prompt": [
+          "a1-7124bbc37722c74e"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2071,
+        "text_sha256": "93880d0a42cf57228325c7a4425f5a734e6c971098d2265ed3a4c96625ba2e97",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "issue_rechter_einheitsblock_bleibt_unten",
+          "category": "reproduction",
+          "requirement": "Beim Einfügen zweier Zweierspalten an Position 3 von eye(6) entsteht eine 6×8-Matrix. Die drei nachfolgenden Originalspalten behalten ihre Werte in ihren ursprünglichen Zeilen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "g: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/test",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "einzelspalte_in_rechteckiger_matrix",
+          "category": "reproduction",
+          "requirement": "Beim Einfügen einer einzelnen Spalte an Position 1 bleibt die erste Originalspalte links; alle weiteren Originalspalten erscheinen rechts in unveränderter Reihenfolge mit ihren jeweiligen Zeilenwerten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ng: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/tes",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "spaltenblock_am_anfang",
+          "category": "invariant",
+          "requirement": "An Position 0 wird der gesamte Einfügeblock vor die Originalspalten gesetzt. Innerhalb beider Blöcke bleiben Reihenfolge und Zeilenzuordnung erhalten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:dfa0b51faf18208c3b9fdb505eafc2db866fed25c158d211617d23606c3539fe",
+      "generated_tests": [
+        {
+          "name": "issue_rechter_einheitsblock_bleibt_unten",
+          "category": "reproduction",
+          "requirement": "Beim Einfügen zweier Zweierspalten an Position 3 von eye(6) entsteht eine 6×8-Matrix. Die drei nachfolgenden Originalspalten behalten ihre Werte in ihren ursprünglichen Zeilen.",
+          "sha256": "c3927b5568e84980df0433a878107c362bcedaf5f5c3100c5cf255abe52d857f",
+          "code": "import sympy as sm\n\nmatrix = sm.eye(6)\ninserted = 2 * sm.ones(6, 2)\nexpected = sm.Matrix([\n    [1, 0, 0, 2, 2, 0, 0, 0],\n    [0, 1, 0, 2, 2, 0, 0, 0],\n    [0, 0, 1, 2, 2, 0, 0, 0],\n    [0, 0, 0, 2, 2, 1, 0, 0],\n    [0, 0, 0, 2, 2, 0, 1, 0],\n    [0, 0, 0, 2, 2, 0, 0, 1],\n])\nassert matrix.col_insert(3, inserted) == expected\n"
+        },
+        {
+          "name": "einzelspalte_in_rechteckiger_matrix",
+          "category": "reproduction",
+          "requirement": "Beim Einfügen einer einzelnen Spalte an Position 1 bleibt die erste Originalspalte links; alle weiteren Originalspalten erscheinen rechts in unveränderter Reihenfolge mit ihren jeweiligen Zeilenwerten.",
+          "sha256": "52e13c8755f2527e51a2852717f21bcd3a01bb711c0ecd4b080f82662054148e",
+          "code": "from sympy import Matrix\n\nmatrix = Matrix([[11, 12, 13, 14], [21, 22, 23, 24]])\ninserted = Matrix([[101], [201]])\nexpected = Matrix([[11, 101, 12, 13, 14], [21, 201, 22, 23, 24]])\nassert matrix.col_insert(1, inserted) == expected\n"
+        },
+        {
+          "name": "spaltenblock_am_anfang",
+          "category": "invariant",
+          "requirement": "An Position 0 wird der gesamte Einfügeblock vor die Originalspalten gesetzt. Innerhalb beider Blöcke bleiben Reihenfolge und Zeilenzuordnung erhalten.",
+          "sha256": "0ee512aceaa527f851c43d692beb2a0fbc713c04bb1f709abab3bf46633e6636",
+          "code": "from sympy import Matrix\n\nmatrix = Matrix([[1, 2, 3], [4, 5, 6]])\ninserted = Matrix([[7, 8], [9, 10]])\nexpected = Matrix([[7, 8, 1, 2, 3], [9, 10, 4, 5, 6]])\nassert matrix.col_insert(0, inserted) == expected\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Das Issue-Beispiel prüft die vollständige Ergebnismatrix und macht sichtbar, dass rechts vom Einfügeblock die falschen Originalspalten erscheinen. Ein zweiter Innenfall mit paarweise verschiedenen Einträgen prüft dieselbe Anforderung unabhängig von der Struktur der Einheitsmatrix. Das Einfügen am Anfang sichert den von der fehlerhaften Positionsverschiebung nicht betroffenen Randfall ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "33fdeac33e13d08385f780f3d2aa6f907906d209c24070b75ce407a059c19411",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T212620Z_457db8c8",
+    "official_report_path": "results/Archiv/sympy__sympy-13647_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-13647_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py\nindex 056d9bc497..4aa75e4d77 100644\n--- a/sympy/matrices/common.py\n+++ b/sympy/matrices/common.py\n@@ -86,7 +86,7 @@ def entry(i, j):\n                 return self[i, j]\n             elif pos <= j < pos + other.cols:\n                 return other[i, j - pos]\n-            return self[i, j - pos - other.cols]\n+            return self[i, j - other.cols]\n \n         return self._new(self.rows, self.cols + other.cols,\n                          lambda i, j: entry(i, j))\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 4.103,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Die eingefügten Spalten stehen an der richtigen Stelle, aber die nachfolgenden Spalten enthalten Werte aus den falschen Zeilen. Ermittle, wie der nach dem Matrix-Refactor verwendete col_insert-Code die Ausgabeindizes hinter dem eingefügten Block auf die Quellmatrix abbildet und welcher Offset dafür verantwortlich ist. Kläre außerdem, welche Matrixklassen diesen Codepfad teilen, damit der Fix und der Regressionstest gezielt ansetzen.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 112.874,
+        "agent": "analyst",
+        "agent_message": "**Ursache und Fix:** In `sympy/matrices/common.py:81–92` bildet `MatrixShaping._eval_col_insert` die Ausgabespalte `j` rechts vom eingefügten Block auf `self[i, j - pos - other.cols]` ab. Dort wird `pos` fälschlich zusätzlich abgezogen. Nur die Breite des eingefügten Blocks muss rückgängig gemacht werden. In Zeile 89 daher `self[i, j - other.cols]` verwenden. Die Zweige vor und innerhalb des Blocks bleiben unverändert.\n\nIm Issue-Beispiel werden dadurch für die Ausgabespalten 5–7 die Originalspalten 0–2 statt 3–5 gelesen. Der Zeilenindex `i` ändert sich nicht; die scheinbare Zeilenverschiebung entsteht durch die Auswahl der falschen Spalten der Einheitsmatrix.\n\n**Betroffene Klassen:** Der Fix gehört in den gemeinsamen Hook, den der dichte `Matrix`-Fall aus dem Issue verwendet. `MutableDenseMatrix` und `MutableMatrix` sind Aliase von `Matrix` (`sympy/matrices/__init__.py:9–15`). `ImmutableDenseMatrix` erbt von `DenseMatrix` (`sympy/matrices/immutable.py:16`) und ist daher ein sinnvoller zweiter Regressionsfall. Der separate Sparse-Hook verschiebt Originalspalten ab der Einfügeposition bereits korrekt um `other.cols` (`sympy/matrices/sparse.py:271–285`) und braucht keine Änderung. Die Vererbung von `ImmutableSparseMatrix` wurde nicht abschließend geprüft.\n\n**Regression:** Den vollständigen 6×8-Ergebniswert des Issue-Beispiels prüfen: Die beiden Zweierspalten stehen an Position 3 und 4, und der rechte Identitätsblock bleibt in den unteren drei Zeilen. Ein Einfügen nur am Anfang oder Ende deckt den Fehler nicht auf: Am Anfang ist `pos == 0`, am Ende gibt es keine nachfolgenden Spalten.\n\n**Umsetzung:** Keine Dateien geändert, kein Patch erstellt, keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-7124bbc37722c74e",
+          "status": "complete",
+          "summary_chars": 1692
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 117.181,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-7124bbc37722c74e] erklärt das Fehlerbild konkret: Rechts vom eingefügten Block zieht `_eval_col_insert` neben `other.cols` fälschlich auch `pos` ab und liest dadurch im Beispiel die Originalspalten 0–2 statt 3–5. Da noch kein Patch vorliegt, soll der Coder die Abbildung auf `self[i, j - other.cols]` korrigieren und das vollständige 6×8-Ergebnis als Regressionstest absichern. Der separate Sparse-Hook benötigt laut Analyse keine Änderung.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7124bbc37722c74e",
+          "report_ids_in_prompt": [
+            "a1-7124bbc37722c74e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2071,
+          "text_sha256": "93880d0a42cf57228325c7a4425f5a734e6c971098d2265ed3a4c96625ba2e97",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 129.855,
+        "agent": "coder",
+        "agent_message": "In `sympy/matrices/common.py` korrigiert `MatrixShaping._eval_col_insert` den Spaltenindex rechts vom eingefügten Block: Es zieht nur noch `other.cols` ab, nicht zusätzlich `pos`. Im 6×8-Beispiel stammen die Ausgabespalten 5–7 damit aus den Originalspalten 3–5, sodass der rechte Identitätsblock in den unteren drei Zeilen bleibt.\n\nDie separate Sparse-Implementierung bleibt unverändert. Es wurden keine Testdateien geändert und keine Tests ausgeführt; der vollständige 6×8-Vergleich steht für den Reviewer aus.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7124bbc37722c74e",
+          "report_ids_in_prompt": [
+            "a1-7124bbc37722c74e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2071,
+          "text_sha256": "93880d0a42cf57228325c7a4425f5a734e6c971098d2265ed3a4c96625ba2e97",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 132.742,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch setzt den Ursachenbefund aus [a1-7124bbc37722c74e] um: Rechts vom eingefügten Block wird nur dessen Breite vom Spaltenindex abgezogen, nicht zusätzlich die Einfügeposition. Der Reviewer soll das vollständige 6×8-Ergebnis aus dem Issue prüfen und kontrollieren, dass Einfügungen am Anfang und Ende unverändert funktionieren.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7124bbc37722c74e",
+          "report_ids_in_prompt": [
+            "a1-7124bbc37722c74e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2071,
+          "text_sha256": "93880d0a42cf57228325c7a4425f5a734e6c971098d2265ed3a4c96625ba2e97",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 177.81,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Indexfehler in `sympy/matrices/common.py:89`. Rechts vom Einfügeblock muss von der Ausgabespalte nur dessen Breite abgezogen werden, nicht zusätzlich die Einfügeposition. Im Issue-Beispiel werden damit wieder die Originalspalten 3–5 statt 0–2 gelesen. Der Zeilenindex bleibt unverändert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7124bbc37722c74e",
+          "report_ids_in_prompt": [
+            "a1-7124bbc37722c74e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2071,
+          "text_sha256": "93880d0a42cf57228325c7a4425f5a734e6c971098d2265ed3a4c96625ba2e97",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 180.773,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Die korrigierte Abbildung `j - other.cols` liest im Issue-Beispiel für die Ausgabespalten 5–7 wieder die Originalspalten 3–5 bei unverändertem Zeilenindex. Der gemeldete Regressionscheck vergleicht die vollständige 6×8-Sollmatrix. Der offene Zusatzfall für `ImmutableDenseMatrix` ist kein belegter Fehler und blockiert den Abschluss nicht.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7124bbc37722c74e",
+          "report_ids_in_prompt": [
+            "a1-7124bbc37722c74e"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2071,
+          "text_sha256": "93880d0a42cf57228325c7a4425f5a734e6c971098d2265ed3a4c96625ba2e97",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T21:26:20.737316+00:00"
+}

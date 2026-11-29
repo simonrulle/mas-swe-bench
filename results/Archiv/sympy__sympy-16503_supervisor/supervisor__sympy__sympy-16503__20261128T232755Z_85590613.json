@@ -1,0 +1,697 @@
+{
+  "run_id": "20261128T232755Z_85590613",
+  "timestamp_utc": "2026-11-28T23:27:55.739735+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sympy__sympy-16503",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "a7e6f093c98a3c4783848a19fce646e32b6e0161",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 163329,
+    "output_tokens": 9884,
+    "total_tokens": 173213,
+    "model_calls": 35,
+    "duration_seconds": 215.995,
+    "agent_duration_seconds": 6.312,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1184,
+        "output_tokens": 81
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 896,
+        "output_tokens": 102
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1360,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3588,
+        "output_tokens": 172
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4651,
+        "output_tokens": 122
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6836,
+        "output_tokens": 419
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5413,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5816,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4293,
+        "output_tokens": 149
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4890,
+        "output_tokens": 211
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7352,
+        "output_tokens": 93
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6858,
+        "output_tokens": 444
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7689,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4261,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5691,
+        "output_tokens": 108
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5457,
+        "output_tokens": 190
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7118,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7193,
+        "output_tokens": 201
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7619,
+        "output_tokens": 372
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5843,
+        "output_tokens": 54
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4738,
+        "output_tokens": 623
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1826,
+        "output_tokens": 122
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1992,
+        "output_tokens": 24
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2052,
+        "output_tokens": 87
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3973,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4623,
+        "output_tokens": 327
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4908,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3693,
+        "output_tokens": 873
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3946,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4137,
+        "output_tokens": 82
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2334,
+        "output_tokens": 129
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3003,
+        "output_tokens": 1125
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6884,
+        "output_tokens": 1606
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8124,
+        "output_tokens": 1538
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3088,
+        "output_tokens": 125
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 9070,
+      "read_file": 88677,
+      "apply_patch": 34,
+      "replace_text": 73,
+      "get_git_diff": 2075
+    },
+    "tool_calls": 59,
+    "tool_calls_by_name": {
+      "search_code": 20,
+      "read_file": 36,
+      "apply_patch": 1,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 3,
+    "failed_tool_calls_by_name": {
+      "search_code": 2,
+      "apply_patch": 1
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 8432,
+        "output_tokens": 457,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 107562,
+        "output_tokens": 3676,
+        "model_calls": 20
+      },
+      "coder": {
+        "input_tokens": 29324,
+        "output_tokens": 1482,
+        "model_calls": 8
+      },
+      "test_designer": {
+        "input_tokens": 3003,
+        "output_tokens": 1125,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 15008,
+        "output_tokens": 3144,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch meldet die tatsächliche Grundlinie des Summanden, ohne dessen Position innerhalb der Summe zu ändern. Die nachgelesene Implementierung von `stringPict.next()` bestätigt, dass der gespeicherte Abstand auch beim Voranstellen weiterer Summenzeichen erhalten bleibt. Ein konkreter Revisionsgrund ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ist auf `_print_Sum` beschränkt. Im Unicode-Beispiel bleibt `x` an seiner bisherigen Position; `+ 3` wird an dessen Zeile ausgerichtet. Das Issue verlangt die gemeinsame Zeile, nicht eine bestimmte Verschiebungsrichtung.",
+      "analyst_constraints": "Die entscheidenden Warnungen zu ASCII, mehrzeiligen Summanden und unterschiedlich hohen Obergrenzen sind statisch abgedeckt: `right()` delegiert an `next()`, das jedes Teilbild um `newBaseline - obj.baseline` nach unten versetzt. Liegt die ursprüngliche Summandengrundlinie zuvor um den gespeicherten Offset von der Layout-Grundlinie entfernt, liegt sie danach um denselben Offset von `newBaseline` entfernt. Das gilt nach jeder Verkettung und unabhängig von der Zeichenform.",
+      "regression_risks": "Der Bildaufbau der alleinstehenden Summe, die Behandlung der Grenzen sowie Rückgabe als `prettyForm` mit `MUL`-Bindung bleiben unverändert. Andere horizontale Kompositionen können die Summe relativ zu ihren Nachbarn anders platzieren, weil sie nun die korrigierte Grundlinie erhalten. Dafür gibt es keinen konkreten Regressionsbeleg; der interne Bericht deckt diese Kompositionen nicht ab.",
+      "counterexample": "Gedanklicher Randfall: Ein mehrzeiliger Bruch ist der Summand einer Summe mit zwei Grenzen, und die zweite Obergrenze ist höher als die erste. Wenn das zweite Summenzeichen die gemeinsame Grundlinie nach unten verschiebt, fügt `next()` oberhalb des gesamten bisherigen rechten Bildes entsprechend Leerzeilen ein. Der Bruchstrich verschiebt sich um dieselbe Zeilenzahl. Die abschließende Offset-Korrektur trifft deshalb weiterhin den Bruchstrich und nicht die geometrische Mitte des Gesamtbildes.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved` für das Unicode-Issue-Beispiel. Die Reproduktionsassertion sucht `x` gefolgt von `+ 3` am Ende derselben Ausgabezeile; `x = 1` kann diesen Treffer nicht erzeugen. Der im Issue gezeigte Versatz erklärt das erwartete Baseline-FAIL, der interne Bericht meldet FAIL/PASS. Die beigefügten Warnungsausschnitte zeigen die fehlgeschlagene Assertion nicht selbst. Der Invariantentest meldet PASS/PASS und prüft das jeweils eindeutige Auftreten und die Reihenfolge von Obergrenze, Summand und Untergrenze, nicht die exakte Ausgabe oder die Reparatur. ASCII, mehrzeilige Summanden und mehrere Grenzen sind statisch beurteilt, aber nicht durch diese internen Tests verifiziert. Es liegen keine offiziellen Testergebnisse vor.",
+      "requirement_checks": [
+        {
+          "requirement": "Im Unicode-Issue-Beispiel stehen der Summand `x` und `+ 3` auf derselben Ausgabezeile.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:615–628` stellt die Summandengrundlinie relativ zum zusammengesetzten Bild wieder her. Der interne Zeilengleichheitstest meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Änderung bleibt auf `_print_Sum` beschränkt; der Additionsdrucker bleibt unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der gesamte Git-Diff betrifft `_print_Sum` in `sympy/printing/pretty/pretty.py`; `_print_Add` und `stringPict.next()` werden nicht geändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine alleinstehende Summe behält das sichtbare Layout von Summenzeichen, Grenzen und Summand.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:580–625` behält den Bildaufbau und dieselbe temporäre Verschiebung bei. Zeile 628 ändert erst nach der letzten Bildverkettung die gemeldete Grundlinie. Der interne Invariantentest bestätigt ergänzend nur die Reihenfolge der Bestandteile im Unicode-Beispiel.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch im ASCII-Modus wird der benachbarte Term an der Grundlinie des Summanden ausgerichtet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:605–628` speichert die tatsächlich angewandte temporäre Verschiebung auch für die ASCII-Zeichenform. Die Zeilenverschiebung in `sympy/printing/pretty/stringpict.py:75–86` ist unabhängig vom Zeichenmodus. Ein ASCII-Testergebnis liegt nicht vor.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einem mehrzeiligen Summanden wird dessen ursprüngliche Grundlinie verwendet, nicht die geometrische Mitte des Bildes.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:615–617` speichert die Differenz zwischen ursprünglicher und temporärer Grundlinie. `sympy/printing/pretty/stringpict.py:78–86` verschiebt das ganze Teilbild und gibt die gemeinsame Grundlinie zurück; die Addition des Offsets in `pretty.py:628` ergibt damit die verschobene ursprüngliche Grundlinie.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausrichtung bleibt bei mehreren Summationsgrenzen mit unterschiedlich hohen Obergrenzen korrekt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:610–625` hängt das bisherige Bild bei jeder Grenze vollständig rechts an. `sympy/printing/pretty/stringpict.py:78–86,103` verschiebt dessen Zeilen und seine Layout-Grundlinie um denselben Betrag. Daher bleibt der einmal gespeicherte Offset bis `pretty.py:628` gültig.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/printing/pretty/pretty.py"
+      ],
+      "code_context_chars": 5044,
+      "code_context_sha256": "e5261f9636101b9b1cdc3bcd31c1201b933ad27f37c0945c79e744b8d59522bc",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sympy/printing/pretty/stringpict.py"
+      ],
+      "requested_code_chars": 1422,
+      "requested_code_sha256": "9faac12f055c4e48a751760b49097768ecd8018ac21c223f226225d423c4caf7",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sympy/printing/pretty/stringpict.py",
+          "line": 85,
+          "reason": "Bitte `stringPict.next` einschließlich Zeilenauffüllung und Rückgabegrundlinie sowie nach Möglichkeit die unmittelbar benachbarte Delegation von `right` zeigen. Zu prüfen ist, ob der gespeicherte Offset beim Anhängen eines mehrzeiligen rechten Bildes und nach wiederholter Verkettung erhalten bleibt."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-365a6aee3973a053",
+        "report_ids_in_prompt": [
+          "a1-365a6aee3973a053"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2650,
+        "text_sha256": "d80190f0aced29cc4c72d86704e2e9ed67d4d39053b772659355933759f9777c",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "unicode_sum_and_addend_share_row",
+          "category": "reproduction",
+          "requirement": "Im Unicode-Issue-Beispiel müssen der Summand x und der nachgestellte Term + 3 auf derselben Zeile stehen. Das x in der unteren Grenze zählt nicht als Summand.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3185: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:509: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:529: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:542: SyntaxWarning: \"is\" with a lite",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3185: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:509: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:529: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:542: SyntaxWarning: \"is\" with a lite",
+          "comparison": "improved"
+        },
+        {
+          "name": "standalone_unicode_sum_keeps_limits",
+          "category": "invariant",
+          "requirement": "Die alleinstehende Unicode-Summe zeigt weiterhin die obere Grenze ∞ oberhalb des Summanden x und die untere Grenze x = 1 unterhalb davon.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3185: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:509: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:529: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:542: SyntaxWarning: \"is\" with a lite",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3185: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:509: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:529: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.xscale is 'log':\n/testbed/sympy/plotting/plot.py:542: SyntaxWarning: \"is\" with a lite",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:bdba4e9a27fbe911d14a0819f193c8416353c70849ec85984d0849f900a2afee",
+      "generated_tests": [
+        {
+          "name": "unicode_sum_and_addend_share_row",
+          "category": "reproduction",
+          "requirement": "Im Unicode-Issue-Beispiel müssen der Summand x und der nachgestellte Term + 3 auf derselben Zeile stehen. Das x in der unteren Grenze zählt nicht als Summand.",
+          "sha256": "89e06510bfe6301ad1695496f95c83619b57420ef70fd955e8acd962c0c4b067",
+          "code": "import re\nfrom sympy import Sum, Symbol, oo, pretty\n\nx = Symbol('x')\nrendered = pretty(Sum(x, (x, 1, oo)) + 3, use_unicode=True)\nassert any(re.search(r'\\bx\\s*\\+\\s*3\\s*$', line)\n           for line in rendered.splitlines()), rendered"
+        },
+        {
+          "name": "standalone_unicode_sum_keeps_limits",
+          "category": "invariant",
+          "requirement": "Die alleinstehende Unicode-Summe zeigt weiterhin die obere Grenze ∞ oberhalb des Summanden x und die untere Grenze x = 1 unterhalb davon.",
+          "sha256": "81950e24840f0bd9440f2b72446d6595f256dfde0db21bcdfb6ffa45d060fa39",
+          "code": "import re\nfrom sympy import Sum, Symbol, oo, pretty\n\nx = Symbol('x')\nrendered = pretty(Sum(x, (x, 1, oo)), use_unicode=True)\nlines = rendered.splitlines()\nupper = [i for i, line in enumerate(lines) if line.strip() == '\\u221e']\nbody = [i for i, line in enumerate(lines) if re.search(r'\\bx\\s*$', line)]\nlower = [i for i, line in enumerate(lines) if re.match(r'^\\s*x\\s*=\\s*1\\s*$', line)]\nassert len(upper) == len(body) == len(lower) == 1, rendered\nassert upper[0] < body[0] < lower[0], rendered"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft genau den sichtbaren Versatz aus dem Issue. Er lässt offen, ob der Summand oder „+ 3“ verschoben wird. Der Invariantentest schützt die Anordnung der Grenzen einer alleinstehenden Summe, ohne eine bestimmte Zeilenzahl oder Zeichenform vorzuschreiben.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "6ec26cf5481701d680dc9baa9503f36a8635a989f98c7a608128674f34db2ad2",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T233132Z_187b0812",
+    "official_report_path": "results/Archiv/sympy__sympy-16503_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-16503_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py\nindex 7a3de33522..60f8e77acf 100644\n--- a/sympy/printing/pretty/pretty.py\n+++ b/sympy/printing/pretty/pretty.py\n@@ -588,8 +588,7 @@ def adjust(s, wid=None, how='<^>'):\n \n         # \\sum \\sum \\sum ...\n         first = True\n-        max_upper = 0\n-        sign_height = 0\n+        baseline_offset = 0\n \n         for lim in expr.limits:\n             if len(lim) == 3:\n@@ -602,24 +601,20 @@ def adjust(s, wid=None, how='<^>'):\n                 prettyUpper = self._print(\"\")\n                 prettyLower = self._print(lim[0])\n \n-            max_upper = max(max_upper, prettyUpper.height())\n-\n             # Create sum sign based on the height of the argument\n             d, h, slines, adjustment = asum(\n                 H, prettyLower.width(), prettyUpper.width(), ascii_mode)\n             prettySign = stringPict('')\n             prettySign = prettyForm(*prettySign.stack(*slines))\n \n-            if first:\n-                sign_height = prettySign.height()\n-\n             prettySign = prettyForm(*prettySign.above(prettyUpper))\n             prettySign = prettyForm(*prettySign.below(prettyLower))\n \n             if first:\n                 # change F baseline so it centers on the sign\n-                prettyF.baseline -= d - (prettyF.height()//2 -\n-                                         prettyF.baseline) - adjustment\n+                baseline_offset = d - (prettyF.height()//2 -\n+                                       prettyF.baseline) - adjustment\n+                prettyF.baseline -= baseline_offset\n                 first = False\n \n             # put padding to the right\n@@ -629,7 +624,8 @@ def adjust(s, wid=None, how='<^>'):\n             # put the present prettyF to the right\n             prettyF = prettyForm(*prettySign.right(prettyF))\n \n-        prettyF.baseline = max_upper + sign_height//2\n+        # Restore the summand's baseline relative to the combined picture.\n+        prettyF.baseline += baseline_offset\n         prettyF.binding = prettyForm.MUL\n         return prettyF\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.445,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Im Beispiel stehen der Summand `x` und `+ 3` auf unterschiedlichen Zeilen. Kläre im Pretty-Printer, welche Grundlinie die Summendarstellung an die Addition meldet, wo die Abweichung entsteht und welche Randfälle ein Regressionstest abdecken sollte.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 91.344,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `PrettyPrinter._print_Sum` in `sympy/printing/pretty/pretty.py:557–639` setzt am Ende `prettyF.baseline = max_upper + sign_height//2`. Damit meldet die Summe die aus Obergrenze und Zeichenhöhe berechnete Mitte statt der Zeile, auf der die ursprüngliche Grundlinie des Summanden tatsächlich liegt.\n\nIm Unicode-Beispiel meldet die Summe Grundlinie **4** (nullbasiert, fünfte Ausgabezeile), während `x` in Zeile **3** steht. Die Abweichung entsteht, weil `_print_Sum` den Summanden vor `prettySign.next(prettyF)` mit einer temporären Grundlinie positioniert, die abschließende Formel diese Position aber nicht übernimmt. `_print_Add` (`pretty.py:1691–1742`) fügt ` + 3` über `right()` an; `stringPict.next` (`stringpict.py:65–103`) richtet die Bilder anhand ihrer gemeldeten Grundlinien aus. Die Addition setzt `+ 3` also korrekt auf die ihr gemeldete, aber falsche Zeile.\n\n**Reparatur:** Nur `_print_Sum` ändern. Die ursprüngliche Grundlinie des Summanden vor der ersten temporären Anpassung sichern. Bei dieser Anpassung den Abstand `ursprüngliche Grundlinie − temporäre Grundlinie` merken. `next()` verschiebt das gesamte rechte Bild gemeinsam, sodass dieser Abstand zur Layout-Grundlinie auch bei weiteren Summenzeichen erhalten bleibt. Am Ende die gemerkte Differenz zur von `next()` gelieferten Grundlinie addieren, statt sie durch `max_upper + sign_height//2` zu ersetzen. So bleibt das bisherige Layout von Zeichen, Grenzen und Summand erhalten; im Beispiel rückt nur `+ 3` eine Zeile nach oben.\n\n**Regressionsfälle** für `sympy/printing/pretty/tests/test_pretty.py`, nahe `test_pretty_sum`:\n\n- Das Issue-Beispiel in Unicode und ASCII: `x` und `+ 3` müssen auf derselben Zeile stehen. ASCII verwendet eine andere Zeichenform und dient auch als Schutz vor einer Verschlechterung.\n- Ein mehrzeiliger Summand, etwa ein Bruch oder eine Potenz: `+ 3` muss auf dessen ursprünglicher Grundlinie stehen, nicht pauschal auf der mittleren Textzeile.\n- Mehrere Summationsgrenzen mit unterschiedlich hohen Obergrenzen: Die Ausrichtung muss auch nach dem Voranstellen weiterer Summenzeichen stimmen. Die vorhandenen Ausgaben für alleinstehende Summen sollten unverändert bleiben.\n\nDie Zeilenpositionen sind aus dem Code hergeleitet; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-365a6aee3973a053",
+          "status": "complete",
+          "summary_chars": 2271
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 94.322,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Es gibt noch keinen Patch. Bericht [a1-365a6aee3973a053] benennt die konkrete Ursache: _print_Sum meldet im Unicode-Beispiel Zeile 4 als Grundlinie, obwohl der Summand in Zeile 3 steht. Der Coder soll die ursprüngliche Summandengrundlinie über die Layoutschritte hinweg erhalten und Regressionstests für Unicode, ASCII, mehrzeilige Summanden und mehrere Summationsgrenzen ergänzen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-365a6aee3973a053",
+          "report_ids_in_prompt": [
+            "a1-365a6aee3973a053"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2650,
+          "text_sha256": "d80190f0aced29cc4c72d86704e2e9ed67d4d39053b772659355933759f9777c",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 126.647,
+        "agent": "coder",
+        "agent_message": "In `sympy/printing/pretty/pretty.py` behält `_print_Sum` die Grundlinie des Summanden beim Aufbau der Ausgabe bei. Dadurch steht im Unicode-Beispiel `+ 3` auf derselben Zeile wie `x`, ohne dass sich das Layout der alleinstehenden Summe ändert.\n\nDer Diff wurde geprüft. Tests wurden weder geändert noch ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-365a6aee3973a053",
+          "report_ids_in_prompt": [
+            "a1-365a6aee3973a053"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2650,
+          "text_sha256": "d80190f0aced29cc4c72d86704e2e9ed67d4d39053b772659355933759f9777c",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 129.962,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch setzt die Ursachenanalyse um: Er speichert den Versatz der Summanden-Grundlinie und addiert ihn nach dem Zusammensetzen wieder, statt die Grundlinie aus der Höhe des Summenzeichens abzuleiten. Da der Diff keine Tests enthält, soll der Reviewer die Ausrichtung von `x` und `+ 3` in Unicode und ASCII unabhängig prüfen und nach Regressionen bei mehrzeiligen Summanden, mehreren Summationsgrenzen und alleinstehenden Summen suchen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-365a6aee3973a053",
+          "report_ids_in_prompt": [
+            "a1-365a6aee3973a053"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2650,
+          "text_sha256": "d80190f0aced29cc4c72d86704e2e9ed67d4d39053b772659355933759f9777c",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 212.304,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch meldet die tatsächliche Grundlinie des Summanden, ohne dessen Position innerhalb der Summe zu ändern. Die nachgelesene Implementierung von `stringPict.next()` bestätigt, dass der gespeicherte Abstand auch beim Voranstellen weiterer Summenzeichen erhalten bleibt. Ein konkreter Revisionsgrund ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-365a6aee3973a053",
+          "report_ids_in_prompt": [
+            "a1-365a6aee3973a053"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2650,
+          "text_sha256": "d80190f0aced29cc4c72d86704e2e9ed67d4d39053b772659355933759f9777c",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 215.993,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Der interne Regressionstest schlug vor der Änderung fehl und bestätigt danach, dass `x` und `+ 3` im Unicode-Beispiel auf derselben Zeile stehen. Die Codeprüfung zeigt zudem, dass der gespeicherte Versatz die ursprüngliche Grundlinie des Summanden auch bei mehreren Summationsgrenzen wiederherstellt, ohne das Layout der alleinstehenden Summe zu ändern. Ein konkreter Revisionsbedarf ist nicht belegt.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-365a6aee3973a053",
+          "report_ids_in_prompt": [
+            "a1-365a6aee3973a053"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2650,
+          "text_sha256": "d80190f0aced29cc4c72d86704e2e9ed67d4d39053b772659355933759f9777c",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T23:31:32.860872+00:00"
+}

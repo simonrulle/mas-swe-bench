@@ -1,0 +1,602 @@
+{
+  "run_id": "20261128T201528Z_d83268c4",
+  "timestamp_utc": "2026-11-28T20:15:28.015198+00:00",
+  "architecture": "sequential",
+  "instance_id": "sphinx-doc__sphinx-8627",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sphinx-doc/sphinx",
+  "base_commit": "332d80ba8433aea41c3709fa52737ede4405072b",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 129472,
+    "output_tokens": 9555,
+    "total_tokens": 139027,
+    "model_calls": 24,
+    "duration_seconds": 150.855,
+    "agent_duration_seconds": 2.444,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1056,
+        "output_tokens": 134
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1354,
+        "output_tokens": 147
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5069,
+        "output_tokens": 222
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8443,
+        "output_tokens": 324
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 10582,
+        "output_tokens": 195
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7791,
+        "output_tokens": 200
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5176,
+        "output_tokens": 97
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4844,
+        "output_tokens": 84
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5708,
+        "output_tokens": 167
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6971,
+        "output_tokens": 169
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6372,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6425,
+        "output_tokens": 182
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6021,
+        "output_tokens": 282
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6526,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5284,
+        "output_tokens": 550
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2028,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4555,
+        "output_tokens": 202
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4775,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5369,
+        "output_tokens": 325
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3183,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3302,
+        "output_tokens": 114
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3076,
+        "output_tokens": 1694
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6768,
+        "output_tokens": 2101
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8794,
+        "output_tokens": 1981
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 19654,
+      "read_file": 69886,
+      "apply_patch": 59,
+      "get_git_diff": 1153
+    },
+    "tool_calls": 63,
+    "tool_calls_by_name": {
+      "search_code": 32,
+      "read_file": 28,
+      "apply_patch": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 3,
+    "failed_tool_calls_by_name": {
+      "search_code": 2,
+      "apply_patch": 1
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 87622,
+        "output_tokens": 2903,
+        "model_calls": 15
+      },
+      "coder": {
+        "input_tokens": 23212,
+        "output_tokens": 876,
+        "model_calls": 6
+      },
+      "test_designer": {
+        "input_tokens": 3076,
+        "output_tokens": 1694,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 15562,
+        "output_tokens": 4082,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Beide geänderten Formatierer geben für die echte Klasse `struct.Struct` den öffentlichen Namen aus, bevor die Builtin-Formatierung greifen kann. Ein konkreter Patchfehler ist nicht belegt. Ob der vollständige Autodoc-HTML-Build beide Annotationen korrekt verlinkt, bleibt offen.",
+    "review_checks": {
+      "issue_alignment": "Der Diff korrigiert das im Issue beanstandete Referenzziel an der Stelle, an der der Annotationsname erzeugt wird, ohne die Linkauflösung oder die Konfiguration zu ändern. Die Nachlese zeigt, dass `stringify_signature()` Parameter und Rückgabewert über denselben lokalen Formatierer ausgibt, ohne dessen Ergebnis dort zu kürzen. Die Bindung von `stringify_annotation` und die nachgelagerte Auflösung sind in den gezeigten Ausschnitten nicht sichtbar.",
+      "analyst_constraints": "Die Warnung vor dem separaten Builtin-Zweig in `restify()` ist berücksichtigt. Der Identitätsvergleich vermeidet eine Umschreibung gleichnamiger Fremdklassen und hängt nicht von den Modulmetadaten der echten Klasse ab. Für die Erfassung der Beschreibungstypen ist der direkte Aufruf von `typing.stringify()` für beide Positionen belegt; die endgültige Ausgabe im Beschreibungsmodus ist nicht gezeigt.",
+      "regression_risks": "Für andere Klassen bleiben die bestehenden Formatierungspfade erhalten. Die neuen Zweige ändern weder den Rückgabetyp der Formatierer noch die Behandlung leerer Annotationen in den gezeigten Aufrufern. Der Invariantentest deckt nur die Namensausgabe von `stringify()` ab, nicht `restify()` oder die HTML-Verlinkung.",
+      "counterexample": "Wird `struct.Struct` beim Import als `BinaryLayout` aliasiert und zugleich eine projektinterne Klasse namens `Struct` verwendet, trifft der neue Identitätszweig nur auf `BinaryLayout` zu: Der Alias verweist auf dasselbe Klassenobjekt und erhält das Ziel `struct.Struct`. Die projektinterne Klasse bleibt auf ihrem bisherigen Formatierungspfad. Das folgt aus dem Kontrollfluss, nicht aus einem ausgeführten Test.",
+      "test_evidence_assessment": "Reproduktion — not_verified: Der strenge Build mit lokalen Klassenzielen ist grundsätzlich geeignet, den Fehler ohne externes Inventar zu prüfen. Auf der Baseline ist ein Fehlschlag zu erwarten, falls das unqualifizierte `Struct` im Testaufbau nicht auf das deklarierte Ziel `struct.Struct` aufgelöst wird. Beide Läufe scheiterten unter Python 3.9, aber die abgeschnittenen Tracebacks zeigen nur Logging-Frames, weder die auslösende Meldung noch eine fehlgeschlagene Link-Assertion. Das FAIL/FAIL lässt sich daher nicht dem Issue zuordnen. Die HTML-Assertions würden außerdem nur Linkzahlen auf der ganzen Seite prüfen, nicht je einen Link in der Parameter- und Rückgabesignatur. Invariante — no_repair_demonstrated: Die exakten String-Assertions für `pathlib.Path`, `int` und die Fremdklasse `Struct` messen die beabsichtigte unveränderte Namensausgabe. PASS ist auf der Baseline entsprechend zu erwarten; PASS/PASS bestätigt nur diese Invariante, nicht die Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine Parameterannotation `struct.Struct` muss in der Autodoc-Signatur auf das öffentliche Klassenziel verweisen.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "sphinx/util/typing.py:306–308 erzeugt den qualifizierten Namen. sphinx/util/inspect.py:653–654 schreibt das Ergebnis von `stringify_annotation` direkt in die Signatur; dessen Bindung ist nicht gezeigt und der HTML-Test liefert keinen auswertbaren Linkbefund.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine Rückgabeannotation `struct.Struct` muss in der Autodoc-Signatur auf das öffentliche Klassenziel verweisen.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "sphinx/util/inspect.py:669–675 setzt bei sichtbarer Rückgabeannotation das Ergebnis desselben lokalen Formatierers unverändert hinter `->`. Dessen Bindung an den korrigierten Formatierer und die anschließende Linkauflösung sind nicht vollständig belegt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die bisherige Formatierung der Vergleichsannotation `pathlib.Path` muss unverändert bleiben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/util/typing.py:306–318 lässt den allgemeinen Pfad für `pathlib.Path` unverändert. Der Invariantentest bestätigt `pathlib.Path` als Ausgabe auf Basis und Kandidat; der HTML-Link ist nicht verifiziert.",
+          "critical": true
+        },
+        {
+          "requirement": "`stringify()` muss für das Klassenobjekt `struct.Struct` unabhängig von dessen Modulmetadaten den Namen `struct.Struct` ausgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/util/typing.py:306–311 prüft die Objektidentität und liefert den öffentlichen Namen vor dem Builtin-Zweig.",
+          "critical": true
+        },
+        {
+          "requirement": "`restify()` muss für `struct.Struct` die qualifizierte Klassenreferenz `:class:` mit Ziel `struct.Struct` erzeugen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/util/typing.py:98–103 gibt die qualifizierte Referenz vor dem separaten Builtin-Zweig zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei der Typenerfassung für den Beschreibungsmodus muss eine Parameterannotation `struct.Struct` unter ihrem öffentlichen Namen gespeichert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autodoc/typehints.py:30–33 speichert für vorhandene Parameterannotationen direkt das Ergebnis von `typing.stringify()`; sphinx/util/typing.py:306–308 liefert `struct.Struct`.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei der Typenerfassung für den Beschreibungsmodus muss eine Rückgabeannotation `struct.Struct` unter ihrem öffentlichen Namen gespeichert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autodoc/typehints.py:34–35 speichert für eine vorhandene Rückgabeannotation direkt das Ergebnis von `typing.stringify()` unter `return`; sphinx/util/typing.py:306–308 liefert `struct.Struct`.",
+          "critical": true
+        },
+        {
+          "requirement": "Echte Builtins wie `int` müssen ihre bisherige unqualifizierte Schreibweise behalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Builtin-Zweige in sphinx/util/typing.py:102–103 und 309–311 bleiben unverändert erreichbar. Der Invariantentest bestätigt `int` als Ausgabe von `stringify()`.",
+          "critical": false
+        },
+        {
+          "requirement": "Fremdklassen mit dem Namen `Struct` dürfen nicht auf `struct.Struct` umgeschrieben werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/util/typing.py:98 und 306 vergleichen Identitäten, keine Klassennamen. Der Invariantentest bestätigt für `stringify()` die Ausgabe `unrelated_types.Struct`.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein bereits qualifizierter Annotationsstring `struct.Struct` muss in `stringify()` unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der unveränderte Stringzweig in sphinx/util/typing.py:293–296 gibt den einfachen String zurück, bevor die neue Identitätsprüfung erreicht wird.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Namenskorrektur darf die Bereitstellung eines lokalen oder über Intersphinx verfügbaren Klassenziels nicht ersetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die neuen Zweige in sphinx/util/typing.py:98–99 und 306–308 geben nur Referenz- beziehungsweise Namenstext zurück. Der Diff registriert kein Ziel und ändert keine Inventarkonfiguration.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sphinx/util/typing.py"
+      ],
+      "code_context_chars": 3711,
+      "code_context_sha256": "a899aa853385ca19ab9965fae677c358eda5354c741f084fe2c82dba6b4e7fa9",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sphinx/util/inspect.py",
+        "sphinx/ext/autodoc/typehints.py"
+      ],
+      "requested_code_chars": 3337,
+      "requested_code_sha256": "75855f1f57023605ad0c656d9fa6d49f18f1e81fcce779c152057b271f1d236e",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sphinx/util/inspect.py",
+          "line": 665,
+          "reason": "Den Parameter- und Rückgabezweig von `stringify_signature()` prüfen: Verwenden beide `typing.stringify()` und bleibt `struct.Struct` dabei qualifiziert?"
+        },
+        {
+          "path": "sphinx/ext/autodoc/typehints.py",
+          "line": 30,
+          "reason": "Prüfen, ob `record_typehints()` im Beschreibungsmodus den korrigierten Formatierer für beide Annotationspositionen verwendet."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-16112368d232eb93",
+        "report_ids_in_prompt": [
+          "a1-16112368d232eb93"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2398,
+        "text_sha256": "58280944e6be74842984d3bbb5a11c2f1ba3d8282c3a1f6a621e72e80c78abd7",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "autodoc_links_struct_parameter_and_return",
+          "category": "reproduction",
+          "requirement": "Wie im Issue soll ein strenger HTML-Build die Annotationen `struct.Struct` in einem Parameter und einem Rückgabewert ebenso auflösen wie `pathlib.Path`. Mit lokal vorhandenen Klassenzielen muss der Build erfolgreich sein und je einen Struct-Link pro Signatur sowie den Path-Link erzeugen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1661, in callHandlers",
+          "candidate_error": "3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1661, in callHandlers",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "stringify_preserves_unrelated_type_names",
+          "category": "invariant",
+          "requirement": "Der Analystenbericht begrenzt die Korrektur auf die Standardbibliotheksklasse `struct.Struct`. `pathlib.Path`, der echte Builtin `int` und eine fremde Klasse mit dem Kurznamen `Struct` behalten ihre bisherige Schreibweise.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:04021b2c427e043e32f595a6de6c91e0f575eec3b23fbe50a42fc7c9249f0498",
+      "generated_tests": [
+        {
+          "name": "autodoc_links_struct_parameter_and_return",
+          "category": "reproduction",
+          "requirement": "Wie im Issue soll ein strenger HTML-Build die Annotationen `struct.Struct` in einem Parameter und einem Rückgabewert ebenso auflösen wie `pathlib.Path`. Mit lokal vorhandenen Klassenzielen muss der Build erfolgreich sein und je einen Struct-Link pro Signatur sowie den Path-Link erzeugen.",
+          "sha256": "f697f8ae579af7f5440b6cc34f7f42cbd122109c10e4bce149a075e7555e74ca",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\nfrom html.parser import HTMLParser\n\n\nclass Links(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.hrefs = []\n\n    def handle_starttag(self, tag, attrs):\n        if tag == 'a':\n            self.hrefs.append(dict(attrs).get('href'))\n\n\nwith tempfile.TemporaryDirectory() as root:\n    source = os.path.join(root, 'docs')\n    output = os.path.join(root, 'html')\n    os.mkdir(source)\n    files = {\n        'conf.py': (\n            'import sys\\nsys.path.insert(0, %r)\\n' % source\n            + \"extensions = ['sphinx.ext.autodoc']\\n\"\n            + \"master_doc = 'index'\\n\"\n            + \"autodoc_typehints = 'signature'\\n\"\n        ),\n        'annotation_fixture.py': (\n            'import pathlib\\nimport struct\\n\\n'\n            'def consume_struct(value: struct.Struct) -> None:\\n'\n            '    pass\\n\\n'\n            'def make_struct() -> struct.Struct:\\n'\n            \"    return struct.Struct('HH')\\n\\n\"\n            'def make_path() -> pathlib.Path:\\n'\n            '    return pathlib.Path()\\n'\n        ),\n        'index.rst': (\n            'Function signatures\\n===================\\n\\n'\n            '.. toctree::\\n\\n'\n            '   targets\\n\\n'\n            '.. automodule:: annotation_fixture\\n'\n            '   :members:\\n'\n        ),\n        'targets.rst': (\n            'Class targets\\n=============\\n\\n'\n            '.. py:class:: struct.Struct\\n\\n'\n            '.. py:class:: pathlib.Path\\n'\n        ),\n    }\n    for name, content in files.items():\n        with open(os.path.join(source, name), 'w', encoding='utf-8') as stream:\n            stream.write(content)\n\n    build = subprocess.run(\n        [sys.executable, '-m', 'sphinx', '-b', 'html', '-n', '-W', '-T', source, output],\n        stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,\n    )\n    assert build.returncode == 0, build.stdout + '\\n' + build.stderr\n\n    links = Links()\n    with open(os.path.join(output, 'index.html'), encoding='utf-8') as stream:\n        links.feed(stream.read())\n    assert links.hrefs.count('targets.html#struct.Struct') == 2, links.hrefs\n    assert links.hrefs.count('targets.html#pathlib.Path') == 1, links.hrefs\n"
+        },
+        {
+          "name": "stringify_preserves_unrelated_type_names",
+          "category": "invariant",
+          "requirement": "Der Analystenbericht begrenzt die Korrektur auf die Standardbibliotheksklasse `struct.Struct`. `pathlib.Path`, der echte Builtin `int` und eine fremde Klasse mit dem Kurznamen `Struct` behalten ihre bisherige Schreibweise.",
+          "sha256": "017a28fd741efac83f1aa85d91dde4926892a551134210ce9d9a830b4698661a",
+          "code": "import pathlib\n\nfrom sphinx.util.typing import stringify\n\n\nforeign_struct = type('Struct', (), {'__module__': 'unrelated_types'})\n\nassert stringify(pathlib.Path) == 'pathlib.Path'\nassert stringify(int) == 'int'\nassert stringify(foreign_struct) == 'unrelated_types.Struct'\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der HTML-Build prüft das gemeldete Verhalten Ende zu Ende: Autodoc muss `struct.Struct` sowohl als Parameter- als auch als Rückgabetyp mit dem richtigen Klassenziel verlinken. Lokal deklarierte Ziele trennen die Namensauflösung von der Verfügbarkeit eines externen Intersphinx-Inventars. `pathlib.Path` dient im selben Build als Vergleich. Der Analystenbericht hat die Laufzeitmetadaten unter Python 3.8.2 nicht verifiziert; der Test verwendet deshalb die echte Standardbibliotheksklasse, ohne ihr `__module__` vorauszusetzen oder zu manipulieren. Ein separater Invariantentest schützt die bestehende Formatierung gewöhnlicher Klassen und Builtins.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "d08f16dc5e84539eb5bc270ed17d993f17488b63fa2d388f9216a849758e2c71",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T201759Z_7922e4db",
+    "official_report_path": "results/Archiv/sphinx-doc__sphinx-8627_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sphinx-doc__sphinx-8627_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sphinx/util/typing.py b/sphinx/util/typing.py\nindex 2d4f67bba..3ac44115d 100644\n--- a/sphinx/util/typing.py\n+++ b/sphinx/util/typing.py\n@@ -8,6 +8,7 @@\n     :license: BSD, see LICENSE for details.\n \"\"\"\n \n+import struct\n import sys\n import typing\n from typing import Any, Callable, Dict, Generator, List, Optional, Tuple, TypeVar, Union\n@@ -94,6 +95,8 @@ def restify(cls: Optional[\"Type\"]) -> str:\n         return ':obj:`None`'\n     elif cls is Ellipsis:\n         return '...'\n+    elif cls is struct.Struct:\n+        return ':class:`struct.Struct`'\n     elif inspect.isNewType(cls):\n         return ':class:`%s`' % cls.__name__\n     elif cls.__module__ in ('__builtin__', 'builtins'):\n@@ -300,6 +303,9 @@ def stringify(annotation: Any) -> str:\n         return repr(annotation)\n     elif annotation is NoneType:\n         return 'None'\n+    elif annotation is struct.Struct:\n+        # Use the public name even when Struct reports itself as a builtin.\n+        return 'struct.Struct'\n     elif (getattr(annotation, '__module__', None) == 'builtins' and\n           hasattr(annotation, '__qualname__')):\n         return annotation.__qualname__\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 59.6,
+        "agent": "analyst",
+        "agent_message": "**Wahrscheinliche Ursache:** Sphinx verwendet den Laufzeitnamen der Klasse statt ihres öffentlichen Namens `struct.Struct`. Wenn die Klasse sich unter der betroffenen Python-Version als Builtin mit dem Namen `Struct` meldet, gibt `sphinx/util/typing.py:stringify()` nur den `__qualname__` zurück (Zeilen 303–305). Das erklärt das in der Warnung genannte Ziel `Struct`. Bei `pathlib.Path` greift dieser Sonderzweig nicht; `_stringify_py37()` setzt den Namen aus Modul und `__qualname__` zusammen (Zeilen 317–328).\n\n**Reparatur:** In `sphinx/util/typing.py` die Klasse per Identitätsvergleich mit `struct.Struct` erkennen, bevor die allgemeine Namensformatierung greift. `stringify()` soll dafür `struct.Struct` liefern, `restify()` entsprechend `` :class:`struct.Struct` ``. `restify()` hat einen eigenen Builtin-Zweig (Zeilen 89–105), der sonst weiterhin eine unqualifizierte Referenz erzeugen würde. Ein Identitätsvergleich lässt gleichnamige Fremdklassen unverändert und hängt nicht davon ab, welchen Modulnamen die Python-Version meldet.\n\nDie Aufrufer brauchen keine Änderung: `sphinx/util/inspect.py:stringify_signature()` verwendet denselben Formatierer für Parameter und Rückgaben (Zeilen 652–675). Auch `sphinx/ext/autodoc/typehints.py:record_typehints()` nutzt `typing.stringify()` für beide Positionen (Zeilen 23–35), sodass die Korrektur auch bei `autodoc_typehints = 'description'` greift.\n\n**Randfälle und Grenze:** Maßgeblich sind `Struct` als Parameter- und Rückgabeannotation sowie `pathlib.Path` als unveränderte Vergleichsannotation. Echte Builtins und andere Klassen namens `Struct` sollen unverändert bleiben. Ein bereits als `struct.Struct` vorliegender String braucht keine Umschreibung. Die Reparatur korrigiert das Ziel; für einen auflösbaren Link muss `struct.Struct` weiterhin lokal oder über ein eingebundenes Intersphinx-Inventar verfügbar sein. Die Laufzeitmetadaten unter Python 3.8.2 wurden nicht ausgeführt; die Diagnose stützt sich auf den Repository-Code und das gemeldete Referenzziel.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-16112368d232eb93",
+          "status": "complete",
+          "summary_chars": 2019
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 79.366,
+        "agent": "coder",
+        "agent_message": "In `sphinx/util/typing.py` verwenden `stringify()` und `restify()` für `struct.Struct` jetzt den öffentlichen Namen `struct.Struct`, auch wenn Python die Klasse als Builtin meldet. Damit erhalten Parameter- und Rückgabeannotationen das qualifizierte Referenzziel statt `Struct`. Andere Klassen namens `Struct`, echte Builtins und `pathlib.Path` bleiben unverändert.\n\nFür einen auflösbaren Link muss `struct.Struct` weiterhin lokal oder über Intersphinx dokumentiert sein. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-16112368d232eb93",
+          "report_ids_in_prompt": [
+            "a1-16112368d232eb93"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2398,
+          "text_sha256": "58280944e6be74842984d3bbb5a11c2f1ba3d8282c3a1f6a621e72e80c78abd7",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 150.855,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Beide geänderten Formatierer geben für die echte Klasse `struct.Struct` den öffentlichen Namen aus, bevor die Builtin-Formatierung greifen kann. Ein konkreter Patchfehler ist nicht belegt. Ob der vollständige Autodoc-HTML-Build beide Annotationen korrekt verlinkt, bleibt offen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-16112368d232eb93",
+          "report_ids_in_prompt": [
+            "a1-16112368d232eb93"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2398,
+          "text_sha256": "58280944e6be74842984d3bbb5a11c2f1ba3d8282c3a1f6a621e72e80c78abd7",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T20:17:59.506678+00:00"
+}

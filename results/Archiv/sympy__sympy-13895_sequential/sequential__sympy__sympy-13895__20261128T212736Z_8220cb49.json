@@ -1,0 +1,924 @@
+{
+  "run_id": "20261128T212736Z_8220cb49",
+  "timestamp_utc": "2026-11-28T21:27:36.328315+00:00",
+  "architecture": "sequential",
+  "instance_id": "sympy__sympy-13895",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "4da0b64558e9551a11a99bccc63557ba34f50c58",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 357373,
+    "output_tokens": 16260,
+    "total_tokens": 373633,
+    "model_calls": 63,
+    "duration_seconds": 374.229,
+    "agent_duration_seconds": 19.346,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 952,
+        "output_tokens": 85
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1376,
+        "output_tokens": 142
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3805,
+        "output_tokens": 126
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6027,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8998,
+        "output_tokens": 256
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9190,
+        "output_tokens": 218
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9327,
+        "output_tokens": 349
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7281,
+        "output_tokens": 127
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6447,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6741,
+        "output_tokens": 222
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6347,
+        "output_tokens": 128
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7308,
+        "output_tokens": 176
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7795,
+        "output_tokens": 137
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9298,
+        "output_tokens": 175
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9225,
+        "output_tokens": 48
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6398,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7023,
+        "output_tokens": 315
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5474,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7170,
+        "output_tokens": 247
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5713,
+        "output_tokens": 119
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6479,
+        "output_tokens": 301
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6836,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6443,
+        "output_tokens": 359
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5822,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6748,
+        "output_tokens": 322
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7649,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7081,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4974,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4158,
+        "output_tokens": 149
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3472,
+        "output_tokens": 115
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5976,
+        "output_tokens": 185
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5676,
+        "output_tokens": 143
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8707,
+        "output_tokens": 81
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5207,
+        "output_tokens": 19
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4539,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2007,
+        "output_tokens": 186
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2673,
+        "output_tokens": 582
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1844,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2949,
+        "output_tokens": 85
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3917,
+        "output_tokens": 101
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5718,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5413,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5380,
+        "output_tokens": 220
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4846,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5042,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4866,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4507,
+        "output_tokens": 189
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3880,
+        "output_tokens": 113
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5581,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5599,
+        "output_tokens": 270
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6611,
+        "output_tokens": 811
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4980,
+        "output_tokens": 134
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4727,
+        "output_tokens": 67
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4823,
+        "output_tokens": 413
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4459,
+        "output_tokens": 160
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3255,
+        "output_tokens": 242
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5365,
+        "output_tokens": 103
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5796,
+        "output_tokens": 816
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6452,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4091,
+        "output_tokens": 491
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3185,
+        "output_tokens": 1160
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7665,
+        "output_tokens": 2028
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 10080,
+        "output_tokens": 2323
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 32345,
+      "read_file": 219099,
+      "apply_patch": 34,
+      "replace_text": 252,
+      "get_git_diff": 1688
+    },
+    "tool_calls": 165,
+    "tool_calls_by_name": {
+      "search_code": 74,
+      "read_file": 85,
+      "apply_patch": 1,
+      "replace_text": 4,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 10,
+    "failed_tool_calls_by_name": {
+      "search_code": 9,
+      "apply_patch": 1
+    },
+    "patch_attempts": 5,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Toolbudget erschöpft; schließe deine Antwort ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 226342,
+        "output_tokens": 6216,
+        "model_calls": 37
+      },
+      "coder": {
+        "input_tokens": 110101,
+        "output_tokens": 4533,
+        "model_calls": 23
+      },
+      "test_designer": {
+        "input_tokens": 3185,
+        "output_tokens": 1160,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 17745,
+        "output_tokens": 4351,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die Nachlese bestätigt die Ursache: Bei (-8)**(9/5) blieb für den Faktor -1 der Restexponent 4/5 übrig. Die bisherige Gruppierung mit dem gemeinsamen Teiler 2 setzte dafür (-1)**2 unter die Wurzel und verlor so die Phase. Der Patch hält (-1)**(4/5) separat und berücksichtigt den ganzzahligen Faktor -1 weiterhin. Damit stimmen die Phasen der beiden Ausdrücke im Issue überein.",
+    "review_checks": {
+      "issue_alignment": "Der Patch korrigiert die exakte Potenzauswertung statt die Ausgabeform von simplify festzuschreiben. Bei x = 9/5 haben Original und umgeformter Ausdruck die Potenzbasen -8/15 und -32/5. Der positive Skalierungsfaktor 12 ändert den Betrag, aber nicht die Phase. Der interne Reproduktionstest misst die geforderte Wertgleichheit an genau dieser Stelle.",
+      "analyst_constraints": "Die Nachlese bestätigt, dass der positive Rational-Pfad das Vorzeichen an die ganzzahlige Zählerpotenz weitergibt. Eine zusätzliche Aufspaltung in Rational._eval_power ist dafür nicht nötig. Die Änderungen für negative Exponenten behalten den ursprünglichen Exponenten im Phasenfaktor bei und potenzieren den positiven Kehrwert separat. Die vermutete Ursache rechtfertigt keine Änderung an simplify oder evalf_pow.",
+      "regression_risks": "Bei der Gruppierung bleibt -1 nur dann im gemeinsamen Radikanden, wenn sein Restexponent exakt dem gemeinsamen Teiler entspricht; dann geht -1 mit Potenz 1 ein und die Phase bleibt erhalten. Positive Faktoren und die Rückgabe von None als Signal für einen nicht weiter vereinfachten Ausdruck bleiben unverändert. Die internen Invariantentests decken nur zwei ganzzahlige Substitutionen und eine Quadratwurzel ab, nicht die neu geänderten Kehrwertzweige.",
+      "counterexample": "Gedanklicher Randfall: Bei (-8)**(3/8) liefert der Betragsfaktor 2 mit Exponent 3 nach Multiplikation mit dem Zähler 3 den Quotienten 1 und Rest 1 modulo 8. Der Faktor -1 liefert Rest 3. Der gemeinsame Teiler ist 1, also zieht der Patch (-1)**(3/8) separat heraus. Das Ergebnis 2*2**(1/8)*(-1)**(3/8) hat den erwarteten Betrag 8**(3/8) und die Hauptphase 3*pi/8.",
+      "test_evidence_assessment": "reproduction_improved: Der interne Test für x = 9/5 vergleicht nach exakter Substitution beide numerischen Werte als komplexe Zahlen mit Toleranz 1e-12. Die im Issue gezeigte Baseline-Abweichung liegt deutlich darüber, daher ist FAIL/PASS für diese Assertion sachlich plausibel und durch den sichtbaren Kontrollfluss gestützt. Der gekürzte Baseline-Log zeigt keine Assertion-Meldung; die Einstufung stützt sich auf den gemeldeten Vergleich. Der Ganzzahltest prüft mit -4/3 und 5 korrekte exakte Referenzwerte vor und nach simplify. Der Wurzeltest prüft mit Realteil 0 und Imaginärteil +2/3 den korrekten Hauptwert von sqrt(-4/9). Für beide Invarianten ist PASS/PASS erwartbar und belegt nur die Erhaltung dieser Fälle, nicht die Reparatur. Keine offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Beim gemeldeten Ausdruck müssen Original und simplify-Ergebnis nach exakter Substitution von x = 9/5 denselben numerischen Wert liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/core/numbers.py:1698–1705 leitet die Zählerpotenzen an Integer weiter. Für -8 erhält Z. 2281–2290 nun die Restphase, während -32 als exakte fünfte Wurzel bereits in Z. 2231–2238 die volle Phase erhält. Der interne komplexe Wertvergleich meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einer negativen nichtganzzahligen rationalen Basis und positivem nichtganzzahligem Exponenten muss die Zerlegung den Hauptzweig erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/core/numbers.py:1698–1701 zerlegt die Potenz in den negativen ganzzahligen Zähler und den positiven Nenner. Nur der Zähler trägt die Phase, die Z. 2231–2238 beziehungsweise 2252–2290 erhalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei negativer nichtganzzahliger rationaler Basis und negativem nichtganzzahligem Exponenten muss die Phase vom ursprünglichen Exponenten kommen und der Kehrwertbetrag positiv sein.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/core/numbers.py:1675–1682 verwendet S.NegativeOne**expt und Rational(self.q, -self.p)**(-expt).",
+          "critical": true
+        },
+        {
+          "requirement": "Für negative ganzzahlige Basen und negative nichtganzzahlige Exponenten gilt dieselbe Hauptzweigregel.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/core/numbers.py:2221–2226 verwendet S.NegativeOne**expt und Rational(1, -self)**(-expt).",
+          "critical": true
+        },
+        {
+          "requirement": "Bei negativen ganzzahligen Basen und positiven nichtganzzahligen Exponenten darf die Faktorisierung die Phase weder verlieren noch doppelt zählen; ein ungerader Nenner rechtfertigt keine reelle Ersatzwurzel.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/core/numbers.py:2252–2272 setzt die Multiplizität von -1 auf 1 und zerlegt expt.p durch divmod. Der Quotient liefert den ganzzahligen Vorzeichenfaktor; der Rest ist wegen des gekürzten Exponenten zum Nenner teilerfremd. Z. 2281–2286 bewahrt die Restphase separat, wenn der gemeinsame Teiler vom Rest abweicht, und lässt -1 andernfalls mit Potenz 1 im Radikanden. Der perfekte Wurzelfall verwendet in Z. 2231–2238 die volle Phase direkt.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch bei geraden Exponentennennern muss für negative Basen der Hauptwert erhalten bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Restphasenrechnung in sympy/core/numbers.py:2252–2290 gilt unabhängig von der Nennerparität. Der Quadratwurzel-Sonderfall in Z. 2218–2220 bleibt unverändert; der interne Test für sqrt(-4/9) meldet PASS/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Ganzzahlige Exponenten müssen ihre bisherigen exakten Ergebnisse behalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/core/numbers.py:1678–1684 und 2224–2228 lässt die Kehrwertfälle mit Nenner 1 unverändert; Z. 1695–1697 behält die direkte rationale Ganzzahlpotenz bei. Bei einem Exponentennenner 1 kann divmod in Z. 2262 keinen Radikalrest erzeugen. Die zwei intern geprüften ganzzahligen Substitutionen melden PASS/PASS.",
+          "critical": false
+        },
+        {
+          "requirement": "Positive Basen dürfen nicht von der Vorzeichenkorrektur erfasst werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Kehrwertkorrekturen in sympy/core/numbers.py:1680–1686 und 2224–2230 sind auf negative Basen beschränkt. Nur bei negativer Basis trägt Z. 2252–2253 den Faktor -1 ein; Z. 2286 verarbeitet positive Faktoren unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Keine unbegründete Änderung an simplify oder evalf_pow vornehmen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff beschränkt sich auf Rational._eval_power und Integer._eval_power in sympy/core/numbers.py.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/core/numbers.py",
+        "sympy/core/evalf.py"
+      ],
+      "code_context_chars": 5869,
+      "code_context_sha256": "f659435e01fd996ec5331fb370dd5fe67e0e6245299c4dee5458f3f52318aaea",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sympy/core/numbers.py"
+      ],
+      "requested_code_chars": 3603,
+      "requested_code_sha256": "fd6e3340dc006ff5e2150b211e58b067b4f13692e447f7659695c9e3a4552749",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sympy/core/numbers.py",
+          "line": 1704,
+          "reason": "Den positiven nichtganzzahligen Rational-Pfad nachlesen: Wie werden Zähler, Nenner und Vorzeichen bei der Potenz im Issue aufgeteilt?"
+        },
+        {
+          "path": "sympy/core/numbers.py",
+          "line": 2255,
+          "reason": "Die Initialisierung und Befüllung von sqr_dict, out_int und out_rad nachlesen: Ist v beim Faktor -1 genau der noch verbleibende Exponentenanteil, und ist der ganzzahlige Anteil bereits korrekt berücksichtigt?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-6afcb27815b6573a",
+        "report_ids_in_prompt": [
+          "a1-6afcb27815b6573a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1977,
+        "text_sha256": "52e4875673e115fd79b52102ef13764d9da295873cadd09887accec5b191ef62",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "simplify_erhaelt_wert_bei_neun_fuenfteln",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss simplify den Wert des Ausdrucks bei der exakten Substitution x = 9/5 erhalten. Die anschließenden numerischen Auswertungen müssen auch als komplexe Zahlen übereinstimmen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "ganzzahlige_exponenten_bleiben_exakt",
+          "category": "invariant",
+          "requirement": "Als Randbedingung bleiben die direkt berechenbaren Werte desselben Ausdrucks vor und nach simplify exakt: bei x = 1 ist die Basis -1/3 und der Wert -4/3; bei x = -1 ist die Basis 1/6 und der Wert 5.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "comparison": "preserved"
+        },
+        {
+          "name": "negative_rationale_quadratwurzel_hat_positiven_imaginaerteil",
+          "category": "invariant",
+          "requirement": "Der im Bericht genannte Randfall mit geradem Exponentennenner behält den Hauptwert: Die Quadratwurzel von -4/9 hat Realteil 0 und Imaginärteil 2/3.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:9e2d542b7e4b9c0b710a2fd793836100391c0d7a7697da228723ce53234006a7",
+      "generated_tests": [
+        {
+          "name": "simplify_erhaelt_wert_bei_neun_fuenfteln",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss simplify den Wert des Ausdrucks bei der exakten Substitution x = 9/5 erhalten. Die anschließenden numerischen Auswertungen müssen auch als komplexe Zahlen übereinstimmen.",
+          "sha256": "4eaf2f944b22a77a01f2445cba44d5bfce3dec82285b838e63d54407513d478a",
+          "code": "from sympy import Rational, Symbol, simplify\n\nx = Symbol('x')\nexpr = (-x/4 - Rational(1, 12))**x - 1\npoint = Rational(9, 5)\noriginal = complex(expr.subs(x, point).evalf(30))\nsimplified = complex(simplify(expr).subs(x, point).evalf(30))\nassert abs(original - simplified) < 1e-12, (original, simplified)\n"
+        },
+        {
+          "name": "ganzzahlige_exponenten_bleiben_exakt",
+          "category": "invariant",
+          "requirement": "Als Randbedingung bleiben die direkt berechenbaren Werte desselben Ausdrucks vor und nach simplify exakt: bei x = 1 ist die Basis -1/3 und der Wert -4/3; bei x = -1 ist die Basis 1/6 und der Wert 5.",
+          "sha256": "bd4f0e504b462759f203ae2092747e83e72a3ca048b3c072979cb06bb5132ca4",
+          "code": "from sympy import Rational, Symbol, simplify\n\nx = Symbol('x')\nexpr = (-x/4 - Rational(1, 12))**x - 1\nsimplified = simplify(expr)\nfor point, expected in [(1, Rational(-4, 3)), (-1, 5)]:\n    assert expr.subs(x, point) == expected, point\n    actual = simplified.subs(x, point)\n    assert actual == expected, (point, actual)\n"
+        },
+        {
+          "name": "negative_rationale_quadratwurzel_hat_positiven_imaginaerteil",
+          "category": "invariant",
+          "requirement": "Der im Bericht genannte Randfall mit geradem Exponentennenner behält den Hauptwert: Die Quadratwurzel von -4/9 hat Realteil 0 und Imaginärteil 2/3.",
+          "sha256": "967d7a6be0a9f321ae7617f05a1e3a8f49245f34773a4201853880a7a5ac0f0d",
+          "code": "from sympy import Rational, sqrt\n\nvalue = sqrt(Rational(-4, 9))\nreal_part, imaginary_part = value.as_real_imag()\nassert real_part == 0 and imaginary_part == Rational(2, 3), value\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft die im Issue gezeigte Abweichung bei x = 9/5. Er vergleicht die numerischen Werte des ursprünglichen und des vereinfachten Ausdrucks, ohne eine bestimmte Ausgabeform oder einen der beiden widersprüchlichen Baseline-Werte vorzuschreiben. Der vermutete Phasenverlust ist eine Ursachenhypothese, keine Voraussetzung des Tests. Die Invarianten sichern exakte ganzzahlige Potenzen im selben Ausdruck sowie den Hauptwert einer Quadratwurzel mit negativer rationaler Basis ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "3fcc14a8c1b76702d094aed807ceca9af17cc90787a060c9f819702b91536d94",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T213351Z_83c23d36",
+    "official_report_path": "results/Archiv/sympy__sympy-13895_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-13895_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py\nindex 8c8e2d738c..92d03d7901 100644\n--- a/sympy/core/numbers.py\n+++ b/sympy/core/numbers.py\n@@ -1679,8 +1679,7 @@ def _eval_power(self, expt):\n                     return Rational(self.q, self.p)\n                 if self.is_negative:\n                     if expt.q != 1:\n-                        return -(S.NegativeOne)**((expt.p % expt.q) /\n-                               S(expt.q))*Rational(self.q, -self.p)**ne\n+                        return S.NegativeOne**expt*Rational(self.q, -self.p)**ne\n                     else:\n                         return S.NegativeOne**ne*Rational(self.q, -self.p)**ne\n                 else:\n@@ -2224,8 +2223,7 @@ def _eval_power(self, expt):\n             ne = -expt\n             if self.is_negative:\n                 if expt.q != 1:\n-                    return -(S.NegativeOne)**((expt.p % expt.q) /\n-                            S(expt.q))*Rational(1, -self)**ne\n+                    return S.NegativeOne**expt*Rational(1, -self)**ne\n                 else:\n                     return (S.NegativeOne)**ne*Rational(1, -self)**ne\n             else:\n@@ -2281,7 +2279,11 @@ def _eval_power(self, expt):\n                 if sqr_gcd == 1:\n                     break\n         for k, v in sqr_dict.items():\n-            sqr_int *= k**(v//sqr_gcd)\n+            if k == -1 and v != sqr_gcd:\n+                # Raising -1 inside the radical can change the principal phase.\n+                out_rad *= S.NegativeOne**Rational(v, expt.q)\n+            else:\n+                sqr_int *= k**(v//sqr_gcd)\n         if sqr_int == self and out_int == 1 and out_rad == 1:\n             result = None\n         else:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 167.745,
+        "agent": "analyst",
+        "agent_message": "**Analyst:** Die wahrscheinlichste Ursache liegt in der exakten Potenzauswertung einer **negativen, nichtganzzahligen rationalen Basis** nach der Substitution. Bei `x = 9/5` wird die ursprüngliche Basis zu `-8/15`, die Basis in der vereinfachten Form zu `-32/5`; sie unterscheiden sich genau um den positiven Faktor `12`. Dessen Ausklammern ändert das Argument der Basis und damit den Hauptzweig nicht. Beide Ausdrücke müssen für die Potenz denselben Phasenfaktor `(-1)**(9/5)` behalten. Das gemeldete reelle Ergebnis deutet darauf hin, dass der direkte rationale Auswertungspfad diese Phase verliert.\n\n**Reparaturanweisung:** In `sympy/core/numbers.py:1671` (`Rational._eval_power`) den Zweig für negative Basen und nichtganzzahlige rationale Exponenten prüfen. Die Phase über `S.NegativeOne**expt` erhalten und die Betragsrechnung nur auf der positiven Basis ausführen (`(-self)**expt`). Ganzzahlige Exponenten unverändert lassen und auch bei ungeradem Nenner nicht auf eine reelle Wurzel ausweichen. Relevante Randfälle sind gerade und ungerade Exponentennenner, negative Exponenten sowie positive und ganzzahlige Basen.\n\nDie Suche hat den Einstiegspunkt bei `numbers.py:1671` lokalisiert, aber sein Funktionsrumpf wurde nicht gelesen. `Rational.as_numer_denom` (`numbers.py:1862–1863`) gibt Zähler und Nenner direkt zurück; die konkrete Stelle des vermuteten Phasenverlusts ist damit noch nicht belegt. Für eine Änderung an `simplify` oder `sympy/core/evalf.py:641` (`evalf_pow`) gibt es bisher keinen Codebeleg.\n\n**Coder:** Keine Dateien geändert; es gibt keinen Patch. Keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-6afcb27815b6573a",
+          "status": "complete",
+          "summary_chars": 1598
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 279.195,
+        "agent": "coder",
+        "agent_message": "In `sympy/core/numbers.py` bleibt bei rationalen Potenzen negativer Basen der Phasenfaktor getrennt, wenn das Zusammenfassen der Faktoren ihn verändern würde. Der Fehler liegt in der exakten Potenzauswertung nach der Substitution, nicht im Ausklammern des positiven Faktors durch `simplify`.\n\nDer Diff wurde geprüft. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6afcb27815b6573a",
+          "report_ids_in_prompt": [
+            "a1-6afcb27815b6573a"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1977,
+          "text_sha256": "52e4875673e115fd79b52102ef13764d9da295873cadd09887accec5b191ef62",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 374.228,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die Nachlese bestätigt die Ursache: Bei (-8)**(9/5) blieb für den Faktor -1 der Restexponent 4/5 übrig. Die bisherige Gruppierung mit dem gemeinsamen Teiler 2 setzte dafür (-1)**2 unter die Wurzel und verlor so die Phase. Der Patch hält (-1)**(4/5) separat und berücksichtigt den ganzzahligen Faktor -1 weiterhin. Damit stimmen die Phasen der beiden Ausdrücke im Issue überein.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6afcb27815b6573a",
+          "report_ids_in_prompt": [
+            "a1-6afcb27815b6573a"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1977,
+          "text_sha256": "52e4875673e115fd79b52102ef13764d9da295873cadd09887accec5b191ef62",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T21:33:51.247928+00:00"
+}

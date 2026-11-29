@@ -1,0 +1,1926 @@
+{
+  "run_id": "20261128T193705Z_6096acb7",
+  "timestamp_utc": "2026-11-28T19:37:05.995666+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sphinx-doc__sphinx-7686",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sphinx-doc/sphinx",
+  "base_commit": "752d3285d250bbaf673cff25e83f03f247502021",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 419013,
+    "output_tokens": 40748,
+    "total_tokens": 459761,
+    "model_calls": 106,
+    "duration_seconds": 749.592,
+    "agent_duration_seconds": 7.18,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 10,
+    "supervisor_steps": 22,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1404,
+        "output_tokens": 120
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1155,
+        "output_tokens": 90
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1498,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3276,
+        "output_tokens": 155
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4770,
+        "output_tokens": 254
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6858,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5765,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5103,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3743,
+        "output_tokens": 167
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3841,
+        "output_tokens": 155
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4889,
+        "output_tokens": 200
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5673,
+        "output_tokens": 84
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5931,
+        "output_tokens": 167
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4796,
+        "output_tokens": 122
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3198,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3394,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3639,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3747,
+        "output_tokens": 139
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4360,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4212,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4683,
+        "output_tokens": 147
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3672,
+        "output_tokens": 855
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2065,
+        "output_tokens": 131
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2246,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3187,
+        "output_tokens": 104
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4203,
+        "output_tokens": 623
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4886,
+        "output_tokens": 86
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4364,
+        "output_tokens": 48
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3426,
+        "output_tokens": 446
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3219,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3290,
+        "output_tokens": 62
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4172,
+        "output_tokens": 199
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2527,
+        "output_tokens": 146
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3226,
+        "output_tokens": 1834
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7292,
+        "output_tokens": 2424
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3819,
+        "output_tokens": 124
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2398,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3321,
+        "output_tokens": 111
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3462,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3962,
+        "output_tokens": 120
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3828,
+        "output_tokens": 134
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7306,
+        "output_tokens": 2713
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3863,
+        "output_tokens": 132
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2457,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3435,
+        "output_tokens": 82
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3558,
+        "output_tokens": 125
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3713,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3269,
+        "output_tokens": 112
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3896,
+        "output_tokens": 144
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7362,
+        "output_tokens": 2290
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3902,
+        "output_tokens": 127
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2390,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3348,
+        "output_tokens": 98
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3476,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3963,
+        "output_tokens": 137
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3854,
+        "output_tokens": 129
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7294,
+        "output_tokens": 3036
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3771,
+        "output_tokens": 152
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2446,
+        "output_tokens": 20
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2493,
+        "output_tokens": 86
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4055,
+        "output_tokens": 106
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4191,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4658,
+        "output_tokens": 141
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3797,
+        "output_tokens": 136
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7335,
+        "output_tokens": 2475
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3864,
+        "output_tokens": 122
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2420,
+        "output_tokens": 20
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2545,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3479,
+        "output_tokens": 81
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3590,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3952,
+        "output_tokens": 117
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3836,
+        "output_tokens": 122
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7295,
+        "output_tokens": 3076
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3855,
+        "output_tokens": 118
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2414,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2593,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3516,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4087,
+        "output_tokens": 186
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4112,
+        "output_tokens": 86
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3693,
+        "output_tokens": 231
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3369,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3695,
+        "output_tokens": 107
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3897,
+        "output_tokens": 126
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7329,
+        "output_tokens": 2683
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3860,
+        "output_tokens": 132
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2404,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3302,
+        "output_tokens": 150
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3482,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4016,
+        "output_tokens": 104
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3863,
+        "output_tokens": 106
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7337,
+        "output_tokens": 3506
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3828,
+        "output_tokens": 106
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2380,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2431,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3252,
+        "output_tokens": 76
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3358,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3849,
+        "output_tokens": 125
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3835,
+        "output_tokens": 109
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7352,
+        "output_tokens": 2900
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3882,
+        "output_tokens": 138
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2414,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3319,
+        "output_tokens": 251
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3600,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4149,
+        "output_tokens": 123
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3886,
+        "output_tokens": 132
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7341,
+        "output_tokens": 3032
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 7986,
+      "read_file": 111938,
+      "apply_patch": 264,
+      "replace_text": 760,
+      "get_git_diff": 20855
+    },
+    "tool_calls": 105,
+    "tool_calls_by_name": {
+      "search_code": 37,
+      "read_file": 45,
+      "apply_patch": 3,
+      "replace_text": 10,
+      "get_git_diff": 10
+    },
+    "failed_tool_calls": 8,
+    "failed_tool_calls_by_name": {
+      "search_code": 6,
+      "apply_patch": 2
+    },
+    "patch_attempts": 13,
+    "failed_patch_attempts": 2,
+    "test_runs": 20,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 10,
+      "test_designer": 1,
+      "reviewer": 10
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 28\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 75332,
+        "output_tokens": 2686,
+        "model_calls": 21
+      },
+      "analyst": {
+        "input_tokens": 88203,
+        "output_tokens": 3168,
+        "model_calls": 21
+      },
+      "coder": {
+        "input_tokens": 179009,
+        "output_tokens": 4925,
+        "model_calls": 53
+      },
+      "test_designer": {
+        "input_tokens": 3226,
+        "output_tokens": 1834,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 73243,
+        "output_tokens": 28135,
+        "model_calls": 10
+      }
+    },
+    "coder_attempts_completed": 10
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den gemeldeten Fehler: Bei deaktivierter Importoption filtert der Modulzweig `members` nach erkennbarer Herkunft. Der interne Reproduktionstest bestätigt das für `os`, einen Modulalias sowie eine importierte Funktion und Klasse. Für Datenwerte ohne verlässliche Herkunftsmetadaten ist der Filter bewusst nicht vollständig.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung betrifft die allgemeine Template-Variable `members` für Module. Bei `autosummary_imported_members=True` bleibt sie unverändert. Die spezialisierten Mitgliederlisten, Klassen-Templates und die rekursive Paketauflistung behalten ihre bisherige Logik.",
+      "analyst_constraints": "Die zentralen Warnungen sind berücksichtigt: Modulaliase werden über den Namen des Modulobjekts geprüft, fremde Paketpräfixe gewähren keine Ausnahme, Dateninstanzen werden nicht nach der Herkunft ihrer Klasse gefiltert, und die Attributlisten erhalten weiterhin die ungefilterten Namen. `__all__` beeinflusst den neuen Filter nicht. Für `__builtins__` und nichtmodulwertige `__loader__`-Einträge schützt der Patch Python-Metadaten ausdrücklich.",
+      "regression_risks": "Bei deaktivierter Option liest die neue Schleife jeden von `dir()` gelieferten Namen. Dynamische Modulattributzugriffe können dadurch zusätzlich ausgelöst werden; der Patch überspringt Einträge, deren Auflösung mit `AttributeError` endet. Der Herkunftsfilter liest bei Routinen und Klassen `__module__` direkt; ungewöhnliche Attribute oder abweichende Herkunftsmetadaten sind durch die Verhaltenstests nicht abgedeckt. Ein konkreter Rückschritt ist für diese Fälle nicht belegt.",
+      "counterexample": "Ein Paket bindet sein eigenes Submodul mit `from . import helpers` und erzeugt lokal `DEFAULT = helpers.Settings()`. Bei deaktivierter Option verschwindet `helpers` aus `members`, weil `pkg.helpers` nicht `pkg` ist. `DEFAULT` bleibt dagegen erhalten: Eine normale Instanz fällt nicht unter die Herkunftsprüfung für Routinen oder Klassen. Bei rekursiver Generierung kann `pkg.helpers` weiterhin separat in `modules` erscheinen.",
+      "test_evidence_assessment": "reproduction_improved: Der interne Reproduktionstest liest `members` aus der generierten RST-Datei und prüft sowohl das Fehlen der vier importierten Namen als auch den Erhalt der drei lokalen Namen. Das Baseline-FAIL an der Importassertion passt zur zuvor ungefilterten `dir()`-Liste; das Patch-PASS belegt die Reparatur für diese Eingaben. Der Invariantentest prüft bei aktivierter Option nur, dass die erwarteten importierten und lokalen Namen enthalten sind. PASS/PASS ist dafür plausibel und belegt diese Invariante, nicht die Reparatur oder die vollständige Gleichheit und Reihenfolge der Liste. Dynamische Attribute und Paketfälle wurden damit nicht verifiziert. Es wurden keine offiziellen SWE-bench-Tests herangezogen.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei `autosummary_imported_members=False` darf das importierte Modul `os` nicht in `members` des Modul-Templates stehen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:250–274: Im Modulzweig wird bei deaktivierter Option `os.__name__` mit dem Namen des dokumentierten Moduls verglichen; `os` wird für `example` nicht angehängt. Der interne RST-Reproduktionstest bestätigt dieses Verhalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Alias oder ein gemeinsames Paketpräfix darf ein importiertes Modul nicht als lokal erscheinen lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:260–264,273–274: Der Vergleich verwendet den `__name__`-Wert des Modulobjekts und verlangt exakte Gleichheit; weder der Alias im Namensraum noch ein übereinstimmendes Präfix genügt.",
+          "critical": true
+        },
+        {
+          "requirement": "Erkennbar fremde Funktionen, Klassen und Exception-Klassen ausschließen und entsprechende lokale Definitionen erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:268–274: Funktionen, Methoden, Builtins und Klassen werden anhand von `__module__` geprüft; Exception-Klassen fallen unter `inspect.isclass`. Übereinstimmende Herkunft führt zur Aufnahme.",
+          "critical": true
+        },
+        {
+          "requirement": "Lokale Konstanten und gewöhnliche Dateninstanzen nicht pauschal anhand von `__module__` filtern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:268–274: Für gewöhnliche Instanzen und Konstanten bleibt `origin` auf `None`, auch wenn die Klasse einer Instanz in einem fremden Modul definiert wurde.",
+          "critical": true
+        },
+        {
+          "requirement": "Datenbindungen ohne verlässlich erkennbare Herkunft nicht als Import verwerfen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:264,268–274: Bei fehlender Herkunft wird `None` verwendet und der Name beibehalten. Aus einem bloßen Wert wie einer Zahl lässt sich nicht ableiten, ob er importiert oder lokal zugewiesen wurde.",
+          "critical": false
+        },
+        {
+          "requirement": "Übliche Modulmetadaten und lokale Dunder-Einträge nicht allein wegen ihres Namens oder ihrer Metadatenrepräsentation entfernen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:260–274: Es gibt keinen allgemeinen Dunder-Filter. Das `builtins`-Modul unter `__builtins__` und nichtmodulwertige `__loader__`-Metadaten sind ausgenommen; gewöhnliche Metadatenwerte bleiben über den Datenzweig erhalten.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein nicht auflösbarer `dir()`-Eintrag darf den neuen Filter nicht durch `AttributeError` abbrechen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:255–259: Die Auflösung des Namens erfolgt mit `safe_getattr`; ein daraus austretender `AttributeError` führt zu `continue`.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei `imported_members=True` weiterhin die vollständige ungefilterte `dir()`-Liste an das Template übergeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:250–255: `ns['members']` erhält direkt `members = dir(obj)`; die Neuberechnung liegt ausschließlich im `False`-Zweig.",
+          "critical": true
+        },
+        {
+          "requirement": "`members` als Liste von Namen in der bisherigen `dir()`-Reihenfolge übergeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:251–255,273–274: Der gefilterte Zweig hängt die akzeptierten Namen in Iterationsreihenfolge an eine Liste an; der ungefilterte Zweig übernimmt die ursprüngliche Liste direkt.",
+          "critical": false
+        },
+        {
+          "requirement": "Die spezialisierten Funktionen-, Klassen- und Exception-Listen mit ihrer bisherigen Importoption beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:275–280: Alle drei Aufrufe verwenden weiterhin `get_members` mit unveränderten Typmengen und `imported=imported_members`.",
+          "critical": false
+        },
+        {
+          "requirement": "`attributes` und `all_attributes` weiterhin aus den ungefilterten Modulnamen ermitteln.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:251–255,281–282: `get_module_attrs(members)` erhält die ursprüngliche `dir()`-Liste, nicht das neu aufgebaute `ns['members']`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die rekursive Paketauflistung unabhängig vom neuen `members`-Filter lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sphinx/ext/autosummary/generate.py:239–245,283–285: `get_modules(obj)` wird weiterhin nur für Pakete im rekursiven Modus aufgerufen und ermittelt seine Namen über `pkgutil.iter_modules(obj.__path__)`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sphinx/ext/autosummary/generate.py"
+      ],
+      "code_context_chars": 4372,
+      "code_context_sha256": "189aa0a20ca6384c3493f257f203e32829ba9ba9c5bfc787a221ffc27b5cdc81",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-644e0d38025f73d7",
+        "report_ids_in_prompt": [
+          "a1-644e0d38025f73d7"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2802,
+        "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "members_ohne_importierte_namen",
+          "category": "reproduction",
+          "requirement": "Bei `autosummary_imported_members = False` darf `members` weder das importierte Modul `os` noch seinen Alias oder die eindeutig aus anderen Modulen importierte Funktion und Klasse enthalten. Die im dokumentierten Modul definierte Funktion, Klasse und Konstante bleiben sichtbar.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-f36e5rbd/check.py\", line 51, in <module>\n    assert not (imported & names), 'Importe in members: {!r}'.format(imported & names)\nAssertionError: Importe in members: {'os', 'dedent', 'os_alias', 'Counter'}\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "members_mit_aktivierter_importoption",
+          "category": "invariant",
+          "requirement": "Bei `autosummary_imported_members = True` enthält die gerenderte Variable `members` weiterhin importierte Namen und lokale Mitglieder. Das entspricht dem bestehenden Verhalten des Modul-Templates.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:8e1b3f5800601fd6166d51cf58a9f49d60fb5cf63401458c0890c5fae8f3011d",
+      "generated_tests": [
+        {
+          "name": "members_ohne_importierte_namen",
+          "category": "reproduction",
+          "requirement": "Bei `autosummary_imported_members = False` darf `members` weder das importierte Modul `os` noch seinen Alias oder die eindeutig aus anderen Modulen importierte Funktion und Klasse enthalten. Die im dokumentierten Modul definierte Funktion, Klasse und Konstante bleiben sichtbar.",
+          "sha256": "c3f33f483ff5b3b8c0c11a7b8d76f5a3db7ac128ae3e58675e2abaa4ac9f0200",
+          "code": "import io\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom sphinx.application import Sphinx\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    module = 'review_autosummary_filtered'\n    source = root / 'src'\n    source.mkdir()\n    templates = source / '_templates' / 'autosummary'\n    templates.mkdir(parents=True)\n    (templates / 'module.rst').write_text(\n        '{{ fullname | escape | underline }}\\n\\n'\n        '   MEMBERS: {{ members | join(\" \") }}\\n', encoding='utf-8')\n    (source / (module + '.py')).write_text(\n        'import os\\n'\n        'import os as os_alias\\n'\n        'from textwrap import dedent\\n'\n        'from collections import Counter\\n\\n'\n        'LOCAL_VALUE = 17\\n\\n'\n        'def local_function():\\n    return LOCAL_VALUE\\n\\n'\n        'class LocalClass:\\n    pass\\n', encoding='utf-8')\n    (source / 'conf.py').write_text(\n        \"extensions = ['sphinx.ext.autosummary']\\n\"\n        \"templates_path = ['_templates']\\n\"\n        'master_doc = \"index\"\\n'\n        'autosummary_generate = True\\n'\n        'autosummary_imported_members = False\\n', encoding='utf-8')\n    (source / 'index.rst').write_text(\n        'Index\\n=====\\n\\n.. autosummary::\\n   :toctree: generated\\n\\n'\n        '   ' + module + '\\n', encoding='utf-8')\n    sys.path.insert(0, str(source))\n    try:\n        warnings = io.StringIO()\n        app = Sphinx(str(source), str(source), str(root / 'out'),\n                     str(root / 'doctrees'), 'html', status=io.StringIO(),\n                     warning=warnings, freshenv=True)\n        app.build()\n        generated = source / 'generated' / (module + '.rst')\n        assert generated.is_file(), warnings.getvalue()\n        lines = [line.strip() for line in generated.read_text(encoding='utf-8').splitlines()\n                 if line.strip().startswith('MEMBERS:')]\n        assert len(lines) == 1, lines\n        names = set(lines[0].split()[1:])\n        local = {'LOCAL_VALUE', 'local_function', 'LocalClass'}\n        assert local <= names, 'Fehlende lokale Mitglieder: {!r}'.format(local - names)\n        imported = {'os', 'os_alias', 'dedent', 'Counter'}\n        assert not (imported & names), 'Importe in members: {!r}'.format(imported & names)\n    finally:\n        sys.path.remove(str(source))\n        sys.modules.pop(module, None)\n"
+        },
+        {
+          "name": "members_mit_aktivierter_importoption",
+          "category": "invariant",
+          "requirement": "Bei `autosummary_imported_members = True` enthält die gerenderte Variable `members` weiterhin importierte Namen und lokale Mitglieder. Das entspricht dem bestehenden Verhalten des Modul-Templates.",
+          "sha256": "5705e144c5bcd3c776eada18dc1dce05efe25c593660b5c01cc4e50bee38198c",
+          "code": "import io\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom sphinx.application import Sphinx\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    module = 'review_autosummary_with_imports'\n    source = root / 'src'\n    source.mkdir()\n    templates = source / '_templates' / 'autosummary'\n    templates.mkdir(parents=True)\n    (templates / 'module.rst').write_text(\n        '{{ fullname | escape | underline }}\\n\\n'\n        '   MEMBERS: {{ members | join(\" \") }}\\n', encoding='utf-8')\n    (source / (module + '.py')).write_text(\n        'import os\\nimport os as os_alias\\nfrom textwrap import dedent\\n'\n        'LOCAL_VALUE = 17\\n', encoding='utf-8')\n    (source / 'conf.py').write_text(\n        \"extensions = ['sphinx.ext.autosummary']\\n\"\n        \"templates_path = ['_templates']\\n\"\n        'master_doc = \"index\"\\n'\n        'autosummary_generate = True\\n'\n        'autosummary_imported_members = True\\n', encoding='utf-8')\n    (source / 'index.rst').write_text(\n        'Index\\n=====\\n\\n.. autosummary::\\n   :toctree: generated\\n\\n'\n        '   ' + module + '\\n', encoding='utf-8')\n    sys.path.insert(0, str(source))\n    try:\n        warnings = io.StringIO()\n        app = Sphinx(str(source), str(source), str(root / 'out'),\n                     str(root / 'doctrees'), 'html', status=io.StringIO(),\n                     warning=warnings, freshenv=True)\n        app.build()\n        generated = source / 'generated' / (module + '.rst')\n        assert generated.is_file(), warnings.getvalue()\n        lines = [line.strip() for line in generated.read_text(encoding='utf-8').splitlines()\n                 if line.strip().startswith('MEMBERS:')]\n        assert len(lines) == 1, lines\n        names = set(lines[0].split()[1:])\n        expected = {'os', 'os_alias', 'dedent', 'LOCAL_VALUE'}\n        assert expected <= names, 'Fehlende Mitglieder: {!r}'.format(expected - names)\n    finally:\n        sys.path.remove(str(source))\n        sys.modules.pop(module, None)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Beide Fälle prüfen die gerenderte Variable `members` in einem benutzerdefinierten Modul-Template. Bei deaktivierter Option muss der Generator erkennbare Importe auslassen, ohne lokale Mitglieder zu verlieren. Die Baseline gibt stattdessen `dir(obj)` ungefiltert weiter. Der zweite Fall sichert ab, dass die aktivierte Option Importe weiterhin einschließt.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8f4e0c10cbc4e3b45a474a4f07ba0545f9574f82f0789d57e59be474512bf307",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T194936Z_00acdc53",
+    "official_report_path": "results/Archiv/sphinx-doc__sphinx-7686_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sphinx-doc__sphinx-7686_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "max_coder_attempts",
+  "error": null,
+  "patch": "diff --git a/sphinx/ext/autosummary/generate.py b/sphinx/ext/autosummary/generate.py\nindex a57c73fb7..696ad276a 100644\n--- a/sphinx/ext/autosummary/generate.py\n+++ b/sphinx/ext/autosummary/generate.py\n@@ -18,6 +18,8 @@\n \"\"\"\n \n import argparse\n+import builtins\n+import inspect\n import locale\n import os\n import pkgutil\n@@ -246,7 +248,30 @@ def generate_autosummary_content(name: str, obj: Any, parent: Any,\n     ns.update(context)\n \n     if doc.objtype == 'module':\n-        ns['members'] = dir(obj)\n+        members = dir(obj)\n+        ns['members'] = members\n+        if not imported_members:\n+            ns['members'] = []\n+            for member in members:\n+                try:\n+                    value = safe_getattr(obj, member)\n+                except AttributeError:\n+                    continue\n+                if inspect.ismodule(value):\n+                    if member == '__builtins__' and value is builtins:\n+                        origin = None\n+                    else:\n+                        origin = safe_getattr(value, '__name__', None)\n+                elif member == '__loader__':\n+                    # Python can supply loader metadata as a class.\n+                    origin = None\n+                elif (inspect.isfunction(value) or inspect.ismethod(value)\n+                      or inspect.isbuiltin(value) or inspect.isclass(value)):\n+                    origin = getattr(value, '__module__', None)\n+                else:\n+                    origin = None\n+                if origin is None or origin == obj.__name__:\n+                    ns['members'].append(member)\n         ns['functions'], ns['all_functions'] = \\\n             get_members(obj, {'function'}, imported=imported_members)\n         ns['classes'], ns['all_classes'] = \\\n@@ -254,7 +279,7 @@ def generate_autosummary_content(name: str, obj: Any, parent: Any,\n         ns['exceptions'], ns['all_exceptions'] = \\\n             get_members(obj, {'exception'}, imported=imported_members)\n         ns['attributes'], ns['all_attributes'] = \\\n-            get_module_attrs(ns['members'])\n+            get_module_attrs(members)\n         ispackage = hasattr(obj, '__path__')\n         if ispackage and recursive:\n             ns['modules'], ns['all_modules'] = get_modules(obj)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 2.964,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Das Beispiel zeigt, dass das importierte Modul `os` trotz `autosummary_imported_members = False` in `members` landet. Es gibt noch keinen Patch und keinen Ursachenbefund. Der Analyst soll ermitteln, wo `members` für Modul-Templates befüllt wird, welche Listen die Einstellung bereits berücksichtigen und wie sich importierte Module von lokalen Einträgen unterscheiden lassen, ohne lokale Mitglieder oder `__all__` unbeabsichtigt anders zu behandeln.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 78.77,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sphinx/ext/autosummary/generate.py`, `generate_autosummary_content()` (Zeilen 248–257), setzt der Modulzweig `ns['members']` direkt auf `dir(obj)`. Damit landet `os` unabhängig von `autosummary_imported_members` im Template. Das Flag greift bereits für `functions`/`all_functions`, `classes`/`all_classes` und `exceptions`/`all_exceptions`: Deren gemeinsamer Helfer `get_members()` prüft bei deaktivierten Imports `value.__module__` gegen `obj.__name__` (Zeilen 195–220). `attributes`/`all_attributes` werden dagegen aus dokumentierten Attributen ermittelt; `modules`/`all_modules` stammen bei rekursiver Paketverarbeitung aus `pkgutil.iter_modules()`.\n\n**Reparatur:** Nur die allgemeine `members`-Liste des Modulzweigs filtern. Bei `imported_members=True` weiterhin unverändert `dir(obj)` verwenden. Andernfalls die Namen in derselben Reihenfolge durchgehen und ihre Werte mit `safe_getattr()` auflösen:\n\n- Bei Modulobjekten die Herkunft über `value.__name__` prüfen, nicht über `__module__`. So werden `import os` und `import os as alias` gleichermaßen erkannt; ein Paketpräfix allein macht ein gebundenes Submodul nicht zu einem lokal definierten Mitglied.\n- Bei Funktionen, Klassen und Exceptions die vorhandene `__module__`-Prüfung als Maßstab verwenden. Sie nicht pauschal auf Datenwerte oder Instanzen anwenden: Eine lokal erzeugte Instanz kann das `__module__` ihrer fremden Klasse tragen, und Konstanten oder Modulmetadaten haben oft gar kein `__module__`.\n- `get_module_attrs()` weiterhin die ungefilterten Namen übergeben, damit sich die Attributlisten nicht als Nebeneffekt ändern. Die Klassen-Templates und die rekursive Paketauflistung unverändert lassen. Der Modulzweig wertet `__all__` derzeit nicht aus; der Patch sollte es weder als Namensfilter noch als Ausnahme vom Importfilter einführen. `__all__` selbst bleibt gegebenenfalls ein lokaler Eintrag.\n\n**Randfälle und Grenze:** Bei `False` soll `os` fehlen, während lokale Definitionen, Daten und Dunder-Namen erhalten bleiben; bei `True` soll die bisherige Liste unverändert bleiben. Ein nicht auflösbarer `dir()`-Eintrag darf die Generierung nicht abbrechen. Importierte Datenwerte ohne Herkunftsmetadaten lassen sich allein anhand ihres Laufzeitwerts nicht zuverlässig von lokalen Zuweisungen unterscheiden. Solche unklaren Einträge beizubehalten vermeidet den Verlust lokaler Mitglieder und behebt den gemeldeten Modulimport gezielt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-644e0d38025f73d7",
+          "status": "complete",
+          "summary_chars": 2423
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 82.049,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-644e0d38025f73d7] lokalisiert die Ursache: Der Modulzweig befüllt `ns['members']` ungefiltert aus `dir(obj)`. Da noch kein Patch vorliegt, soll der Coder die Herkunftsprüfung für `imported_members=False` gezielt in dieser Template-Liste ergänzen und mit Regressionstests absichern, dass `os` und Modulaliase herausgefiltert werden, lokale Einträge erhalten bleiben und `True` weiterhin die ungefilterte Liste liefert.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 116.99,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` berücksichtigt die Template-Variable `members` jetzt `autosummary_imported_members`. Bei `False` werden importierte Module wie `os` auch unter einem Alias ausgefiltert, ebenso Funktionen, Klassen und Exceptions, deren Herkunft auf ein anderes Modul verweist. Lokale Mitglieder, Modulmetadaten und Datenwerte ohne verlässliche Herkunftsangabe bleiben erhalten.\n\nBei `True` bleibt `members` ungefiltert. Die Attributlisten, Klassentemplates und rekursive Modulauflistung wurden nicht geändert. Es wurden keine Tests hinzugefügt oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff",
+          "read_file"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 120.045,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch ersetzt die ungefilterte `dir(obj)`-Liste bei deaktiviertem `autosummary_imported_members` durch einen Herkunftsfilter. Der Reviewer soll mit dem benutzerdefinierten Modultemplate prüfen, dass `os` und aliassierte Modulimporte bei `False` fehlen, lokale Definitionen, Daten und Metadaten erhalten bleiben und `True` weiterhin die vollständige Liste liefert. Außerdem soll er prüfen, dass nicht auflösbare `dir()`-Einträge die Generierung nicht abbrechen und die separaten Attributlisten unverändert bleiben.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 178.1,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den gemeldeten `os`-Fall, lässt aber eindeutig erkennbare importierte gebundene Python-Methoden in `members`. Bei `from random import randint` ist `randint` eine gebundene Methode mit `__module__ == 'random'`. In `sphinx/ext/autosummary/generate.py:259–267` fällt sie trotzdem in den Datenzweig, erhält `origin = None` und wird bei deaktivierter Importoption aufgenommen.\nKonkrete Korrektur: Ergänze die Herkunftsprüfung in `sphinx/ext/autosummary/generate.py:261` um `inspect.ismethod(value)`, damit auch gebundene Python-Methoden anhand ihres `__module__` gefiltert werden, ohne die Prüfung auf beliebige Instanzen auszudehnen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 181.189,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt eine konkrete Lücke im Patch: `from random import randint` bindet eine Methode mit `__module__ == 'random'`, die der aktuelle Filter als Datenwert behandelt und deshalb bei `autosummary_imported_members=False` in `members` belässt. Ergänze die Typprüfung um `inspect.ismethod(value)`, ohne die Herkunftsprüfung auf beliebige Instanzen auszuweiten, und decke den Fall mit einem Regressionstest für beide Flag-Werte ab.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 191.565,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` berücksichtigt der Importfilter für die Modul-Templatevariable `members` jetzt auch gebundene Python-Methoden. Damit wird etwa `from random import randint` bei `autosummary_imported_members=False` anhand von `__module__` herausgefiltert. Bei `True` bleibt die Liste ungefiltert. Die Herkunftsprüfung wurde nicht auf beliebige Instanzen ausgeweitet.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest hinzugefügt und keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 194.504,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Coder-Versuch 2 ergänzt die Herkunftsprüfung um `inspect.ismethod(value)` und behebt damit den konkreten Befund aus dem Review von Versuch 1: `from random import randint` fiel bislang in den Datenzweig. Der geänderte Patch ist noch ungeprüft. Der Reviewer soll unabhängig prüfen, dass bei deaktivierter Importoption sowohl `randint` als auch `os` fehlen, lokale Daten und Instanzen erhalten bleiben und bei aktivierter Option weiterhin die unveränderte `dir()`-Liste verwendet wird.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 235.472,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die gemeldete `os`-Reproduktion, lässt aber eindeutig zuordenbare importierte Funktionen durch, wenn sie mit `functools.lru_cache` dekoriert sind. Bei `from helpers import cached_lookup`, wobei `cached_lookup` in `helpers` mit `@lru_cache()` definiert ist, erkennt keine der Typprüfungen in `sphinx/ext/autosummary/generate.py:259–262` den Wrapper. Zeilen 264–268 behalten den Namen deshalb bei, obwohl `cached_lookup.__wrapped__` eine Funktion mit `__module__ == 'helpers'` ist.\nKonkrete Korrektur: Erweitere die Herkunftsermittlung in `sphinx/ext/autosummary/generate.py:259–267` so, dass sie auch einen Wrapper mit einer nachweislich umschlossenen Python-Funktion wie `functools.lru_cache` anhand deren `__module__` einordnet, ohne `__module__` pauschal auf beliebige Instanzen anzuwenden.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 238.334,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt einen konkreten Restfehler: Eine importierte `@lru_cache`-Funktion fällt durch die Typprüfungen und bleibt bei `autosummary_imported_members=False` in `members`. Ergänze die Herkunftsprüfung für Wrapper mit einer nachweislich umschlossenen Python-Funktion anhand von `__wrapped__.__module__`, ohne `__module__` pauschal auf Dateninstanzen anzuwenden. Ergänze einen Regressionstest, der den importierten Wrapper ausschließt, einen lokal definierten Wrapper aber beibehält.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 12,
+        "elapsed_seconds": 253.013,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` berücksichtigt der Importfilter für `members` jetzt auch Wrapper wie `functools.lru_cache`. Bei `autosummary_imported_members=False` prüft er die Herkunft der über `__wrapped__` referenzierten Python-Funktion: Importierte Wrapper werden ausgefiltert, lokal definierte bleiben erhalten. Gewöhnliche Dateninstanzen werden nicht anhand ihres `__module__` gefiltert.\n\nDer Diff wurde geprüft. Es wurden keine Tests hinzugefügt oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 3,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 13,
+        "elapsed_seconds": 256.162,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Coder-Versuch 3 ändert den zuletzt geprüften Patch gezielt: Bei aufrufbaren Wrappern mit einer Python-Funktion in `__wrapped__` wird deren `__module__` zur Herkunftsprüfung verwendet, ohne `__module__` beliebiger Instanzen auszuwerten. Der Reviewer soll unabhängig prüfen, dass bei deaktiviertem Import-Flag sowohl `os` als auch importierte `lru_cache`-Funktionen aus `members` verschwinden, lokale dekorierte Funktionen und Datenwerte erhalten bleiben und bei aktiviertem Flag weiterhin die unveränderte `dir()`-Liste ausgegeben wird.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 14,
+        "elapsed_seconds": 291.594,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den gemeldeten Fall, entfernt aber auch lokal erzeugte Callable-Instanzen aus `members`. In `sphinx/ext/autosummary/generate.py:264–269` wird die Herkunft einer Instanz aus `__wrapped__.__module__` abgeleitet. Wenn die Instanz eine importierte Funktion umhüllt, beschreibt dieses Attribut die Herkunft der Funktion, nicht die der Instanz.\nKonkrete Korrektur: Ersetze in `sphinx/ext/autosummary/generate.py:264–267` die Herkunftsprüfung über `__wrapped__` durch `origin = None`, damit lokal erzeugte Callable-Instanzen nicht allein wegen der Herkunft der umhüllten Funktion herausgefiltert werden.",
+        "patch_applicable": true,
+        "reviewed_iteration": 3,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 15,
+        "elapsed_seconds": 294.456,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der geprüfte Patch filtert `os` und seine Aliase korrekt, entfernt aber auch lokal erzeugte Callable-Instanzen, wenn `__wrapped__` auf eine importierte Funktion verweist. Ersetze im Fallback die Herkunftsableitung über `__wrapped__` durch `origin = None`, ohne die Prüfungen für Module, Funktionen und Klassen zu ändern. Ergänze einen Regressionstest, der bei deaktivierten Imports sowohl den Ausschluss des importierten Moduls als auch den Erhalt der lokalen Wrapper-Instanz prüft.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 16,
+        "elapsed_seconds": 305.038,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` leitet der `members`-Filter die Herkunft einer Callable-Instanz nicht mehr aus `__wrapped__` ab. Bei `autosummary_imported_members = False` bleiben lokal erzeugte Wrapper-Instanzen daher in `members`, auch wenn sie eine importierte Funktion umhüllen. Importierte Module wie `os` und seine Aliase werden weiterhin herausgefiltert; die Prüfungen für Module, Funktionen und Klassen bleiben unverändert.\n\nDer Diff wurde geprüft. Entsprechend der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest hinzugefügt. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 4,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 17,
+        "elapsed_seconds": 308.179,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 4 ändert den zuletzt geprüften Patch genau am beanstandeten Punkt: Statt die Herkunft von Callable-Instanzen aus `__wrapped__` abzuleiten, setzt der Fallback `origin = None`. Der Reviewer soll unabhängig prüfen, dass dadurch eine lokal erzeugte Callable-Instanz mit importierter Wrapped-Funktion in `members` bleibt, während `os` und seine Aliase bei `autosummary_imported_members=False` weiterhin fehlen und die vollständige Liste bei `True` unverändert bleibt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 18,
+        "elapsed_seconds": 354.68,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den gemeldeten `import os`-Fall, lässt aber importierte Funktionen durch, die mit `functools.lru_cache` dekoriert wurden. In `sphinx/ext/autosummary/generate.py:261–267` fällt ein solcher Wrapper aus allen geprüften Typkategorien heraus. Dadurch wird `origin = None` gesetzt und der Name trotz verfügbarer Herkunftsinformation in `members` aufgenommen.\nKonkrete Korrektur: Erweitere die Herkunftsprüfung in `sphinx/ext/autosummary/generate.py:261–265` um einen gezielten Fall für Funktionswrapper: Wenn ein ansonsten nicht erkannter Wert ein statisch auslesbares `__wrapped__` mit einer Python-Funktion besitzt, verwende deren `__module__` für den Herkunftsvergleich; gewöhnliche Instanzen ohne ein solches Funktionsziel bleiben ungefiltert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 4,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 19,
+        "elapsed_seconds": 358.364,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der geprüfte Patch schließt `os` korrekt aus, lässt aber importierte `lru_cache`-Wrapper in `members`: Sie fallen in den Zweig `origin = None`, obwohl ihre Herkunft über `__wrapped__` ermittelbar ist. Ergänze für bislang nicht erkannte Werte eine statische Prüfung auf ein `__wrapped__`, das auf eine Python-Funktion verweist, und nutze deren `__module__`. Behalte gewöhnliche Instanzen und das Verhalten bei aktivierter Importoption unverändert bei. Ergänze einen Regressionstest, der bei deaktivierter Option einen importierten Wrapper ausschließt und einen lokal definierten Wrapper beibehält.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 20,
+        "elapsed_seconds": 372.233,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` berücksichtigt der Importfilter für `members` jetzt auch Funktionswrapper wie `functools.lru_cache`. Wenn `autosummary_imported_members=False` ist und ein statisch auslesbares `__wrapped__` auf eine Python-Funktion verweist, bestimmt deren `__module__` die Herkunft: Importierte Wrapper werden ausgeblendet, lokal definierte bleiben sichtbar.\n\nGewöhnliche Instanzen ohne ein solches Funktionsziel und das Verhalten bei aktivierter Importoption bleiben unverändert. Gemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest ergänzt. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 5,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 21,
+        "elapsed_seconds": 375.569,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 5 adressiert den konkreten Ablehnungsgrund aus Versuch 4: Für bislang nicht erkannte Werte liest der Patch `__wrapped__` statisch aus und verwendet die Herkunft der zugrunde liegenden Python-Funktion. Der geänderte Patch ist noch ungeprüft. Der Reviewer soll unabhängig testen, dass importierte `lru_cache`-Funktionen bei deaktivierter Importoption fehlen, lokale dekorierte Funktionen und gewöhnliche Instanzen erhalten bleiben und die aktivierte Importoption weiterhin die vollständige `dir()`-Liste liefert.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 22,
+        "elapsed_seconds": 413.466,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die gemeldete Reproduktion, blendet aber auch lokal erzeugte Datenobjekte aus. In sphinx/ext/autosummary/generate.py:264–268 übernimmt der Fallback die Herkunft einer Funktion aus `__wrapped__` als Herkunft des umgebenden Objekts. Beispielsweise ist `normalize = update_wrapper(partial(dedent, '  text'), dedent)` mit `dedent` aus `textwrap` ein lokal erzeugtes `partial`-Objekt, kein importiertes Mitglied. Trotzdem erhält es im Filter die Herkunft `textwrap` und verschwindet aus `members`.\nKonkrete Korrektur: Entferne in sphinx/ext/autosummary/generate.py:264–266 die Herkunftsableitung über `__wrapped__` und setze im Fallback `origin = None`, damit sonstige Werte nicht aufgrund einer referenzierten Funktion als importiert gelten.",
+        "patch_applicable": true,
+        "reviewed_iteration": 5,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 23,
+        "elapsed_seconds": 416.333,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der geprüfte Patch entfernt `os` wie gefordert, filtert aber über `__wrapped__` auch ein lokal erzeugtes `partial`-Objekt fälschlich als Import. Entferne in `generate.py` die Herkunftsableitung über `__wrapped__` und setze im Fallback `origin = None`. Ergänze einen Regressionstest, der bei deaktivierter Importoption sowohl den Ausschluss von `os` als auch den Erhalt des lokalen `partial`-Objekts prüft.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 24,
+        "elapsed_seconds": 428.745,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` leitet der Filter für `members` die Herkunft von Datenobjekten nicht mehr aus `__wrapped__` ab. Bei `autosummary_imported_members = False` wird das importierte Modul `os` weiterhin ausgefiltert, während ein lokal erzeugtes `partial`-Objekt erhalten bleibt. Die Attributlisten und das Verhalten bei aktivierter Importoption bleiben unverändert.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest ergänzt und keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 6,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 25,
+        "elapsed_seconds": 431.487,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der Patch aus Versuch 6 setzt im Fallback direkt `origin = None` und entfernt damit genau die in Versuch 5 beanstandete Herkunftsableitung über `__wrapped__`. Der geänderte Patch ist noch ungeprüft. Der Reviewer soll prüfen, dass das lokal erzeugte `partial`-Objekt in `members` bleibt, `os` bei deaktivierter Importoption weiterhin fehlt und bei aktivierter Option die vollständige `dir(obj)`-Liste erhalten bleibt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 26,
+        "elapsed_seconds": 477.274,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die gemeldeten Importe, entfernt aber auch das implizite Modulmetadatum `__builtins__`, wenn Python es als Modul statt als Dictionary bereitstellt. In `sphinx/ext/autosummary/generate.py:254–267` wird dann `builtins.__name__` als Herkunft gewertet. Für ein dokumentiertes Modul wie `__main__` ist `'builtins' != '__main__'`, sodass der bisher in `members` enthaltene Name entfällt, obwohl er kein vom dokumentierten Modul importiertes Mitglied ist.\nKonkrete Korrektur: Behalte in `sphinx/ext/autosummary/generate.py` das von `dir(obj)` gelieferte `__builtins__` auch bei deaktivierter Importoption bei, wenn es an das Modul `builtins` gebunden ist; lass den Herkunftsfilter für andere Modulbindungen unverändert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 6,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 27,
+        "elapsed_seconds": 480.03,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Patch filtert den gemeldeten `os`-Import korrekt, entfernt laut Review aber auch das implizite Metadatum `__builtins__`, wenn es wie bei `__main__` auf das Modul `builtins` statt auf ein Dictionary verweist. Behebe diese Regression mit einer eng begrenzten Ausnahme für diese Bindung und ergänze einen Regressionstest, der zugleich prüft, dass gewöhnliche Modulimporte bei `autosummary_imported_members=False` weiterhin fehlen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 28,
+        "elapsed_seconds": 504.215,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` bleibt `__builtins__` jetzt auch bei `autosummary_imported_members=False` in der Template-Variable `members`, wenn der Name an das Standardmodul `builtins` gebunden ist. Die Ausnahme gilt nur für diese Bindung; gewöhnliche Modulimporte wie `os` werden weiterhin herausgefiltert.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest hinzugefügt und keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 7,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 29,
+        "elapsed_seconds": 507.682,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Coder-Versuch 7 ist noch ungeprüft und adressiert den konkreten Befund aus Review 6: Die Ausnahme greift nur, wenn `__builtins__` an das Modul `builtins` gebunden ist. Prüfe unabhängig, dass `__builtins__` sowohl als Modul als auch als Dictionary erhalten bleibt, dass `import builtins as alias` und `import os` bei deaktivierter Option weiterhin aus `members` herausgefiltert werden und dass die Liste bei aktivierter Option unverändert bleibt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 30,
+        "elapsed_seconds": 549.673,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den gemeldeten Fall mit `import os`, entfernt aber auch reguläre Modulmetadaten. Bei einem eingebauten Modul wie `sys` ist `__loader__` die Klasse `_frozen_importlib.BuiltinImporter`. In `sphinx/ext/autosummary/generate.py:265–271` wird diese Klasse wegen ihres fremden `__module__` aus `members` entfernt, obwohl `__loader__` von Python gesetzte Metadaten und kein importiertes Mitglied ist.\nKonkrete Korrektur: Erweitere in `sphinx/ext/autosummary/generate.py:260–267` die Metadaten-Ausnahme um den von Python gesetzten `__loader__`-Eintrag, bevor dessen Wert als Klasse nach `__module__` gefiltert wird.",
+        "patch_applicable": true,
+        "reviewed_iteration": 7,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 31,
+        "elapsed_seconds": 552.95,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Versuch 7 filtert `os` korrekt, entfernt aber bei `sys` auch `__loader__`: Der Wert `BuiltinImporter` ist eine Klasse mit fremdem `__module__`, aber von Python gesetzte Modulmetadaten. Schütze `__loader__` vor der Herkunftsprüfung, ohne den Importfilter für andere Namen zu lockern, und ergänze einen Regressionstest, der den Erhalt von `sys.__loader__` in `members` bei `autosummary_imported_members=False` prüft.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 32,
+        "elapsed_seconds": 563.731,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` ist `__loader__` von der Herkunftsprüfung für die Template-Variable `members` ausgenommen. Dadurch bleibt `sys.__loader__` auch bei `autosummary_imported_members=False` erhalten, obwohl sein Wert eine Klasse aus einem anderen Modul ist. Der Importfilter für alle anderen Namen bleibt unverändert.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest ergänzt und keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 8,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 33,
+        "elapsed_seconds": 566.269,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 8 ändert den zuletzt geprüften Patch gezielt: Die neue Ausnahme für `__loader__` verhindert, dass `sys.__loader__` wegen der Herkunft seiner Klasse herausgefiltert wird. Prüfe unabhängig, ob `sys.__loader__` bei deaktivierter Option erhalten bleibt, `os` im Reproduktionsfall weiterhin fehlt und bei aktivierter Option die vollständige `dir()`-Liste unverändert bleibt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 34,
+        "elapsed_seconds": 620.341,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die getestete Reproduktion, führt aber einen ungeschützten Zugriff auf Herkunftsmetadaten ein. In sphinx/ext/autosummary/generate.py:256–264 schützt der try-Block nur das Nachschlagen des Mitglieds. Ist das Mitglied ein Modulobjekt ohne __name__, löst value.__name__ anschließend AttributeError aus und die Generierung bricht ab. Fehlende Herkunft sollte zum Beibehalten des Mitglieds führen, nicht zum Abbruch.\nKonkrete Korrektur: Ersetze in sphinx/ext/autosummary/generate.py:264 den direkten Zugriff value.__name__ durch safe_getattr(value, '__name__', None), damit ein Modulobjekt ohne auslesbaren Namen den vorhandenen Fallback für unbekannte Herkunft nutzt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 8,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 35,
+        "elapsed_seconds": 622.802,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der geprüfte Patch behebt die gemeldete Reproduktion, bricht aber bei einem Modulmitglied ohne __name__ mit AttributeError ab: Der direkte Zugriff auf value.__name__ liegt außerhalb des try-Blocks. Ersetze ihn durch safe_getattr(value, '__name__', None), damit der vorhandene Fallback das Mitglied bei unbekannter Herkunft beibehält. Ergänze einen gezielten Regressionstest für diesen Randfall.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 36,
+        "elapsed_seconds": 634.816,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` liest der Filter den Namen eines Modulmitglieds jetzt mit `safe_getattr(value, '__name__', None)`. Fehlt `__name__`, bleibt das Mitglied bei unbekannter Herkunft in `members`, statt die Generierung mit einem `AttributeError` abzubrechen. Erkannte importierte Module wie `os` werden bei `autosummary_imported_members=False` weiterhin ausgefiltert.\n\nDer Diff wurde geprüft. Gemäß der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest ergänzt. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 9,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 37,
+        "elapsed_seconds": 637.955,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der Patch aus Versuch 9 wurde noch nicht geprüft und setzt die konkrete Korrektur aus dem Review von Versuch 8 um: Statt direkt auf value.__name__ zuzugreifen, verwendet er safe_getattr(value, '__name__', None). Der Reviewer soll unabhängig prüfen, dass ein Modulobjekt ohne __name__ in members erhalten bleibt, ohne die Generierung abzubrechen, und dass importierte Module bei False weiterhin ausgefiltert werden.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 38,
+        "elapsed_seconds": 684.665,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die gemeldete Reproduktion, lässt aber einen eindeutig erkennbaren Modulimport durch, sobald er unter `__loader__` gebunden ist. Bei `import os as __loader__` setzt `sphinx/ext/autosummary/generate.py:260–262` die Herkunft allein wegen des Namens auf `None`. Dadurch übernimmt Zeile 270–271 den Eintrag trotz deaktivierter Importoption.\nKonkrete Korrektur: Prüfe in `sphinx/ext/autosummary/generate.py:260–267` Modulobjekte vor der `__loader__`-Sonderbehandlung auf ihre Herkunft. Behalte die Ausnahme für das echte `builtins`-Objekt unter `__builtins__` sowie für nicht modulwertige Loader-Metadaten bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 9,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 39,
+        "elapsed_seconds": 687.938,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt einen konkreten Fehler in `sphinx/ext/autosummary/generate.py`: Bei `import os as __loader__` greift die Namensausnahme vor der Modulprüfung, sodass der Import trotz `autosummary_imported_members=False` in `members` bleibt. Im letzten Coder-Versuch soll die Herkunft von Modulobjekten vor der `__loader__`-Ausnahme geprüft werden. Die Ausnahmen für das echte `builtins`-Modul unter `__builtins__` und für nicht modulwertige Loader-Metadaten sollen erhalten bleiben.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 40,
+        "elapsed_seconds": 700.536,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autosummary/generate.py` wird die Herkunft von Modulobjekten jetzt vor der `__loader__`-Ausnahme geprüft. Damit erscheint `import os as __loader__` bei `autosummary_imported_members = False` nicht mehr in der Template-Variable `members`.\n\nDas echte `builtins`-Modul unter `__builtins__` und nicht modulwertige Loader-Metadaten bleiben erhalten. Bei `autosummary_imported_members = True` bleibt die Liste unverändert. Den Diff habe ich geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 10,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 41,
+        "elapsed_seconds": 703.909,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Patch 10 behebt den in Versuch 9 beanstandeten Fehler: `inspect.ismodule(value)` greift jetzt vor der `__loader__`-Ausnahme, sodass `import os as __loader__` bei deaktivierter Importoption herausgefiltert wird. Der geänderte Patch ist noch ungeprüft. Der Reviewer soll diesen Randfall und die ursprüngliche Reproduktion prüfen sowie bestätigen, dass echte Loader- und Builtins-Metadaten erhalten bleiben und `members` bei aktivierter Importoption weiterhin unverändert `dir(obj)` entspricht.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 42,
+        "elapsed_seconds": 749.589,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den gemeldeten Fehler: Bei deaktivierter Importoption filtert der Modulzweig `members` nach erkennbarer Herkunft. Der interne Reproduktionstest bestätigt das für `os`, einen Modulalias sowie eine importierte Funktion und Klasse. Für Datenwerte ohne verlässliche Herkunftsmetadaten ist der Filter bewusst nicht vollständig.",
+        "patch_applicable": true,
+        "reviewed_iteration": 10,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 43,
+        "elapsed_seconds": 749.591,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "max_coder_attempts",
+        "proposed_agent": "FINISH",
+        "decision_source": "hard_stop",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-644e0d38025f73d7",
+          "report_ids_in_prompt": [
+            "a1-644e0d38025f73d7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2802,
+          "text_sha256": "bd5f8c26c71e968cce1b93e097f84ecd0260f7cbe50d54ee410a480c117acbfb",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T19:49:36.374743+00:00"
+}

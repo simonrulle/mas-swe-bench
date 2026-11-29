@@ -1,0 +1,778 @@
+{
+  "run_id": "20261128T185811Z_42749c93",
+  "timestamp_utc": "2026-11-28T18:58:11.533832+00:00",
+  "architecture": "cyclic",
+  "instance_id": "sphinx-doc__sphinx-10451",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sphinx-doc/sphinx",
+  "base_commit": "195e911f1dab04b8ddeacbe04b7d214aaf81bb0b",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 237341,
+    "output_tokens": 22829,
+    "total_tokens": 260170,
+    "model_calls": 49,
+    "duration_seconds": 369.717,
+    "agent_duration_seconds": 4.758,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 2,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1140,
+        "output_tokens": 83
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1468,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2453,
+        "output_tokens": 105
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4236,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4134,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5324,
+        "output_tokens": 155
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4912,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5744,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4372,
+        "output_tokens": 103
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4953,
+        "output_tokens": 127
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4959,
+        "output_tokens": 114
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6179,
+        "output_tokens": 144
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5200,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4437,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3399,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3567,
+        "output_tokens": 136
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5080,
+        "output_tokens": 175
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5160,
+        "output_tokens": 506
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2061,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3046,
+        "output_tokens": 107
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4685,
+        "output_tokens": 829
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5574,
+        "output_tokens": 122
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5272,
+        "output_tokens": 112
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3776,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3010,
+        "output_tokens": 212
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2570,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3495,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4362,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4671,
+        "output_tokens": 225
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5313,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5172,
+        "output_tokens": 557
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5208,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4065,
+        "output_tokens": 113
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3143,
+        "output_tokens": 2732
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7716,
+        "output_tokens": 2206
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9955,
+        "output_tokens": 2767
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2332,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3322,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4393,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5222,
+        "output_tokens": 1378
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5641,
+        "output_tokens": 1510
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6140,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6364,
+        "output_tokens": 1225
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6211,
+        "output_tokens": 88
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5906,
+        "output_tokens": 709
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5593,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6122,
+        "output_tokens": 415
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9202,
+        "output_tokens": 2242
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 11082,
+        "output_tokens": 2633
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3425,
+      "read_file": 109685,
+      "apply_patch": 410,
+      "replace_text": 511,
+      "get_git_diff": 12241
+    },
+    "tool_calls": 76,
+    "tool_calls_by_name": {
+      "search_code": 23,
+      "read_file": 41,
+      "apply_patch": 2,
+      "replace_text": 7,
+      "get_git_diff": 3
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 2
+    },
+    "patch_attempts": 9,
+    "failed_patch_attempts": 2,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 2,
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 17\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 94\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 76717,
+        "output_tokens": 2206,
+        "model_calls": 18
+      },
+      "coder": {
+        "input_tokens": 119526,
+        "output_tokens": 8043,
+        "model_calls": 26
+      },
+      "test_designer": {
+        "input_tokens": 3143,
+        "output_tokens": 2732,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 37955,
+        "output_tokens": 9848,
+        "model_calls": 4
+      }
+    },
+    "coder_attempts_completed": 2
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Namenskonflikt: Ohne Beschreibung werden variadische Parameter mit den Sternen aus der Signatur angelegt; vorhandene Beschreibungen erhalten den Typ unter ihrem eigenen Feldnamen. Das im internen Lauf fehlende `Return type: None` im Klassenabschnitt ist keine Patch-Regression: `merge_typehints()` ruft für Klassen bereits mit `suppress_rtype=True` auf, und der Diff ändert diese Unterdrückung nicht.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung bleibt auf die Erfassung und Zusammenführung der Typannotationen in `sphinx/ext/autodoc/typehints.py` beschränkt. Sie korrigiert die Sternschreibweise im Klassenabschnitt und die Zuordnung zu den vorhandenen Konstruktorbeschreibungen. Die Ausgabe weicht beim Klassen-Rückgabetyp weiterhin vom wörtlichen Beispiel für Sphinx 4.2.0 ab; die vorhandene Klassenregel zu ändern wäre eine separate Verhaltensänderung.",
+      "analyst_constraints": "Die Warnungen zur exakten Namensübereinstimmung, zu sternlos dokumentierten Variadika und zum Vorrang expliziter Typen sind im Patch berücksichtigt. Beide Beschreibungszweige verwenden denselben Namensabgleich. Der auf dokumentierte Parameter begrenzte Zweig erzeugt keine zusätzlichen Beschreibungsfelder.",
+      "regression_risks": "Normale Parameternamen und die bestehende Auswahl der Rückgabetypen bleiben im gezeigten Kontrollfluss erhalten. Die Umschreibung eines expliziten Typfelds bei gemischter Sternschreibweise und der Zweig für ausschließlich dokumentierte Parameter sind nur statisch geprüft. Sind beide Schreibweisen bereits als Beschreibungen vorhanden, führt der Resolver diese vom Autor angelegten Einträge nicht zusammen.",
+      "counterexample": "Bei `def f(**options: bytes)` mit `:param **options: Einstellungen` und `:type options: dict` findet der Resolver genau eine Beschreibung und verschiebt den Schlüssel des expliziten Typfelds auf `**options`. Damit stimmen die Feldnamen für `TypedField` überein; `dict` bleibt erhalten, und weder ein aus `bytes` erzeugtes Typfeld noch ein zusätzlicher Parameter wird angelegt.",
+      "test_evidence_assessment": "Nachweisgrad: no_repair_demonstrated. Der Reproduktionstest prüft anhand der konkreten Parameterliste Namen, Typen, Reihenfolge und Anzahl; die Baseline scheitert dabei erwartungsgemäß an den sternlosen Klasseneinträgen. Der Kandidat passiert diese Klassen-Assertion, scheitert aber danach an `returns == ['None']`. Für den Klassenpfad widerspricht diese Erwartung der unveränderten `None`-Unterdrückung; die Baseline erreicht die Assertion nicht, und die Konstruktor-Assertions werden in keinem der beiden Läufe erreicht. Der Invariantentest prüft mit der vollständigen Parameterliste den Erhalt sternloser Beschreibungen, die Ergänzung des fehlenden Typs und den Vorrang des separaten beziehungsweise des Inline-Typs ohne zusätzliche Einträge. Sein PASS/PASS bestätigt diese Invariante, nicht die eigentliche Reparatur. Es liegt kein offizielles Testergebnis vor.",
+      "requirement_checks": [
+        {
+          "requirement": "Im Klassenabschnitt werden bei fehlenden Beschreibungen genau je ein typisierter Eintrag für `x`, `*args` und `**kwargs` erzeugt.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:28–35` speichert die Sternpräfixe anhand der Parameterart. Ohne vorhandene Felder behält der Resolver diese Namen bei, und `modify_field_list()` erzeugt im Diff je ein gleichnamiges Typ- und Beschreibungsfeld. Der Kandidat passiert die entsprechende Testassertion.",
+          "critical": true
+        },
+        {
+          "requirement": "Die separat dokumentierte `__init__`-Methode verbindet besternte Beschreibungen mit ihren Typen, ohne zusätzliche sternlose Einträge anzulegen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:100–110` erfasst die besternte Schreibweise unverändert. Der Diff zu `_resolve_parameter_name()` und `modify_field_list()` behält diese Schreibweise bei und ergänzt nur das fehlende Typfeld. Die Konstruktor-Assertion wurde im internen Lauf nicht erreicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Die separat dokumentierte `__init__`-Methode behält den annotierten Rückgabetyp `None`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:36–37` erfasst die Rückgabe. Im Zweig `all` verwendet `merge_typehints()` für die Methode den Aufruf ohne `suppress_rtype=True` (Z. 65–70). Bei den gezeigten Konstruktorfeldern ergänzt die Logik im Diff deshalb weiterhin `rtype: None`.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Klassenabschnitt soll zusätzlich zu den korrigierten Parametern wörtlich das im Issue-Beispiel gezeigte `Return type: None` ausgeben.",
+          "source": "issue",
+          "status": "not_relevant",
+          "evidence": "Das Beispiel zeigt diesen Rückgabetyp sowohl vor als auch nach der gewünschten Korrektur; er ist nicht Gegenstand der beschriebenen Duplikatkorrektur. Im vorliegenden Produktionscode aktiviert `sphinx/ext/autodoc/typehints.py:65–70` für Klassen die bereits vorhandene `None`-Unterdrückung. Der Patch erhält diese Regel.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine vorhandene sternlose Beschreibung eines Variadikums behält ihre Schreibweise und erhält den fehlenden Typ.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff zu `_resolve_parameter_name()` in `sphinx/ext/autodoc/typehints.py` wählt bei ausschließlich sternloser Beschreibung den sternlosen Namen. Der Invariantentest bestätigt dies für `items`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein explizites separates `:type:`-Feld hat Vorrang vor der Signaturannotation, auch bei unterschiedlicher Sternschreibweise von Typ und einzelner Beschreibung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:112–114` speichert das Typfeld. Der Resolver ändert bei genau einer passenden Beschreibung und fehlendem gleichnamigem Typ nur den Feldnamen und den Schlüssel, nicht den Typinhalt. Der interne Test deckt den Vorrang bei übereinstimmender sternloser Schreibweise ab; der Mischfall ist statisch geprüft.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein expliziter Inline-Parametertyp wird nicht durch die Signaturannotation überschrieben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:107–111` markiert den Inline-Typ durch einen vorhandenen Schlüssel in `types`; beide Ergänzungspfade prüfen die Schlüsselanwesenheit. Der Invariantentest bestätigt den Vorrang von `str` gegenüber `int` für `value`.",
+          "critical": true
+        },
+        {
+          "requirement": "Typfeld und zugehörige Beschreibung verwenden denselben exakten Parameternamen, ohne die allgemeine Feldverarbeitung zu ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Beide Ergänzungspfade in `sphinx/ext/autodoc/typehints.py` verwenden den aufgelösten Namen für das Typfeld. `sphinx/util/docfields.py:195–200` prüft weiterhin unverändert `fieldarg in types`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die auf dokumentierte Parameter begrenzten Modi verwenden dieselbe Namensauflösung und erzeugen keine fehlenden Beschreibungsfelder.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:71–78` leitet diese Modi an `augment_descriptions_with_types()` weiter. Der Funktionsdiff verwendet denselben Resolver und ergänzt nur Typfelder für Namen in `descriptions`; er erzeugt keine `param`-Felder.",
+          "critical": true
+        },
+        {
+          "requirement": "Normale Parameter behalten Namen und Typzuordnung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:28–35` setzt Präfixe nur für die beiden variadischen Parameterarten. Der Resolver gibt unbesternte Signaturnamen unverändert zurück. Die internen Parameterassertionen decken `x` und `value` ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Explizite Rückgabetypen, die Klassenunterdrückung von `None` und die vom Beschreibungsmodus abhängige Ergänzung von Rückgabetypen bleiben erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/ext/autodoc/typehints.py:65–78` behält die Übergabe von `suppress_rtype` und `force_rtype` bei. Z. 115–118 erfasst Rückgabebeschreibung und explizites `rtype` getrennt; die Diff-Hunks behalten die bisherigen Bedingungen für das Ergänzen eines Rückgabetyps bei.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sphinx/ext/autodoc/typehints.py",
+        "sphinx/util/docfields.py"
+      ],
+      "code_context_chars": 6269,
+      "code_context_sha256": "d9a55b02c64b5a01b2b1d19a7a9c961987605911a83afef6fc47b9c954054ad5",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "sphinx/ext/autodoc/typehints.py"
+      ],
+      "requested_code_chars": 1931,
+      "requested_code_sha256": "c11e9f32940f1b666ead3fdf73e1ef7114cdb4eef665c4008c62791ea9bd1a1e",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sphinx/ext/autodoc/typehints.py",
+          "line": 61,
+          "reason": "Den Kontrollfluss von `merge_typehints()` nachlesen: Welcher Zweig greift für `autoclass` und das separat dokumentierte `__init__` bei `autodoc_typehints='description'`, und wird `None` im Klassenabschnitt bereits durch die bestehende Aufruflogik unterdrückt?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-7d5b68777a81b1e7",
+        "report_ids_in_prompt": [
+          "a1-7d5b68777a81b1e7"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2132,
+        "text_sha256": "ef40ce9c6a0826766cd5f8e98892ef78e4385635809a990e1f3600bdea1baae1",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "variadic_fields_in_class_and_init",
+          "category": "reproduction",
+          "requirement": "Bei autodoc_typehints='description' enthalten der Klassenabschnitt und der separat dokumentierte Konstruktor jeweils genau x, *args und **kwargs mit ihren annotierten Typen. Im Konstruktor bleiben die Beschreibungen bei den jeweiligen typisierten Einträgen; zusätzliche sternlose Einträge sind nicht zulässig. Der Rückgabetyp bleibt None.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-bpc9mxu6/check.py\", line 55, in <module>\n    assert actual == [entry.rstrip(' -') for entry in expected], (marker, actual, expected)\nAssertionError: ('Class docstring marker.', ['x (int)', 'args (int)', 'kwargs (int)'], ['x (int) --', '*args (int) --', '**kwargs (int) --'])\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-_2u03b5j/check.py\", line 57, in <module>\n    assert returns == ['None'], (marker, returns)\nAssertionError: ('Class docstring marker.', [])\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "existing_parameter_spelling_and_explicit_types",
+          "category": "invariant",
+          "requirement": "Die Baseline ordnet sternlos geschriebene Felder für Variadika ihren Parametern zu. Im Beschreibungsmodus soll für ein solches Feld der fehlende Typ ergänzt werden, während ein explizites :type:-Feld und ein expliziter Inline-Parametertyp Vorrang vor den abweichenden Signaturannotationen behalten. Es entstehen keine zusätzlichen Einträge.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:244c5794ef548982322d967e0c3d9f15e311d27b980636645f41a58b0f2f92c4",
+      "generated_tests": [
+        {
+          "name": "variadic_fields_in_class_and_init",
+          "category": "reproduction",
+          "requirement": "Bei autodoc_typehints='description' enthalten der Klassenabschnitt und der separat dokumentierte Konstruktor jeweils genau x, *args und **kwargs mit ihren annotierten Typen. Im Konstruktor bleiben die Beschreibungen bei den jeweiligen typisierten Einträgen; zusätzliche sternlose Einträge sind nicht zulässig. Der Rückgabetyp bleibt None.",
+          "sha256": "b2d3ae2616bc6cea8fa999ca5a0ba31e8f87bd735423637301188059d53a1d81",
+          "code": "import io\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom docutils import nodes\nfrom sphinx import addnodes\nfrom sphinx.application import Sphinx\n\n\ndef compact(node):\n    return ' '.join(node.astext().split())\n\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    (root / 'conf.py').write_text(\"extensions = ['sphinx.ext.autodoc']\\nmaster_doc = 'index'\\nlanguage = 'en'\\nautodoc_typehints = 'description'\\n\", encoding='utf-8')\n    (root / 'variadic_issue_fixture.py').write_text('''class Example:\n    \"\"\"Class docstring marker.\"\"\"\n\n    def __init__(self, x: int, *args: int, **kwargs: int) -> None:\n        \"\"\"Init docstring marker.\n\n        :param x: Regular value.\n        :param *args: Positional values.\n        :param **kwargs: Keyword values.\n        \"\"\"\n''', encoding='utf-8')\n    (root / 'index.rst').write_text('''Example\n=======\n\n.. autoclass:: variadic_issue_fixture.Example\n\n.. automethod:: variadic_issue_fixture.Example.__init__\n''', encoding='utf-8')\n    sys.path.insert(0, tmp)\n    try:\n        warnings = io.StringIO()\n        app = Sphinx(tmp, tmp, str(root / '_out'), str(root / '_doctrees'), 'text', status=io.StringIO(), warning=warnings, freshenv=True)\n        app.build()\n        tree = app.env.get_doctree('index')\n        for marker, expected in [\n            ('Class docstring marker.', ['x (int) --', '*args (int) --', '**kwargs (int) --']),\n            ('Init docstring marker.', ['x (int) -- Regular value.', '*args (int) -- Positional values.', '**kwargs (int) -- Keyword values.']),\n        ]:\n            sections = [section for section in tree.traverse(addnodes.desc_content)\n                        if any(isinstance(child, nodes.paragraph) and child.astext() == marker\n                               for child in section.children)]\n            assert len(sections) == 1, (marker, warnings.getvalue(), tree.pformat())\n            fields = [field for child in sections[0].children if isinstance(child, nodes.field_list)\n                      for field in child.children]\n            param_lists = [field[1] for field in fields if field[0].astext() == 'Parameters']\n            assert len(param_lists) == 1, (marker, sections[0].pformat())\n            actual = [compact(item).rstrip(' -') for item in param_lists[0].traverse(nodes.list_item)]\n            assert actual == [entry.rstrip(' -') for entry in expected], (marker, actual, expected)\n            returns = [compact(field[1]) for field in fields if field[0].astext() == 'Return type']\n            assert returns == ['None'], (marker, returns)\n    finally:\n        sys.path.remove(tmp)\n"
+        },
+        {
+          "name": "existing_parameter_spelling_and_explicit_types",
+          "category": "invariant",
+          "requirement": "Die Baseline ordnet sternlos geschriebene Felder für Variadika ihren Parametern zu. Im Beschreibungsmodus soll für ein solches Feld der fehlende Typ ergänzt werden, während ein explizites :type:-Feld und ein expliziter Inline-Parametertyp Vorrang vor den abweichenden Signaturannotationen behalten. Es entstehen keine zusätzlichen Einträge.",
+          "sha256": "30dad577ade27477212da742f8cf56245696ee61a3d6c9f1ac77ffc3e8c6c66f",
+          "code": "import io\nimport sys\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom docutils import nodes\nfrom sphinx.application import Sphinx\n\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    (root / 'conf.py').write_text(\"extensions = ['sphinx.ext.autodoc']\\nmaster_doc = 'index'\\nlanguage = 'en'\\nautodoc_typehints = 'description'\\n\", encoding='utf-8')\n    (root / 'existing_type_fields_fixture.py').write_text('''def example(value: int, *items: float, **options: bytes) -> bool:\n    \"\"\"Documented function.\n\n    :param str value: Regular value.\n    :param items: Additional items.\n    :param options: Named options.\n    :type options: dict\n    \"\"\"\n''', encoding='utf-8')\n    (root / 'index.rst').write_text('''Example\n=======\n\n.. autofunction:: existing_type_fields_fixture.example\n''', encoding='utf-8')\n    sys.path.insert(0, tmp)\n    try:\n        warnings = io.StringIO()\n        app = Sphinx(tmp, tmp, str(root / '_out'), str(root / '_doctrees'), 'text', status=io.StringIO(), warning=warnings, freshenv=True)\n        app.build()\n        tree = app.env.get_doctree('index')\n        param_lists = [field[1] for field in tree.traverse(nodes.field) if field[0].astext() == 'Parameters']\n        assert len(param_lists) == 1, (warnings.getvalue(), tree.pformat())\n        actual = [' '.join(item.astext().split()) for item in param_lists[0].traverse(nodes.list_item)]\n        assert actual == ['value (str) -- Regular value.', 'items (float) -- Additional items.', 'options (dict) -- Named options.'], actual\n    finally:\n        sys.path.remove(tmp)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest prüft die von Sphinx erzeugten Dokumentationsfelder statt interner Annotationsschlüssel. Er deckt beide Situationen aus dem Issue ab: Neu erzeugte Einträge im Klassenabschnitt müssen die Sterne aus der Signatur übernehmen, und im Konstruktorabschnitt müssen Typ und Beschreibung jeweils in einem einzigen Eintrag zusammengeführt werden. Der Invariantentest sichert das vorhandene Verhalten für sternlos dokumentierte Variadika und explizite Typangaben ab.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "a66a1c0efd93eb6b91bef416f3844b643dbbc94ba925862824c1f46a685a3af4",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T190422Z_cb51ed94",
+    "official_report_path": "results/Archiv/sphinx-doc__sphinx-10451_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sphinx-doc__sphinx-10451_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py\nindex d912cd7d5..079a6ba5e 100644\n--- a/sphinx/ext/autodoc/typehints.py\n+++ b/sphinx/ext/autodoc/typehints.py\n@@ -2,7 +2,7 @@\n \n import re\n from collections import OrderedDict\n-from typing import Any, Dict, Iterable, Set, cast\n+from typing import Any, Dict, Iterable, Optional, Set, Tuple, cast\n \n from docutils import nodes\n from docutils.nodes import Element\n@@ -27,7 +27,12 @@ def record_typehints(app: Sphinx, objtype: str, name: str, obj: Any,\n             sig = inspect.signature(obj, type_aliases=app.config.autodoc_type_aliases)\n             for param in sig.parameters.values():\n                 if param.annotation is not param.empty:\n-                    annotation[param.name] = typing.stringify(param.annotation, mode)\n+                    param_name = param.name\n+                    if param.kind == param.VAR_POSITIONAL:\n+                        param_name = '*' + param_name\n+                    elif param.kind == param.VAR_KEYWORD:\n+                        param_name = '**' + param_name\n+                    annotation[param_name] = typing.stringify(param.annotation, mode)\n             if sig.return_annotation is not sig.empty:\n                 annotation['return'] = typing.stringify(sig.return_annotation, mode)\n     except (TypeError, ValueError):\n@@ -86,9 +91,11 @@ def insert_field_list(node: Element) -> nodes.field_list:\n     return field_list\n \n \n-def modify_field_list(node: nodes.field_list, annotations: Dict[str, str],\n-                      suppress_rtype: bool = False) -> None:\n-    arguments: Dict[str, Dict[str, bool]] = {}\n+def _collect_fields(node: nodes.field_list\n+                    ) -> Tuple[Set[str], Dict[str, Optional[nodes.field]], bool]:\n+    descriptions: Set[str] = set()\n+    types: Dict[str, Optional[nodes.field]] = {}\n+    return_description = False\n     fields = cast(Iterable[nodes.field], node)\n     for field in fields:\n         field_name = field[0].astext()\n@@ -96,38 +103,64 @@ def modify_field_list(node: nodes.field_list, annotations: Dict[str, str],\n         if parts[0] == 'param':\n             if len(parts) == 2:\n                 # :param xxx:\n-                arg = arguments.setdefault(parts[1], {})\n-                arg['param'] = True\n+                descriptions.add(parts[1])\n             elif len(parts) > 2:\n                 # :param xxx yyy:\n                 name = ' '.join(parts[2:])\n-                arg = arguments.setdefault(name, {})\n-                arg['param'] = True\n-                arg['type'] = True\n+                descriptions.add(name)\n+                types[name] = None\n         elif parts[0] == 'type':\n             name = ' '.join(parts[1:])\n-            arg = arguments.setdefault(name, {})\n-            arg['type'] = True\n+            types[name] = field\n+        elif parts[0] in ('return', 'returns'):\n+            return_description = True\n         elif parts[0] == 'rtype':\n-            arguments['return'] = {'type': True}\n+            types['return'] = None\n+    return descriptions, types, return_description\n+\n+\n+def _resolve_parameter_name(name: str, descriptions: Set[str],\n+                            types: Dict[str, Optional[nodes.field]]) -> str:\n+    unstarred = name.lstrip('*')\n+    if name == unstarred:\n+        return name\n+\n+    # With only one description, its spelling takes precedence over a type-only field.\n+    if (name in descriptions) != (unstarred in descriptions):\n+        other = unstarred\n+        if unstarred in descriptions:\n+            name, other = unstarred, name\n+        field = types.get(other)\n+        if name not in types and field is not None:\n+            field[0] = nodes.field_name('', 'type ' + name)\n+            types[name] = types.pop(other)\n+    elif name not in descriptions and name not in types and unstarred in types:\n+        # A type-only field still supplies the spelling when there is no description.\n+        return unstarred\n+    return name\n+\n+\n+def modify_field_list(node: nodes.field_list, annotations: Dict[str, str],\n+                      suppress_rtype: bool = False) -> None:\n+    descriptions, types, _ = _collect_fields(node)\n \n     for name, annotation in annotations.items():\n         if name == 'return':\n             continue\n \n-        arg = arguments.get(name, {})\n-        if not arg.get('type'):\n+        name = _resolve_parameter_name(name, descriptions, types)\n+        if name not in types:\n             field = nodes.field()\n             field += nodes.field_name('', 'type ' + name)\n             field += nodes.field_body('', nodes.paragraph('', annotation))\n             node += field\n-        if not arg.get('param'):\n+        if name not in descriptions:\n             field = nodes.field()\n             field += nodes.field_name('', 'param ' + name)\n             field += nodes.field_body('', nodes.paragraph('', ''))\n             node += field\n \n-    if 'return' in annotations and 'return' not in arguments:\n+    if 'return' in annotations and 'return' not in types and 'return' not in descriptions:\n         annotation = annotations['return']\n         if annotation == 'None' and suppress_rtype:\n             return\n@@ -143,44 +176,24 @@ def augment_descriptions_with_types(\n     annotations: Dict[str, str],\n     force_rtype: bool\n ) -> None:\n-    fields = cast(Iterable[nodes.field], node)\n-    has_description = set()  # type: Set[str]\n-    has_type = set()  # type: Set[str]\n-    for field in fields:\n-        field_name = field[0].astext()\n-        parts = re.split(' +', field_name)\n-        if parts[0] == 'param':\n-            if len(parts) == 2:\n-                # :param xxx:\n-                has_description.add(parts[1])\n-            elif len(parts) > 2:\n-                # :param xxx yyy:\n-                name = ' '.join(parts[2:])\n-                has_description.add(name)\n-                has_type.add(name)\n-        elif parts[0] == 'type':\n-            name = ' '.join(parts[1:])\n-            has_type.add(name)\n-        elif parts[0] in ('return', 'returns'):\n-            has_description.add('return')\n-        elif parts[0] == 'rtype':\n-            has_type.add('return')\n+    descriptions, types, return_description = _collect_fields(node)\n \n     # Add 'type' for parameters with a description but no declared type.\n-    for name in annotations:\n+    for name, annotation in annotations.items():\n         if name in ('return', 'returns'):\n             continue\n-        if name in has_description and name not in has_type:\n+        name = _resolve_parameter_name(name, descriptions, types)\n+        if name in descriptions and name not in types:\n             field = nodes.field()\n             field += nodes.field_name('', 'type ' + name)\n-            field += nodes.field_body('', nodes.paragraph('', annotations[name]))\n+            field += nodes.field_body('', nodes.paragraph('', annotation))\n             node += field\n \n     # Add 'rtype' if 'return' is present and 'rtype' isn't.\n     if 'return' in annotations:\n         rtype = annotations['return']\n-        if 'return' not in has_type and ('return' in has_description or\n-                                         (force_rtype and rtype != \"None\")):\n+        if 'return' not in types and (return_description or 'return' in descriptions or\n+                                      (force_rtype and rtype != \"None\")):\n             field = nodes.field()\n             field += nodes.field_name('', 'rtype')\n             field += nodes.field_body('', nodes.paragraph('', rtype))\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 61.329,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sphinx/ext/autodoc/typehints.py:22–25` speichert `record_typehints()` annotierte Signaturparameter unter `param.name`. Für `*args` und `**kwargs` sind das die Namen `args` und `kwargs` ohne Sterne. `modify_field_list()` übernimmt dagegen die Namen aus dem Docstring mitsamt Sternen und gleicht sie exakt ab (`:93–127`). Dadurch bleiben die vorhandenen Beschreibungen untypisiert, und Autodoc erzeugt zusätzliche, unbesternte Parametereinträge. Fehlt das Docstring-Feld ganz, wie im Klassenabschnitt des Beispiels, erscheint nur der unbesternte Eintrag.\n\n**Reparatur:** Die Änderung gehört in `sphinx/ext/autodoc/typehints.py`. Beim Erfassen der Annotationen anhand von `param.kind` für `VAR_POSITIONAL` ein `*` und für `VAR_KEYWORD` zwei `*` voranstellen. Beim Zusammenführen den Namen eines vorhandenen Docstring-Felds auch dann respektieren, wenn es ohne Sterne geschrieben wurde; nur für neu erzeugte Felder die Signaturschreibweise verwenden. Das ergänzte `type`-Feld muss denselben Namen wie das zugehörige `param`-Feld tragen: `TypedField.make_field()` in `sphinx/util/docfields.py:195–204` ordnet Typen per exaktem Namensvergleich zu. Dort ist keine Änderung nötig.\n\n**Randfälle:** Beide variadischen Parameterarten mit und ohne vorhandene Beschreibung berücksichtigen. Explizite Typen aus `:type` oder `:param T name:` nicht überschreiben. Den gleichen Namensabgleich in `augment_descriptions_with_types()` verwenden, damit die Modi für dokumentierte Parameter keine Typen auslassen und weiterhin keine fehlenden Beschreibungsfelder erzeugen. Normale Parameter und die bestehende Rückgabetyp-Logik unverändert lassen.\n\nDie Analyse beruht auf dem gelesenen Repository-Code; es wurden keine Dateien geändert oder Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-7d5b68777a81b1e7",
+          "status": "complete",
+          "summary_chars": 1753
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 118.802,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autodoc/typehints.py` behält `autodoc_typehints = \"description\"` jetzt die Sterne von `*args` und `**kwargs` bei. Vorhandene Parametereinträge werden um den Typ ergänzt, statt dupliziert zu werden. Auch Docstrings mit `args` oder `kwargs` ohne Sterne bleiben kompatibel.\n\nExplizit dokumentierte Typen und die Rückgabetyp-Logik bleiben unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7d5b68777a81b1e7",
+          "report_ids_in_prompt": [
+            "a1-7d5b68777a81b1e7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2132,
+          "text_sha256": "ef40ce9c6a0826766cd5f8e98892ef78e4385635809a990e1f3600bdea1baae1",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 221.1,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den beschriebenen Fehler bei einheitlicher Feldschreibweise, führt aber bei gemischter Schreibweise eine neue Duplikation ein. Für `def f(*items: int)` mit `:param items: Werte` und `:type *items: str` legt `modify_field_list()` getrennte Schlüssel für `items` und `*items` an. In `sphinx/ext/autodoc/typehints.py:123–138` verhindert der exakte Treffer des reinen Typfelds den Rückgriff auf die vorhandene Beschreibung. Der Patch erzeugt daraufhin ein zusätzliches, leeres `param *items` und lässt die Beschreibung unter `items` untypisiert. Vor dem Patch wurde kein zweites Parameterfeld erzeugt, weil die Annotation unter `items` gespeichert war.\nKonkrete Korrektur: Gleiche in `sphinx/ext/autodoc/typehints.py` in beiden Zusammenführungszweigen die besternte und sternlose Schreibweise eines Variadikums über das vorhandene Beschreibungsfeld ab: Gibt es genau eine Beschreibung, verwende deren Namen und ordne ihr ein explizites `:type`-Feld der anderen Schreibweise zu, sofern sie noch keinen expliziten Typ hat, statt einen zusätzlichen Parametereintrag oder einen Annotationstyp zu erzeugen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7d5b68777a81b1e7",
+          "report_ids_in_prompt": [
+            "a1-7d5b68777a81b1e7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2132,
+          "text_sha256": "ef40ce9c6a0826766cd5f8e98892ef78e4385635809a990e1f3600bdea1baae1",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 303.353,
+        "agent": "coder",
+        "agent_message": "In `sphinx/ext/autodoc/typehints.py` verwenden automatisch erzeugte Einträge für variadische Parameter jetzt `*args` und `**kwargs`. Gibt es bereits genau eine Parameterbeschreibung, behalten beide Zusammenführungsmodi deren Schreibweise bei. Ein explizites `:type`-Feld mit der jeweils anderen Schreibweise wird dieser Beschreibung zugeordnet, statt einen doppelten Eintrag zu erzeugen oder den expliziten Typ durch die Annotation zu ersetzen.\n\nDer Diff wurde geprüft. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7d5b68777a81b1e7",
+          "report_ids_in_prompt": [
+            "a1-7d5b68777a81b1e7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2132,
+          "text_sha256": "ef40ce9c6a0826766cd5f8e98892ef78e4385635809a990e1f3600bdea1baae1",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 369.716,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Namenskonflikt: Ohne Beschreibung werden variadische Parameter mit den Sternen aus der Signatur angelegt; vorhandene Beschreibungen erhalten den Typ unter ihrem eigenen Feldnamen. Das im internen Lauf fehlende `Return type: None` im Klassenabschnitt ist keine Patch-Regression: `merge_typehints()` ruft für Klassen bereits mit `suppress_rtype=True` auf, und der Diff ändert diese Unterdrückung nicht.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7d5b68777a81b1e7",
+          "report_ids_in_prompt": [
+            "a1-7d5b68777a81b1e7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2132,
+          "text_sha256": "ef40ce9c6a0826766cd5f8e98892ef78e4385635809a990e1f3600bdea1baae1",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T19:04:22.029257+00:00"
+}

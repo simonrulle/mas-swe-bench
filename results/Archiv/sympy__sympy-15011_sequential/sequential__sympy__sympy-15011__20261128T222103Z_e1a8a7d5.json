@@ -1,0 +1,571 @@
+{
+  "run_id": "20261128T222103Z_e1a8a7d5",
+  "timestamp_utc": "2026-11-28T22:21:03.938875+00:00",
+  "architecture": "sequential",
+  "instance_id": "sympy__sympy-15011",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "b7c5ba2bf3ffd5cf453b25af7c8ddd9a639800cb",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 96142,
+    "output_tokens": 11708,
+    "total_tokens": 107850,
+    "model_calls": 21,
+    "duration_seconds": 182.827,
+    "agent_duration_seconds": 4.457,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 942,
+        "output_tokens": 73
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1142,
+        "output_tokens": 121
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4181,
+        "output_tokens": 151
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6079,
+        "output_tokens": 121
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7053,
+        "output_tokens": 254
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5655,
+        "output_tokens": 179
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5243,
+        "output_tokens": 732
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1978,
+        "output_tokens": 72
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3112,
+        "output_tokens": 121
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5114,
+        "output_tokens": 819
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5951,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5407,
+        "output_tokens": 982
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4417,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4232,
+        "output_tokens": 59
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4467,
+        "output_tokens": 174
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4622,
+        "output_tokens": 339
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4339,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4166,
+        "output_tokens": 173
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3062,
+        "output_tokens": 844
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6686,
+        "output_tokens": 2730
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8294,
+        "output_tokens": 3697
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3314,
+      "read_file": 42562,
+      "apply_patch": 34,
+      "replace_text": 138,
+      "get_git_diff": 5439
+    },
+    "tool_calls": 36,
+    "tool_calls_by_name": {
+      "search_code": 12,
+      "read_file": 19,
+      "apply_patch": 1,
+      "replace_text": 2,
+      "get_git_diff": 2
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1
+    },
+    "patch_attempts": 3,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 30295,
+        "output_tokens": 1631,
+        "model_calls": 7
+      },
+      "coder": {
+        "input_tokens": 47805,
+        "output_tokens": 2806,
+        "model_calls": 11
+      },
+      "test_designer": {
+        "input_tokens": 3062,
+        "output_tokens": 844,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14980,
+        "output_tokens": 6427,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "needs_revision",
+    "review_feedback": "Der Patch behebt die beiden einfachen Reproduktionen, lässt aber bei gemeinsam dummifizierten Matrixargumenten und symbolischen Dimensionen inkonsistente Shapes entstehen. Für `n = Symbol('n', integer=True, positive=True)` und `A = MatrixSymbol('A', n, n)` speichert `sympy/utilities/lambdify.py:737–742` den Matrixersatz mit Shape `(n, n)`. Beim anschließenden `xreplace` für `lambdify([n, A], A + Identity(n), dummify=True)` erhält `Identity(n)` dagegen die Dummy-Dimension. `xreplace` ersetzt den exakten Matrixschlüssel direkt und schreibt die Dimensionen im Ersatzobjekt nicht erneut um. Damit scheitert der Wiederaufbau der Matrixsumme an den unterschiedlichen Shapes. `_subexpr` fängt die Ausnahme ab und gibt für diesen Ausdruck den ursprünglichen Körper zurück (Z. 762–775), obwohl die Signatur bereits Dummy-Namen verwendet.\nKonkrete Korrektur: Schreibe in `_preprocess` nach dem vollständigen Sammeln der Ersetzungen und vor dem gemeinsamen `_subexpr`-Aufruf die Shape-Dimensionen jedes MatrixSymbol-Ersatzes mit derselben skalaren Ersetzungstabelle um; behalte dabei das ursprüngliche MatrixSymbol als Schlüssel und den bereits vergebenen Parameternamen bei.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt die fehlende MatrixSymbol-Behandlung sowohl im Standardmodus als auch bei `dummify=True`, ohne andere Dateien zu ändern. Die internen Reproduktionen stützen die Reparatur für den festen 2×1-Shape. Die verbleibende Abweichung betrifft denselben Umbenennungspfad bei zusammengesetzten Matrixausdrücken mit symbolischen Dimensionen.",
+      "analyst_constraints": "Die Nachlese bestätigt die zentrale Ordnungsmaßnahme: `_subexpr` übergibt die vollständige Tabelle in einem `xreplace`-Aufruf, sodass eine skalare Ersetzung den ursprünglichen Matrixschlüssel nicht vorzeitig verändert. Das löst aber nur die Schlüsselseite. Die Ersatzmatrix selbst behält die ursprünglichen Dimensionssymbole, während andere Operanden im selben Ausdruck umgeschrieben werden.",
+      "regression_risks": "Bei festen Dimensionen bleiben Matrixtyp und Shape erhalten; gültige Matrixnamen ohne erzwungenes Dummifizieren sowie der DeferredVector-Zweig behalten ihren bisherigen Pfad. Das Risiko liegt bei Ausdrücken, deren Operanden dieselbe symbolische Dimension teilen: Vorher ließ der Matrixzweig das Matrixsymbol stehen, sodass die skalare Ersetzung dessen Dimension und die der anderen Operanden konsistent umschreiben konnte. Neu kann der direkte Matrixersatz diese Konsistenz aufbrechen. Die Container-Fallbacks selbst sind unverändert, werden durch die neue Matrixersetzung aber auch für zuvor nicht umgeschriebene Ausdrücke erreicht.",
+      "counterexample": "Separat geprüft: Für `A = MatrixSymbol('for', 2, 3)` und den Körper `A.T` greift auch ohne `dummify=True` die Schlüsselwortprüfung. Der Matrixersatz behält Shape `(2, 3)`, sodass die Transposition strukturell den neuen Parameter referenziert und Shape `(3, 2)` behält. Dieser Fall benötigt keine Dimensionsersetzung und zeigt den beschriebenen Fehler daher nicht.",
+      "test_evidence_assessment": "reproduction_improved: Der erste interne Test misst im Standardmodus mit `modules='sympy'` sowohl die Wertegleichheit als auch den Shape `(2, 1)`. Der zweite misst mit `dummify=True` die Identität und zusätzlich den Elementwert `-4`. In beiden Fällen passt der Baseline-Abbruch beim Kompilieren zur ungültigen Matrixparametersignatur; das Kandidaten-PASS stützt die Reparatur für diese konkreten Aufrufe. Der Invariantentest vergleicht die Rückgabewerte für `{x}` und `v`; PASS/PASS belegt nur den Erhalt dieser beiden Fälle. Die Tests decken weder symbolische Dimensionen noch das automatische Backend oder die Transposition ab. Es wurden keine offiziellen Tests ausgeführt.",
+      "requirement_checks": [
+        {
+          "requirement": "Die Matrixidentität für `{v}` muss ohne explizite dummify-Option eine gültige Signatur erzeugen und den übergebenen Spaltenvektor unverändert zurückgeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:692–701, 732–742 und 754–763: Der ungültige Name wird ersetzt und der Matrixersatz auf den Körper angewandt. Der interne Test mit `modules='sympy'` meldet FAIL/PASS und prüft Werte und Shape.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Matrixidentität für `{v}` muss auch mit `dummify=True` funktionieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:732–742 nimmt MatrixSymbol in den erzwungenen Umbenennungspfad auf. Der interne Test mit `modules='sympy'` meldet FAIL/PASS und prüft den Rückgabewert.",
+          "critical": true
+        },
+        {
+          "requirement": "Die bereits funktionierende skalare Identität für `{x}` muss erhalten bleiben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:732–742 behält für Skalare die Namensprüfung und den skalaren Dummy bei. Der Invariantentest prüft die Rückgabe von `-13` auf Basis und Kandidat.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein gültig benanntes Matrixargument wie `v` muss ohne erzwungenes Dummifizieren weiterhin unverändert verwendbar sein.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:732–744 übernimmt bei bestandenem Identifikatortest `str(arg)`. Der Invariantentest prüft die vektorwertige Identität auf Basis und Kandidat.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reparatur bleibt auf die Argumentvorverarbeitung in lambdify beschränkt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ändert ausschließlich `_EvaluatorPrinter._preprocess` in `sympy/utilities/lambdify.py`.",
+          "critical": false
+        },
+        {
+          "requirement": "Python-Schlüsselwörter als Matrixnamen müssen auch ohne explizites Dummifizieren umbenannt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:692–701 schließt Schlüsselwörter aus; Z. 732–742 wendet die Prüfung auf Matrixnamen an und bezieht den Ersatznamen aus einem neuen Dummy.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Ersatz eines Matrixarguments muss ein MatrixSymbol mit den ursprünglichen festen Dimensionen sein, kein skalarer Dummy.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:737–742 verwendet den Dummy nur als Namensquelle und konstruiert `MatrixSymbol(name, *arg.shape)`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Matrixelementzugriff muss sich im generierten Körper auf das umbenannte Argument beziehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:754–763 wendet die Ersetzung auf den Körper an. Der Kandidatentest mit `dummify=True` prüft konkret, dass `v[1, 0]` den Wert `-4` liefert.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch eine Transposition muss sich auf das umbenannte Matrixargument beziehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:740–742 und 754–763 ersetzen den Matrixoperanden strukturell unter der Transposition durch ein MatrixSymbol. Dies ist eine statische Beurteilung für den Fall ohne gleichzeitige Dimensionsersetzung, kein Testergebnis.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine skalare Dimensionsersetzung darf den ursprünglichen Matrixschlüssel nicht vor dem Matrixersatz verändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/lambdify.py:713–715, 727–729 und 742–763 sammelt die ursprünglichen Schlüssel auch über verschachtelte Argumentlisten hinweg und übergibt die Tabelle gemeinsam an `xreplace`.",
+          "critical": true
+        },
+        {
+          "requirement": "Wird eine symbolische Dimension separat dummifiziert, muss der Matrixersatz mit anderen Operanden derselben Dimension shape-kompatibel bleiben.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "sympy/utilities/lambdify.py:740–742 speichert die alte Shape im direkten Matrixersatz. Bei `A + Identity(n)` mit Argumenten `[n, A]` und `dummify=True` ersetzt Z. 763 die Dimension in `Identity(n)`, aber nicht innerhalb des direkten Ersatzes für `A`. Die Matrixsumme lässt sich mit den abweichenden Shapes nicht rekonstruieren; Z. 764–775 gibt den unersetzten Ausdruck zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Die bestehende Behandlung von Rückgabecontainern soll durch die gemeinsame Ersetzung nicht unbeabsichtigt verändert werden.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "sympy/utilities/lambdify.py:767–774 behält die expliziten dict-, tuple- und list-Fallbacks unverändert. Die Nachlese zeigt nicht, welche konkreten Container über den erfolgreichen Sympify-Pfad in Z. 763 laufen und wie sie anschließend vom jeweiligen Drucker ausgegeben werden; die gelieferten Tests enthalten keine Container.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/utilities/lambdify.py"
+      ],
+      "code_context_chars": 2840,
+      "code_context_sha256": "c0bb6358990b42141fba8bd9197c1a434bc0516254a34741e6b9de057736f13b",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sympy/utilities/lambdify.py"
+      ],
+      "requested_code_chars": 1703,
+      "requested_code_sha256": "c83406eb1700756321779d2c14b1d7f43a99500d2813e29d58ef79e53939e6fd",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sympy/utilities/lambdify.py",
+          "line": 758,
+          "reason": "Die Implementierung von _subexpr nachlesen: Wird die vollständige Ersetzungstabelle je symbolischem Ausdruck gemeinsam angewandt, und bleiben bei der Rekursion durch Rückgabecontainer deren bisherige Typen erhalten?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-5d3eb6d07bd2fca7",
+        "report_ids_in_prompt": [
+          "a1-5d3eb6d07bd2fca7"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2433,
+        "text_sha256": "c1551a6b96b02b8dfa7af14cac5f48f38128879a4a2e7a767ff90ed47a6fba60",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "matrixidentitaet_mit_klammernamen_im_standardmodus",
+          "category": "reproduction",
+          "requirement": "Der im Issue gezeigte Aufruf ohne dummify-Option muss eine aufrufbare Matrixidentität erzeugen, die Werte und Form des übergebenen Spaltenvektors erhält. Auf der Baseline führt der unveränderte Parametername {v} zu einem SyntaxError.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\nTraceback (most recent call last):\n  File \"/tmp/mas-review-case-b2c2do5b/check.py\", line 5, in <module>\n    identity = lambdify(v, v, modules='sympy')\n  File \"/testbed/sympy/utilities/lambdify.py\", line 464, in lambdify\n    c = compile(funcstr, filename, 'exec')\n  File \"<lambdifygenerated-1>\", line 1\n    ",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "matrixargument_mit_klammernamen_und_explizitem_dummify",
+          "category": "reproduction",
+          "requirement": "Mit dummify=True muss die im Issue gezeigte Matrixidentität den übergebenen Vektor zurückgeben. Auch ein Ausdruck mit Zugriff auf dessen zweites Element muss dasselbe Argument korrekt verwenden. Auf der Baseline scheitert bereits das Erzeugen der Identitätsfunktion.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\nTraceback (most recent call last):\n  File \"/tmp/mas-review-case-nz2maolm/check.py\", line 5, in <module>\n    identity = lambdify(v, v, modules='sympy', dummify=True)\n  File \"/testbed/sympy/utilities/lambdify.py\", line 464, in lambdify\n    c = compile(funcstr, filename, 'exec')\n  File \"<lambdifygenerated-1>",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "skalar_mit_klammernamen_und_matrix_mit_gueltigem_namen",
+          "category": "invariant",
+          "requirement": "Die im Issue als funktionierend beschriebenen Identitäten für den Skalar {x} und den regulär benannten Matrixparameter v müssen ihre jeweiligen Eingabewerte weiterhin unverändert zurückgeben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "candidate_error": "/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:f8d13e691a2572c008fd0abadd1b95aab12c06aec9180b815d2781076ec87a8b",
+      "generated_tests": [
+        {
+          "name": "matrixidentitaet_mit_klammernamen_im_standardmodus",
+          "category": "reproduction",
+          "requirement": "Der im Issue gezeigte Aufruf ohne dummify-Option muss eine aufrufbare Matrixidentität erzeugen, die Werte und Form des übergebenen Spaltenvektors erhält. Auf der Baseline führt der unveränderte Parametername {v} zu einem SyntaxError.",
+          "sha256": "564fa5eae8046703ae0fe8f671c6806509b77191152a3f159d50a6ac840b4552",
+          "code": "from sympy import Matrix, MatrixSymbol, lambdify\n\nv = MatrixSymbol('{v}', 2, 1)\nvalue = Matrix([[3], [-7]])\nidentity = lambdify(v, v, modules='sympy')\nresult = identity(value)\nassert result == value, result\nassert result.shape == (2, 1), result.shape\n"
+        },
+        {
+          "name": "matrixargument_mit_klammernamen_und_explizitem_dummify",
+          "category": "reproduction",
+          "requirement": "Mit dummify=True muss die im Issue gezeigte Matrixidentität den übergebenen Vektor zurückgeben. Auch ein Ausdruck mit Zugriff auf dessen zweites Element muss dasselbe Argument korrekt verwenden. Auf der Baseline scheitert bereits das Erzeugen der Identitätsfunktion.",
+          "sha256": "5dd00e49daed11cef109e940d5512bbfaa534ca388d4ac1234897aa89f6a1dca",
+          "code": "from sympy import Matrix, MatrixSymbol, lambdify\n\nv = MatrixSymbol('{v}', 2, 1)\nvalue = Matrix([[11], [-4]])\nidentity = lambdify(v, v, modules='sympy', dummify=True)\nassert identity(value) == value\nsecond_entry = lambdify(v, v[1, 0], modules='sympy', dummify=True)\nresult = second_entry(value)\nassert result == -4, result\n"
+        },
+        {
+          "name": "skalar_mit_klammernamen_und_matrix_mit_gueltigem_namen",
+          "category": "invariant",
+          "requirement": "Die im Issue als funktionierend beschriebenen Identitäten für den Skalar {x} und den regulär benannten Matrixparameter v müssen ihre jeweiligen Eingabewerte weiterhin unverändert zurückgeben.",
+          "sha256": "2ce77a187022ea5efda81ed918c6688c6bac51a5261dba4ff3d415aef8cbcdfd",
+          "code": "from sympy import Matrix, MatrixSymbol, Symbol, lambdify\n\nx = Symbol('{x}')\nv = MatrixSymbol('v', 2, 1)\nvalue = Matrix([[5], [9]])\nscalar_identity = lambdify(x, x, modules='sympy')\nmatrix_identity = lambdify(v, v, modules='sympy')\nassert scalar_identity(-13) == -13\nassert matrix_identity(value) == value\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die beiden Reproduktionsfälle prüfen die im Issue gemeldeten Aufrufe getrennt, damit ein SyntaxError im Standardmodus den Fall mit dummify=True nicht verdeckt. Der Elementzugriff prüft zusätzlich, dass das Matrixargument nicht nur in der Signatur, sondern auch innerhalb eines Ausdrucks korrekt gebunden wird. Der Invariantentest sichert die beiden laut Issue bereits funktionierenden Vergleichsfälle ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "c2f010dd8a4b44544821b7d942b0eb82ed284e3a9242543ea61afdf8c43b0bd4",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T222407Z_01787cb7",
+    "official_report_path": "results/Archiv/sympy__sympy-15011_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-15011_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": null,
+  "error": null,
+  "patch": "diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py\nindex f71bea25f5..16313975b8 100644\n--- a/sympy/utilities/lambdify.py\n+++ b/sympy/utilities/lambdify.py\n@@ -701,14 +701,18 @@ def _is_safe_ident(cls, ident):\n                 and not (keyword.iskeyword(ident) or ident == 'None')\n \n \n-    def _preprocess(self, args, expr):\n+    def _preprocess(self, args, expr, replacements=None):\n         \"\"\"Preprocess args, expr to replace arguments that do not map\n         to valid Python identifiers.\n \n         Returns string form of args, and updated expr.\n         \"\"\"\n         from sympy import Dummy, Symbol, Function, flatten\n-        from sympy.matrices import DeferredVector\n+        from sympy.matrices import DeferredVector, MatrixSymbol\n+\n+        top_level = replacements is None\n+        if top_level:\n+            replacements = {}\n \n         dummify = self._dummify\n \n@@ -721,26 +725,34 @@ def _preprocess(self, args, expr):\n         argstrs = []\n         for arg in args:\n             if iterable(arg):\n-                nested_argstrs, expr = self._preprocess(arg, expr)\n+                nested_argstrs, _ = self._preprocess(arg, expr, replacements)\n                 argstrs.append(nested_argstrs)\n             elif isinstance(arg, DeferredVector):\n                 argstrs.append(str(arg))\n-            elif isinstance(arg, Symbol):\n-                argrep = self._argrepr(arg)\n+            elif isinstance(arg, (Symbol, MatrixSymbol)):\n+                is_matrix = isinstance(arg, MatrixSymbol)\n+                argrep = str(arg) if is_matrix else self._argrepr(arg)\n \n                 if dummify or not self._is_safe_ident(argrep):\n                     dummy = Dummy()\n-                    argstrs.append(self._argrepr(dummy))\n-                    expr = self._subexpr(expr, {arg: dummy})\n+                    name = self._argrepr(dummy)\n+                    argstrs.append(name)\n+                    if is_matrix:\n+                        dummy = MatrixSymbol(name, *arg.shape)\n+                    replacements[arg] = dummy\n                 else:\n                     argstrs.append(argrep)\n             elif isinstance(arg, Function):\n                 dummy = Dummy()\n                 argstrs.append(self._argrepr(dummy))\n-                expr = self._subexpr(expr, {arg: dummy})\n+                replacements[arg] = dummy\n             else:\n                 argstrs.append(str(arg))\n \n+        # Replace simultaneously so renaming a scalar dimension cannot\n+        # change a MatrixSymbol before it is replaced.\n+        if top_level and replacements:\n+            expr = self._subexpr(expr, replacements)\n         return argstrs, expr\n \n     def _subexpr(self, expr, dummies_dict):\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 34.684,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sympy/utilities/lambdify.py`, `_EvaluatorPrinter._preprocess` (Z. 696–744), wird `dummify` nur für `Symbol` und `Function` berücksichtigt. `MatrixSymbol` erbt jedoch von `MatrixExpr`, nicht von `Symbol`. Deshalb fällt `MatrixSymbol(\"{v}\", 2, 1)` in den Zweig `argstrs.append(str(arg))`. Da `MatrixSymbol._sympystr` den Namen unverändert ausgibt (`sympy/matrices/expressions/matexpr.py`, Z. 505–506), entsteht sowohl mit als auch ohne `dummify=True` eine ungültige Signatur wie `def _lambdifygenerated({v}):`. Der `SyntaxError` entsteht beim `compile`-Aufruf in `lambdify` (Z. 477–478).\n\n**Reparatur:** Nur `sympy/utilities/lambdify.py` ändern. In `_preprocess` einen Zweig für `MatrixSymbol` ergänzen: Ist `dummify=True` oder der gedruckte Name laut `_is_safe_ident` kein zulässiger Python-Bezeichner, ein neues `MatrixSymbol` mit einem frischen, gültigen Namen und derselben `shape` erzeugen. Den Ersatznamen für den Parameter verwenden und das ursprüngliche Matrixsymbol im Funktionskörper über `_subexpr`/`xreplace` durch das neue ersetzen. Ein skalarer `Dummy` eignet sich als Namensquelle, aber nicht als Ersatzobjekt: Matrixoperationen müssen Form und Matrixtyp behalten. Bei einem gültigen Namen und `dummify=False` bleibt der bisherige Pfad erhalten.\n\n**Randfälle:** `{v}` muss in beiden Modi als Matrixidentität funktionieren; `{x}` als skalares Argument und `v` als gültig benanntes Matrixargument müssen weiterhin funktionieren. Auch Python-Schlüsselwörter fallen unter dieselbe Namensprüfung. Bei Ausdrücken wie `v[0, 0]` oder `v.T` muss der Ersatz auch innerhalb des Ausdrucks greifen. Ein zusätzlicher, aus dem Code ableitbarer Ordnungsfall sind symbolische Dimensionen: Ist etwa `n` zugleich ein separates Argument und Teil von `v.shape`, kann eine frühere skalare Ersetzung den späteren `xreplace`-Schlüssel für `v` verändern. Falls dieser Fall mit abgedeckt wird, sollten die Ersetzungen vor der Umschreibung des Funktionskörpers gesammelt werden. Die Analyse beruht auf Codeinspektion; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-5d3eb6d07bd2fca7",
+          "status": "complete",
+          "summary_chars": 2054
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 86.679,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/lambdify.py` ersetzt `lambdify` nun auch `MatrixSymbol`-Argumente mit ungültigen Python-Namen durch gültig benannte Matrixsymbole. Damit funktioniert `MatrixSymbol(\"{v}\", 2, 1)` sowohl mit als auch ohne `dummify=True`. Der Ersatz behält Typ und Dimensionen bei und wird auch im Funktionskörper verwendet. Gültige Matrixnamen bleiben ohne `dummify=True` unverändert.\n\nEs wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-5d3eb6d07bd2fca7",
+          "report_ids_in_prompt": [
+            "a1-5d3eb6d07bd2fca7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2433,
+          "text_sha256": "c1551a6b96b02b8dfa7af14cac5f48f38128879a4a2e7a767ff90ed47a6fba60",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 182.826,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die beiden einfachen Reproduktionen, lässt aber bei gemeinsam dummifizierten Matrixargumenten und symbolischen Dimensionen inkonsistente Shapes entstehen. Für `n = Symbol('n', integer=True, positive=True)` und `A = MatrixSymbol('A', n, n)` speichert `sympy/utilities/lambdify.py:737–742` den Matrixersatz mit Shape `(n, n)`. Beim anschließenden `xreplace` für `lambdify([n, A], A + Identity(n), dummify=True)` erhält `Identity(n)` dagegen die Dummy-Dimension. `xreplace` ersetzt den exakten Matrixschlüssel direkt und schreibt die Dimensionen im Ersatzobjekt nicht erneut um. Damit scheitert der Wiederaufbau der Matrixsumme an den unterschiedlichen Shapes. `_subexpr` fängt die Ausnahme ab und gibt für diesen Ausdruck den ursprünglichen Körper zurück (Z. 762–775), obwohl die Signatur bereits Dummy-Namen verwendet.\nKonkrete Korrektur: Schreibe in `_preprocess` nach dem vollständigen Sammeln der Ersetzungen und vor dem gemeinsamen `_subexpr`-Aufruf die Shape-Dimensionen jedes MatrixSymbol-Ersatzes mit derselben skalaren Ersetzungstabelle um; behalte dabei das ursprüngliche MatrixSymbol als Schlüssel und den bereits vergebenen Parameternamen bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-5d3eb6d07bd2fca7",
+          "report_ids_in_prompt": [
+            "a1-5d3eb6d07bd2fca7"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2433,
+          "text_sha256": "c1551a6b96b02b8dfa7af14cac5f48f38128879a4a2e7a767ff90ed47a6fba60",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T22:24:07.834259+00:00"
+}

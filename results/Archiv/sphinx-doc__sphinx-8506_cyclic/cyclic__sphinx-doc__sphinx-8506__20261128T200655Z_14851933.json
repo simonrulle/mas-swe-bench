@@ -1,0 +1,518 @@
+{
+  "run_id": "20261128T200655Z_14851933",
+  "timestamp_utc": "2026-11-28T20:06:55.090280+00:00",
+  "architecture": "cyclic",
+  "instance_id": "sphinx-doc__sphinx-8506",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sphinx-doc/sphinx",
+  "base_commit": "e4bd3bd3ddd42c6642ff779a4f7381f219655c2c",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 51899,
+    "output_tokens": 8459,
+    "total_tokens": 60358,
+    "model_calls": 14,
+    "duration_seconds": 125.877,
+    "agent_duration_seconds": 1.837,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 970,
+        "output_tokens": 51
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1053,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2064,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2289,
+        "output_tokens": 115
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3465,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3804,
+        "output_tokens": 112
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5287,
+        "output_tokens": 436
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1835,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3497,
+        "output_tokens": 194
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3718,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4001,
+        "output_tokens": 93
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2409,
+        "output_tokens": 2574
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7644,
+        "output_tokens": 2177
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9863,
+        "output_tokens": 2285
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2781,
+      "read_file": 21277,
+      "replace_text": 63,
+      "get_git_diff": 1153
+    },
+    "tool_calls": 21,
+    "tool_calls_by_name": {
+      "search_code": 9,
+      "read_file": 10,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 18932,
+        "output_tokens": 1011,
+        "model_calls": 7
+      },
+      "coder": {
+        "input_tokens": 13051,
+        "output_tokens": 412,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2409,
+        "output_tokens": 2574,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 17507,
+        "output_tokens": 4462,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch entfernt nicht nur die Warnung: `[enable=]PATTERN` wird bei einem Regex-Nichttreffer als vollständiger Optionsname an denselben Verarbeitungszweig wie herkömmliche Namen übergeben. Die nachgelesene Zielregistrierung und der Resolver sind mit diesem Namen vereinbar. Ein konkreter Fehler ist nicht belegt; die Funktion im vollständigen Build ist nicht verifiziert.",
+    "review_checks": {
+      "issue_alignment": "Der einzige Diff-Hunk behebt die beanstandete Ablehnung im Parser von `option::`. Er akzeptiert auch andere nichtleere Regex-Nichttreffer, ohne die bestehende Interpretation erkannter Namen und Argumente oder die Trennung an Komma plus Leerzeichen zu ändern. Das ist keine Zusage, jede Rohsignatur als einen einzelnen wörtlichen Namen zu behandeln.",
+      "analyst_constraints": "Die zentrale Warnung des Analysten ist berücksichtigt: Der neue Zweig erzeugt einen Namensknoten und setzt für den ersten Namen `firstname` und `allnames`, statt den Eintrag zu überspringen. Die Nachlese bestätigt die gemeinsame Zielregistrierung aller in `allnames` enthaltenen Namen und den direkten Lookup im Programmkontext. Nicht vollständig sichtbar sind die Fortschreibung von `count` und `allnames`, der Aufruf der Registrierung nach erfolgreichem Parsen, der abschließende Indexeintrag und die Verarbeitung des Rollentexts vor dem Resolver.",
+      "regression_risks": "Erkannte Signaturen behalten die bisherigen Regex-Gruppen und denselben Darstellungspfad. Leere Teile werden weiterhin übersprungen, jetzt ohne die frühere Warnung; dadurch entstehen aus ihnen keine Ziele. Der Diff verändert weder andere Direktiven noch die Programmkontext- und Subcommand-Auflösung. Die Bedingung für den `ValueError` bei einer Signatur ohne verwertbaren Namen ist im Ausschnitt nicht sichtbar.",
+      "counterexample": "Bei `--out=FILE, , =fallback` liefert die bestehende Aufteilung drei Teile: Die Regex trennt `--out` von `=FILE`, der leere Mittelteil wird vor der Knotenerzeugung übersprungen, und `=fallback` wird wegen des führenden Gleichheitszeichens vollständig als Name übernommen. Damit erhält der leere Teil weder einen eigenen Namensknoten noch einen Eintrag für die Zielregistrierung.",
+      "test_evidence_assessment": "Nachweisgrad: not_verified. Der QEMU-Test prüft mit `warningiserror=True`, dem exakten Signaturtext und einem Link auf eine ID dieser Signatur sowohl die gemeldete Build-Anforderung als auch die Zielauflösung. Ein Baseline-Fehlschlag bei der gemeldeten Warnung wäre sachlich zu erwarten. Der Alias-Test prüft mit beiden sichtbaren Namen und je einem Link zur gemeinsamen Signatur die Alias-Anforderung; die Baseline sollte den ungewöhnlichen Teil warnen und überspringen. Beide Reproduktionen melden FAIL/FAIL, aber die abgeschnittenen Logging-Traces zeigen weder die auslösende Meldung noch eine fehlgeschlagene Assertion. Sie belegen daher nicht, dass das Issue auf dem Patch fortbesteht. Der Invariantentest prüft die Auflösung der Namen ohne Argumente auf die richtigen Signaturen und sollte bereits auf der Baseline bestehen. Sein FAIL/FAIL ist kein Regressionsnachweis. Keiner der drei Läufe liefert eine belastbare Verhaltensbestätigung.",
+      "requirement_checks": [
+        {
+          "requirement": "Die Direktive darf `[enable=]PATTERN` nicht als fehlerhafte Optionsbeschreibung warnen und verwerfen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:46` schließt `[` am Namensanfang aus. In Z. 194–202 übernimmt der neue Nichttreffer-Zweig die vollständige Signatur als Namensknoten; der frühere Warn- und Überspringpfad ist entfernt.",
+          "critical": true
+        },
+        {
+          "requirement": "Andere nichtleere Schreibweisen außerhalb des bisherigen Musters werden ebenfalls akzeptiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:190–202` übernimmt jeden nichtleeren, getrimmten Aliasbestandteil ohne Regex-Treffer als vollständigen Namen innerhalb der bestehenden Aliasgrammatik.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein einzelner ungewöhnlicher Name nimmt denselben regulären Rückgabepfad wie ein erkannter Name.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:194–205` führt beide Zweige vor der Knotenerzeugung und dem Setzen von `firstname` und `allnames` zusammen. Das unveränderte Funktionsende weist `return firstname` in Z. 211 aus. Die konkrete `count`-Fortschreibung und die Ausnahmebedingung sind nicht abgedruckt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein ungewöhnlicher Optionsname wird als reguläres Ziel im Standard-Domain registriert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:203–205` setzt `allnames` für den einzelnen Namen; Z. 214–235 erzeugen dafür eine ID, melden das explizite Ziel und registrieren den unveränderten Namen im aktuellen Programmkontext, sofern der Registrierungszweig aufgerufen wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Der reguläre Direktivenablauf ruft für die akzeptierte Signatur die Zielregistrierung auf und erzeugt den Indexeintrag.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`sphinx/directives/__init__.py:184–190` zeigt den Parseraufruf, aber nicht den anschließenden Aufruf von `add_target_and_index()`. `sphinx/domains/std.py:237–240` zeigt den Beginn der Indexaufbereitung, nicht das abschließende Anhängen des Eintrags. Beide Bereiche sind vom Diff unberührt.",
+          "critical": true
+        },
+        {
+          "requirement": "In `--trace, [enable=]PATTERN` werden beide Namen dargestellt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:190–202` verarbeitet beide nichtleeren Bestandteile in derselben Schleife und erzeugt für beide einen Namensknoten.",
+          "critical": true
+        },
+        {
+          "requirement": "Beide Namen einer gemischten Aliasliste werden als Referenznamen derselben Definition registriert.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`sphinx/domains/std.py:233–235` bindet jeden Eintrag in `allnames` an dieselbe erste Signatur-ID. Zwischen den sichtbaren Z. 205 und 210 fehlt aber der Code, der den zweiten Alias in `allnames` aufnehmen muss.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Resolver kann `[enable=]PATTERN` im passenden Programmkontext ohne Umschreiben finden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:921–923` trimmt nur äußeren Leerraum und sucht unmittelbar nach `(progname, target)`; Z. 937–938 erzeugen bei Treffer den Link. Das entspricht dem in Z. 233–235 registrierten Namen.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine wörtliche `:option:`-Rolle liefert dem Resolver den ungewöhnlichen Zieltext.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`sphinx/domains/std.py:918–923` setzt erst beim bereits übergebenen Zieltext an. Die vorgelagerte Rollenverarbeitung ist nicht gezeigt; der gemeldete Testlauf bestätigt die durchgängige Auflösung nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Herkömmliche Formen mit Leerzeichen oder Gleichheitszeichen behalten den argumentlosen Referenznamen und getrennte Argumentdarstellung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:46,194–205` trennt weiterhin etwa `--opt args` und `--opt=value` in `--opt` und den jeweiligen Argumenttext und übernimmt `--opt` für die Namensregistrierung.",
+          "critical": true
+        },
+        {
+          "requirement": "Leere oder nach dem Trimmen leere Aliasbestandteile erzeugen keine Ziele.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:190–193` überspringt diese Bestandteile vor der Knotenerzeugung und jeder Namenszuweisung.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Alias-Trennung an Komma plus Leerzeichen bleibt erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sphinx/domains/std.py:190` verwendet unverändert `sig.split(', ')`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sphinx/domains/std.py",
+        "sphinx/directives/__init__.py"
+      ],
+      "code_context_chars": 2861,
+      "code_context_sha256": "aed7232a4349e00d35bb16ea6294f6cbf8551aca00a83108d0e37953de439eca",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sphinx/domains/std.py"
+      ],
+      "requested_code_chars": 3556,
+      "requested_code_sha256": "02ae9b1ba880a1e95de0e7c636407c79b3e6b06cf0bd2bef180db2c6c4befd58",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sphinx/domains/std.py",
+          "line": 222,
+          "reason": "Das Ende von `handle_signature()` und `add_target_and_index()` prüfen: Fortschreibung von `count` und `allnames`, Rückgabe des ersten Namens sowie Ziel- und Indexregistrierung für ungewöhnliche Namen und Aliasse."
+        },
+        {
+          "path": "sphinx/domains/std.py",
+          "line": 929,
+          "reason": "Prüfen, wie der `option`-Resolver Zieltext und Programmkontext in einen Lookup-Schlüssel überführt und ob die Schreibweise `[enable=]PATTERN` dabei erhalten bleibt."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-6a1560c01921d3aa",
+        "report_ids_in_prompt": [
+          "a1-6a1560c01921d3aa"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1958,
+        "text_sha256": "f55be1c9b7c7252b71e3f920571fc390b2028be13f1186f03ec089300c60c251",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "qemu_optionssyntax_baut_und_ist_referenzierbar",
+          "category": "reproduction",
+          "requirement": "Das konkrete Issue-Beispiel `[enable=]PATTERN` muss ohne Buildwarnung als `option`-Direktive akzeptiert werden. Eine `:option:`-Referenz mit dieser Schreibweise muss auf die dargestellte Definition zeigen; bloßes Unterdrücken der Warnung genügt nicht.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "_init__.py\", line 1844, in log\n    self.logger.log(level, msg, *args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(recor",
+          "candidate_error": "_init__.py\", line 1844, in log\n    self.logger.log(level, msg, *args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(recor",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "ungewoehnlicher_alias_bleibt_eigenes_referenzziel",
+          "category": "reproduction",
+          "requirement": "Die im Issue beanstandete Schreibweise soll auch in einer bestehenden kommagetrennten Aliasliste akzeptiert werden. In `--trace, [enable=]PATTERN` müssen beide Namen sichtbar sein und jeweils über `:option:` zur gemeinsamen Definition führen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "_init__.py\", line 1844, in log\n    self.logger.log(level, msg, *args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(recor",
+          "candidate_error": "_init__.py\", line 1844, in log\n    self.logger.log(level, msg, *args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(recor",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "konventionelle_optionen_ohne_argument_referenzieren",
+          "category": "invariant",
+          "requirement": "Bei herkömmlichen Signaturen bleibt laut Analystenbefund der Optionsname vom Argument getrennt. `:option:`-Referenzen auf `--output` und `--format` müssen daher auf die jeweiligen Definitionen `--output FILE` und `--format=TYPE` zeigen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "_init__.py\", line 1844, in log\n    self.logger.log(level, msg, *args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(recor",
+          "candidate_error": "_init__.py\", line 1844, in log\n    self.logger.log(level, msg, *args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1512, in log\n    self._log(level, msg, args, **kwargs)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1589, in _log\n    self.handle(record)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/logging/__init__.py\", line 1599, in handle\n    self.callHandlers(recor",
+          "comparison": "invalid_baseline"
+        }
+      ],
+      "image_id": "sha256:63dfc9e06aecd26d6b76eb4bda169638e26976d4318fb1baf20d6977dc6e1def",
+      "generated_tests": [
+        {
+          "name": "qemu_optionssyntax_baut_und_ist_referenzierbar",
+          "category": "reproduction",
+          "requirement": "Das konkrete Issue-Beispiel `[enable=]PATTERN` muss ohne Buildwarnung als `option`-Direktive akzeptiert werden. Eine `:option:`-Referenz mit dieser Schreibweise muss auf die dargestellte Definition zeigen; bloßes Unterdrücken der Warnung genügt nicht.",
+          "sha256": "0316be699e297f8df087dd1b7f64dadadfb65f4c2527b65b5ba3aa3d6f86102b",
+          "code": "from io import StringIO\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom docutils import nodes\nfrom sphinx import addnodes\nfrom sphinx.application import Sphinx\n\noption = '[enable=]PATTERN'\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    src = root / 'src'\n    src.mkdir()\n    (src / 'conf.py').write_text(\"project = 'Option syntax test'\\nmaster_doc = 'index'\\n\", encoding='utf-8')\n    (src / 'index.rst').write_text(\n        'Tracing\\n=======\\n\\n'\n        '.. option:: [enable=]PATTERN\\n\\n'\n        '   Immediately enable events matching *PATTERN*\\n\\n'\n        'See :option:`[enable=]PATTERN`.\\n', encoding='utf-8')\n    warnings = StringIO()\n    app = Sphinx(str(src), str(src), str(root / 'html'), str(root / 'doctrees'),\n                 'html', status=StringIO(), warning=warnings, warningiserror=True)\n    resolved = {}\n\n    def record(app, doctree, docname):\n        resolved[docname] = doctree\n\n    app.connect('doctree-resolved', record)\n    app.build(force_all=True)\n    assert app.statuscode == 0, warnings.getvalue()\n    tree = resolved['index']\n    signatures = [node for node in tree.traverse(addnodes.desc_signature)\n                  if node.astext() == option]\n    assert len(signatures) == 1, signatures\n    target_ids = signatures[0]['ids']\n    links = [node for node in tree.traverse(nodes.reference) if node.astext() == option]\n    assert any(link.get('refid') in target_ids for link in links), links\n"
+        },
+        {
+          "name": "ungewoehnlicher_alias_bleibt_eigenes_referenzziel",
+          "category": "reproduction",
+          "requirement": "Die im Issue beanstandete Schreibweise soll auch in einer bestehenden kommagetrennten Aliasliste akzeptiert werden. In `--trace, [enable=]PATTERN` müssen beide Namen sichtbar sein und jeweils über `:option:` zur gemeinsamen Definition führen.",
+          "sha256": "3d23626fc23fcd3c2b8e6a8ee08d4648762cdb480ac4e8cc2dfb7c05c39930a2",
+          "code": "from io import StringIO\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom docutils import nodes\nfrom sphinx import addnodes\nfrom sphinx.application import Sphinx\n\naliases = ('--trace', '[enable=]PATTERN')\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    src = root / 'src'\n    src.mkdir()\n    (src / 'conf.py').write_text(\"project = 'Option alias test'\\nmaster_doc = 'index'\\n\", encoding='utf-8')\n    (src / 'index.rst').write_text(\n        'Tracing\\n=======\\n\\n'\n        '.. option:: --trace, [enable=]PATTERN\\n\\n'\n        '   Enable matching trace events.\\n\\n'\n        'See :option:`--trace` and :option:`[enable=]PATTERN`.\\n', encoding='utf-8')\n    warnings = StringIO()\n    app = Sphinx(str(src), str(src), str(root / 'html'), str(root / 'doctrees'),\n                 'html', status=StringIO(), warning=warnings, warningiserror=True)\n    resolved = {}\n\n    def record(app, doctree, docname):\n        resolved[docname] = doctree\n\n    app.connect('doctree-resolved', record)\n    app.build(force_all=True)\n    assert app.statuscode == 0, warnings.getvalue()\n    tree = resolved['index']\n    signatures = [node for node in tree.traverse(addnodes.desc_signature)\n                  if all(alias in node.astext() for alias in aliases)]\n    assert len(signatures) == 1, signatures\n    target_ids = signatures[0]['ids']\n    for alias in aliases:\n        links = [node for node in tree.traverse(nodes.reference) if node.astext() == alias]\n        assert any(link.get('refid') in target_ids for link in links), (alias, links)\n"
+        },
+        {
+          "name": "konventionelle_optionen_ohne_argument_referenzieren",
+          "category": "invariant",
+          "requirement": "Bei herkömmlichen Signaturen bleibt laut Analystenbefund der Optionsname vom Argument getrennt. `:option:`-Referenzen auf `--output` und `--format` müssen daher auf die jeweiligen Definitionen `--output FILE` und `--format=TYPE` zeigen.",
+          "sha256": "338ba691dc2b5b238b6f03e14494147e3f9f313d691b8c54a901d04eff6639cc",
+          "code": "from io import StringIO\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom docutils import nodes\nfrom sphinx import addnodes\nfrom sphinx.application import Sphinx\n\nwith TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    src = root / 'src'\n    src.mkdir()\n    (src / 'conf.py').write_text(\"project = 'Standard option test'\\nmaster_doc = 'index'\\n\", encoding='utf-8')\n    (src / 'index.rst').write_text(\n        'Output\\n======\\n\\n'\n        '.. option:: --output FILE\\n\\n'\n        '   Select the output file.\\n\\n'\n        '.. option:: --format=TYPE\\n\\n'\n        '   Select the output format.\\n\\n'\n        'See :option:`--output` and :option:`--format`.\\n', encoding='utf-8')\n    warnings = StringIO()\n    app = Sphinx(str(src), str(src), str(root / 'html'), str(root / 'doctrees'),\n                 'html', status=StringIO(), warning=warnings, warningiserror=True)\n    resolved = {}\n\n    def record(app, doctree, docname):\n        resolved[docname] = doctree\n\n    app.connect('doctree-resolved', record)\n    app.build(force_all=True)\n    assert app.statuscode == 0, warnings.getvalue()\n    tree = resolved['index']\n    for name, signature in [('--output', '--output FILE'), ('--format', '--format=TYPE')]:\n        definitions = [node for node in tree.traverse(addnodes.desc_signature)\n                       if node.astext() == signature]\n        assert len(definitions) == 1, (signature, definitions)\n        links = [node for node in tree.traverse(nodes.reference) if node.astext() == name]\n        assert any(link.get('refid') in definitions[0]['ids'] for link in links), (name, links)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 2,
+      "test_plan_rationale": "Der erste Fall baut das unveränderte QEMU-Beispiel mit Warnungen als Fehlern. Er prüft außerdem, dass die Option nicht nur angezeigt wird, sondern als Referenzziel dient. Der Aliasfall prüft dieselbe ungewöhnliche Schreibweise neben einer konventionellen Option. Der Invariantentest sichert ab, dass Argumente mit Leerzeichen oder Gleichheitszeichen weiterhin nicht Teil des Referenznamens sind.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8ccc58a78f4c95e014b980473d1c0bff54567f19e06e1731a3c5a2f8858fa42c",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T200902Z_bd99b9a2",
+    "official_report_path": "results/Archiv/sphinx-doc__sphinx-8506_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sphinx-doc__sphinx-8506_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sphinx/domains/std.py b/sphinx/domains/std.py\nindex c87217c56..e748c5d0e 100644\n--- a/sphinx/domains/std.py\n+++ b/sphinx/domains/std.py\n@@ -189,14 +189,13 @@ class Cmdoption(ObjectDescription):\n         firstname = ''\n         for potential_option in sig.split(', '):\n             potential_option = potential_option.strip()\n-            m = option_desc_re.match(potential_option)\n-            if not m:\n-                logger.warning(__('Malformed option description %r, should '\n-                                  'look like \"opt\", \"-opt args\", \"--opt args\", '\n-                                  '\"/opt args\" or \"+opt args\"'), potential_option,\n-                               location=signode)\n+            if not potential_option:\n                 continue\n-            optname, args = m.groups()\n+            m = option_desc_re.match(potential_option)\n+            if m:\n+                optname, args = m.groups()\n+            else:\n+                optname, args = potential_option, ''\n             if count:\n                 signode += addnodes.desc_addname(', ', ', ')\n             signode += addnodes.desc_name(optname, optname)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 25.893,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sphinx/domains/std.py:46` schließt `option_desc_re` ein `[` am Anfang des Optionsnamens aus. Deshalb findet `Cmdoption.handle_signature()` für `[enable=]PATTERN` keinen Treffer, warnt und überspringt den Eintrag (`:186–212`). Bei einer Signatur ohne weiteren Alias folgt ein `ValueError`. `ObjectDescription.run()` zeigt dann zwar den Originaltext an, legt aber weder Ziel noch Indexeintrag an (`sphinx/directives/__init__.py:184–199`). Nur die Warnung zu entfernen würde daher nicht ausreichen.\n\n**Reparatur:** Nur `Cmdoption.handle_signature()` in `sphinx/domains/std.py` ändern. Bei einem Regex-Treffer weiterhin wie bisher Optionsname und Argumenttext trennen. Bei einem Nichttreffer einen nichtleeren, getrimmten Eintrag ohne Warnung als vollständigen Optionsnamen behandeln. Beide Fälle sollen denselben Pfad für Darstellung, `firstname` und `allnames` nutzen. So registriert `add_target_and_index()` auch `[enable=]PATTERN` als reguläres Ziel (`:214–244`). Der Resolver schlägt den Zieltext bereits direkt im jeweiligen Programmkontext nach (`:919–938`); dort ist keine Änderung nötig.\n\n**Randfälle:** Herkömmliche Angaben wie `--opt args` und `--opt=value` sollen ihren bisherigen Referenznamen `--opt` behalten. In einer Aliasliste wie `--trace, [enable=]PATTERN` sollen beide Namen sichtbar und referenzierbar sein; leere Aliasteile sollen keine Ziele erzeugen. Die bestehende Trennung an `, ` bleibt erhalten. Ob diese Zeichenfolge auch als wörtlicher Bestandteil eines einzelnen Optionsnamens unterstützt werden soll, geht aus dem Issue nicht hervor.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-6a1560c01921d3aa",
+          "status": "complete",
+          "summary_chars": 1579
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 37.547,
+        "agent": "coder",
+        "agent_message": "Updated `sphinx/domains/std.py` so `.. option:: [enable=]PATTERN` is accepted without a warning and registered as a cross-reference target under its full name. Conventional forms such as `--opt args` and `--opt=value` still use `--opt` as the reference name. Comma-separated aliases are still supported, and empty aliases do not create targets.\n\nReviewed the diff. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6a1560c01921d3aa",
+          "report_ids_in_prompt": [
+            "a1-6a1560c01921d3aa"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1958,
+          "text_sha256": "f55be1c9b7c7252b71e3f920571fc390b2028be13f1186f03ec089300c60c251",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 125.876,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch entfernt nicht nur die Warnung: `[enable=]PATTERN` wird bei einem Regex-Nichttreffer als vollständiger Optionsname an denselben Verarbeitungszweig wie herkömmliche Namen übergeben. Die nachgelesene Zielregistrierung und der Resolver sind mit diesem Namen vereinbar. Ein konkreter Fehler ist nicht belegt; die Funktion im vollständigen Build ist nicht verifiziert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6a1560c01921d3aa",
+          "report_ids_in_prompt": [
+            "a1-6a1560c01921d3aa"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1958,
+          "text_sha256": "f55be1c9b7c7252b71e3f920571fc390b2028be13f1186f03ec089300c60c251",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T20:09:02.035855+00:00"
+}

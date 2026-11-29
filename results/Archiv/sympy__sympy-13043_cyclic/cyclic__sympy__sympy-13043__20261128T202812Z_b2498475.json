@@ -1,0 +1,783 @@
+{
+  "run_id": "20261128T202812Z_b2498475",
+  "timestamp_utc": "2026-11-28T20:28:12.974954+00:00",
+  "architecture": "cyclic",
+  "instance_id": "sympy__sympy-13043",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "a3389a25ec84d36f5cf04a4f2562d820f131db64",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 198303,
+    "output_tokens": 9634,
+    "total_tokens": 207937,
+    "model_calls": 49,
+    "duration_seconds": 199.68,
+    "agent_duration_seconds": 4.629,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 819,
+        "output_tokens": 53
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1092,
+        "output_tokens": 100
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4199,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5637,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6823,
+        "output_tokens": 72
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4945,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4039,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4743,
+        "output_tokens": 84
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4733,
+        "output_tokens": 54
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4269,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4199,
+        "output_tokens": 117
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3547,
+        "output_tokens": 117
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3645,
+        "output_tokens": 84
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2775,
+        "output_tokens": 89
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2815,
+        "output_tokens": 104
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3214,
+        "output_tokens": 497
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1703,
+        "output_tokens": 100
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3793,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4007,
+        "output_tokens": 84
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5607,
+        "output_tokens": 223
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4355,
+        "output_tokens": 113
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6441,
+        "output_tokens": 246
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5881,
+        "output_tokens": 176
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6991,
+        "output_tokens": 148
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5211,
+        "output_tokens": 364
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4386,
+        "output_tokens": 101
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3927,
+        "output_tokens": 186
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4479,
+        "output_tokens": 84
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4526,
+        "output_tokens": 436
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3516,
+        "output_tokens": 144
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4835,
+        "output_tokens": 85
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4468,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4210,
+        "output_tokens": 253
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2213,
+        "output_tokens": 100
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3495,
+        "output_tokens": 65
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3925,
+        "output_tokens": 53
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3733,
+        "output_tokens": 98
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3461,
+        "output_tokens": 86
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4825,
+        "output_tokens": 114
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5353,
+        "output_tokens": 368
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4682,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3325,
+        "output_tokens": 244
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2837,
+        "output_tokens": 56
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2637,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2548,
+        "output_tokens": 32
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2339,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2774,
+        "output_tokens": 162
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2797,
+        "output_tokens": 830
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7529,
+        "output_tokens": 2412
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 15919,
+      "read_file": 93775,
+      "apply_patch": 519,
+      "replace_text": 340,
+      "get_git_diff": 4148
+    },
+    "tool_calls": 90,
+    "tool_calls_by_name": {
+      "search_code": 31,
+      "read_file": 48,
+      "apply_patch": 3,
+      "replace_text": 5,
+      "get_git_diff": 3
+    },
+    "failed_tool_calls": 7,
+    "failed_tool_calls_by_name": {
+      "search_code": 3,
+      "apply_patch": 3,
+      "get_git_diff": 1
+    },
+    "patch_attempts": 8,
+    "failed_patch_attempts": 3,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: sympy/integrals/intpoly.py:14\nerror: sympy/integrals/intpoly.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 20\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 61494,
+        "output_tokens": 1961,
+        "model_calls": 16
+      },
+      "coder": {
+        "input_tokens": 126483,
+        "output_tokens": 4431,
+        "model_calls": 31
+      },
+      "test_designer": {
+        "input_tokens": 2797,
+        "output_tokens": 830,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 7529,
+        "output_tokens": 2412,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Bei symbolischen Summen übernimmt decompose(..., separate=True) nicht mehr die Reihenfolge von expr.args, sondern sortiert die Summanden mit Basic.compare. Der Patch erhält dabei den Listen-Rückgabetyp und alle Summanden. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Das Issue lässt eine feste Sortierung oder eine ungeordnete Menge zu. Der Patch wählt eine dokumentierte strukturelle Sortierung und beschränkt die funktionale Änderung auf separate=True. Der alte Rückgabepfad list(poly_dict.values()) war bei symbolischen Summen nicht die Ursache: Der Add-Zweig gab bereits vorher eine Liste in Argumentreihenfolge zurück.",
+      "analyst_constraints": "Die zentralen Warnungen sind berücksichtigt: Gleichgradige Terme werden im separaten Modus nicht zusammengefasst, Konstanten bleiben erhalten, und der Standardmodus gruppiert weiterhin nach Grad. Basic.compare statt as_ordered_terms() ist keine Abweichung vom Issue, das keine bestimmte Sortierregel vorgibt. Wie der max_degree-Aufrufer die Liste genau verarbeitet, ist im gelieferten Produktionsausschnitt nicht sichtbar.",
+      "regression_risks": "Aufrufer, die sich auf die bisherige, nicht zugesicherte Listenposition verlassen, können eine andere Reihenfolge sehen; das ist die beabsichtigte Änderung. Die Sympifizierung bleibt vor der Verzweigung. Der frühe Rücksprung überspringt im separaten Modus auch bisherige Gradberechnungen, sodass außerhalb der dokumentierten Polynomeingaben frühere Fehler aus diesen Berechnungen entfallen können. Der Standardmodus behält seinen Kontrollfluss und Rückgabecontainer.",
+      "counterexample": "Bei Add(x, x, -2*x, evaluate=False) sortiert Zeile 564 die drei vorhandenen Argumente, ohne die Summe neu auszuwerten. Die beiden Vorkommen von x und der Term -2*x bleiben daher als drei Listeneinträge erhalten; weder eine Mengenbildung noch eine Zusammenfassung nach Grad findet statt.",
+      "test_evidence_assessment": "reproduction_improved für den geprüften Fall. Der Reproduktionstest prüft mit zwei unausgewerteten Permutationen sowohl den vollständigen Summandenbestand einschließlich Konstante und gleichgradiger Terme als auch identische Rückgaben. FAIL auf der Basis ist plausibel, weil der alte Add-Zweig die Argumentreihenfolge übernimmt; PASS auf dem Patch stützt die Reparatur für dieses Beispiel. Der konkrete Baseline-Assertionfehler ist im gekürzten Protokoll nicht sichtbar. Die Aussage des Testplans zur Typneutralität gilt nur eingeschränkt: Counter akzeptiert zwar Mengen, würde aber bei mehrfach vorkommenden Summanden deren verlorene Vielfachheit beanstanden; die konkreten Testterme sind alle verschieden. Der Gradgruppierungstest prüft Dictionary-Typ und exakten Inhalt inklusive Grad null; PASS/PASS belegt nur diese bereits vorhandene Invariante. Der Einzeltermtest prüft für Monom, Konstante und Null Inhalt und Anzahl nach list(result), aber nicht den ursprünglichen Container-Typ; auch sein PASS/PASS ist kein Reparaturnachweis. Es wurden keine offiziellen SWE-bench-Tests berichtet.",
+      "requirement_checks": [
+        {
+          "requirement": "Dieselben Summanden dürfen im Modus separate=True nicht allein aufgrund ihrer Argumentreihenfolge in unterschiedlicher Reihenfolge zurückgegeben werden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:562–565 sortiert symbolische Add-Argumente explizit mit cmp_to_key(Basic.compare); der verbleibende Pfad liefert nur einen Eintrag.",
+          "critical": true
+        },
+        {
+          "requirement": "Der separate Modus behält eine Liste als Rückgabecontainer.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:564 verwendet sorted(), Zeile 565 ein Listenliteral.",
+          "critical": true
+        },
+        {
+          "requirement": "Verschiedene Summanden desselben Grades bleiben separate Listeneinträge.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:562–565 sortiert expr.args direkt; die Gradgruppierung in Zeilen 571–579 liegt hinter diesem Rücksprung.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein konstanter Summand in einer symbolischen Summe bleibt erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:563–564 prüft is_number am Gesamtausdruck und sortiert dessen sämtliche Argumente ohne Filter.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Einzelmonom, eine reine Konstante und Null ergeben jeweils eine einelementige Liste mit dem sympifizierten Ausdruck.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:561–565 sympifiziert zuerst und gibt für diese Eingaben [expr] zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Standardmodus gibt weiterhin ein Dictionary mit nach Gesamtgrad gruppierten Ausdrücken zurück.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:567–579 behält die Gradberechnung und Zusammenfassung bei; der Diff zeigt den unveränderten Grad-null-Zweig und die Dictionary-Rückgabe an Zeile 595.",
+          "critical": true
+        },
+        {
+          "requirement": "Der separate Modus benötigt keine Gradberechnung, um die Summanden zu sortieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:562–565 kehrt vor dem Aufbau des Dictionarys und vor degree_list in Zeile 573 zurück.",
+          "critical": false
+        },
+        {
+          "requirement": "Die gewählte Sortierregel ist im Docstring angegeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/integrals/intpoly.py:549–550 benennt Basic.compare, entsprechend dem Aufruf in Zeile 564.",
+          "critical": false
+        },
+        {
+          "requirement": "Die im Docstring gezeigte Listenreihenfolge entspricht der strukturellen Sortierung.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "sympy/integrals/intpoly.py:558–559 behält die bisherige Beispielausgabe bei. Die genaue Klassenreihenfolge des Comparators ist nicht im Ausschnitt gezeigt, und der Reproduktionstest prüft keine konkrete Reihenfolge.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Sortierung ändert für den max_degree-Aufrufer keine positionsabhängige Bedeutung der Listeneinträge.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Analyst verweist auf sympy/integrals/intpoly.py:75–93; dieser Pfad fehlt im Produktionsausschnitt. Zeile 564 erhält die Listeneinträge, zeigt aber nicht, wie der Aufrufer sie konsumiert.",
+          "critical": false
+        },
+        {
+          "requirement": "Als Sortiermethode soll zwingend as_ordered_terms() eingesetzt werden.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Der Analyst bezeichnet die kanonische Termreihenfolge als Vorschlag. Das Issue fordert keinen bestimmten Comparator; sympy/integrals/intpoly.py:549–550 und 564 dokumentieren und verwenden stattdessen Basic.compare.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Patch bleibt auf sympy/integrals/intpoly.py beschränkt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ändert nur sympy/integrals/intpoly.py: den Import in Zeile 16 sowie den Docstring und die Implementierung von decompose.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/integrals/intpoly.py"
+      ],
+      "code_context_chars": 5551,
+      "code_context_sha256": "5ba06d1d62db4207632534b6319051434dd063848fe52eee563caf93f96edce9",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-a34c7999f0b44ff1",
+        "report_ids_in_prompt": [
+          "a1-a34c7999f0b44ff1"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1949,
+        "text_sha256": "4eb9a72fdece9b8bd0363f8b0e423c55d41a369a0594dc02f4f70f88e7f2f602",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "separate_ist_unabhaengig_von_summandenreihenfolge",
+          "category": "reproduction",
+          "requirement": "Dieselben Summanden müssen unabhängig von ihrer Eingabereihenfolge dasselbe Ergebnis liefern: entweder in einer festen Reihenfolge oder als ungeordnete Menge. Gleichgradige Terme bleiben einzeln erhalten, und der konstante Summand bleibt enthalten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "improved"
+        },
+        {
+          "name": "standardmodus_gruppiert_nach_gesamtgrad",
+          "category": "invariant",
+          "requirement": "Ohne separate=True liefert decompose weiterhin ein Dictionary, das gleichgradige Monome zusammenfasst und die Konstante dem Grad null zuordnet.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "preserved"
+        },
+        {
+          "name": "separate_erhaelt_einzelterme_und_null",
+          "category": "invariant",
+          "requirement": "Ein einzelnes Monom, eine reine Konstante und Null werden im Modus separate=True jeweils als genau ein unveränderter Term zurückgegeben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "candidate_error": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:1a43ce8aba21d1a05164e5ea83759963e3ce896a54ebb3db77988eaeaf51d9a3",
+      "generated_tests": [
+        {
+          "name": "separate_ist_unabhaengig_von_summandenreihenfolge",
+          "category": "reproduction",
+          "requirement": "Dieselben Summanden müssen unabhängig von ihrer Eingabereihenfolge dasselbe Ergebnis liefern: entweder in einer festen Reihenfolge oder als ungeordnete Menge. Gleichgradige Terme bleiben einzeln erhalten, und der konstante Summand bleibt enthalten.",
+          "sha256": "0002379ac389ca74867993cb7cfc7f0225954ebea3244366e7347563365d08d6",
+          "code": "from collections import Counter\n\nfrom sympy import Add, S\nfrom sympy.abc import x, y\nfrom sympy.integrals.intpoly import decompose\n\nterms = (x, y, x**2, S(7))\nfirst = Add(*terms, evaluate=False)\nsecond = Add(*reversed(terms), evaluate=False)\n\nleft = decompose(first, separate=True)\nright = decompose(second, separate=True)\nassert Counter(left) == Counter(terms), left\nassert Counter(right) == Counter(terms), right\nassert left == right, (left, right)\n"
+        },
+        {
+          "name": "standardmodus_gruppiert_nach_gesamtgrad",
+          "category": "invariant",
+          "requirement": "Ohne separate=True liefert decompose weiterhin ein Dictionary, das gleichgradige Monome zusammenfasst und die Konstante dem Grad null zuordnet.",
+          "sha256": "c87f63b57e3cc7ab631fe846e1064042ac6f672f85323736cdae52b9b3b5af76",
+          "code": "from sympy import S\nfrom sympy.abc import x, y\nfrom sympy.integrals.intpoly import decompose\n\nresult = decompose(x**2 + x*y + x + y + 7)\nassert isinstance(result, dict), result\nassert result == {0: S(7), 1: x + y, 2: x**2 + x*y}, result\n"
+        },
+        {
+          "name": "separate_erhaelt_einzelterme_und_null",
+          "category": "invariant",
+          "requirement": "Ein einzelnes Monom, eine reine Konstante und Null werden im Modus separate=True jeweils als genau ein unveränderter Term zurückgegeben.",
+          "sha256": "3b180d167d285a984cba059fd8841c597f96a7abce8a82de9b7227611de5f65f",
+          "code": "from sympy import S\nfrom sympy.abc import x, y\nfrom sympy.integrals.intpoly import decompose\n\nfor term in (3*x**2*y, S(7), S.Zero):\n    result = decompose(term, separate=True)\n    assert list(result) == [term], (term, result)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Bei Summen übernimmt die Baseline im Modus separate=True laut Analystenbefund die Reihenfolge von expr.args. Zwei mit evaluate=False erzeugte Permutationen desselben Polynoms machen das ohne Änderungen am SymPy-Kern überprüfbar. Das Issue lässt sowohl eine feste Sortierung als auch eine ungeordnete Menge zu; der Reproduktionstest schreibt deshalb weder einen Sortierschlüssel noch einen konkreten Rückgabetyp vor. Die Invarianten sichern die Gradgruppierung im Standardmodus und den Erhalt einzelner Terme ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "41e0aa49903a45e6a77b169340eae8bbaef96dd393b96016c4c11239e6f77ec7",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T203133Z_b008895d",
+    "official_report_path": "results/Archiv/sympy__sympy-13043_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-13043_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py\nindex fc72bd206f..2759d9f27f 100644\n--- a/sympy/integrals/intpoly.py\n+++ b/sympy/integrals/intpoly.py\n@@ -13,7 +13,7 @@\n \n from functools import cmp_to_key\n \n-from sympy.core import S, diff, Expr, Symbol\n+from sympy.core import S, diff, Basic, Expr, Symbol\n \n from sympy.geometry import Segment2D, Polygon, Point\n from sympy.abc import x, y\n@@ -546,9 +546,9 @@ def decompose(expr, separate=False):\n \n     Optional Parameters :\n \n-    separate : If True then simply return a list of the constituent monomials\n-               If not then break up the polynomial into constituent homogeneous\n-               polynomials.\n+    separate : If True, return a list of the constituent monomials sorted\n+               by SymPy's structural comparison (``Basic.compare``).\n+               Otherwise, group the monomials into homogeneous polynomials.\n     Examples\n     ========\n     >>> from sympy.abc import x, y\n@@ -559,8 +559,12 @@ def decompose(expr, separate=False):\n     [x, y, x**2, y**5, x*y, x**3*y**2]\n     \"\"\"\n     expr = S(expr)\n-    poly_dict = {}\n+    if separate:\n+        if isinstance(expr, Expr) and not expr.is_number and expr.is_Add:\n+            return sorted(expr.args, key=cmp_to_key(Basic.compare))\n+        return [expr]\n \n+    poly_dict = {}\n     if isinstance(expr, Expr) and not expr.is_number:\n         if expr.is_Symbol:\n             poly_dict[1] = expr\n@@ -568,15 +572,11 @@ def decompose(expr, separate=False):\n             symbols = expr.atoms(Symbol)\n             degrees = [(sum(degree_list(monom, *symbols)), monom)\n                        for monom in expr.args]\n-            if separate:\n-                return [monom[1] for monom in degrees]\n-            else:\n-                for monom in degrees:\n-                    degree, term = monom\n-                    if poly_dict.get(degree):\n-                        poly_dict[degree] += term\n-                    else:\n-                        poly_dict[degree] = term\n+            for degree, term in degrees:\n+                if poly_dict.get(degree):\n+                    poly_dict[degree] += term\n+                else:\n+                    poly_dict[degree] = term\n         elif expr.is_Pow:\n             _, degree = expr.args\n             poly_dict[degree] = expr\n@@ -592,8 +592,6 @@ def decompose(expr, separate=False):\n     else:\n         poly_dict[0] = expr\n \n-    if separate:\n-        return list(poly_dict.values())\n     return poly_dict\n \n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 49.101,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sympy/integrals/intpoly.py`, `decompose()`, entsteht die instabile Reihenfolge bei Summen: Der `Add`-Zweig übernimmt `expr.args` und gibt bei `separate=True` die Terme in genau dieser Reihenfolge zurück (Z. 567–572). Der im Issue genannte Rückgabepfad `list(poly_dict.values())` (Z. 595–596) wird für Summen gar nicht erreicht. Bei den übrigen Eingaben enthält das Dictionary nur einen Eintrag, dessen Reihenfolge unerheblich ist.\n\n**Verwendung:** `polytope_integrate()` ruft `decompose(..., separate=True)` im `max_degree`-Pfad auf, um die Beiträge der einzelnen Monome zu summieren (Z. 75–93). Es liest keine Listenpositionen aus. Das Dictionary aus dem Standardmodus ist kein gleichwertiger Ersatz: Es fasst Terme gleichen Grades zusammen, während dieser Aufrufer sie einzeln verarbeitet.\n\n**Reparatur:** Nur `sympy/integrals/intpoly.py` ändern. Den dokumentierten Listen-Rückgabetyp beibehalten und im `Add`-Zweig bei `separate=True` direkt `expr.as_ordered_terms()` zurückgeben, bevor die für diesen Modus ungenutzten Grade berechnet werden. Die Sortierregel dokumentieren und die erwartete Ausgabe im Docstring daran anpassen. Der Standardmodus `separate=False` bleibt unverändert. Das Issue gibt keine bestimmte Sortierregel vor; die kanonische SymPy-Termreihenfolge ist hier ein Vorschlag, keine bestehende Zusage.\n\n**Randfälle:** Gleichgradige Terme wie `x` und `y` müssen separat bleiben; ein konstanter Summand darf nicht verloren gehen. Ein Einzelmonom, eine reine Konstante und `0` sollen weiterhin jeweils eine einelementige Liste liefern.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-a34c7999f0b44ff1",
+          "status": "complete",
+          "summary_chars": 1570
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 154.241,
+        "agent": "coder",
+        "agent_message": "`decompose(..., separate=True)` now returns a deterministically ordered list in `sympy/integrals/intpoly.py`, using SymPy’s structural comparison rather than relying on the order of `expr.args`. Terms of the same degree remain separate, constant summands are preserved, and a single monomial, a constant, or zero still returns a one-element list.\n\nThe default `separate=False` behavior is unchanged: it groups terms by degree. `polytope_integrate()` uses the separate list to sum individual monomial contributions and does not depend on their positions. The docstring now describes the ordering and shows it in the example.\n\nNo tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "read_file",
+          "search_code",
+          "get_git_diff",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "get_git_diff",
+          "read_file"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a34c7999f0b44ff1",
+          "report_ids_in_prompt": [
+            "a1-a34c7999f0b44ff1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1949,
+          "text_sha256": "4eb9a72fdece9b8bd0363f8b0e423c55d41a369a0594dc02f4f70f88e7f2f602",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 199.679,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Bei symbolischen Summen übernimmt decompose(..., separate=True) nicht mehr die Reihenfolge von expr.args, sondern sortiert die Summanden mit Basic.compare. Der Patch erhält dabei den Listen-Rückgabetyp und alle Summanden. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-a34c7999f0b44ff1",
+          "report_ids_in_prompt": [
+            "a1-a34c7999f0b44ff1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1949,
+          "text_sha256": "4eb9a72fdece9b8bd0363f8b0e423c55d41a369a0594dc02f4f70f88e7f2f602",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T20:31:33.451127+00:00"
+}
