@@ -1,0 +1,522 @@
+{
+  "run_id": "20261128T165051Z_11c66ff9",
+  "timestamp_utc": "2026-11-28T16:50:51.728864+00:00",
+  "architecture": "sequential",
+  "instance_id": "pytest-dev__pytest-5221",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "4a2fdce62b73944030cff9b3e52862868ca9584d",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 60187,
+    "output_tokens": 5796,
+    "total_tokens": 65983,
+    "model_calls": 19,
+    "duration_seconds": 106.038,
+    "agent_duration_seconds": 1.901,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 770,
+        "output_tokens": 57
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 883,
+        "output_tokens": 83
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2039,
+        "output_tokens": 65
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3264,
+        "output_tokens": 130
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4627,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4308,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3814,
+        "output_tokens": 67
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3437,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3697,
+        "output_tokens": 135
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3292,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3768,
+        "output_tokens": 135
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4074,
+        "output_tokens": 443
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1639,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2384,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3325,
+        "output_tokens": 189
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3540,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3038,
+        "output_tokens": 81
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2259,
+        "output_tokens": 2052
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6029,
+        "output_tokens": 1811
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 6350,
+      "read_file": 34403,
+      "replace_text": 63,
+      "get_git_diff": 774
+    },
+    "tool_calls": 37,
+    "tool_calls_by_name": {
+      "search_code": 17,
+      "read_file": 18,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 37973,
+        "output_tokens": 1534,
+        "model_calls": 12
+      },
+      "coder": {
+        "input_tokens": 13926,
+        "output_tokens": 399,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2259,
+        "output_tokens": 2052,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6029,
+        "output_tokens": 1811,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch zeigt den in der Fixture-Definition gespeicherten Scope für Nicht-`function`-Fixtures sowohl in der normalen als auch in der ausführlichen Liste an. `function` bleibt als Standard ohne Zusatz. Für `module` und `session` ist die Verbesserung in beiden Ausgabemodi durch die bereitgestellte Reproduktion belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die Kopfzeile von `pytest --fixtures`. Das Issue schreibt weder ein Format noch eine ausdrückliche Kennzeichnung des Standardscopes vor. Ein fehlender Zusatz steht im Patch für `function`; diese Konvention wird in der Ausgabe nicht erklärt, erhält aber die bisherigen Kopfzeilen für diesen Scope.",
+      "analyst_constraints": "Die wesentlichen Analystenwarnungen sind berücksichtigt: Der Filter für private Namen greift vor der Formatierung, der ausführliche Modus behält den Quellort, und die Änderung betrifft weder die Auswahl der Einträge noch `--fixtures-per-test`. Die zitierte Stelle in `fixtures.py` zeigt dagegen Fixture-Teardown statt Scope-Validierung; die behauptete Validierungsstelle und die konkrete `tmpdir`-Testassertion sind mit dem vorliegenden Code nicht unabhängig bestätigt.",
+      "regression_risks": "Bei Nicht-`function`-Fixtures ändert sich die Kopfzeile absichtlich; Verbraucher, die dort exakt den bisherigen Text erwarten, können betroffen sein. Sortierung, Modulgruppierung, Sichtbarkeitsfilter und Docstring-Ausgabe liegen außerhalb der Formatänderung. Für `function` bleibt die Kopfzeile in beiden Modi unverändert.",
+      "counterexample": "Gedanklich geprüft: Eine private Fixture mit explizitem `scope=\"function\"` wird ohne `-v` bereits in `src/_pytest/python.py:1343–1344` übersprungen. Mit `-v` bleibt ihr Name ohne Scope-Zusatz, der Quellort wird aber an Zeile 1349 angehängt. Eine private Fixture mit implizitem `function`-Scope nimmt bei demselben gespeicherten Scope denselben Pfad.",
+      "test_evidence_assessment": "reproduction_improved: Der Reproduktionstest verlangt für jede der beiden eindeutigen Fixture-Kopfzeilen den jeweils richtigen Scope und schließt den jeweils anderen aus. Er entfernt zuvor den Quellort, sodass dessen Text nicht als Scope zählt, und verlangt kein bestimmtes Klammerformat. Das Baseline-FAIL beruht auf den erwarteten fehlenden Angaben in beiden Modi; der Patch besteht dieselben Assertions. Der Invariantentest ist PASS/PASS: Er prüft, dass die private Kopfzeile nur mit `-v` erscheint und dann einen Quellort sowie unmittelbar danach den Docstring hat. Er prüft keinen Scope-Zusatz für private Fixtures und belegt daher nur die erhaltene Invariante. `class`, `package` und `function` wurden in diesen Fällen nicht geprüft. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "`pytest --fixtures` ordnet den Scope der jeweiligen Fixture in ihrer Kopfzeile zu.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1337,1345–1350` verwendet den Namen und den gespeicherten Scope desselben Eintrags. Jeder Nicht-`function`-Wert wird ausgegeben; `function` bleibt als Standard implizit.",
+          "critical": true
+        },
+        {
+          "requirement": "`pytest --fixtures -v` zeigt denselben Scope-Zusatz wie der normale Modus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1345–1350` bildet den Scope-Zusatz vor der Verzweigung für `-v`; diese ergänzt nur den Quellort.",
+          "critical": true
+        },
+        {
+          "requirement": "Der vorhandene Scope wird zur Anzeige verwendet, ohne die Scope-Validierung zu ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1346–1347` liest `fixturedef.scope` lediglich. Der Diff ändert keine Fixture-Definition oder Validierung; die vom Analysten zitierte Konstruktorstelle selbst ist nicht sichtbar.",
+          "critical": false
+        },
+        {
+          "requirement": "`class`, `module`, `package` und `session` erhalten einen sichtbaren Zusatz.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1346–1347` schließt nur `function` aus und setzt jeden anderen gespeicherten Scope direkt ein.",
+          "critical": true
+        },
+        {
+          "requirement": "Expliziter und impliziter `function`-Scope bleiben bei gleichem gespeichertem Scope gleichermaßen unmarkiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1345–1349` prüft nur den gespeicherten Wert `function`, nicht die Art seiner Deklaration, und erhält dafür das bisherige Kopfzeilenformat.",
+          "critical": false
+        },
+        {
+          "requirement": "Private Fixtures bleiben ohne `-v` verborgen und folgen mit `-v` denselben Scope-Regeln wie öffentliche Fixtures.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1343–1347` überspringt private Namen vor der Formatierung nur bei `verbose <= 0`; andernfalls verwendet der Code die gemeinsame Formatierung.",
+          "critical": false
+        },
+        {
+          "requirement": "Sortierung und Modulgruppierung der Fixture-Liste bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1335–1342` sortiert und gruppiert die vorhandenen Einträge wie bisher, bevor die geänderte Kopfzeile gebildet wird.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Deduplizierung wird nicht verändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `src/_pytest/python.py:1345–1350` ändert nur die Ausgabe eines bereits ausgewählten Eintrags, nicht die vorgelagerte Erstellung von `available` oder die Iteration darüber.",
+          "critical": false
+        },
+        {
+          "requirement": "Der ausführliche Modus behält den bisherigen Quellort.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1348–1349` hängt weiterhin exakt den Trenner ` -- ` und denselben Wert `bestrel` an.",
+          "critical": false
+        },
+        {
+          "requirement": "Docstrings und der Hinweis auf fehlende Dokumentation bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/python.py:1351–1356` ermittelt weiterhin den Quellort und verwendet unverändert `write_docstring` beziehungsweise den bisherigen Ersatzhinweis.",
+          "critical": false
+        },
+        {
+          "requirement": "`--fixtures-per-test` und andere Ausgabepfade bleiben unangetastet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk liegt in `_showfixtures_main` in `src/_pytest/python.py`; `showfixtures` delegiert an diese Funktion (1297–1300). Kein anderer Ausgabepfad wird im Diff geändert.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/python.py",
+        "src/_pytest/fixtures.py"
+      ],
+      "code_context_chars": 2535,
+      "code_context_sha256": "48b2271ab01b6d00184b3c2b6f7e41e108c1126faf0d69f8300142e2c9cdc942",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-75a30e7bbcd99d75",
+        "report_ids_in_prompt": [
+          "a1-75a30e7bbcd99d75"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1932,
+        "text_sha256": "2db0394c7879d595f772c8a7dc9211e50b5343eb7d840325ca2eb48b9b559a7b",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "fixture_liste_zeigt_jeweils_deklarierten_scope",
+          "category": "reproduction",
+          "requirement": "`pytest --fixtures` soll den Scope einer Fixture ohne Blick in den Quellcode erkennen lassen. Bei zwei öffentlichen Fixtures mit unterschiedlichen Scopes muss die jeweilige Kopfzeile `module` beziehungsweise `session` zuordnen, auch wenn `-v` aktiv ist.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-c1sviqpc/check.py\", line 50, in <module>\n    assert not mismatches, mismatches\nAssertionError: [([], 'module', 'fixture_probe_alpha'), ([], 'session', 'fixture_probe_beta'), (['-v'], 'module', 'fixture_probe_alpha -- /tmp/tmpi542o808/test_scope_listing.py:4'), (['-v'], 'session', 'fixture_probe_beta -- /tmp/tmpi542o808/test_scope_listing.py:8')]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "private_fixture_nur_verbose_mit_quellort_und_docstring",
+          "category": "invariant",
+          "requirement": "Der Baseline-Code überspringt private Fixtures ohne `-v`. Mit `-v` bleibt eine private Fixture zusammen mit ihrem Quellort und ihrem Docstring sichtbar; ein zusätzlicher Scope-Hinweis ist dabei zulässig.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:547472f1933751a67623599dae697188232c9712a46ab66fb69330f88b911e5a",
+      "generated_tests": [
+        {
+          "name": "fixture_liste_zeigt_jeweils_deklarierten_scope",
+          "category": "reproduction",
+          "requirement": "`pytest --fixtures` soll den Scope einer Fixture ohne Blick in den Quellcode erkennen lassen. Bei zwei öffentlichen Fixtures mit unterschiedlichen Scopes muss die jeweilige Kopfzeile `module` beziehungsweise `session` zuordnen, auch wenn `-v` aktiv ist.",
+          "sha256": "fd81cf19595136b79113d7ad4adfdc91cab48623698d11a247abfe8175b057a9",
+          "code": "import os\nimport re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as directory:\n    root = Path(directory)\n    config = root / 'pytest.ini'\n    config.write_text('[pytest]\\n', encoding='ascii')\n    source = root / 'test_scope_listing.py'\n    source.write_text(\n        'import pytest\\n'\n        '\\n'\n        '@pytest.fixture(scope=\"module\")\\n'\n        'def fixture_probe_alpha():\\n'\n        '    return 1\\n'\n        '\\n'\n        '@pytest.fixture(scope=\"session\")\\n'\n        'def fixture_probe_beta():\\n'\n        '    return 2\\n'\n        '\\n'\n        'def test_consumer(fixture_probe_alpha, fixture_probe_beta):\\n'\n        '    assert fixture_probe_alpha + fixture_probe_beta == 3\\n',\n        encoding='ascii',\n    )\n    env = os.environ.copy()\n    env['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\n    env.pop('PYTEST_ADDOPTS', None)\n    env.pop('PYTEST_PLUGINS', None)\n    command = [sys.executable, '-m', 'pytest', '--fixtures', '--color=no',\n               '-c', str(config), '--confcutdir', directory]\n    mismatches = []\n    for flags in ([], ['-v']):\n        result = subprocess.run(command + flags + [str(source)], env=env,\n                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                universal_newlines=True)\n        assert result.returncode == 0, (result.stdout, result.stderr)\n        for name, expected, other in (\n            ('fixture_probe_alpha', 'module', 'session'),\n            ('fixture_probe_beta', 'session', 'module'),\n        ):\n            headers = [line for line in result.stdout.splitlines()\n                       if re.match(re.escape(name) + r'\\b', line)]\n            assert len(headers) == 1, (name, headers, result.stdout)\n            label = re.sub(r'\\S*test_scope_listing\\.py:\\d+', '', headers[0][len(name):])\n            if not re.search(r'\\b' + expected + r'\\b', label, re.IGNORECASE) or re.search(r'\\b' + other + r'\\b', label, re.IGNORECASE):\n                mismatches.append((flags, expected, headers[0]))\n    assert not mismatches, mismatches"
+        },
+        {
+          "name": "private_fixture_nur_verbose_mit_quellort_und_docstring",
+          "category": "invariant",
+          "requirement": "Der Baseline-Code überspringt private Fixtures ohne `-v`. Mit `-v` bleibt eine private Fixture zusammen mit ihrem Quellort und ihrem Docstring sichtbar; ein zusätzlicher Scope-Hinweis ist dabei zulässig.",
+          "sha256": "c2a35fb03d868c1bc0c0be75aae1b05a32792a613c27a76ebff02c6fd03e050c",
+          "code": "import os\nimport re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as directory:\n    root = Path(directory)\n    config = root / 'pytest.ini'\n    config.write_text('[pytest]\\n', encoding='ascii')\n    source = root / 'test_private_listing.py'\n    source.write_text(\n        'import pytest\\n'\n        '\\n'\n        '@pytest.fixture(scope=\"module\")\\n'\n        'def _fixture_visibility_probe():\\n'\n        '    \"\"\"Documentation for the private listing probe.\"\"\"\\n'\n        '    return 7\\n'\n        '\\n'\n        'def test_consumer(_fixture_visibility_probe):\\n'\n        '    assert _fixture_visibility_probe == 7\\n',\n        encoding='ascii',\n    )\n    env = os.environ.copy()\n    env['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\n    env.pop('PYTEST_ADDOPTS', None)\n    env.pop('PYTEST_PLUGINS', None)\n    command = [sys.executable, '-m', 'pytest', '--fixtures', '--color=no',\n               '-c', str(config), '--confcutdir', directory]\n    for verbose in (False, True):\n        flags = ['-v'] if verbose else []\n        result = subprocess.run(command + flags + [str(source)], env=env,\n                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                                universal_newlines=True)\n        assert result.returncode == 0, (result.stdout, result.stderr)\n        lines = result.stdout.splitlines()\n        matches = [i for i, line in enumerate(lines)\n                   if re.match(r'_fixture_visibility_probe\\b', line)]\n        if not verbose:\n            assert not matches, result.stdout\n        else:\n            assert len(matches) == 1, result.stdout\n            index = matches[0]\n            assert re.search(r'test_private_listing\\.py:\\d+\\b', lines[index]), lines[index]\n            assert lines[index + 1:index + 2] == [\n                '    Documentation for the private listing probe.'\n            ], result.stdout"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Reproduktion prüft zwei unterschiedlich deklarierte Scopes in der normalen und der ausführlichen Fixture-Liste. Auf der Baseline fehlen beide Scope-Angaben in den Kopfzeilen. Der Test schreibt weder eckige Klammern noch eine Darstellung des nicht ausdrücklich geregelten `function`-Scopes vor. Der Invariantentest sichert den bestehenden Sichtbarkeitsfilter sowie Quellort und Docstring für eine private Fixture ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "7757789a50241137ed7228f2ffefc2eb41894ac79ce25871635a53d05a3caf23",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T165238Z_140c6d7d",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-5221_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-5221_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/src/_pytest/python.py b/src/_pytest/python.py\nindex 377357846..f01b06b28 100644\n--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -1342,10 +1342,11 @@ def _showfixtures_main(config, session):\n                 currentmodule = module\n         if verbose <= 0 and argname[0] == \"_\":\n             continue\n+        funcargspec = argname\n+        if fixturedef.scope != \"function\":\n+            funcargspec += \" [%s]\" % fixturedef.scope\n         if verbose > 0:\n-            funcargspec = \"%s -- %s\" % (argname, bestrel)\n-        else:\n-            funcargspec = argname\n+            funcargspec += \" -- %s\" % bestrel\n         tw.line(funcargspec, green=True)\n         loc = getlocation(fixturedef.func, curdir)\n         doc = fixturedef.func.__doc__ or \"\"\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 39.152,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `pytest --fixtures` läuft über `_showfixtures_main()` in `src/_pytest/python.py:1303–1353`. Dort liegt für jeden Eintrag bereits das `FixtureDef` vor, aber die Kopfzeile verwendet nur den Fixture-Namen und bei `-v` zusätzlich den Quellpfad. Der Scope ist in `FixtureDef.__init__()` (`src/_pytest/fixtures.py:800–816`) bereits validiert und als `fixturedef.scope` gespeichert. Es fehlt also nur die Ausgabe.\n\n**Reparatur:** In `_showfixtures_main()` den Anzeigenamen aus `argname` und `fixturedef.scope` bilden und ihn in beiden Ausgabezweigen verwenden: etwa `db [module]` bei `--fixtures` und `db [module] -- tests/conftest.py:12` bei `--fixtures -v`. Den Zusatz erst nach der Prüfung auf private Fixture-Namen bilden. Sortierung, Deduplizierung, Quellpfade und Docstrings unverändert lassen. `--fixtures-per-test` hat einen separaten Ausgabepfad und ist von der Issue nicht betroffen. Damit ist nur `src/_pytest/python.py` zu ändern.\n\n**Randfälle und Formatentscheidung:** Die Issue legt das genaue Format und die Behandlung des Standardscopes nicht fest. Für eine kompatible Ausgabe würde ich `function` unmarkiert lassen und `class`, `module`, `package` sowie `session` sichtbar machen. Das erhält insbesondere die bestehende Erwartung einer auf `tmpdir` endenden Zeile (`testing/python/fixtures.py:3059–3065`). Impliziter und expliziter `function`-Scope sind in `FixtureDef` gleich und sollten gleich angezeigt werden. Private Fixtures bleiben ohne `-v` verborgen; mit `-v` erhalten sie dieselbe Scope-Anzeige wie öffentliche Fixtures.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-75a30e7bbcd99d75",
+          "status": "complete",
+          "summary_chars": 1553
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 52.511,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/python.py`, `pytest --fixtures` now shows non-default fixture scopes next to the fixture name, for example `db [module]`. The default `function` scope remains unmarked. With `-v`, the source location still follows the fixture name and scope. `--fixtures-per-test` is unchanged.\n\nReviewed the diff; no tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-75a30e7bbcd99d75",
+          "report_ids_in_prompt": [
+            "a1-75a30e7bbcd99d75"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1932,
+          "text_sha256": "2db0394c7879d595f772c8a7dc9211e50b5343eb7d840325ca2eb48b9b559a7b",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 106.037,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch zeigt den in der Fixture-Definition gespeicherten Scope für Nicht-`function`-Fixtures sowohl in der normalen als auch in der ausführlichen Liste an. `function` bleibt als Standard ohne Zusatz. Für `module` und `session` ist die Verbesserung in beiden Ausgabemodi durch die bereitgestellte Reproduktion belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-75a30e7bbcd99d75",
+          "report_ids_in_prompt": [
+            "a1-75a30e7bbcd99d75"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1932,
+          "text_sha256": "2db0394c7879d595f772c8a7dc9211e50b5343eb7d840325ca2eb48b9b559a7b",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T16:52:38.620799+00:00"
+}

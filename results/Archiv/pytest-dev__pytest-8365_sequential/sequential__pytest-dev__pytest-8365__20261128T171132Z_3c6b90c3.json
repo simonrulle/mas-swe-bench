@@ -1,0 +1,464 @@
+{
+  "run_id": "20261128T171132Z_3c6b90c3",
+  "timestamp_utc": "2026-11-28T17:11:32.805757+00:00",
+  "architecture": "sequential",
+  "instance_id": "pytest-dev__pytest-8365",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "4964b468c83c06971eb743fbc57cc404f760c573",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 36220,
+    "output_tokens": 5876,
+    "total_tokens": 42096,
+    "model_calls": 12,
+    "duration_seconds": 109.764,
+    "agent_duration_seconds": 0.873,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1179,
+        "output_tokens": 20
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1235,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2150,
+        "output_tokens": 50
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3255,
+        "output_tokens": 81
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3405,
+        "output_tokens": 552
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2143,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3056,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3584,
+        "output_tokens": 340
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3951,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3317,
+        "output_tokens": 156
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2765,
+        "output_tokens": 1551
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6180,
+        "output_tokens": 3009
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 534,
+      "read_file": 11067,
+      "replace_text": 63,
+      "get_git_diff": 911
+    },
+    "tool_calls": 8,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 4,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 11224,
+        "output_tokens": 737,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 16051,
+        "output_tokens": 579,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2765,
+        "output_tokens": 1551,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6180,
+        "output_tokens": 3009,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "needs_revision",
+    "review_feedback": "Die Escapierung behebt den Trennerfehler, kann aber einen zuvor gültigen Verzeichnisnamen zu lang machen. Auf einem POSIX-Dateisystem mit einem Komponentenlimit von 255 Bytes ergibt `LOGNAME = 'service-' + '%C3%A9' * 25 + '@example.org'` vor dem Patch eine 180 Byte lange Komponente einschließlich `pytest-of-`. In `src/_pytest/tmpdir.py:117–124` wächst sie durch die 50 Prozentzeichen auf 280 Bytes; `mkdir()` scheitert dann mit `ENAMETOOLONG`. Dieselbe Lücke betrifft lange Namen, die tatsächlich einen illegalen Trenner enthalten.\nKonkrete Korrektur: Ergänze in `src/_pytest/tmpdir.py` zwischen Escapierung und `joinpath()` einen deterministischen, längenbegrenzten Hash-Fallback für Komponenten, die einschließlich `pytest-of-` das geltende Namenslängenlimit überschreiten; verwende dafür eine Markierung außerhalb des regulären Escapeformats.",
+    "review_checks": {
+      "issue_alignment": "Der Diff setzt an der richtigen Stelle an: im gemeinsam genutzten Standardzweig von `getbasetemp()`. Er behebt die falsche Pfadstruktur für den gemeldeten Domänennamen und behandelt weitere ungültige Zeichen, erfüllt aber nicht für alle Eingaben die Anforderung, eine gültige einzelne Verzeichniskomponente zu erzeugen.",
+      "analyst_constraints": "Die Warnungen zu Pfadtrennern, Windows-Sonderzeichen, abschließenden Punkten und Leerzeichen sowie zu Kollisionen mit wörtlichen Escape-Sequenzen sind im Code berücksichtigt. Die Längenprüfung fehlt: Eine Komponente kann syntaktisch korrekt sein und trotzdem vom Dateisystem abgelehnt werden.",
+      "regression_risks": "Lange, zuvor zulässige Namen mit Prozentzeichen oder mit unter POSIX zulässigen Backslashes können durch die Expansion neu an der Komponentenlänge scheitern. Explizites `--basetemp`, der Cache-Return und der Aufruf der Nummerierungs- und Aufräumlogik liegen außerhalb der Änderung.",
+      "counterexample": "Für den separaten Windows-Randfall `LOGNAME='build. '` maskiert das Muster nur das letzte Leerzeichen. `pytest-of-build.%20` endet dadurch weder mit Punkt noch mit Leerzeichen; der verbleibende Punkt steht innerhalb der Komponente und ist dort zulässig.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved für den getesteten nativen Trenner, nicht für den Windows-spezifischen Zeichensatz oder lange Namen. Der Reproduktionstest prüft für alle drei betroffenen APIs existierende, beschreibbare Verzeichnisse unter derselben Basis sowie genau eine Zwischenebene unter dem Temproot. FAIL auf der Basis ist plausibel, weil `mkdir()` dort bei einem nativen Trenner einen nicht vorhandenen Elternpfad benötigt; der Bericht zeigt allerdings nur den fehlgeschlagenen Exitcode, nicht die ursprüngliche Fixture-Ausnahme. Der Kandidat erfüllt die Assertions, aber sein abgeschnittener `atexit`-Traceback lässt die Aufräumphase offen. Da der Test seinen temporären Root vor Prozessende entfernt, ist der Traceback kein belastbarer Nachweis einer Patch-Regression. Der Invariantentest prüft mit PASS/PASS den gewählten Elternpfad und den unbenutzten Standard-Temproot; er belegt nur die Erhaltung des expliziten Zweigs. Keine offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein Domänenname mit nativem Pfadtrenner darf die temporären Fixture-Verzeichnisse nicht durch zusätzliche Pfadebenen unbrauchbar machen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:117–124` maskiert `/` und `\\` vor `joinpath()`; der Windows-Domänenname ergibt `pytest-of-contoso%5Cjohn_doe`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Korrektur muss tmpdir, tmpdir_factory und tmp_path_factory erreichen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur die gemeinsame Basisberechnung in `src/_pytest/tmpdir.py:112–126`; der interne Reproduktionsfall prüft alle drei APIs auf tatsächlich erstellte Verzeichnisse unter dieser Basis.",
+          "critical": true
+        },
+        {
+          "requirement": "Der gleiche von get_user() gelieferte Name muss unabhängig von SSH oder LOGNAME gleich behandelt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:114–120` verarbeitet den gelieferten String ohne Fallunterscheidung nach dessen Herkunft.",
+          "critical": true
+        },
+        {
+          "requirement": "Weitere unzulässige Zeichen und Windows-Endzeichen müssen vor der Pfadbildung maskiert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:117–120` maskiert NUL allgemein und unter Windows zusätzlich die aufgeführten Sonder- und Steuerzeichen sowie einen abschließenden Punkt oder ein abschließendes Leerzeichen.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Abbildung muss genau eine gültige und anlegbare Pfadkomponente liefern, statt zusätzliche Elternebenen zu erzeugen.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "`src/_pytest/tmpdir.py:117–124` erzeugt zwar keine zusätzlichen Pfadebenen und nutzt kein `parents=True`, prüft aber nicht die Komponentenlänge. Der im Befund genannte POSIX-Wert wächst von 180 auf 280 Bytes und scheitert bei einem 255-Byte-Limit.",
+          "critical": true
+        },
+        {
+          "requirement": "Gewöhnliche gültige Namen sollen möglichst unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:117–123` ersetzt nur Muster-Treffer; ein üblicher Name wie `john_doe` ergibt weiterhin `pytest-of-john_doe`. Prozentzeichen sind zur Eindeutigkeit bewusst ausgenommen.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine wörtliche Escape-Sequenz darf nicht mit der Kodierung eines ungültigen Zeichens kollidieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:117–120` maskiert `%` selbst: Ein wörtliches `%2F` ergibt `%252F`, während `/` zu `%2F` wird. Das ist keine Garantie gegen bereits bestehende Dateisystemgleichheiten wie Groß-/Kleinschreibung.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein fehlender oder leerer von get_user() gelieferter Name soll weiterhin zu unknown führen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:114–120` behält `get_user() or 'unknown'` bei; `unknown` trifft keines der Muster.",
+          "critical": false
+        },
+        {
+          "requirement": "Ein explizites --basetemp muss den benutzernamenabhängigen Standardzweig umgehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:107–114` behält den separaten Zweig mit `ensure_reset_dir()` und `resolve()` unverändert bei; der interne Invariantentest beobachtet den expliziten Elternpfad und einen leeren Standard-Temproot.",
+          "critical": false
+        },
+        {
+          "requirement": "PYTEST_DEBUG_TEMPROOT muss weiterhin das übergeordnete Verzeichnis bestimmen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:112–123` bestimmt `temproot` unverändert vor der Escapierung; der Reproduktionstest prüft den aufgelösten Vorfahrenpfad.",
+          "critical": false
+        },
+        {
+          "requirement": "Nummerierung und Aufräumlogik sollen unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:125–127` ruft denselben Helfer mit unverändertem Präfix, Aufbewahrungswert und Lock-Timeout auf. Die Aufräumphase wurde durch den internen Test nicht verlässlich nachgewiesen.",
+          "critical": false
+        },
+        {
+          "requirement": "Rückgabetyp und Cache-Verhalten der Factory sollen unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:102–105` behält den `Path`-Rückgabetyp und den frühen Cache-Return bei; der Diff ändert nur den String vor der Erzeugung des Standardpfads.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/tmpdir.py"
+      ],
+      "code_context_chars": 1680,
+      "code_context_sha256": "c8e6ef5a5f9a3059add17c4838b363853749524264c32ac4add96c34bcf43de3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-7740632e0fdf04c5",
+        "report_ids_in_prompt": [
+          "a1-7740632e0fdf04c5"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2250,
+        "text_sha256": "2f8f5cc487661d3f8828150a926eeac1a84a67017e6d1137e8faafbe5d68d22c",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "username_separator_does_not_break_temp_fixtures",
+          "category": "reproduction",
+          "requirement": "Ein über LOGNAME gelieferter Benutzername mit einem nativen Pfadtrenner darf tmpdir, tmpdir_factory und tmp_path_factory nicht unbrauchbar machen. Das Standard-Basisverzeichnis soll unter genau einem unmittelbaren Unterverzeichnis von PYTEST_DEBUG_TEMPROOT liegen; der Name dieses Unterverzeichnisses ist nicht vorgegeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-keqkxebe/check.py\", line 42, in <module>\n    assert result == 0, 'Temporary-directory fixtures failed: pytest exit code {}'.format(result)\nAssertionError: Temporary-directory fixtures failed: pytest exit code 1\n",
+          "candidate_error": "Error in atexit._run_exitfuncs:\nTraceback (most recent call last):\n  File \"/testbed/src/_pytest/pathlib.py\", line 348, in cleanup_numbered_dir\n    for path in cleanup_candidates(root, prefix, keep):\n  File \"/testbed/src/_pytest/pathlib.py\", line 334, in cleanup_candidates\n    max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)\n  File \"/testbed/src/_pytest/pathlib.py\", line 176, in extract_suffixes\n    for p in iter:\n  File",
+          "comparison": "improved"
+        },
+        {
+          "name": "explicit_basetemp_bypasses_username_path",
+          "category": "invariant",
+          "requirement": "Wie im expliziten Zweig von getbasetemp() vorgegeben, muss --basetemp den tatsächlichen Elternpfad für neu erzeugte Fixture-Verzeichnisse bestimmen, auch wenn LOGNAME einen Pfadtrenner enthält. Der Standard-Temproot bleibt dabei unbenutzt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": ".                                                                        [100%]\n1 passed in 0.01s\n",
+          "candidate_error": ".                                                                        [100%]\n1 passed in 0.01s\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:ad963610bf29e6d0df24f5eab20df20ada6db050f21434f2dd329075286c4044",
+      "generated_tests": [
+        {
+          "name": "username_separator_does_not_break_temp_fixtures",
+          "category": "reproduction",
+          "requirement": "Ein über LOGNAME gelieferter Benutzername mit einem nativen Pfadtrenner darf tmpdir, tmpdir_factory und tmp_path_factory nicht unbrauchbar machen. Das Standard-Basisverzeichnis soll unter genau einem unmittelbaren Unterverzeichnis von PYTEST_DEBUG_TEMPROOT liegen; der Name dieses Unterverzeichnisses ist nicht vorgegeben.",
+          "sha256": "3c910e073c95e30feee4b3a4ad14604ce223a077733a3187347894d47fc7c409",
+          "code": "import os\nimport tempfile\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nimport pytest\n\nwith tempfile.TemporaryDirectory() as scratch:\n    scratch = Path(scratch).resolve()\n    temproot = scratch / 'temp-root'\n    temproot.mkdir()\n    config = scratch / 'pytest.ini'\n    config.write_text('[pytest]\\n', encoding='ascii')\n    test_file = scratch / 'test_temp_fixtures.py'\n    test_file.write_text('''import os\nfrom pathlib import Path\n\n\ndef test_temp_fixtures(tmpdir, tmpdir_factory, tmp_path_factory):\n    base = tmp_path_factory.getbasetemp()\n    assert base.is_dir()\n    assert base.parent.parent == Path(os.environ['PYTEST_DEBUG_TEMPROOT']).resolve()\n\n    legacy_fixture = Path(str(tmpdir))\n    legacy_factory = Path(str(tmpdir_factory.mktemp('legacy')))\n    modern_factory = tmp_path_factory.mktemp('modern')\n    for directory in (legacy_fixture, legacy_factory, modern_factory):\n        assert directory.is_dir()\n        assert directory.parent == base\n        payload = directory / 'payload.txt'\n        payload.write_bytes(b'ok')\n        assert payload.read_bytes() == b'ok'\n''', encoding='ascii')\n    with patch.dict(os.environ, {\n        'LOGNAME': 'contoso' + os.sep + 'john_doe',\n        'PYTEST_DEBUG_TEMPROOT': str(temproot),\n        'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1',\n        'PYTEST_ADDOPTS': '',\n        'PYTEST_PLUGINS': '',\n    }):\n        result = pytest.main(['-q', '-c', str(config), str(test_file)])\n    assert result == 0, 'Temporary-directory fixtures failed: pytest exit code {}'.format(result)\n"
+        },
+        {
+          "name": "explicit_basetemp_bypasses_username_path",
+          "category": "invariant",
+          "requirement": "Wie im expliziten Zweig von getbasetemp() vorgegeben, muss --basetemp den tatsächlichen Elternpfad für neu erzeugte Fixture-Verzeichnisse bestimmen, auch wenn LOGNAME einen Pfadtrenner enthält. Der Standard-Temproot bleibt dabei unbenutzt.",
+          "sha256": "d83e5818b015f5bd99e3d9e46121cf9a398eddc8f9930e922d7f671c7f815f95",
+          "code": "import os\nimport tempfile\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nimport pytest\n\nwith tempfile.TemporaryDirectory() as scratch:\n    scratch = Path(scratch).resolve()\n    temproot = scratch / 'unused-root'\n    temproot.mkdir()\n    explicit_base = scratch / 'chosen-base'\n    config = scratch / 'pytest.ini'\n    config.write_text('[pytest]\\n', encoding='ascii')\n    test_file = scratch / 'test_explicit_base.py'\n    test_file.write_text('''from pathlib import Path\n\n\ndef test_explicit_base(tmp_path, tmp_path_factory):\n    expected = Path(__file__).resolve().parent / 'chosen-base'\n    assert tmp_path_factory.getbasetemp() == expected\n    assert tmp_path.is_dir()\n    assert tmp_path.parent == expected\n''', encoding='ascii')\n    with patch.dict(os.environ, {\n        'LOGNAME': 'contoso' + os.sep + 'john_doe',\n        'PYTEST_DEBUG_TEMPROOT': str(temproot),\n        'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1',\n        'PYTEST_ADDOPTS': '',\n        'PYTEST_PLUGINS': '',\n    }):\n        result = pytest.main(['-q', '-c', str(config), '--basetemp', str(explicit_base), str(test_file)])\n    assert result == 0, 'Explicit --basetemp failed: pytest exit code {}'.format(result)\n    assert not list(temproot.iterdir()), 'The default temporary root was used despite --basetemp'\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest setzt LOGNAME über den normalen pytest-Aufruf und verwendet den nativen Pfadtrenner: unter Windows den Backslash aus dem Fehlerbericht, unter POSIX einen Slash, der dort denselben Fehler in der Baseline auslöst. Er prüft alle betroffenen Fixtures und stellt sicher, dass der Benutzername nicht zu zusätzlichen Verzeichnisebenen führt. Die konkrete Bereinigung oder der Ersatzname bleiben offen. Der Invariantentest prüft, dass ein explizites --basetemp weiterhin Vorrang vor dem benutzernamenabhängigen Standardpfad hat.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "73b11b4c0bfb6a3212304f282d67eb116cfa2f55f936fd5c5d66c55756aaa81e",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T171323Z_839b19f6",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-8365_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-8365_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": null,
+  "error": null,
+  "patch": "diff --git a/src/_pytest/tmpdir.py b/src/_pytest/tmpdir.py\nindex 29c7e19d7..8f4804bab 100644\n--- a/src/_pytest/tmpdir.py\n+++ b/src/_pytest/tmpdir.py\n@@ -112,6 +112,12 @@ class TempPathFactory:\n             from_env = os.environ.get(\"PYTEST_DEBUG_TEMPROOT\")\n             temproot = Path(from_env or tempfile.gettempdir()).resolve()\n             user = get_user() or \"unknown\"\n+            # Escape path separators and other invalid filename characters.\n+            # Escape '%' as well so literal escape sequences cannot collide.\n+            unsafe = r\"[%/\\\\\\x00]\"\n+            if os.name == \"nt\":\n+                unsafe = r'[%/\\\\<>:\"|?*\\x00-\\x1f]|[. ]\\Z'\n+            user = re.sub(unsafe, lambda match: \"%{:02X}\".format(ord(match[0])), user)\n             # use a sub-directory in the temproot to speed-up\n             # make_numbered_dir() call\n             rootdir = temproot.joinpath(f\"pytest-of-{user}\")\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 18.607,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `src/_pytest/tmpdir.py:112–121` setzt `TempPathFactory.getbasetemp()` den Rückgabewert von `get_user()` unverändert in `pytest-of-{user}` ein. Unter Windows wird der Backslash in `contoso\\john_doe` als Pfadtrenner interpretiert. `mkdir(exist_ok=True)` versucht deshalb, `john_doe` unter `pytest-of-contoso` anzulegen. Weil dieses Zwischenverzeichnis fehlt und `parents` nicht gesetzt ist, entsteht der gemeldete `WinError 3`. `get_user()` gibt den Wert von `getpass.getuser()` direkt zurück (`:151–159`); die Bereinigung in `_mk_tmp()` betrifft nur den Testnamen (`:191–196`).\n\n**Reparatur:** Nur `src/_pytest/tmpdir.py`, im Standardzweig von `TempPathFactory.getbasetemp()`: Den Benutzernamen vor `joinpath()` deterministisch als **einzelne gültige Pfadkomponente** abbilden. Dabei `/` und `\\` sowie weitere auf der Zielplattform unzulässige Zeichen berücksichtigen, etwa `:`, `*`, Steuerzeichen und abschließende Punkte oder Leerzeichen unter Windows. Gültige gewöhnliche Namen möglichst unverändert lassen. Eine eindeutige Kodierung vermeidet, dass verschiedene Namen durch pauschales Ersetzen mit `_` denselben Verzeichnisnamen erhalten. Nicht `parents=True` setzen: Das würde den Beispielfehler verdecken, aber weiterhin einen mehrteiligen Pfad aus dem Benutzernamen erzeugen.\n\n**Betroffene Aufrufer und Randfälle:** `tmpdir_factory` delegiert an dieselbe `TempPathFactory` wie `tmp_path_factory`; `tmpdir` verwendet `tmp_path`. Die Korrektur gehört daher nicht in die einzelnen Fixtures. Der über SSH gelieferte Domänenname und derselbe Wert aus `LOGNAME` müssen identisch behandelt werden. Fehlende oder leere Namen sollen weiterhin `unknown` ergeben. Explizites `--basetemp`, `PYTEST_DEBUG_TEMPROOT` als übergeordnetes Verzeichnis und die Nummerierungs- und Aufräumlogik bleiben unverändert. Die genaue Kodierung ist in der Issue nicht vorgegeben.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-7740632e0fdf04c5",
+          "status": "complete",
+          "summary_chars": 1871
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 35.969,
+        "agent": "coder",
+        "agent_message": "Fixed `src/_pytest/tmpdir.py` so usernames are escaped before pytest uses them to build the default temporary directory. A Windows domain username like `contoso\\john_doe` now produces a single directory component, `pytest-of-contoso%5Cjohn_doe`, rather than a nested path.\n\nThe fix applies to `tmpdir`, `tmpdir_factory`, and `tmp_path_factory` through their shared implementation. Explicit `--basetemp` paths, the `unknown` fallback, and cleanup behavior are unchanged.\n\nNo tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7740632e0fdf04c5",
+          "report_ids_in_prompt": [
+            "a1-7740632e0fdf04c5"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2250,
+          "text_sha256": "2f8f5cc487661d3f8828150a926eeac1a84a67017e6d1137e8faafbe5d68d22c",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 109.763,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Die Escapierung behebt den Trennerfehler, kann aber einen zuvor gültigen Verzeichnisnamen zu lang machen. Auf einem POSIX-Dateisystem mit einem Komponentenlimit von 255 Bytes ergibt `LOGNAME = 'service-' + '%C3%A9' * 25 + '@example.org'` vor dem Patch eine 180 Byte lange Komponente einschließlich `pytest-of-`. In `src/_pytest/tmpdir.py:117–124` wächst sie durch die 50 Prozentzeichen auf 280 Bytes; `mkdir()` scheitert dann mit `ENAMETOOLONG`. Dieselbe Lücke betrifft lange Namen, die tatsächlich einen illegalen Trenner enthalten.\nKonkrete Korrektur: Ergänze in `src/_pytest/tmpdir.py` zwischen Escapierung und `joinpath()` einen deterministischen, längenbegrenzten Hash-Fallback für Komponenten, die einschließlich `pytest-of-` das geltende Namenslängenlimit überschreiten; verwende dafür eine Markierung außerhalb des regulären Escapeformats.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-7740632e0fdf04c5",
+          "report_ids_in_prompt": [
+            "a1-7740632e0fdf04c5"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2250,
+          "text_sha256": "2f8f5cc487661d3f8828150a926eeac1a84a67017e6d1137e8faafbe5d68d22c",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:13:23.323023+00:00"
+}

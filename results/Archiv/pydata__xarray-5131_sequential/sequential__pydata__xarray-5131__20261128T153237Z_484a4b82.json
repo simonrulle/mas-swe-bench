@@ -1,0 +1,494 @@
+{
+  "run_id": "20261128T153237Z_484a4b82",
+  "timestamp_utc": "2026-11-28T15:32:37.804160+00:00",
+  "architecture": "sequential",
+  "instance_id": "pydata__xarray-5131",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pydata/xarray",
+  "base_commit": "e56905889c836c736152b11a7e6117a229715975",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 52526,
+    "output_tokens": 3608,
+    "total_tokens": 56134,
+    "model_calls": 19,
+    "duration_seconds": 86.84,
+    "agent_duration_seconds": 1.185,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1229,
+        "output_tokens": 67
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1409,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2527,
+        "output_tokens": 163
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2843,
+        "output_tokens": 22
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2716,
+        "output_tokens": 20
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1702,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1950,
+        "output_tokens": 86
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2788,
+        "output_tokens": 149
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3406,
+        "output_tokens": 66
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3837,
+        "output_tokens": 65
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3114,
+        "output_tokens": 138
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3736,
+        "output_tokens": 67
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2839,
+        "output_tokens": 322
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2032,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2749,
+        "output_tokens": 76
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2852,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3038,
+        "output_tokens": 83
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2629,
+        "output_tokens": 552
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5130,
+        "output_tokens": 1481
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3938,
+      "read_file": 15278,
+      "replace_text": 64,
+      "get_git_diff": 571
+    },
+    "tool_calls": 31,
+    "tool_calls_by_name": {
+      "search_code": 21,
+      "read_file": 8,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "search_code": 1
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 34096,
+        "output_tokens": 1367,
+        "model_calls": 13
+      },
+      "coder": {
+        "input_tokens": 10671,
+        "output_tokens": 208,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2629,
+        "output_tokens": 552,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5130,
+        "output_tokens": 1481,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch entfernt in xarray/core/groupby.py:439 genau das Leerzeichen vor dem ersten Zeilenumbruch. Der interne Reproduktionstest bestätigt die Korrektur für repr() und str(). Ob unveränderte Repository-Tests noch die alte Ausgabe erwarten, bleibt offen.",
+    "review_checks": {
+      "issue_alignment": "Der Diff behebt die beanstandete DatasetGroupBy-Ausgabe an der Quelle. Zeilenumbruch, Gruppenanzahl, Labelformatierung und abschließender Punkt bleiben unverändert. Der Patch enthält weder einen Dataset-Sonderfall noch Änderungen am Gruppierungsverhalten.",
+      "analyst_constraints": "Die Diagnose und die gezielte Änderung der gemeinsamen Formatvorlage sind im Produktionscode belegt. Der Diff enthält keine Anpassung der beiden vom Analysten genannten Tests. Ohne deren Quelltext ist nicht verifizierbar, ob ihre Soll-Strings noch das alte Leerzeichen verlangen; träfe das zu, würden diese exakten Vergleiche nach der Korrektur fehlschlagen. Die Vererbung der Methode durch DataArrayGroupBy ist im Ausschnitt ebenfalls nicht sichtbar.",
+      "regression_risks": "Andere Nutzer derselben __repr__-Methode verlieren ebenfalls das eine Leerzeichen. Exakte Soll-Strings, die es enthalten, müssen angepasst werden. Die gezeigten Pfade für Zugriff, Länge und Iteration sowie die Formatierung der Labels bleiben unverändert. Gekürzte Labellisten und virtuelle Datumskoordinaten wurden nicht dynamisch geprüft.",
+      "counterexample": "Bei einem Koordinatennamen mit einem absichtlichen Leerzeichen am Ende, etwa `bucket `, ergibt `{!r}` in xarray/core/groupby.py:439 den Text `'bucket '`. Das zum Namen gehörige Leerzeichen bleibt innerhalb der Anführungszeichen erhalten; danach folgt direkt der Zeilenumbruch. Die Korrektur schneidet also keine Nutzdaten ab.",
+      "test_evidence_assessment": "reproduction_improved: Der vollständige Stringvergleich für repr() und str() misst sowohl das beanstandete Leerzeichen als auch die unveränderte zweite Zeile. FAIL auf der Baseline ist erwartbar und durch die Fehlerausgabe konkret auf das zusätzliche Leerzeichen zurückgeführt; der Kandidat meldet PASS. Der numerische Invariantentest prüft exakt zwei Zeilen und die unveränderte zweite Zeile mit Gruppenanzahl, aufsteigender Labelliste, Kommata und Punkt. PASS/PASS belegt nur den Erhalt dieser Invariante, nicht die Reparatur. Beide Befunde stammen aus internen Verhaltenstests, nicht aus offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die erste Zeile der DatasetGroupBy-Darstellung endet unmittelbar nach dem repr des Gruppierungsnamens.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "xarray/core/groupby.py:438–441 setzt den Zeilenumbruch direkt hinter `{!r}`; der interne exakte repr()-Vergleich meldet FAIL auf der Baseline und PASS auf dem Kandidaten.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch str() liefert die korrigierte Ausgabe, ohne dass Doctests ein nachgestelltes Leerzeichen erwarten müssen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der interne Reproduktionstest vergleicht str() und repr() jeweils vollständig mit derselben Soll-Ausgabe ohne Leerzeichen vor dem Zeilenumbruch; der Kandidat besteht beide Vergleiche.",
+          "critical": true
+        },
+        {
+          "requirement": "Zeilenumbruch, Gruppenanzahl, Labeldarstellung und Satzpunkt bleiben erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in xarray/core/groupby.py:439–444 ändert nur das eine Leerzeichen. `_unique_coord.size`, `format_array_flat(..., 30)`, `split()` und die Verknüpfung mit `', '` bleiben unverändert; der numerische Invariantentest bestätigt die zweite Zeile für seinen Fall.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Korrektur soll in der gemeinsamen Formatvorlage liegen und keinen DatasetGroupBy-Sonderfall einführen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert ausschließlich das Formatliteral in `GroupBy.__repr__`, xarray/core/groupby.py:438–444, ohne Typprüfung oder Verzweigung.",
+          "critical": false
+        },
+        {
+          "requirement": "DataArrayGroupBy soll über dieselbe Methode ebenfalls ohne das zusätzliche Leerzeichen dargestellt werden.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Die Basismethode ist sichtbar, aber die Klassendefinition von DataArrayGroupBy und ein etwaiger __repr__-Override fehlen im Ausschnitt. Die internen Tests verwenden ausschließlich DatasetGroupBy.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Soll-Strings in test_groupby_repr und test_groupby_repr_datetime müssen zur neuen Darstellung passen.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Der Diff ändert xarray/tests/test_groupby.py nicht. Ob die genannten Soll-Strings im aktuellen Worktree das alte Leerzeichen enthalten, ist nur im Analystenbericht behauptet und nicht durch gezeigten Code oder Testergebnisse belegt.",
+          "critical": false
+        },
+        {
+          "requirement": "Die genannten Repository-Tests sollen ihre exakten Stringvergleiche für die vorhandenen Repräsentationsfälle beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vollständige Diff ändert keine Testdatei und schwächt damit keine vorhandene Assertion ab. Welche konkreten Fälle diese Tests abdecken, ist anhand des vorliegenden Materials nicht unabhängig verifizierbar.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "xarray/core/groupby.py"
+      ],
+      "code_context_chars": 1275,
+      "code_context_sha256": "8aa6f9fc40add89aa721cafdee5a9f532ca1e256b4cf0159d95725ff02c40eee",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-69b5944cd9db36b1",
+        "report_ids_in_prompt": [
+          "a1-69b5944cd9db36b1"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1669,
+        "text_sha256": "cb1565eea9d91f032c6ad7baab8569c109a397e8db159401f8d85925046ae62d",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "dataset_groupby_repr_ohne_zeilenendleerzeichen",
+          "category": "reproduction",
+          "requirement": "Wie im Issue gezeigt, soll die erste Zeile unmittelbar nach 'letters' enden. repr() und str() sollen dieselbe zweizeilige Darstellung mit unveränderter Gruppenanzahl und Labelliste liefern.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-6m7tmmp1/check.py\", line 9, in <module>\n    assert (repr(grouped), str(grouped)) == (expected, expected), (repr(grouped), str(grouped))\nAssertionError: (\"DatasetGroupBy, grouped over 'letters' \\n2 groups with labels 'a', 'b'.\", \"DatasetGroupBy, grouped over 'letters' \\n2 groups with labels 'a', 'b'.\")\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "dataset_groupby_numerische_labelliste_unveraendert",
+          "category": "invariant",
+          "requirement": "Die Korrektur der ersten Zeile soll die zweite Ausgabezeile nicht verändern: Drei unterschiedliche numerische Labels werden weiterhin aufsteigend, kommagetrennt und mit abschließendem Satzpunkt angezeigt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:7b6dd2169e0c110950f3dd3e7a76ebc35e1f2d9afc83aaef53766785dfb1234d",
+      "generated_tests": [
+        {
+          "name": "dataset_groupby_repr_ohne_zeilenendleerzeichen",
+          "category": "reproduction",
+          "requirement": "Wie im Issue gezeigt, soll die erste Zeile unmittelbar nach 'letters' enden. repr() und str() sollen dieselbe zweizeilige Darstellung mit unveränderter Gruppenanzahl und Labelliste liefern.",
+          "sha256": "ee11f2f219a64d33b8a100c285f3986da422ec33e2540720b581cbb091c8d75e",
+          "code": "import xarray as xr\n\nds = xr.Dataset(\n    {'foo': (('x', 'y'), [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]])},\n    coords={'x': [10, 20, 30, 40], 'letters': ('x', list('abba'))},\n)\ngrouped = ds.groupby('letters')\nexpected = \"DatasetGroupBy, grouped over 'letters'\\n2 groups with labels 'a', 'b'.\"\nassert (repr(grouped), str(grouped)) == (expected, expected), (repr(grouped), str(grouped))"
+        },
+        {
+          "name": "dataset_groupby_numerische_labelliste_unveraendert",
+          "category": "invariant",
+          "requirement": "Die Korrektur der ersten Zeile soll die zweite Ausgabezeile nicht verändern: Drei unterschiedliche numerische Labels werden weiterhin aufsteigend, kommagetrennt und mit abschließendem Satzpunkt angezeigt.",
+          "sha256": "2301c33851a48daa44619da12a0d1543aaebc55bc69d649018d3b5d7e93e9829",
+          "code": "import xarray as xr\n\nds = xr.Dataset(\n    {'foo': ('x', [10, 20, 30, 40])},\n    coords={'bucket': ('x', [3, 1, 3, 2])},\n)\nlines = repr(ds.groupby('bucket')).split('\\n')\nassert len(lines) == 2, lines\nassert lines[1] == '3 groups with labels 1, 2, 3.', lines"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest übernimmt die dokumentierte Gruppierung mit deterministischen Daten und vergleicht die vollständige Ausgabe. So prüft er sowohl die interaktive Darstellung als auch str(): Auf der Baseline weicht das Leerzeichen vor dem Zeilenumbruch vom Soll ab. Der Invariantentest prüft mit numerischen Labels, dass Zeilenstruktur, Gruppenanzahl, Labelreihenfolge und Satzpunkt erhalten bleiben, ohne das beanstandete Leerzeichen festzuschreiben.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "56e565a668b384a27890734ec3f34100c0aa4300164152631f37379d1508ba31",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T153405Z_b8861736",
+    "official_report_path": "results/Archiv/pydata__xarray-5131_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pydata__xarray-5131_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/xarray/core/groupby.py b/xarray/core/groupby.py\nindex 8a097251..af5abd9a 100644\n--- a/xarray/core/groupby.py\n+++ b/xarray/core/groupby.py\n@@ -436,7 +436,7 @@ class GroupBy(SupportsArithmetic):\n         return zip(self._unique_coord.values, self._iter_grouped())\n \n     def __repr__(self):\n-        return \"{}, grouped over {!r} \\n{!r} groups with labels {}.\".format(\n+        return \"{}, grouped over {!r}\\n{!r} groups with labels {}.\".format(\n             self.__class__.__name__,\n             self._unique_coord.name,\n             self._unique_coord.size,\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 38.263,
+        "agent": "analyst",
+        "agent_message": "Ja, das Leerzeichen kann entfallen. Es ist fest in der Ausgabevorlage hinterlegt und hat keine erkennbare Funktion.\n\n**Ursache und Reparatur:** In `xarray/core/groupby.py:438–444` setzt `GroupBy.__repr__` ein literales Leerzeichen zwischen `{!r}` (dem Namen der Gruppierungskoordinate) und `\\n`. Nur dieses Leerzeichen entfernen: `grouped over {!r} \\n` → `grouped over {!r}\\n`. Damit endet die erste Zeile direkt nach `'letters'`. Zeilenumbruch, Gruppenanzahl, Labels und Satzpunkt bleiben unverändert. Die gemeinsame Methode betrifft sowohl `DatasetGroupBy` als auch `DataArrayGroupBy`; ein Sonderfall für `DatasetGroupBy` ist nicht nötig.\n\n**Regression und Randfälle:** In `xarray/tests/test_groupby.py:386–411` erwarten `test_groupby_repr` und `test_groupby_repr_datetime` derzeit ausdrücklich das Leerzeichen. In beiden Soll-Strings nur das Leerzeichen vor dem Zeilenumbruch entfernen und den exakten Stringvergleich beibehalten. Die vorhandenen Fälle decken beide Objekttypen, numerische und textuelle Labels, gekürzte Labellisten sowie die virtuelle Datumskoordinate `t.month` ab. Externe Doctests, die bisher das Leerzeichen erwarten, müssen ihre Soll-Ausgabe einmalig anpassen.\n\nDie Analyse beruht auf dem gelesenen Code; es wurden keine Dateien geändert und keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-69b5944cd9db36b1",
+          "status": "complete",
+          "summary_chars": 1290
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 47.373,
+        "agent": "coder",
+        "agent_message": "Removed the trailing space before the newline in `GroupBy.__repr__` in `xarray/core/groupby.py`. The first line now ends immediately after the quoted grouping name for both `DatasetGroupBy` and `DataArrayGroupBy`. The group count and labels are unchanged.\n\nTests were not run or modified. Existing exact-string expectations that include the trailing space will need to be updated.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-69b5944cd9db36b1",
+          "report_ids_in_prompt": [
+            "a1-69b5944cd9db36b1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1669,
+          "text_sha256": "cb1565eea9d91f032c6ad7baab8569c109a397e8db159401f8d85925046ae62d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 86.839,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch entfernt in xarray/core/groupby.py:439 genau das Leerzeichen vor dem ersten Zeilenumbruch. Der interne Reproduktionstest bestätigt die Korrektur für repr() und str(). Ob unveränderte Repository-Tests noch die alte Ausgabe erwarten, bleibt offen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-69b5944cd9db36b1",
+          "report_ids_in_prompt": [
+            "a1-69b5944cd9db36b1"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1669,
+          "text_sha256": "cb1565eea9d91f032c6ad7baab8569c109a397e8db159401f8d85925046ae62d",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T15:34:05.486628+00:00"
+}

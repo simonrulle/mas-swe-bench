@@ -1,0 +1,716 @@
+{
+  "run_id": "20261128T233248Z_f60dc1ac",
+  "timestamp_utc": "2026-11-28T23:32:48.100257+00:00",
+  "architecture": "sequential",
+  "instance_id": "sympy__sympy-16792",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "09786a173e7a0a488f46dd6000177c23e5d24eed",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": null,
+    "input_tokens": 194417,
+    "output_tokens": 14486,
+    "total_tokens": 208903,
+    "model_calls": 42,
+    "duration_seconds": 249.346,
+    "agent_duration_seconds": 7.04,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1184,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1433,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4533,
+        "output_tokens": 182
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6586,
+        "output_tokens": 119
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8375,
+        "output_tokens": 99
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6645,
+        "output_tokens": 114
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6623,
+        "output_tokens": 120
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5772,
+        "output_tokens": 117
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5786,
+        "output_tokens": 151
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6163,
+        "output_tokens": 133
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6649,
+        "output_tokens": 146
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6917,
+        "output_tokens": 663
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2255,
+        "output_tokens": 83
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3674,
+        "output_tokens": 252
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4953,
+        "output_tokens": 448
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5433,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4562,
+        "output_tokens": 600
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3901,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3845,
+        "output_tokens": 555
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3884,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3972,
+        "output_tokens": 480
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4046,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3935,
+        "output_tokens": 570
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3831,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4061,
+        "output_tokens": 570
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4236,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4133,
+        "output_tokens": 549
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3986,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4043,
+        "output_tokens": 414
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3976,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3894,
+        "output_tokens": 600
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3818,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4129,
+        "output_tokens": 449
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4097,
+        "output_tokens": 60
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4066,
+        "output_tokens": 522
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3877,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4193,
+        "output_tokens": 622
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4242,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4200,
+        "output_tokens": 121
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3313,
+        "output_tokens": 823
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6474,
+        "output_tokens": 2173
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8722,
+        "output_tokens": 2141
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 6075,
+      "read_file": 91255,
+      "replace_text": 554,
+      "apply_patch": 417,
+      "get_git_diff": 2295
+    },
+    "tool_calls": 69,
+    "tool_calls_by_name": {
+      "search_code": 18,
+      "read_file": 38,
+      "replace_text": 7,
+      "apply_patch": 5,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 11,
+    "failed_tool_calls_by_name": {
+      "replace_text": 6,
+      "apply_patch": 5
+    },
+    "patch_attempts": 12,
+    "failed_patch_attempts": 11,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text kommt 4-mal vor. Erweitere old_text um unverwechselbaren Kontext."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: sympy/utilities/codegen.py:714\nerror: sympy/utilities/codegen.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text kommt 4-mal vor. Erweitere old_text um unverwechselbaren Kontext."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text kommt 4-mal vor. Erweitere old_text um unverwechselbaren Kontext."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "replace_text",
+        "message": "ERROR: old_text kommt 4-mal vor. Erweitere old_text um unverwechselbaren Kontext."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 66666,
+        "output_tokens": 2089,
+        "model_calls": 12
+      },
+      "coder": {
+        "input_tokens": 109242,
+        "output_tokens": 7260,
+        "model_calls": 27
+      },
+      "test_designer": {
+        "input_tokens": 3313,
+        "output_tokens": 823,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 15196,
+        "output_tokens": 4314,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die Nachlese bestätigt die entscheidende Änderung: Das unbenutzte `MatrixSymbol` erhält Dimensionsmetadaten, der C-Prototyp deklariert es als Zeiger, und Cython nimmt ein zweidimensionales NumPy-Array entgegen und übergibt dessen Datenzeiger. Eine konkrete Abweichung vom Issue ist im gezeigten Code nicht erkennbar. Der kompilierte Aufruf wurde nicht verifiziert.",
+    "review_checks": {
+      "issue_alignment": "Der Diff behebt den Metadatenverlust im Fallback für explizit angegebene Argumente, ohne den Ausdruck oder seinen Rückgabewert zu verändern. Er deckt zusätzlich unbenutzte `IndexedBase`-Argumente mit bekannter Shape ab. Die vorhandenen C- und Cython-Pfade verarbeiten die ergänzten Metadaten ohne Wrapper-Änderung.",
+      "analyst_constraints": "Die Analystenwarnungen sind im Diff berücksichtigt: Vorhandene Argumentobjekte werden wiederverwendet, die Reihenfolge und die Prüfung auf fehlende Pflichtargumente bleiben erhalten, und unbenutzte Skalare bleiben dimensionslos. Die Label-Normalisierung behält für `IndexedBase` den Zugriff auf die ursprüngliche Shape. Die nachgelesene Cython-Parameterdeklaration verwendet den Rang, nicht die einzelnen Achsenlängen.",
+      "regression_risks": "Die Verhaltensänderung im gemeinsamen `CodeGen.routine()`-Pfad betrifft zusätzliche, bisher als Skalare behandelte Array-Argumente mit bekannter Shape. Das ist für C/Cython beabsichtigt; Auswirkungen auf andere Generatoren und symbolische Shapes sind mit den vorliegenden Ausschnitten nicht vollständig geprüft. Bereits aufgelöste Eingabe- und Ausgabeobjekte gehen nicht durch den neuen Fallback.",
+      "counterexample": "Gedanklich geprüft: Für `scale * x[1, 0]` mit der expliziten Reihenfolge `(y, x, scale)`, wobei `y` ein unbenutztes `MatrixSymbol` der Shape `(1, 3)` ist, ergänzt `codegen.py:734–742` nur für `y` die Grenzen `[(0, 0), (0, 2)]`. `x` und `scale` werden als bestehende Argumentobjekte an ihrer jeweiligen Position übernommen. Fehlt stattdessen `scale` in der Sequenz, greift die Pflichtargumentprüfung vor dem Fallback; `y` kann das fehlende Argument nicht ersetzen.",
+      "test_evidence_assessment": "Nachweisgrad: `not_verified`. Der Reproduktionstest prüft mit `result == 1.0` das öffentliche Verhalten. Sein zweielementiges Array der Shape `(2, 1)` eignet sich für den erwarteten Baseline-Fehler bei der Skalarkonvertierung, prüft aber nicht separat die Zulässigkeit der Shape `(1, 2)` aus dem Issue. Der Invariantentest erwartet `21.0` für zwei verschiedene Werte des unbenutzten ersten Skalars; damit prüft er die aufrufbare Argumentreihenfolge, den verwendeten Matrixzugriff und die Ergebnisunabhängigkeit vom Skalar. Hier wäre PASS sowohl auf der Baseline als auch auf dem Patch zu erwarten, nicht der Nachweis einer Reparatur. Beide Tests brechen in beiden Versionen schon beim NumPy-Import ab und liefern weder Reproduktions- noch Regressionsevidenz.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein explizit angegebenes, unbenutztes Matrixargument bleibt in Cython ein zweidimensionaler NumPy-Parameter.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:734–742` speichert für das Matrixargument zwei Dimensionspaare; `sympy/utilities/autowrap.py:439–450` erzeugt daraus `np.ndarray[..., ndim=2]` statt eines Skalarparameters.",
+          "critical": true
+        },
+        {
+          "requirement": "Der generierte C-Prototyp deklariert das unbenutzte Matrixargument als Zeiger statt als Skalar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:738–742` setzt nichtleere Dimensionen; `sympy/utilities/codegen.py:910–918` setzt für ein solches Argument `*` vor den Namen und behält den Argumentdatentyp bei.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Aufruf mit einem mehrteiligen Array soll ohne Skalarkonvertierung den konstanten Wert `1.0` zurückgeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Statischer Befund: `sympy/utilities/autowrap.py:439–450, 460–467` nimmt das Array über den Array-Zweig an und übergibt `.data` als typisierten Zeiger. Der Diff ändert den konstanten Ausdruck nicht und reicht `return_val` in `sympy/utilities/codegen.py:745` unverändert an `Routine` weiter. Der Aufruf wurde nicht zur Laufzeit verifiziert.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch unbenutzte explizite Argumente bleiben an der vom Aufrufer vorgegebenen Position in der Signatur.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:721–723, 734–745` verarbeitet die Sequenz positionsgetreu und übernimmt pro Position entweder das vorhandene Argumentobjekt oder ein zusätzliches `InputArgument`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Shape eines unbenutzten `MatrixSymbol` wird in inklusive nullbasierte Dimensionsgrenzen übersetzt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:738–742` berechnet `(S.Zero, dim - 1)` je Achse, für `(2, 1)` also `[(0, 1), (0, 0)]`, nach derselben Konvention wie in Zeilen 707–710.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein bereits verwendetes Matrixargument behält sein vorhandenes Argumentobjekt und dessen Dimensionen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:707–714` erzeugt weiterhin die bestehenden Array-Metadaten. Ein Treffer in `name_arg_dict` wird in Zeilen 732–737 unverändert übernommen und erreicht den neuen Fallback nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein zusätzliches unbenutztes Skalarsymbol bleibt ein Skalar.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:738–742` lässt `dims` für gewöhnliche Skalarsymbole auf `None`; `sympy/utilities/autowrap.py:443–450` nutzt dafür weiterhin den Skalarzweig.",
+          "critical": false
+        },
+        {
+          "requirement": "Fehlende Pflichtargumente lösen weiterhin `CodeGenArgumentListError` aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:722–729` prüft dieselben normalisierten Namen wie zuvor und löst die Ausnahme mit den fehlenden Argumentobjekten vor dem Fallback aus.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei einem unbenutzten `IndexedBase` mit bekannter Shape bleibt die Shape trotz Namensauflösung über `.label` erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:721–723, 734–742` verwendet das Label zur Namensauflösung, liest `arg.shape` aber vom ursprünglichen `IndexedBase`.",
+          "critical": false
+        },
+        {
+          "requirement": "Für ein unbenutztes `IndexedBase` ohne bekannte Shape wird kein Array-Rang angenommen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/codegen.py:738–742` belässt `dimensions` bei `None`, wenn `arg.shape is None`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Cython-Eingabe verlangt den Array-Rang, aber keine exakten Achsenlängen; die Shape `(1, 2)` aus dem Issue wird nicht aufgrund der deklarierten Shape `(2, 1)` zurückgewiesen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/utilities/autowrap.py:439–450` verwendet für die Eingabedeklaration nur `len(arg.dimensions)`. Die sichtbare Verwendung der konkreten Achsenlängen in Zeilen 452–456 dient der Allokation in `_declare_arg`, nicht der Prüfung eines übergebenen Arrays.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/utilities/codegen.py"
+      ],
+      "code_context_chars": 4019,
+      "code_context_sha256": "92a6737a8e7c4e581b08280cce2f57fd9a0098c71ffbed3df68247447c2c10d6",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sympy/utilities/autowrap.py",
+        "sympy/utilities/codegen.py"
+      ],
+      "requested_code_chars": 3297,
+      "requested_code_sha256": "ec09a1cbcc27b9786222a321b7c4aec2f5db5afa07ecc615e0ecf71c38e40d77",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sympy/utilities/autowrap.py",
+          "line": 451,
+          "reason": "Prüfen, ob die Dimensionsmetadaten den öffentlichen NumPy-Parametertyp mit Rang zwei und die Übergabe des Datenzeigers erzeugen, ohne die Achsenlängen des Issue-Arrays zu erzwingen."
+        },
+        {
+          "path": "sympy/utilities/codegen.py",
+          "line": 914,
+          "reason": "Prüfen, ob der C-Prototyp-Generator das neu dimensionierte, unbenutzte InputArgument tatsächlich als Zeiger deklariert."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "not_verified",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-e7ea87bef17abe70",
+        "report_ids_in_prompt": [
+          "a1-e7ea87bef17abe70"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2611,
+        "text_sha256": "8ec6d26fe38240533a3263b465acf62b9873ae43ba6dff4051b87e3bae3019fd",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "inconclusive",
+      "evidence_level": "not_verified",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "cython_constant_accepts_unused_matrix_argument",
+          "category": "reproduction",
+          "requirement": "Ein explizit angegebenes MatrixSymbol muss auch dann als Array-Parameter aufrufbar bleiben, wenn es im Ausdruck nicht vorkommt. Der Aufruf mit einem zweielementigen Array soll 1.0 zurückgeben, statt das Array in einen Skalar umzuwandeln.",
+          "baseline": "environment_error",
+          "candidate": "environment_error",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-slefkle5/check.py\", line 3, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-tsg9xfuu/check.py\", line 3, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n",
+          "comparison": "inconclusive_environment"
+        },
+        {
+          "name": "cython_used_matrix_and_unused_scalar_keep_argument_order",
+          "category": "invariant",
+          "requirement": "Ein im Ausdruck verwendetes Matrixargument muss weiterhin als Array funktionieren. Ein zusätzlich angegebener, unbenutzter Skalar bleibt an seiner expliziten Position aufrufbar, ohne das Ergebnis zu beeinflussen.",
+          "baseline": "environment_error",
+          "candidate": "environment_error",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-_38ku380/check.py\", line 3, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-7ty9n58c/check.py\", line 3, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n",
+          "comparison": "inconclusive_environment"
+        }
+      ],
+      "image_id": "sha256:2cb71c3fea9be968b204a39cb1af5d178f32af3cf916b0383f51c65f9c3181ab",
+      "generated_tests": [
+        {
+          "name": "cython_constant_accepts_unused_matrix_argument",
+          "category": "reproduction",
+          "requirement": "Ein explizit angegebenes MatrixSymbol muss auch dann als Array-Parameter aufrufbar bleiben, wenn es im Ausdruck nicht vorkommt. Der Aufruf mit einem zweielementigen Array soll 1.0 zurückgeben, statt das Array in einen Skalar umzuwandeln.",
+          "sha256": "ad2aeda283e79abf3ef7fa0db630236ea33ff968e0579dbb70e719b307999289",
+          "code": "from tempfile import TemporaryDirectory\n\nimport numpy as np\nfrom sympy import MatrixSymbol\nfrom sympy.utilities.autowrap import autowrap\n\nx = MatrixSymbol('x', 2, 1)\nvalues = np.array([[1.0], [2.0]], dtype=np.float64)\nwith TemporaryDirectory() as workdir:\n    wrapped = autowrap(1.0, args=(x,), backend='cython', tempdir=workdir)\n    result = wrapped(values)\n    assert result == 1.0, result\n"
+        },
+        {
+          "name": "cython_used_matrix_and_unused_scalar_keep_argument_order",
+          "category": "invariant",
+          "requirement": "Ein im Ausdruck verwendetes Matrixargument muss weiterhin als Array funktionieren. Ein zusätzlich angegebener, unbenutzter Skalar bleibt an seiner expliziten Position aufrufbar, ohne das Ergebnis zu beeinflussen.",
+          "sha256": "799c5d9319ed1427090044d556cb98271cae9cbb099a14b5151e1a4f24746804",
+          "code": "from tempfile import TemporaryDirectory\n\nimport numpy as np\nfrom sympy import MatrixSymbol, Symbol\nfrom sympy.utilities.autowrap import autowrap\n\nx = MatrixSymbol('x', 2, 1)\nscale = Symbol('scale')\nunused = Symbol('unused')\nvalues = np.array([[2.0], [7.0]], dtype=np.float64)\nwith TemporaryDirectory() as workdir:\n    wrapped = autowrap(scale * x[1, 0], args=(unused, x, scale),\n                       backend='cython', tempdir=workdir)\n    assert wrapped(99.0, values, 3.0) == 21.0\n    assert wrapped(-4.0, values, 3.0) == 21.0\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste Test prüft den gemeldeten Fehler über die öffentliche Cython-Schnittstelle. Das Array hat zwei Elemente, sodass die fehlerhafte Skalarkonvertierung der Baseline nicht unbemerkt bleiben kann. Der zweite Test schützt das bereits funktionierende Zusammenspiel aus benutztem Matrixargument, unbenutztem Skalar und expliziter Argumentreihenfolge. Beide Tests prüfen Rückgabewerte statt interner Metadaten oder der Formatierung des generierten C-Codes.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "48b3d6d8e3ddfc9a78b57d8f79cf5ca78ba55a990f1eba937b998fd9160a77a8",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "inconclusive",
+    "review_execution_integrity": "infrastructure_unavailable",
+    "swe_bench_resolved": null,
+    "status": "not_evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    }
+  },
+  "run_status": "error",
+  "termination_reason": "review_test_infrastructure_error",
+  "error": "Interne Verhaltenstests technisch nicht auswertbar: keine auswertbare Testantwort",
+  "patch": "diff --git a/sympy/utilities/codegen.py b/sympy/utilities/codegen.py\nindex f0befb2bd7..9eee125173 100644\n--- a/sympy/utilities/codegen.py\n+++ b/sympy/utilities/codegen.py\n@@ -717,16 +717,12 @@ def routine(self, name, expr, argument_sequence=None, global_vars=None):\n         arg_list.extend(output_args)\n \n         if argument_sequence is not None:\n-            # if the user has supplied IndexedBase instances, we'll accept that\n-            new_sequence = []\n-            for arg in argument_sequence:\n-                if isinstance(arg, IndexedBase):\n-                    new_sequence.append(arg.label)\n-                else:\n-                    new_sequence.append(arg)\n-            argument_sequence = new_sequence\n+            # Match IndexedBase arguments by label without losing their shape.\n+            argument_sequence = list(argument_sequence)\n+            argument_names = [arg.label if isinstance(arg, IndexedBase) else arg\n+                              for arg in argument_sequence]\n \n-            missing = [x for x in arg_list if x.name not in argument_sequence]\n+            missing = [x for x in arg_list if x.name not in argument_names]\n             if missing:\n                 msg = \"Argument list didn't specify: {0} \"\n                 msg = msg.format(\", \".join([str(m.name) for m in missing]))\n@@ -735,11 +731,15 @@ def routine(self, name, expr, argument_sequence=None, global_vars=None):\n             # create redundant arguments to produce the requested sequence\n             name_arg_dict = {x.name: x for x in arg_list}\n             new_args = []\n-            for symbol in argument_sequence:\n+            for arg, symbol in zip(argument_sequence, argument_names):\n                 try:\n                     new_args.append(name_arg_dict[symbol])\n                 except KeyError:\n-                    new_args.append(InputArgument(symbol))\n+                    dims = None\n+                    if (isinstance(arg, (MatrixSymbol, IndexedBase))\n+                            and arg.shape is not None):\n+                        dims = [(S.Zero, dim - 1) for dim in arg.shape]\n+                    new_args.append(InputArgument(symbol, dimensions=dims))\n             arg_list = new_args\n \n         return Routine(name, arg_list, return_val, local_vars, global_vars)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 52.695,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `CodeGen.routine()` in `sympy/utilities/codegen.py` verliert die Dimensionsinformation für explizit angegebene, aber unbenutzte Array-Argumente. Die Funktion ermittelt Array-Dimensionen zunächst aus `Indexed`- und `MatrixSymbol`-Atomen der Ausdrücke (Zeilen 697–714). Fehlt ein Argument dort und steht nur in `argument_sequence`, erzeugt der Fallback `InputArgument(symbol)` ohne `dimensions` (Zeilen 735–743). Deshalb funktioniert `x[0, 0]`, die konstante Rückgabe aber nicht.\n\n**Betroffene Produktionsdateien:** Der Fix gehört in `sympy/utilities/codegen.py`, in den Fallback von `CodeGen.routine()`. Der C-Prototyp verwendet bereits einen Zeiger, wenn `arg.dimensions` gesetzt ist (Zeilen 910–918). Auch der Cython-Wrapper in `sympy/utilities/autowrap.py` verwendet dieselben Metadaten: Mit Dimensionen deklariert er ein NumPy-Array und übergibt dessen Datenzeiger, ohne Dimensionen deklariert er einen Skalar (Zeilen 439–463). Dort ist keine Änderung nötig.\n\n**Reparaturplan:** Beim Erzeugen eines zusätzlichen `InputArgument` für einen `MatrixSymbol` dessen `shape` in die bestehenden inklusiven Grenzen `[(S.Zero, dim - 1) for dim in shape]` übersetzen. Für `MatrixSymbol('x', 2, 1)` ergibt das `[(0, 1), (0, 0)]`: C erhält `double *x`, Cython einen zweidimensionalen Array-Parameter. Vorhandene Argumentobjekte weiterhin wiederverwenden und die explizite Argumentreihenfolge sowie die Prüfung auf fehlende Pflichtargumente unverändert lassen. Falls der Fix auch unbenutzte `IndexedBase`-Argumente mit explizitem `shape` abdecken soll, muss deren Form vor der bestehenden Normalisierung zu `.label` erhalten bleiben (Zeilen 719–727). Ohne bekannte Form lässt sich der Array-Rang nicht aus der Signatur ableiten.\n\n**Randfälle:** Eine konstante Rückgabe mit unbenutztem Matrixargument, eine feste Signatur mit gemischten benutzten und unbenutzten Array- und Skalarargumenten sowie der bereits funktionierende Zugriff `x[0, 0]`. Unbenutzte Skalare müssen Skalare bleiben. Der Fix soll den Array-Rang erhalten, aber keine neue Prüfung der Achsenlängen einführen: Der Cython-Wrapper deklariert hier `ndim`, nicht die konkreten Längen `(2, 1)`. Die Befunde sind aus dem Quellcode abgeleitet; es wurde nichts ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-e7ea87bef17abe70",
+          "status": "complete",
+          "summary_chars": 2232
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 182.341,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/codegen.py` übernimmt `CodeGen.routine()` jetzt die Dimensionen explizit angegebener, aber unbenutzter `MatrixSymbol`- und `IndexedBase`-Argumente, sofern ihre Form bekannt ist. Dadurch erzeugt der Cython-Backend für das Beispiel einen NumPy-Array-Parameter und übergibt ihn an C als Zeiger statt als Skalar.\n\nDie Argumentreihenfolge, die Prüfung auf fehlende Pflichtargumente und die Behandlung von Skalaren bleiben unverändert. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e7ea87bef17abe70",
+          "report_ids_in_prompt": [
+            "a1-e7ea87bef17abe70"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2611,
+          "text_sha256": "8ec6d26fe38240533a3263b465acf62b9873ae43ba6dff4051b87e3bae3019fd",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 249.345,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die Nachlese bestätigt die entscheidende Änderung: Das unbenutzte `MatrixSymbol` erhält Dimensionsmetadaten, der C-Prototyp deklariert es als Zeiger, und Cython nimmt ein zweidimensionales NumPy-Array entgegen und übergibt dessen Datenzeiger. Eine konkrete Abweichung vom Issue ist im gezeigten Code nicht erkennbar. Der kompilierte Aufruf wurde nicht verifiziert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "inconclusive",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "not_verified",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-e7ea87bef17abe70",
+          "report_ids_in_prompt": [
+            "a1-e7ea87bef17abe70"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2611,
+          "text_sha256": "8ec6d26fe38240533a3263b465acf62b9873ae43ba6dff4051b87e3bae3019fd",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T23:36:58.444267+00:00"
+}

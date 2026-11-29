@@ -1,0 +1,453 @@
+{
+  "run_id": "20261128T171431Z_342d31d0",
+  "timestamp_utc": "2026-11-28T17:14:31.560944+00:00",
+  "architecture": "cyclic",
+  "instance_id": "pytest-dev__pytest-8365",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "4964b468c83c06971eb743fbc57cc404f760c573",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 28359,
+    "output_tokens": 5246,
+    "total_tokens": 33605,
+    "model_calls": 9,
+    "duration_seconds": 88.696,
+    "agent_duration_seconds": 0.843,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1180,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1384,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3919,
+        "output_tokens": 614
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2187,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3086,
+        "output_tokens": 304
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3417,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3754,
+        "output_tokens": 186
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2808,
+        "output_tokens": 1795
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6624,
+        "output_tokens": 2075
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 240,
+      "read_file": 11161,
+      "replace_text": 63,
+      "get_git_diff": 1276
+    },
+    "tool_calls": 9,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 4,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 6483,
+        "output_tokens": 837,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 12444,
+        "output_tokens": 539,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2808,
+        "output_tokens": 1795,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6624,
+        "output_tokens": 2075,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Fehler im Standardzweig: Ein Benutzername mit plattformrelevantem Pfadtrenner wird vor der Pfadbildung durch `unknown` ersetzt. Lehnt das Dateisystem den benutzerspezifischen Verzeichnisnamen mit `OSError` ab, wird einmal der Fallback versucht. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung bleibt auf die Ermittlung des standardmäßigen Basisverzeichnisses in `TempPathFactory.getbasetemp()` beschränkt. Unter Windows würde `contoso\\john_doe` wegen `os.sep` vor `joinpath()` abgefangen. Der interne POSIX-Reproduktionstest belegt die Reparatur desselben Fehlers mit `/` über `tmpdir`, `tmpdir_factory` und `tmp_path_factory`; die Windows-Umgebung wurde damit nicht getestet.",
+      "analyst_constraints": "Der Patch prüft native und alternative Pfadtrenner sowie NUL vor der Pfadbildung. Er legt keine zusätzlichen Elternverzeichnisse an. Der `OSError`-Handler umschließt nur den ersten `mkdir()`-Aufruf; ein Fehler beim Fallback oder bei der anschließenden Sitzungsverzeichniserzeugung wird nicht abgefangen. Gültige Namen bleiben beim erfolgreichen ersten `mkdir()` unverändert.",
+      "regression_risks": "Auch ein nicht namensbedingter `OSError`, etwa ein Berechtigungsfehler am benutzerspezifischen Verzeichnis, kann zur Nutzung von `pytest-of-unknown` führen. Damit teilen sich betroffene Namen denselben Stamm; die Sitzungsverzeichnisse werden weiterhin nummeriert. Explizites `--basetemp` und der frühe Cache-Return liegen vor dem geänderten Zweig.",
+      "counterexample": "Auf einem Dateisystem, das einen überlangen Verzeichnisnamen mit `ENAMETOOLONG` ablehnt, passiert ein langer Benutzername ohne Trennzeichen zunächst den Vorabfilter. Der erste `mkdir()`-Aufruf löst dann einen `OSError` aus, und der Code versucht `pytest-of-unknown`. Liegt dort bereits eine reguläre Datei, scheitert auch der zweite `mkdir()`-Aufruf; dieser Fehler wird weitergegeben, statt ein unbrauchbares Sitzungsverzeichnis zurückzugeben.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved` für den nativen POSIX-Pfadtrenner. Der Reproduktionstest prüft den tatsächlich von `getpass.getuser()` gelieferten Namen, die Verzeichnistiefe und die drei betroffenen Zugriffswege. Das Baseline-Setup scheitert am ungewollten Zwischenpfad, der Kandidat besteht. Der Test für `john_doe` prüft den unveränderten benutzerspezifischen Pfad, die numerische Sitzungsendung und die Lage von `tmp_path`; PASS/PASS belegt nur diese Invariante. Der `--basetemp`-Test prüft den exakten Basispfad, die Lage von `tmp_path` und den leeren Standard-Temproot; auch sein PASS/PASS belegt nur die Invariante. Windows, NUL und der `OSError`-Fallback sind in diesen Läufen nicht dynamisch abgedeckt. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein Windows-Domänenname mit Backslash darf im Standardzweig keinen mehrteiligen Verzeichnispfad erzeugen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:114–120`: Unter Windows erfasst `os.sep` den Backslash; `joinpath()` erhält danach `pytest-of-unknown`.",
+          "critical": true
+        },
+        {
+          "requirement": "`tmpdir`, `tmpdir_factory` und `tmp_path_factory` müssen beim Anmeldenamen mit Pfadtrenner weiterhin nutzbare temporäre Verzeichnisse liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Die Korrektur liegt in `TempPathFactory.getbasetemp()` (`src/_pytest/tmpdir.py:102–128`). Der interne POSIX-Test prüft für alle drei Zugriffswege existierende, getrennte Verzeichnisse unter derselben Sitzungsbasis; Baseline FAIL, Kandidat PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein vom Dateisystem wegen anderer Zeichen abgelehnter Benutzername soll nicht allein die temporäre Verzeichniserzeugung verhindern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:120–128`: Bei `OSError` für den benutzerspezifischen Namen wird `pytest-of-unknown` versucht. Die Fehlerbehandlung ist statisch belegt, nicht dynamisch getestet.",
+          "critical": true
+        },
+        {
+          "requirement": "Native und alternative Pfadtrenner, insbesondere `/` auch unter Windows, dürfen keine zusätzliche Verzeichnisebene erzeugen; `parents=True` ist kein Ersatz.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:115–128`: `os.sep` und ein gesetztes `os.altsep` werden vor `joinpath()` geprüft. Beide `mkdir()`-Aufrufe bleiben bei `exist_ok=True` ohne `parents=True`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein eingebettetes NUL darf nicht an die Pfadoperationen weitergereicht werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:116–120`: Der NUL-Test setzt den Namen vor `joinpath()` und `mkdir()` auf `unknown`.",
+          "critical": true
+        },
+        {
+          "requirement": "Wenn `get_user()` keinen oder einen leeren Namen liefert, muss weiterhin `pytest-of-unknown` verwendet werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:114–120`: `get_user() or \"unknown\"` bleibt unverändert und ergibt denselben Verzeichnisnamen.",
+          "critical": false
+        },
+        {
+          "requirement": "Gültige Namen einschließlich zulässiger Unicode-Zeichen müssen ihren bisherigen benutzerspezifischen Pfad behalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:114–123`: Ohne NUL oder plattformrelevanten Trenner bleibt der String unverändert und wird wie zuvor in `pytest-of-{user}` eingesetzt. Der interne Invariantentest deckt `john_doe` ab, nicht Unicode.",
+          "critical": false
+        },
+        {
+          "requirement": "Der `OSError`-Fallback muss auf das Anlegen des benutzerspezifischen Stammverzeichnisses begrenzt sein und darf einen Fehler beim Fallback nicht verschlucken.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:121–128`: Nur der erste `mkdir()` steht im `try`. Ist der Name bereits `unknown`, wird der ursprüngliche Fehler erneut ausgelöst; andernfalls steht der einmalige Fallback-`mkdir()` ungeschützt im Handler.",
+          "critical": true
+        },
+        {
+          "requirement": "Explizites `--basetemp` muss Vorrang behalten und den Standard-Temproot unberührt lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/tmpdir.py:104–114`: Der unveränderte explizite Zweig liegt vor der Namens- und Standard-Temproot-Ermittlung. Der interne Invariantentest bestätigt für seinen Fall den exakten Basispfad und den leeren Standard-Temproot.",
+          "critical": false
+        },
+        {
+          "requirement": "Sitzungsnummerierung und Aufräumlogik müssen unverändert bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Im Diff zu `src/_pytest/tmpdir.py` bleibt `make_numbered_dir_with_cleanup` außerhalb des Handlers mit `prefix=\"pytest-\"`, `keep=3` und `lock_timeout=LOCK_TIMEOUT` unverändert. Die Nummerierung wird im internen Invariantentest geprüft; das Aufräumen nicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/tmpdir.py"
+      ],
+      "code_context_chars": 1636,
+      "code_context_sha256": "e33c60b369f6bb4292355170d195cac1c9073f7f479d2275e5c528b9a5749121",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-515439ceb40e31bf",
+        "report_ids_in_prompt": [
+          "a1-515439ceb40e31bf"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2446,
+        "text_sha256": "7656f317be2e825c9c9315ab9146b14a716dc096c3dd99503c68da1cf5aa9d29",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Anmeldename_mit_nativem_Pfadtrenner",
+          "category": "reproduction",
+          "requirement": "Ein von getpass.getuser() gelieferter Name mit nativem Pfadtrenner darf die temporären Fixtures nicht zum Scheitern bringen. Das Sitzungsverzeichnis muss unter einem direkten Kind des Standard-Temproots liegen, nicht unter einer zusätzlichen Verzeichnisebene aus dem Anmeldenamen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "t.stdout + '\\n' + result.stderr\nAssertionError: .E                                                                       [100%]\n==================================== ERRORS ====================================\n_____________________ ERROR at setup of test_temp_fixtures _____________________\n\nself = PosixPath('/tmp/tmptkyychd3/temproot/pytest-of-contoso/john_doe')\nmode = 511, parents = False, exist_ok = True\n\n    def mkdir(self, mode=0o777, parents=",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Gueltiger_Anmeldename_behaelt_Standardpfad",
+          "category": "invariant",
+          "requirement": "Für den gültigen Namen john_doe behält pytest die benutzerspezifische Ebene pytest-of-john_doe unter dem Standard-Temproot bei und legt darin ein nummeriertes Sitzungsverzeichnis an.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "Explizites_basetemp_hat_Vorrang",
+          "category": "invariant",
+          "requirement": "Mit --basetemp verwendet pytest weiterhin genau das angegebene Sitzungsverzeichnis, selbst wenn der Anmeldename einen Pfadtrenner enthält. Der Standard-Temproot bleibt dabei unberührt.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:ad963610bf29e6d0df24f5eab20df20ada6db050f21434f2dd329075286c4044",
+      "generated_tests": [
+        {
+          "name": "Anmeldename_mit_nativem_Pfadtrenner",
+          "category": "reproduction",
+          "requirement": "Ein von getpass.getuser() gelieferter Name mit nativem Pfadtrenner darf die temporären Fixtures nicht zum Scheitern bringen. Das Sitzungsverzeichnis muss unter einem direkten Kind des Standard-Temproots liegen, nicht unter einer zusätzlichen Verzeichnisebene aus dem Anmeldenamen.",
+          "sha256": "bc859714bb86dac947cd331fb56e6d69aaedb9f5df706c77e09c461f08c3d0c2",
+          "code": "import os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as scratch:\n    work = Path(scratch).resolve()\n    root = work / 'temproot'\n    root.mkdir()\n    username = 'contoso' + os.sep + 'john_doe'\n    env = os.environ.copy()\n    env.pop('PYTEST_ADDOPTS', None)\n    env.pop('PYTEST_PLUGINS', None)\n    env.update(LOGNAME=username, EXPECTED_USERNAME=username,\n               PYTEST_DEBUG_TEMPROOT=str(root), PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')\n    testfile = work / 'test_temp_fixtures.py'\n    testfile.write_text('''import getpass\nimport os\nfrom pathlib import Path\n\ndef test_login_name():\n    assert getpass.getuser() == os.environ['EXPECTED_USERNAME']\n\ndef test_temp_fixtures(tmpdir, tmpdir_factory, tmp_path_factory):\n    root = Path(os.environ['PYTEST_DEBUG_TEMPROOT']).resolve()\n    base = tmp_path_factory.getbasetemp()\n    assert base.is_dir()\n    assert base.parent.parent == root\n    legacy = Path(str(tmpdir_factory.mktemp('legacy')))\n    modern = tmp_path_factory.mktemp('modern')\n    fixture_dir = Path(str(tmpdir))\n    for directory in (fixture_dir, legacy, modern):\n        assert directory.is_dir()\n        assert directory.parent == base\n    assert len({fixture_dir, legacy, modern}) == 3\n''', encoding='ascii')\n    result = subprocess.run([sys.executable, '-m', 'pytest', '-q', str(testfile)],\n                            cwd=str(work), env=env, stdout=subprocess.PIPE,\n                            stderr=subprocess.PIPE, universal_newlines=True)\n    assert result.returncode == 0, result.stdout + '\\n' + result.stderr\n"
+        },
+        {
+          "name": "Gueltiger_Anmeldename_behaelt_Standardpfad",
+          "category": "invariant",
+          "requirement": "Für den gültigen Namen john_doe behält pytest die benutzerspezifische Ebene pytest-of-john_doe unter dem Standard-Temproot bei und legt darin ein nummeriertes Sitzungsverzeichnis an.",
+          "sha256": "e140c91710b80aef85f2c55f9459e6c172a3f7bda16251feaa7ae61ce4c9cec8",
+          "code": "import os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as scratch:\n    work = Path(scratch).resolve()\n    root = work / 'temproot'\n    root.mkdir()\n    env = os.environ.copy()\n    env.pop('PYTEST_ADDOPTS', None)\n    env.pop('PYTEST_PLUGINS', None)\n    env.update(LOGNAME='john_doe', PYTEST_DEBUG_TEMPROOT=str(root),\n               PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')\n    testfile = work / 'test_standard_temp.py'\n    testfile.write_text('''import os\nfrom pathlib import Path\n\ndef test_standard_temp(tmp_path, tmp_path_factory):\n    root = Path(os.environ['PYTEST_DEBUG_TEMPROOT']).resolve()\n    base = tmp_path_factory.getbasetemp()\n    assert base.parent == root / 'pytest-of-john_doe'\n    assert base.name.startswith('pytest-')\n    assert base.name[len('pytest-'):].isdigit()\n    assert tmp_path.is_dir()\n    assert tmp_path.parent == base\n''', encoding='ascii')\n    result = subprocess.run([sys.executable, '-m', 'pytest', '-q', str(testfile)],\n                            cwd=str(work), env=env, stdout=subprocess.PIPE,\n                            stderr=subprocess.PIPE, universal_newlines=True)\n    assert result.returncode == 0, result.stdout + '\\n' + result.stderr\n"
+        },
+        {
+          "name": "Explizites_basetemp_hat_Vorrang",
+          "category": "invariant",
+          "requirement": "Mit --basetemp verwendet pytest weiterhin genau das angegebene Sitzungsverzeichnis, selbst wenn der Anmeldename einen Pfadtrenner enthält. Der Standard-Temproot bleibt dabei unberührt.",
+          "sha256": "f2077bd61f5561b6d8de7770ff15e11f6ce482b3caab0be621805087143696af",
+          "code": "import os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as scratch:\n    work = Path(scratch).resolve()\n    root = work / 'temproot'\n    root.mkdir()\n    explicit = work / 'explicit-base'\n    env = os.environ.copy()\n    env.pop('PYTEST_ADDOPTS', None)\n    env.pop('PYTEST_PLUGINS', None)\n    env.update(LOGNAME='contoso' + os.sep + 'john_doe',\n               PYTEST_DEBUG_TEMPROOT=str(root), EXPECTED_BASE=str(explicit),\n               PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')\n    testfile = work / 'test_explicit_temp.py'\n    testfile.write_text('''import os\nfrom pathlib import Path\n\ndef test_explicit_temp(tmp_path, tmp_path_factory):\n    expected = Path(os.environ['EXPECTED_BASE']).resolve()\n    assert tmp_path_factory.getbasetemp() == expected\n    assert tmp_path.is_dir()\n    assert tmp_path.parent == expected\n''', encoding='ascii')\n    result = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--basetemp',\n                             str(explicit), str(testfile)], cwd=str(work), env=env,\n                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n                            universal_newlines=True)\n    assert result.returncode == 0, result.stdout + '\\n' + result.stderr\n    assert list(root.iterdir()) == []\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest verwendet den nativen Pfadtrenner: Unter Windows entspricht der Anmeldename exakt dem Issue-Beispiel, unter POSIX löst der Schrägstrich denselben Fehler im Baseline-Code aus. Dort wird der Name unverändert in den Pfad eingesetzt, und mkdir() scheitert am fehlenden Zwischenverzeichnis. Der Test verlangt, dass alle drei betroffenen Fixtures funktionieren, ohne eine zusätzliche Verzeichnisebene aus dem Anmeldenamen abzuleiten. Er legt weder eine konkrete Bereinigung des Namens noch einen Fallback-Namen fest. Die Invarianten schützen den bisherigen Pfad für gültige Namen und den Vorrang von --basetemp.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "73b11b4c0bfb6a3212304f282d67eb116cfa2f55f936fd5c5d66c55756aaa81e",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T171601Z_ca13c1dd",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-8365_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-8365_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/src/_pytest/tmpdir.py b/src/_pytest/tmpdir.py\nindex 29c7e19d7..979efdfb2 100644\n--- a/src/_pytest/tmpdir.py\n+++ b/src/_pytest/tmpdir.py\n@@ -112,10 +112,20 @@ class TempPathFactory:\n             from_env = os.environ.get(\"PYTEST_DEBUG_TEMPROOT\")\n             temproot = Path(from_env or tempfile.gettempdir()).resolve()\n             user = get_user() or \"unknown\"\n+            # The username must not introduce extra path components.\n+            if \"\\0\" in user or os.sep in user or (os.altsep and os.altsep in user):\n+                user = \"unknown\"\n             # use a sub-directory in the temproot to speed-up\n             # make_numbered_dir() call\n             rootdir = temproot.joinpath(f\"pytest-of-{user}\")\n-            rootdir.mkdir(exist_ok=True)\n+            try:\n+                rootdir.mkdir(exist_ok=True)\n+            except OSError:\n+                if user == \"unknown\":\n+                    raise\n+                # The filesystem may reject other characters in the username.\n+                rootdir = temproot.joinpath(\"pytest-of-unknown\")\n+                rootdir.mkdir(exist_ok=True)\n             basetemp = make_numbered_dir_with_cleanup(\n                 prefix=\"pytest-\", root=rootdir, keep=3, lock_timeout=LOCK_TIMEOUT\n             )\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 18.219,
+        "agent": "analyst",
+        "agent_message": "**Ursache und betroffene Datei:** In `src/_pytest/tmpdir.py:102–125` setzt `TempPathFactory.getbasetemp()` den von `get_user()` gelieferten Namen unverändert in `pytest-of-{user}` ein. Unter Windows interpretiert `Path` den Backslash in `contoso\\john_doe` als Pfadtrenner. Dadurch versucht `rootdir.mkdir(exist_ok=True)`, `john_doe` unter dem nicht vorhandenen Verzeichnis `pytest-of-contoso` anzulegen. Der Fehler entsteht vor der Erzeugung des nummerierten Sitzungsverzeichnisses.\n\nDer Fix gehört in `TempPathFactory.getbasetemp()`: `tmpdir_factory` delegiert über `TempdirFactory` an diese Factory (`:128–148`), und `tmpdir` nutzt `tmp_path`, das ebenfalls dieselbe Factory aufruft (`:191–231`). An den Fixtures selbst ist keine Änderung nötig.\n\n**Reparaturplan:**\n1. Im Standardzweig sicherstellen, dass der Benutzername höchstens eine Pfadkomponente bildet. Namen mit plattformrelevanten Pfadtrennern oder eingebettetem NUL nicht als Pfad verwenden, sondern auf das bestehende `pytest-of-unknown` ausweichen. Normale Namen unverändert lassen.\n2. Falls das Anlegen des benutzerspezifischen Verzeichnisses dennoch mit `OSError` scheitert, etwa wegen weiterer vom Dateisystem abgelehnter Zeichen, einmal `pytest-of-unknown` versuchen. Den Fallback nur um diesen `mkdir()`-Aufruf legen. Scheitert auch der Fallback, den Fehler weitergeben.\n3. `--basetemp`, die Nummerierung und die Aufräumlogik unverändert lassen. `parents=True` wäre kein Fix: Es würde den falsch zusammengesetzten Pfad lediglich anlegen.\n\n**Randfälle und Abwägung:** Der Windows-Domänenname aus `LOGNAME` muss ohne SSH funktionieren; auch `/` darf keine ungewollte Unterstruktur erzeugen. Ein fehlender oder leerer Benutzername nutzt weiterhin `unknown`, und gültige Namen, einschließlich zulässiger Unicode-Zeichen, behalten ihren bisherigen Pfad. Ein allgemeiner `OSError`-Fallback erfasst auch Fehler, die nichts mit dem Namen zu tun haben, und bündelt betroffene Namen unter `pytest-of-unknown`; deshalb sollte er eng auf die Erzeugung des benutzerspezifischen Verzeichnisses begrenzt bleiben.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-515439ceb40e31bf",
+          "status": "complete",
+          "summary_chars": 2067
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 32.0,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/tmpdir.py` weicht `TempPathFactory.getbasetemp()` auf `pytest-of-unknown` aus, wenn der Benutzername einen plattformrelevanten Pfadtrenner oder ein NUL-Zeichen enthält. Damit wird ein Windows-Domänenname wie `contoso\\john_doe` nicht mehr als verschachtelter Pfad interpretiert. Schlägt das Anlegen des benutzerspezifischen Verzeichnisses aus einem anderen Grund fehl, wird der Fallback einmal versucht; schlägt auch dieser fehl, wird der Fehler weitergegeben.\n\nDer Fix greift für `tmpdir`, `tmpdir_factory` und `tmp_path_factory`. Gültige Benutzernamen, `--basetemp`, Nummerierung und Aufräumlogik bleiben unverändert. Den Diff habe ich geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-515439ceb40e31bf",
+          "report_ids_in_prompt": [
+            "a1-515439ceb40e31bf"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2446,
+          "text_sha256": "7656f317be2e825c9c9315ab9146b14a716dc096c3dd99503c68da1cf5aa9d29",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 88.696,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Fehler im Standardzweig: Ein Benutzername mit plattformrelevantem Pfadtrenner wird vor der Pfadbildung durch `unknown` ersetzt. Lehnt das Dateisystem den benutzerspezifischen Verzeichnisnamen mit `OSError` ab, wird einmal der Fallback versucht. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-515439ceb40e31bf",
+          "report_ids_in_prompt": [
+            "a1-515439ceb40e31bf"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2446,
+          "text_sha256": "7656f317be2e825c9c9315ab9146b14a716dc096c3dd99503c68da1cf5aa9d29",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:16:01.010240+00:00"
+}

@@ -1,0 +1,1855 @@
+{
+  "run_id": "20261128T162341Z_691cabb1",
+  "timestamp_utc": "2026-11-28T16:23:41.574693+00:00",
+  "architecture": "cyclic",
+  "instance_id": "pytest-dev__pytest-11148",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "2f7415cfbc4b6ca62f9013f1abd27136f46b9653",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 886958,
+    "output_tokens": 69017,
+    "total_tokens": 955975,
+    "model_calls": 158,
+    "duration_seconds": 1222.776,
+    "agent_duration_seconds": 9.774,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 10,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1470,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1733,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2806,
+        "output_tokens": 83
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4583,
+        "output_tokens": 127
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7140,
+        "output_tokens": 140
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7761,
+        "output_tokens": 139
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8503,
+        "output_tokens": 180
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8091,
+        "output_tokens": 138
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8521,
+        "output_tokens": 126
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6794,
+        "output_tokens": 96
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5185,
+        "output_tokens": 760
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2641,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2704,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5571,
+        "output_tokens": 97
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7334,
+        "output_tokens": 47
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8306,
+        "output_tokens": 2494
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7951,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8578,
+        "output_tokens": 1208
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7104,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6605,
+        "output_tokens": 222
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6055,
+        "output_tokens": 940
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5754,
+        "output_tokens": 189
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6997,
+        "output_tokens": 258
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6144,
+        "output_tokens": 139
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6404,
+        "output_tokens": 344
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6130,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5769,
+        "output_tokens": 115
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6073,
+        "output_tokens": 270
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7048,
+        "output_tokens": 716
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7909,
+        "output_tokens": 1206
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7602,
+        "output_tokens": 64
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5309,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6758,
+        "output_tokens": 215
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7878,
+        "output_tokens": 955
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6962,
+        "output_tokens": 894
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5184,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5452,
+        "output_tokens": 129
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7409,
+        "output_tokens": 277
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7047,
+        "output_tokens": 240
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6795,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6492,
+        "output_tokens": 128
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8450,
+        "output_tokens": 2418
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7065,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6296,
+        "output_tokens": 286
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4314,
+        "output_tokens": 628
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4515,
+        "output_tokens": 99
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4418,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5898,
+        "output_tokens": 289
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5526,
+        "output_tokens": 326
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4870,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4366,
+        "output_tokens": 377
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3698,
+        "output_tokens": 1756
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7932,
+        "output_tokens": 2330
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2820,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5018,
+        "output_tokens": 97
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7231,
+        "output_tokens": 1478
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8727,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7386,
+        "output_tokens": 1186
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6419,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6271,
+        "output_tokens": 453
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5894,
+        "output_tokens": 119
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4794,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4397,
+        "output_tokens": 143
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5345,
+        "output_tokens": 53
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6166,
+        "output_tokens": 895
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6137,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4756,
+        "output_tokens": 211
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8033,
+        "output_tokens": 3438
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2901,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5860,
+        "output_tokens": 218
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6105,
+        "output_tokens": 146
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6278,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4366,
+        "output_tokens": 181
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8166,
+        "output_tokens": 3549
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2880,
+        "output_tokens": 22
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2959,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3896,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4524,
+        "output_tokens": 525
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4997,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5184,
+        "output_tokens": 145
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8243,
+        "output_tokens": 3070
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2873,
+        "output_tokens": 22
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2952,
+        "output_tokens": 97
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5020,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5335,
+        "output_tokens": 623
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5906,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5025,
+        "output_tokens": 201
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8309,
+        "output_tokens": 2966
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2884,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3035,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4808,
+        "output_tokens": 361
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5196,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6306,
+        "output_tokens": 212
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8374,
+        "output_tokens": 3040
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2822,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3789,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4474,
+        "output_tokens": 109
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4610,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4830,
+        "output_tokens": 66
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4637,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5688,
+        "output_tokens": 299
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5768,
+        "output_tokens": 211
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6319,
+        "output_tokens": 195
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5354,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4134,
+        "output_tokens": 139
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8327,
+        "output_tokens": 2920
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2882,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3834,
+        "output_tokens": 98
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5113,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5829,
+        "output_tokens": 980
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5875,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5323,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5067,
+        "output_tokens": 125
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4230,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4189,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4592,
+        "output_tokens": 903
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5352,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6030,
+        "output_tokens": 745
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5991,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5339,
+        "output_tokens": 680
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4671,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5231,
+        "output_tokens": 182
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8670,
+        "output_tokens": 3002
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2817,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3724,
+        "output_tokens": 98
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3849,
+        "output_tokens": 132
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4008,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4483,
+        "output_tokens": 139
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8689,
+        "output_tokens": 3149
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2869,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5838,
+        "output_tokens": 360
+      },
+      {
+        "role": "coder",
+        "input_tokens": 8073,
+        "output_tokens": 1253
+      },
+      {
+        "role": "coder",
+        "input_tokens": 9386,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6660,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5308,
+        "output_tokens": 491
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4538,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5910,
+        "output_tokens": 305
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6759,
+        "output_tokens": 386
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6629,
+        "output_tokens": 218
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6022,
+        "output_tokens": 150
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4590,
+        "output_tokens": 79
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4856,
+        "output_tokens": 403
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5178,
+        "output_tokens": 43
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4963,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5045,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5029,
+        "output_tokens": 72
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5856,
+        "output_tokens": 49
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5294,
+        "output_tokens": 95
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5506,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5447,
+        "output_tokens": 93
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6291,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5033,
+        "output_tokens": 64
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5184,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5050,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4829,
+        "output_tokens": 62
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4801,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4869,
+        "output_tokens": 269
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8929,
+        "output_tokens": 2949
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 20097,
+      "read_file": 331183,
+      "apply_patch": 1390,
+      "replace_text": 1280,
+      "get_git_diff": 73525
+    },
+    "tool_calls": 223,
+    "tool_calls_by_name": {
+      "search_code": 36,
+      "read_file": 130,
+      "apply_patch": 14,
+      "replace_text": 20,
+      "get_git_diff": 23
+    },
+    "failed_tool_calls": 22,
+    "failed_tool_calls_by_name": {
+      "read_file": 1,
+      "apply_patch": 13,
+      "get_git_diff": 8
+    },
+    "patch_attempts": 34,
+    "failed_patch_attempts": 13,
+    "test_runs": 20,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 10,
+      "test_designer": 1,
+      "reviewer": 10
+    },
+    "failed_tool_samples": [
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: src/_pytest/pathlib.py:684\nerror: src/_pytest/pathlib.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 20\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      },
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 62587,
+        "output_tokens": 1910,
+        "model_calls": 11
+      },
+      "coder": {
+        "input_tokens": 737001,
+        "output_tokens": 34938,
+        "model_calls": 136
+      },
+      "test_designer": {
+        "input_tokens": 3698,
+        "output_tokens": 1756,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 83672,
+        "output_tokens": 30413,
+        "model_calls": 10
+      }
+    },
+    "coder_attempts_completed": 10
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "needs_revision",
+    "review_feedback": "Der Patch behebt den getesteten Fall eines bereits geladenen PEP-420-Untermoduls, kann aber beim umgekehrten Ladeablauf weiterhin zwei Instanzen erzeugen. In `src/_pytest/pathlib.py:540–548` entscheidet eine Vorabprüfung ohne Initialisierung des Elternpakets, ob der reguläre Import versucht wird. Liegen `base/pkg/__init__.py` und `overlay/pkg/mod.py` unter zwei `sys.path`-Einträgen und nimmt erst `pkg/__init__.py` das Verzeichnis `overlay/pkg` in `pkg.__path__` auf, findet `_find_importable_spec('pkg.mod')` die Datei nicht. Bei einem gemeinsamen pytest-Root oberhalb von `overlay`, der selbst nicht auf `sys.path` liegt, lädt der Fallback sie als `overlay.pkg.mod`. Ein späteres `import pkg.mod` initialisiert das Elternpaket und führt dieselbe Datei unter `pkg.mod` erneut aus.\nKonkrete Korrektur: Ersetze in `src/_pytest/pathlib.py` die statische `PathFinder`-Vorprüfung für gepunktete reguläre Namen durch eine Prüfung des tatsächlich aufgelösten Kind-Specs nach regulärer Auflösung des Elternpakets: Berücksichtige dabei dessen wirksames `__path__` und die Meta-Path-Reihenfolge, verwende ein dabei bereits geladenes passendes Kind wieder und lade ein noch nicht geladenes Kind nur anhand eines zur Zieldatei passenden Specs mit regulärer Elternbindung; der Root-Fallback bleibt auf fehlende oder nicht passende Importwege beschränkt und darf keine Ausführungsfehler abfangen.",
+    "review_checks": {
+      "issue_alignment": "Der Diff bleibt auf `import_path()` im Modus `importlib` und dessen neue Hilfsfunktionen beschränkt. Die Wiederverwendung eines bereits importierten Untermoduls adressiert die im Issue sichtbare Abweichung zwischen Paketattribut und `sys.modules`. Die gemeinsame Modulidentität ist jedoch nicht für beide vom Analysten geforderten Ladereihenfolgen gewahrt.",
+      "analyst_constraints": "Der Patch prüft die Herkunft des konkreten Untermoduls, verändert `sys.path` nicht selbst, schützt belegte Modulnamen beim Fallback und propagiert Ausführungsfehler. Nicht erfüllt ist die Warnung, den regulären Namen anhand des tatsächlichen Importwegs zu verifizieren: Die statische Vorprüfung und der anschließende Standardimport können zu verschiedenen Ergebnissen kommen. Welcher Collection-Pfad im ursprünglichen pmxbot-Lauf den Zweitimport ausgelöst hat, bleibt offen.",
+      "regression_risks": "Der neue Standardimport kann eine andere Datei ausführen, bevor die Herkunftsnachprüfung sie verwirft. Fallback und Wiederverwendung sind dagegen für unterschiedliche Dateien sowie für einen leeren oder fehlenden Meta-Path abgesichert. Eingabevalidierung und die Zweige `prepend` und `append` sind im Diff unverändert.",
+      "counterexample": "Ein vor `PathFinder` registrierter Meta-Path-Finder liefert für `pkg.mod` einen Spec aus einer anderen Datei, während `PathFinder` die angeforderte Datei findet. Für den gepunkteten Namen prüft `_find_importable_spec()` nur `PathFinder`; danach benutzt `importlib.import_module()` den vorgeschalteten Finder und führt die andere Datei aus. Erst die nachträgliche Herkunftsprüfung lehnt das Ergebnis ab. Der Fallback kann anschließend die angeforderte Datei laden, macht die Ausführung der anderen Datei aber nicht rückgängig.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved für den getesteten Doctest-Pfad. `namespace_doctest_preserves_module_identity` prüft Paketattribut gegen `sys.modules`, die Identität der `Logger`-Klasse im Doctest und den zuvor gesetzten `store`; Exitcode und `1 passed` stellen sicher, dass die Prüfungen tatsächlich erreicht wurden. FAIL auf der Baseline ist mit deren Neuerzeugung und Ersetzung des Moduleintrags vereinbar; PASS auf dem Patch stützt die Wiederverwendung bei regulärem Vorabimport. `importlib_keeps_distinct_same_basename_files` prüft getrennte Identitäten, beide dateispezifischen Werte und ein unverändertes `sys.path`. PASS/PASS belegt nur diese Invariante bei unterschiedlichen Root-Namen, nicht eine Namenskollision oder die Reparatur. Keiner der Tests deckt Collection vor dem normalen Import oder eine abweichende Spec-Auflösung ab. Es handelt sich nicht um offizielle Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein bereits regulär importiertes und initialisiertes PEP-420-Untermodul bei der Collection wiederverwenden, sodass Klassenidentität und Initialisierungszustand erhalten bleiben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:525–533` gibt für einen passenden Kandidatennamen den vorhandenen Eintrag zurück, ohne ihn zu ersetzen oder erneut auszuführen. Der interne Doctest prüft diesen Ablauf.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine regulär importierbare, noch nicht geladene Datei unter ihrem regulären Namen mit Elternbindung laden, damit ein späterer Standardimport dieselbe Instanz erhält.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "`src/_pytest/pathlib.py:540–548,648–675`: Wird `pkg.mod` erst durch ein in `pkg/__init__.py` erweitertes `__path__` sichtbar, überspringt die Vorabprüfung den regulären Import. Der Root-Fallback kann `overlay.pkg.mod` erzeugen; der spätere Standardimport führt dieselbe Datei als `pkg.mod` erneut aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei Namespace-Paketen die Herkunft des konkreten Kindes prüfen und keine `__file__` des Elternpakets voraussetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:648–675` verwendet für Eltern Suchpfade; der Importlib-Zweig vergleicht den Kind-Spec oder die Herkunft des geladenen Kindes mit `import_file`.",
+          "critical": true
+        },
+        {
+          "requirement": "Den für die Zieldatei verifizierten regulären Importweg verwenden und nicht versehentlich eine gleichnamige andere Datei ausführen.",
+          "source": "analyst",
+          "status": "violated",
+          "evidence": "`src/_pytest/pathlib.py:540–548,648–675`: Die Prüfung gepunkteter Namen nutzt nur `PathFinder`, die Ausführung dagegen die volle Meta-Path-Kette. Ein davor registrierter Finder kann die andere Datei liefern; die Herkunftsprüfung greift erst nach deren Ausführung.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein bereits unter demselben Namen geladenes Modul aus einer anderen Datei weder zurückgeben noch überschreiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:530–562` prüft vor Rückgaben die Dateiherkunft, überspringt belegte reguläre Namen und sucht beim Fallback bei einem fremden Eintrag einen freien Suffixnamen.",
+          "critical": true
+        },
+        {
+          "requirement": "Für nicht regulär importierbare Dateien einen Root-basierten Fallback behalten und beim wiederholten Laden derselben Datei das vorhandene Modul wiederverwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:549–563` sucht zunächst nach einem vorhandenen Modul derselben Datei und verwendet andernfalls `module_name_from_path(path, root)` als Basis.",
+          "critical": true
+        },
+        {
+          "requirement": "Gleichnamige nicht regulär importierbare Testdateien in getrennten Verzeichnissen separat laden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:555–563` nutzt Root-relative Namen und weicht bei Namensgleichheit mit abweichender Herkunft auf einen Suffix aus. Der interne Invariantentest bestätigt den einfacheren Fall zweier unterschiedlicher Root-Namen.",
+          "critical": true
+        },
+        {
+          "requirement": "`sys.path` im Importlib-Modus nicht durch pytest verändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der geänderte Importlib-Zweig in `src/_pytest/pathlib.py` und `_importable_module_names()` lesen `sys.path`, schreiben es aber nicht; der interne Invariantentest prüft die Gleichheit vor und nach zwei Fallback-Importen.",
+          "critical": true
+        },
+        {
+          "requirement": "Den dateibasierten Fallback auch ohne Meta-Path-Finder ermöglichen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:535` überspringt dann die reguläre Suche; der Fallback iteriert über `sys.meta_path or ()` und erzeugt anschließend einen Spec mit `spec_from_file_location()`.",
+          "critical": false
+        },
+        {
+          "requirement": "Ausführungsfehler propagieren, nicht als fehlenden Importweg behandeln und keinen zweiten Ladeversuch auslösen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py`, Importlib-Diff: Ausnahmen aus `importlib.import_module()` werden nicht abgefangen. Im Dateifallback entfernt der Handler den Cacheeintrag und löst dieselbe Ausnahme erneut aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Modusvalidierung, Fehler für nicht vorhandene Pfade und die anderen Importmodi unverändert lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/pathlib.py:518–523` validiert Modus und Pfad weiterhin vor dem Zweig. Der Diff verändert die Zweige `prepend` und `append` nicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/pathlib.py"
+      ],
+      "code_context_chars": 5461,
+      "code_context_sha256": "ae8b93b1e199c109bc8602db67ca199b5a3e6f61adebd03e33969756c9585d77",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-6b57296184f71b4f",
+        "report_ids_in_prompt": [
+          "a1-6b57296184f71b4f"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 3247,
+        "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "namespace_doctest_preserves_module_identity",
+          "category": "reproduction",
+          "requirement": "Wenn ein PEP-420-Untermodul bereits regulär importiert und initialisiert wurde, muss die pytest-Collection im Modus `importlib` dieselbe Modulinstanz verwenden. Der Import über das Elternpaket und der Eintrag in `sys.modules` müssen identisch bleiben; der Doctest muss den zuvor gesetzten `Logger.store` sehen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-wwbrc7sr/check.py\", line 49, in <module>\n    assert result.returncode == 0, result.stdout + '\\n' + result.stderr\nAssertionError: F                                                                        [100%]\n=================================== FAILURES ===================================\n___________________ [doctest] mas_namespace_fixture.logging ____________________\n001 Check that ",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "importlib_keeps_distinct_same_basename_files",
+          "category": "invariant",
+          "requirement": "Der dateibasierte `importlib`-Import muss gleichnamige, nicht regulär importierbare Dateien in unterschiedlichen Verzeichnissen getrennt laden, ohne `sys.path` zu verändern. Beide Modulobjekte müssen den Wert aus ihrer jeweiligen Datei enthalten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:b8eef9af40c714067a5455e8d88620439b536a5455fed96c5646b4ed37028442",
+      "generated_tests": [
+        {
+          "name": "namespace_doctest_preserves_module_identity",
+          "category": "reproduction",
+          "requirement": "Wenn ein PEP-420-Untermodul bereits regulär importiert und initialisiert wurde, muss die pytest-Collection im Modus `importlib` dieselbe Modulinstanz verwenden. Der Import über das Elternpaket und der Eintrag in `sys.modules` müssen identisch bleiben; der Doctest muss den zuvor gesetzten `Logger.store` sehen.",
+          "sha256": "eb756b86b737160b19dd989f6eaf1ab64962fe8d348262cbee148f852ffb1369",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nimport pytest\n\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    package = root / 'mas_namespace_fixture'\n    package.mkdir()\n    (root / 'pytest.ini').write_text('[pytest]\\n', encoding='ascii')\n    (root / 'conftest.py').write_text(\n        'from mas_namespace_fixture import logging\\n'\n        'logging.Logger.store = \"initialized\"\\n',\n        encoding='ascii',\n    )\n    (package / 'logging.py').write_text(\n        '\"\"\"Check that collection uses the initialized module.\\n\\n'\n        '>>> import sys\\n'\n        '>>> from mas_namespace_fixture import logging\\n'\n        '>>> logging is sys.modules[\"mas_namespace_fixture.logging\"]\\n'\n        'True\\n'\n        '>>> Logger is logging.Logger\\n'\n        'True\\n'\n        '>>> Logger.store\\n'\n        \"'initialized'\\n\"\n        '\"\"\"\\n\\n'\n        'class Logger:\\n'\n        '    pass\\n',\n        encoding='ascii',\n    )\n\n    env = os.environ.copy()\n    env.pop('PYTEST_ADDOPTS', None)\n    env.pop('PYTEST_PLUGINS', None)\n    env['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\n    paths = [str(Path(pytest.__file__).resolve().parent.parent)]\n    paths.extend(os.path.abspath(path) for path in env.get('PYTHONPATH', '').split(os.pathsep) if path)\n    env['PYTHONPATH'] = os.pathsep.join(paths)\n    result = subprocess.run(\n        [sys.executable, '-m', 'pytest', '-c', 'pytest.ini',\n         '--import-mode=importlib', '--doctest-modules', '-q',\n         'mas_namespace_fixture/logging.py'],\n        cwd=str(root), env=env, stdout=subprocess.PIPE,\n        stderr=subprocess.PIPE, universal_newlines=True,\n    )\n    assert result.returncode == 0, result.stdout + '\\n' + result.stderr\n    assert '1 passed' in result.stdout, result.stdout\n"
+        },
+        {
+          "name": "importlib_keeps_distinct_same_basename_files",
+          "category": "invariant",
+          "requirement": "Der dateibasierte `importlib`-Import muss gleichnamige, nicht regulär importierbare Dateien in unterschiedlichen Verzeichnissen getrennt laden, ohne `sys.path` zu verändern. Beide Modulobjekte müssen den Wert aus ihrer jeweiligen Datei enthalten.",
+          "sha256": "9cd2f6b9448ec754d34c106b9580ddf0f9411ab55e88cda9c089cab1fe2d908c",
+          "code": "import sys\nimport tempfile\nfrom pathlib import Path\n\nfrom _pytest.pathlib import import_path\n\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    first = root / 'mas_left_fixture' / 'test_shared_name.py'\n    second = root / 'mas_right_fixture' / 'test_shared_name.py'\n    first.parent.mkdir()\n    second.parent.mkdir()\n    first.write_text('VALUE = \"left\"\\n', encoding='ascii')\n    second.write_text('VALUE = \"right\"\\n', encoding='ascii')\n    original_path = sys.path[:]\n\n    left = import_path(first, mode='importlib', root=root)\n    right = import_path(second, mode='importlib', root=root)\n\n    assert left is not right\n    assert (left.VALUE, right.VALUE) == ('left', 'right')\n    assert sys.path == original_path\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest verbindet einen normalen PEP-420-Import mit der Doctest-Collection im Modus `importlib`. Er prüft die im Issue beobachtete Abweichung zwischen Paketattribut und `sys.modules` sowie den daraus folgenden Verlust des bereits gesetzten Klassenattributs. Der Analystenbericht belegt nicht, dass die Doctest-Collection im Originalfall der zweite Ladeweg war; sie dient hier als durch den Baseline-Code belegter Auslöser. Der Invariantentest stellt sicher, dass die Wiederverwendung von Modulen nicht dazu führt, dass zwei verschiedene Dateien mit gleichem Basisnamen zusammenfallen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "162b684e380a7530185eade0f4ede569c02e98697a631516fe77fb5f90cdcc40",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T164404Z_db9ed168",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-11148_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-11148_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "max_coder_attempts",
+  "error": null,
+  "patch": "diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py\nindex e43310ef0..763c1f9ce 100644\n--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -1,6 +1,7 @@\n import atexit\n import contextlib\n import fnmatch\n+import importlib.machinery\n import importlib.util\n import itertools\n import os\n@@ -522,20 +523,61 @@ def import_path(\n         raise ImportError(path)\n \n     if mode is ImportMode.importlib:\n+        import_file = path / \"__init__.py\" if path.is_dir() else path\n+        # Prefer the normal import name so collection and application imports\n+        # share the same module, including for namespace packages.\n+        importable_names = tuple(_importable_module_names(import_file))\n+        for module_name in importable_names:\n+            mod = sys.modules.get(module_name)\n+            if mod is not None and _loaded_module_matches(mod, import_file):\n+                return mod\n+\n+        if sys.meta_path:\n+            # A deeper sys.path entry gives a shorter name, e.g. pkg.mod\n+            # instead of src.pkg.mod when both the root and src are on sys.path.\n+            for module_name in sorted(\n+                importable_names, key=lambda name: name.count(\".\")\n+            ):\n+                if module_name in sys.modules:\n+                    continue\n+                spec = _find_importable_spec(module_name)\n+                if spec is not None and _module_file_matches(spec.origin, import_file):\n+                    mod = importlib.import_module(module_name)\n+                    # A package initializer can change its search path.\n+                    if _loaded_module_matches(mod, import_file):\n+                        return mod\n+\n+        # A finder can load a module under a name not derivable from sys.path.\n+        for mod in tuple(sys.modules.values()):\n+            if mod is not None and _loaded_module_matches(mod, import_file):\n+                return mod\n+\n         module_name = module_name_from_path(path, root)\n+        base_name = module_name\n+        for suffix in itertools.count(1):\n+            if module_name not in sys.modules:\n+                break\n+            mod = sys.modules[module_name]\n+            if mod is not None and _loaded_module_matches(mod, import_file):\n+                return mod\n+            module_name = f\"{base_name}_{suffix}\"\n \n-        for meta_importer in sys.meta_path:\n+        for meta_importer in sys.meta_path or ():\n             spec = meta_importer.find_spec(module_name, [str(path.parent)])\n-            if spec is not None:\n+            if spec is not None and _module_file_matches(spec.origin, import_file):\n                 break\n         else:\n-            spec = importlib.util.spec_from_file_location(module_name, str(path))\n+            spec = importlib.util.spec_from_file_location(module_name, str(import_file))\n \n         if spec is None:\n             raise ImportError(f\"Can't find module {module_name} at location {path}\")\n         mod = importlib.util.module_from_spec(spec)\n         sys.modules[module_name] = mod\n-        spec.loader.exec_module(mod)  # type: ignore[union-attr]\n+        try:\n+            spec.loader.exec_module(mod)  # type: ignore[union-attr]\n+        except BaseException:\n+            sys.modules.pop(module_name, None)\n+            raise\n         insert_missing_modules(sys.modules, module_name)\n         return mod\n \n@@ -603,6 +645,93 @@ else:\n         return os.path.samefile(f1, f2)\n \n \n+def _find_importable_spec(module_name: str) -> Optional[importlib.machinery.ModuleSpec]:\n+    if \".\" not in module_name:\n+        return importlib.util.find_spec(module_name)\n+\n+    finder = importlib.machinery.PathFinder\n+    if finder not in sys.meta_path:\n+        return None\n+\n+    # Unlike util.find_spec(), walk the package paths without importing parents.\n+    search_path = None\n+    parts = module_name.split(\".\")\n+    for index, part in enumerate(parts[:-1]):\n+        parent_name = \".\".join(parts[: index + 1])\n+        if parent_name in sys.modules:\n+            parent = sys.modules[parent_name]\n+            if not issubclass(type(parent), ModuleType):\n+                return None\n+            namespace = ModuleType.__getattribute__(parent, \"__dict__\")\n+            locations = namespace.get(\"__path__\")\n+        else:\n+            # A dotted namespace spec would require its parent in sys.modules.\n+            # Use the short name because the search path already narrows the lookup.\n+            spec = finder.find_spec(part, search_path)\n+            locations = None if spec is None else spec.submodule_search_locations\n+        if locations is None:\n+            return None\n+        search_path = list(locations)\n+    return finder.find_spec(parts[-1], search_path)\n+\n+\n+def _importable_module_names(path: Path) -> Iterator[str]:\n+    \"\"\"Yield normal import name candidates, including inside namespace packages.\"\"\"\n+    absolute_path = Path(os.path.abspath(path))\n+    real_path = Path(os.path.realpath(path))\n+    seen = set()\n+    for entry in sys.path:\n+        if not isinstance(entry, str):\n+            continue\n+        # Keep lexical names for symlink aliases, but also match symlinked roots.\n+        for file_path, root_path in (\n+            (absolute_path, Path(os.path.abspath(entry))),\n+            (real_path, Path(os.path.realpath(entry))),\n+        ):\n+            module_path = (\n+                file_path.parent\n+                if file_path.name == \"__init__.py\"\n+                else file_path.with_suffix(\"\")\n+            )\n+            try:\n+                parts = module_path.relative_to(root_path).parts\n+            except ValueError:\n+                continue\n+            if parts and all(\".\" not in part for part in parts):\n+                # A sys.path entry inside a regular package would drop part\n+                # of the package name and can break relative imports.\n+                package_path = resolve_package_path(file_path.parent)\n+                if package_path == root_path or package_path in root_path.parents:\n+                    continue\n+                name = \".\".join(parts)\n+                if name not in seen:\n+                    seen.add(name)\n+                    yield name\n+\n+\n+def _loaded_module_matches(module: ModuleType, path: Path) -> bool:\n+    if not issubclass(type(module), ModuleType):\n+        return False\n+    # Bypass lazy modules' attribute hooks: even reading __dict__ normally\n+    # can execute the module.\n+    namespace = ModuleType.__getattribute__(module, \"__dict__\")\n+    origin = namespace.get(\"__file__\")\n+    if origin is None:\n+        spec = namespace.get(\"__spec__\")\n+        if isinstance(spec, importlib.machinery.ModuleSpec):\n+            origin = spec.origin\n+    return _module_file_matches(origin, path)\n+\n+\n+def _module_file_matches(origin: object, path: Path) -> bool:\n+    if not isinstance(origin, (str, os.PathLike)):\n+        return False\n+    try:\n+        return _is_same(os.fsdecode(origin), str(path))\n+    except (OSError, TypeError, ValueError):\n+        return False\n+\n+\n def module_name_from_path(path: Path, root: Path) -> str:\n     \"\"\"\n     Return a dotted module name based on the given path, anchored on root.\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 44.488,
+        "agent": "analyst",
+        "agent_message": "**Wahrscheinliche Ursache:** `import_path()` in `src/_pytest/pathlib.py:504–540` führt im Modus `importlib` eine Datei auch dann erneut aus, wenn sie bereits unter demselben Namen importiert wurde. Der Code erzeugt mit `module_from_spec()` ein neues Objekt, ersetzt den Eintrag in `sys.modules` und ruft `exec_module()` auf. Bestehende Referenzen bleiben beim alten Objekt. Außerdem überschreibt `insert_missing_modules()` ein bereits gesetztes Kindattribut am Elternpaket nicht (`src/_pytest/pathlib.py:656–661`). Damit können `pmxbot.logging` am Paket und `sys.modules[\"pmxbot.logging\"]` auseinanderlaufen. Jede Ausführung definiert eine eigene `Logger`-Klasse; `core.initialize()` kann also `store` setzen, ohne dass die andere Klasse das Attribut erhält.\n\n**Betroffene Produktionsdatei:** Die Reparatur gehört in `src/_pytest/pathlib.py`. Die Python-Collection (`src/_pytest/python.py:613–617`) und die Doctest-Collection (`src/_pytest/doctest.py:563–569`) benutzen beide `import_path()`. Mit `--doctest-modules` kann pytest auch Produktionsmodule direkt laden (`doctest.py:125–135`). Ob das im gemeldeten Lauf der konkrete zweite Ladeweg war, geht aus dem Issue nicht hervor. Der vorhandene Doctest-Fall für Namespace-Pakete (`testing/test_doctest.py:116–136`) prüft den Rückgabewert, nicht die Modulidentität.\n\n**Reparaturplan:**\n\n1. Im `importlib`-Zweig zuerst den regulären Paketnamen ermitteln und verifizieren, dass er auf die angeforderte Datei zeigt. Dabei PEP-420-Pakete berücksichtigen: `resolve_package_path()` allein genügt nicht, weil es am ersten Verzeichnis ohne `__init__.py` stoppt (`pathlib.py:668–682`). `sys.path` dabei unverändert lassen.\n2. Zeigt der Eintrag unter dem verifizierten Namen bereits auf dieselbe Datei, genau dieses Modul zurückgeben. Ist die Datei regulär importierbar, aber noch nicht geladen, sie unter diesem Namen mit normaler Paket- und Kindbindung laden. So teilen sich ein späterer Python-Import und die Collection dieselbe Instanz.\n3. Nur wenn sich die Datei nicht regulär importieren lässt, den bisherigen aus dem pytest-Root abgeleiteten Namen verwenden. Auch dort bei wiederholtem Laden derselben Datei das vorhandene Objekt wiederverwenden. Das kehrt die bisher ausdrücklich festgeschriebene Erwartung in `testing/test_pathlib.py:301–307` um.\n\n**Randfälle:** Ein gleichnamiges Modul aus einer anderen Datei darf weder zurückgegeben noch überschrieben werden; gleichnamige, nicht regulär importierbare Testdateien in verschiedenen Verzeichnissen mü … [gekürzt, 2868 Zeichen insgesamt]",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-6b57296184f71b4f",
+          "status": "complete",
+          "summary_chars": 2868
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 344.51,
+        "agent": "coder",
+        "agent_message": "**Analyse:** In `src/_pytest/pathlib.py` konnte `import_path()` im Modus `importlib` eine bereits importierte Datei erneut ausführen und den Eintrag in `sys.modules` ersetzen, während bestehende Referenzen auf dem alten Modul blieben. `insert_missing_modules()` überschreibt ein vorhandenes Kindattribut am Elternpaket nicht. Das erklärt, warum `core.initialize()` das Attribut `Logger.store` auf einer anderen `Logger`-Klasse setzen kann als der Test sie verwendet. Welcher Ladeweg den zweiten Import im gemeldeten Lauf ausgelöst hat, ist nicht belegt.\n\n**Reparaturanweisung:** Im `importlib`-Zweig von `import_path()` (`src/_pytest/pathlib.py:524–560`) den regulären Modulnamen einschließlich PEP-420-Namespace-Paketen ermitteln und anhand der Quelldatei verifizieren. Ein bereits geladenes Modul derselben Datei wiederverwenden, andernfalls regulär importieren. Den dateibasierten Fallback beibehalten und auch dort dieselbe Datei nicht erneut laden oder ein gleichnamiges Modul aus einer anderen Datei überschreiben.\n\n**Tatsächliche Änderung:** In `src/_pytest/pathlib.py:537` habe ich die Schleife zur regulären Namenssuche von `names` auf die zuvor definierte Variable `importable_names` umgestellt. Der anschließende Patch-Aufruf für die Hilfsfunktionen und den robusteren Dateivergleich wurde abgelehnt und hat nichts geändert. Es liegt daher nur eine Teiländerung vor, keine abgeschlossene Reparatur. Ich habe keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "apply_patch",
+          "get_git_diff",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "apply_patch",
+          "read_file",
+          "read_file"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 400.584,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch bricht den `importlib`-Modus vor der Namensauflösung ab: `src/_pytest/pathlib.py:528` ruft `_importable_module_names()` auf, ohne dass der Diff den Helfer definiert oder importiert. Beide Kandidatenläufe melden für genau diesen Aufruf einen `NameError`. Der direkte Invariantentest erreicht deshalb nicht einmal den ersten Dateiimport.\nKonkrete Korrektur: Vervollständige den neuen `importlib`-Zweig in `src/_pytest/pathlib.py:524–560` als eigenständig lauffähigen Importpfad: Definiere oder importiere die verwendeten Namens- und Herkunftshelfer, stelle die Abhängigkeit der Suffixsuche bereit und verwende dieselbe fehlertolerante Herkunftsprüfung auch für belegte Fallback-Namen ohne `__file__`.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "regression_detected",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "regression_observed",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 495.473,
+        "agent": "coder",
+        "agent_message": "`src/_pytest/pathlib.py` ist die einzige geänderte Datei. Im `importlib`-Modus verwendet pytest ein bereits geladenes Modul wieder, wenn es aus derselben Datei stammt. Das gilt auch für Untermodulen von PEP-420-Namespace-Paketen. Gleichnamige Module aus anderen Dateien werden nicht überschrieben.\n\nDie im Reviewer-Feedback genannten Helfer und der `itertools`-Import waren im aktuellen Arbeitsstand bereits vorhanden. Ich habe den dateibasierten Fallback so ergänzt, dass er auch ohne Meta-Path-Finder die zuvor ermittelte Importdatei verwendet – bei einem Paketverzeichnis also dessen `__init__.py`.\n\nKeine Tests ausgeführt. Der abschließende Diff-Abruf wurde vom Tool blockiert.",
+        "tools_called": [
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 546.018,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den getesteten Fall eines bereits importierten Namespace-Untermoduls, kann dieselbe Datei aber weiterhin doppelt laden, wenn pytest sie zuerst importiert. Liegen `/checkout` und `/checkout/src` in dieser Reihenfolge auf `sys.path` und liegt die Datei unter `/checkout/src/pmxbot/logging.py`, erzeugt `src/_pytest/pathlib.py:647–662` zuerst `src.pmxbot.logging` und danach `pmxbot.logging`. Sind `src` und `pmxbot` Namespace-Verzeichnisse und beide Namen noch ungeladen, akzeptiert `import_path()` den ersten passenden Spec (Z. 536–550). Ein späteres `from pmxbot import logging` lädt dieselbe Datei unter dem zweiten Namen erneut und erzeugt eine zweite `Logger`-Klasse.\nKonkrete Korrektur: Priorisiere bei der Spec-Suche in `src/_pytest/pathlib.py` Kandidaten aus dem spezifischsten passenden `sys.path`-Verzeichnis vor denen aus übergeordneten Verzeichnissen, sodass im beschriebenen `src`-Layout `pmxbot.logging` vor `src.pmxbot.logging` geprüft wird; behalte die vorgelagerte Suche nach bereits geladenen Modulen derselben Datei bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 563.27,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/pathlib.py` prüft `--import-mode=importlib` bei einem Erstimport jetzt die Modulnamen aus dem spezifischsten passenden `sys.path`-Verzeichnis zuerst. Im beschriebenen `src`-Layout wird dadurch `pmxbot.logging` vor `src.pmxbot.logging` geprüft, sodass ein späterer regulärer Import dieselbe Modulinstanz und dieselbe `Logger`-Klasse verwendet.\n\nDie vorgelagerte Wiederverwendung bereits geladener Module derselben Datei und der dateibasierte Fallback bleiben unverändert. Ich habe keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 3,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 616.072,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch verhindert die Doppelinitialisierung im getesteten PEP-420-Fall, aber nicht, wenn die Collection den realen Dateipfad und der reguläre Import einen Symlink in sys.path verwendet. Ist etwa /imports/source ein Symlink auf /repo/src und nur /imports/source als Importwurzel eingetragen, lädt Python /repo/src/pkg/logging.py regulär als pkg.logging. _importable_module_names() vergleicht in src/_pytest/pathlib.py:653–662 jedoch nur absolute, nicht aufgelöste Pfade und liefert für den realen Dateipfad keinen Kandidaten pkg.logging. Bei pytest-Root /repo lädt der Fallback dieselbe Datei als src.pkg.logging erneut. Die beiden Logger-Klassen teilen ihren Zustand dann weiterhin nicht.\nKonkrete Korrektur: Erweitere _importable_module_names() in src/_pytest/pathlib.py:651–667 so, dass die Namenssuche neben dem bisherigen lexikalischen Vergleich auch die symlinkaufgelösten Pfade von Moduldatei und sys.path-Eintrag berücksichtigt; dedupliziere die Kandidaten und behalte die anschließende Prüfung der Dateiherkunft bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 3,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 635.167,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/pathlib.py` berücksichtigt `_importable_module_names()` jetzt sowohl die ursprünglichen absoluten Pfade als auch die symlinkaufgelösten Pfade der Moduldatei und der `sys.path`-Einträge. Doppelte Namenskandidaten werden herausgefiltert; die anschließende Prüfung, ob der Kandidat auf dieselbe Datei verweist, bleibt unverändert.\n\nDamit kann `--import-mode=importlib` ein bereits regulär importiertes Modul auch dann wiederverwenden, wenn pytest die Datei über ihren realen Pfad findet, die Importwurzel aber ein Symlink ist. Den Diff habe ich geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 4,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 678.551,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Die Wiederverwendung eines bereits geladenen PEP-420-Untermoduls funktioniert im geprüften Doctest-Fall. Beim Erstimport kann der Patch aber einen regulären Paketnamen durch einen kürzeren Top-Level-Alias verdrängen: In `src/_pytest/pathlib.py:536–554` wird nach der Anzahl der Punkte sortiert. Stehen sowohl `/repo` als auch `/repo/pkg` auf `sys.path`, wird `/repo/pkg/review_helper.py` trotz `pkg/__init__.py` als `review_helper` statt als `pkg.review_helper` geladen. Ein `from .dep import VALUE` scheitert dann ohne Paketkontext. Der bisherige root-basierte Import mit `root=/repo` verwendete `pkg.review_helper`.\nKonkrete Korrektur: Schließe in `_importable_module_names()` Kandidaten aus, deren `sys.path`-Anker innerhalb der durch `__init__.py` ausgewiesenen regulären Paketkette liegt und dadurch einen Teil des Paketnamens abschneidet; behalte die herkunftsgeprüften Kandidaten für PEP-420-Pakete bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 4,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 700.515,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/pathlib.py` schließt `--import-mode=importlib` jetzt Importnamen aus, die durch einen `sys.path`-Eintrag innerhalb eines regulären Pakets einen Teil des Paketnamens verlieren. Dadurch wird `pkg.review_helper` nicht als `review_helper` geladen, wenn sowohl das Repository als auch `pkg` in `sys.path` stehen. Relative Importe behalten so ihren Paketkontext.\n\nDie Herkunftsprüfung und Wiederverwendung von Modulen aus PEP-420-Namespace-Paketen bleiben unverändert. Den Diff habe ich geprüft; Tests habe ich nicht ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 5,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 745.11,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "`src/_pytest/pathlib.py:528–554` sucht ein bereits geladenes Modul nur unter Namen, die sich aus dem aktuellen `sys.path` ableiten lassen. Hat ein Plugin vorübergehend `/projekt/src` zum Suchpfad hinzugefügt, `pmxbot.logging` importiert und initialisiert und danach den Suchpfad wiederhergestellt, bleibt `pmxbot.logging` regulär aus `sys.modules` importierbar. Steht danach nur `/projekt` auf dem Suchpfad und ist dies auch der pytest-Root, prüft der Patch für `/projekt/src/pmxbot/logging.py` aber nur `src.pmxbot.logging`. Er kann die Datei unter diesem Namen erneut ausführen. Damit entstehen wieder zwei `Logger`-Klassen, von denen nur die erste `store` hat.\nKonkrete Korrektur: Ergänze im `importlib`-Zweig nach der Suche unter den bevorzugten Cache-Namen und vor dem ersten neuen Ladeversuch eine Suche in `sys.modules` nach einem bereits geladenen Modul derselben Datei; prüfe dazu dessen `__file__` mit `_module_file_matches` und gib bei einem Treffer das vorhandene Modul zurück.",
+        "patch_applicable": true,
+        "reviewed_iteration": 5,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 12,
+        "elapsed_seconds": 762.754,
+        "agent": "coder",
+        "agent_message": "`src/_pytest/pathlib.py` geändert: In `--import-mode=importlib` prüft `import_path()` vor einem neuen Ladeversuch auch die übrigen Einträge in `sys.modules`. Verweist ein bereits geladenes Modul auf dieselbe Datei, gibt pytest diese Instanz zurück – selbst wenn ihr Importname nach einer Änderung von `sys.path` nicht mehr gefunden wird. So wird der Modulcode nicht erneut ausgeführt und bereits initialisierter Klassenzustand bleibt erhalten.\n\nDen Diff geprüft; keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 6,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 13,
+        "elapsed_seconds": 808.219,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Die globale Suche in `src/_pytest/pathlib.py:536–542` liest `__file__` auch von unbeteiligten Modulen, bevor der reguläre Importweg geprüft wird. Bei einem mit `importlib.util.LazyLoader` registrierten Modul kann schon dieser Attributzugriff dessen Ausführung auslösen. Fehlt diesem Modul beispielsweise eine optionale Abhängigkeit, bricht die Collection einer anderen, gültigen Testdatei mit dessen `ModuleNotFoundError` ab. Der bisherige dateibasierte Ladeweg hat unbeteiligte Module nicht angefasst.\nKonkrete Korrektur: Entferne in `src/_pytest/pathlib.py:536–542` die globale Suche über `sys.modules.values()` und beschränke die Cache-Wiederverwendung auf die bereits geprüften regulären Namenskandidaten und die konkreten Namen des dateibasierten Fallbacks.",
+        "patch_applicable": true,
+        "reviewed_iteration": 6,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 14,
+        "elapsed_seconds": 842.698,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/pathlib.py` ist die vom Reviewer beanstandete globale Suche über `sys.modules.values()` bereits entfernt. `--import-mode=importlib` prüft nur reguläre Importnamenskandidaten und konkrete dateibasierte Fallback-Namen. Stimmt die Datei überein, wird das vorhandene Modul wiederverwendet, statt es erneut auszuführen.\n\nIch habe diese Einschränkung im Code dokumentiert: Schon der Zugriff auf `__file__` kann ein unbeteiligtes Lazy-Modul ausführen. Eine weitere Verhaltensänderung war für die konkrete Reviewer-Korrektur nicht nötig. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 7,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 15,
+        "elapsed_seconds": 886.848,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die getestete Doctest-Reproduktion, lädt aber ein bereits regulär importiertes Modul erneut, wenn dessen Importpfad nur über einen Finder und nicht über einen passenden `sys.path`-Eintrag erreichbar ist. `src/_pytest/pathlib.py:528–536` prüft nur die von `_importable_module_names()` gelieferten Namen. Ist diese Liste leer und der root-relative Name bereits mit der richtigen Datei belegt, wird er erst im Fallback geprüft. Dort würde der Patch das Modul allerdings korrekt wiederverwenden. Der Fehler tritt auf, wenn der reguläre Name vom root-relativen Namen abweicht: Bei `root/src/acme/logging.py`, importiert als `acme.logging`, verwendet der Fallback `src.acme.logging` und führt dieselbe Datei erneut aus.\nKonkrete Korrektur: Erweitere die Identitätssuche in `src/_pytest/pathlib.py` vor dem dateibasierten Laden so, dass sie auch bereits geladene Module unter Finder-vermittelten Namen erkennt, deren gespeicherte Herkunft auf `import_file` zeigt; lies dabei keine Attribute so aus, dass fremde Lazy-Module ausgeführt werden.",
+        "patch_applicable": true,
+        "reviewed_iteration": 7,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 16,
+        "elapsed_seconds": 963.506,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/pathlib.py` sucht `--import-mode=importlib` vor dem dateibasierten Laden in `sys.modules` nach einem Modul aus derselben Datei. Dadurch verwendet pytest auch Module wieder, die ein Import-Finder unter einem vom Dateipfad abweichenden Namen geladen hat, statt sie erneut auszuführen.\n\nDie Herkunftsprüfung umgeht die Attribut-Hooks von Lazy-Modulen, damit die Suche keine fremden Module ausführt. Nur Produktionscode wurde geändert; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 8,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 17,
+        "elapsed_seconds": 1007.901,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der globale Dateiabgleich in `src/_pytest/pathlib.py:535–538` kann ein unter einem beliebigen Alias geladenes Modul zurückgeben, bevor der reguläre Name geprüft und gebunden wird (`:540–558`). Ist etwa `acme.logging` regulär importierbar, wurde dieselbe Datei aber nur als `fixture_logging` vorgeladen, erhält die Collection `fixture_logging`. Ein anschließendes `import acme.logging` findet keinen passenden Cache-Eintrag und führt die Datei erneut aus. Collection und regulärer Import erhalten damit wieder verschiedene Modul- und Klassenobjekte.\nKonkrete Korrektur: Verschiebe den globalen Dateiabgleich in `src/_pytest/pathlib.py:535–538` hinter die Prüfung und den Import unter dem verifizierten regulären Namen, sodass ein beliebiger Alias nur im Fallback wiederverwendet wird.",
+        "patch_applicable": true,
+        "reviewed_iteration": 8,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 18,
+        "elapsed_seconds": 1021.886,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/pathlib.py` prüft `--import-mode=importlib` jetzt zuerst den regulären Modulnamen. Ist die Datei darunter bereits geladen oder regulär importierbar, verwenden pytest und spätere Python-Imports dasselbe Modulobjekt – auch bei PEP-420-Namespace-Paketen. Ein bereits geladener Alias wird nur noch im Fallback wiederverwendet.\n\nDen Diff habe ich geprüft. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 9,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 19,
+        "elapsed_seconds": 1069.347,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die getestete Modulverdopplung, führt aber einen neuen Fehler vor dem dateibasierten Fallback ein. In `src/_pytest/pathlib.py:535–553` kann `importlib.util.find_spec()` für einen punktierten Namenskandidaten das Elternpaket ausführen, bevor die Herkunft des Zielmoduls geprüft wird. Stammt das Elternpaket aus einem anderen `sys.path`-Eintrag und wirft sein Initialisierer eine Ausnahme, bricht die Collection ab, obwohl die angeforderte Datei direkt geladen werden könnte.\nKonkrete Korrektur: Prüfe in `src/_pytest/pathlib.py` die Herkunft punktierter Namenskandidaten ohne Ausführung ihrer Elternpakete, etwa indem du für den Standard-Dateisystemimport die Specs mit `PathFinder.find_spec()` entlang der `submodule_search_locations` auflöst. Rufe `import_module()` erst auf, wenn die Spec des Zielmoduls auf `import_file` zeigt; lasse andernfalls den dateibasierten Fallback greifen. Ausnahmen beim anschließenden bestätigten Import sollen unverändert propagieren.",
+        "patch_applicable": true,
+        "reviewed_iteration": 9,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 20,
+        "elapsed_seconds": 1179.576,
+        "agent": "coder",
+        "agent_message": "Die Reviewer-Korrektur ist in `src/_pytest/pathlib.py` bereits vorhanden. Für punktierte Modulnamen prüft pytest die Herkunft der Zieldatei mit `PathFinder`, ohne dabei Elternpakete auszuführen. Zeigt die gefundene Spec auf eine andere Datei, greift der dateibasierte Fallback. Ein Fehler beim anschließend bestätigten Import wird unverändert weitergegeben.\n\nBereits geladene Module derselben Datei werden wiederverwendet. Dadurch behalten die Collection und der Anwendungscode dieselbe Modulinstanz und damit denselben Zustand von `Logger.store`.\n\nIch habe keine weiteren Dateien geändert und keine Tests ausgeführt. Der vollständige Diff ließ sich wegen einer Tool-Sperre nicht erneut abrufen.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "read_file",
+          "read_file"
+        ],
+        "coder_attempt": 10,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 21,
+        "elapsed_seconds": 1222.774,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt den getesteten Fall eines bereits geladenen PEP-420-Untermoduls, kann aber beim umgekehrten Ladeablauf weiterhin zwei Instanzen erzeugen. In `src/_pytest/pathlib.py:540–548` entscheidet eine Vorabprüfung ohne Initialisierung des Elternpakets, ob der reguläre Import versucht wird. Liegen `base/pkg/__init__.py` und `overlay/pkg/mod.py` unter zwei `sys.path`-Einträgen und nimmt erst `pkg/__init__.py` das Verzeichnis `overlay/pkg` in `pkg.__path__` auf, findet `_find_importable_spec('pkg.mod')` die Datei nicht. Bei einem gemeinsamen pytest-Root oberhalb von `overlay`, der selbst nicht auf `sys.path` liegt, lädt der Fallback sie als `overlay.pkg.mod`. Ein späteres `import pkg.mod` initialisiert das Elternpaket und führt dieselbe Datei unter `pkg.mod` erneut aus.\nKonkrete Korrektur: Ersetze in `src/_pytest/pathlib.py` die statische `PathFinder`-Vorprüfung für gepunktete reguläre Namen durch eine Prüfung des tatsächlich aufgelösten Kind-Specs nach regulärer Auflösung des Elternpakets: Berücksichtige dabei dessen wirksames `__path__` und die Meta-Path-Reihenfolge, verwende ein dabei bereits geladenes passendes Kind wieder und lade ein noch nicht geladenes Kind nur anhand eines zur Zieldatei passenden Specs mit regulärer Elternbindung; der Root-Fallback bleibt auf fehlende oder nicht passende Importwege beschränkt und darf keine Ausführungsfehler abfangen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 10,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6b57296184f71b4f",
+          "report_ids_in_prompt": [
+            "a1-6b57296184f71b4f"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 3247,
+          "text_sha256": "ec21c231faabb6c59a6459b5e87908b24d3e15fe3cb20f474a15bbf06765ac52",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T16:44:04.889256+00:00"
+}

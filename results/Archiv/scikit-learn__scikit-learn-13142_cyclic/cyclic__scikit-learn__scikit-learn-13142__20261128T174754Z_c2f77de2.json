@@ -1,0 +1,487 @@
+{
+  "run_id": "20261128T174754Z_c2f77de2",
+  "timestamp_utc": "2026-11-28T17:47:54.040420+00:00",
+  "architecture": "cyclic",
+  "instance_id": "scikit-learn__scikit-learn-13142",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "scikit-learn/scikit-learn",
+  "base_commit": "1c8668b0a021832386470ddf740d834e02c66f69",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 59984,
+    "output_tokens": 6178,
+    "total_tokens": 66162,
+    "model_calls": 14,
+    "duration_seconds": 112.92,
+    "agent_duration_seconds": 1.612,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1697,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2466,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4375,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5422,
+        "output_tokens": 141
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5618,
+        "output_tokens": 108
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4422,
+        "output_tokens": 420
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2598,
+        "output_tokens": 82
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3845,
+        "output_tokens": 113
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3985,
+        "output_tokens": 89
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4101,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3180,
+        "output_tokens": 112
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3631,
+        "output_tokens": 1053
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6340,
+        "output_tokens": 1938
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8304,
+        "output_tokens": 1875
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2865,
+      "read_file": 18708,
+      "replace_text": 130,
+      "get_git_diff": 1161
+    },
+    "tool_calls": 15,
+    "tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 7,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 2,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 24000,
+        "output_tokens": 901,
+        "model_calls": 6
+      },
+      "coder": {
+        "input_tokens": 17709,
+        "output_tokens": 411,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 3631,
+        "output_tokens": 1053,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14644,
+        "output_tokens": 3813,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den belegten Reihenfolgefehler: fit_predict berechnet die Labels erst nach Wiederherstellung des besten Parametersatzes und verwendet denselben Score-Ausdruck wie predict. Nach der Nachlese ist keine konkrete Abweichung vom Issue belegt.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung ist auf die abschließende Labelwahl in BaseMixture.fit_predict begrenzt. Bei mehreren Starts mit einem früheren Gewinner verwenden fit_predict und das unmittelbar folgende predict jetzt denselben gespeicherten Parametersatz. Getestet wurde dieser API-Vergleich für GaussianMixture mit fünf Starts auf derselben Instanz und ohne erneutes Fitten.",
+      "analyst_constraints": "Die beiden entscheidenden Warnungen sind im Code berücksichtigt: Die Gewinnerparameter werden vor der Labelberechnung eingesetzt, und beide Methoden wählen das Label direkt aus den gewichteten Log-Scores, ohne vorherige Normalisierung. EM-Schleife, Laufwahl und Konvergenzwarnblock bleiben unverändert. Eine Mitkorrektur für BayesianGaussianMixture ist plausibel, aber weder durch den gezeigten Vererbungspfad noch durch die Tests belegt.",
+      "regression_risks": "Die Validierungsaufrufe bleiben bestehen; der Patch führt keinen frühen Return ein. Die strengeren Fit-Vorbedingungen werden nicht auf predict übertragen. Der Warnblock bleibt unverändert, wird aber nicht mehr durch einen abschließenden E-Schritt vor der Parameterübernahme erreicht. An numerischen Grenzen können sich alte Labels ändern, wenn die frühere Normalisierung einen Rundungsgleichstand erzeugt hat; die neue Wahl entspricht dann der von predict.",
+      "counterexample": "Gedanklicher Randfall: Bei drei Starts erreichen der erste und der letzte denselben höchsten Lower Bound, aber mit unterschiedlichen Komponentenzuordnungen. Der strikte Vergleich in base.py:255 behält den ersten Parametersatz. Zeile 267 stellt ihn wieder her, bevor Zeile 272 Labels berechnet. predict verwendet anschließend denselben Parametersatz und denselben Argmax-Ausdruck. Das ist eine statische Prüfung, kein ausgeführter Test.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Reproduktionstest prüft sowohl die Form (n_samples,) als auch die exakte Labelgleichheit auf demselben X und derselben gefitteten Instanz. Die Baseline scheitert bereits bei Seed 0 mit 755 abweichenden Labels; der Kandidat besteht die Schleife über sechs feste Seeds. Das misst den gemeldeten Fehler direkt, prüft aber nicht separat, welcher Start gewonnen hat. Der Test mit einem Start besteht auf Basis und Patch: Form, Labelgleichheit sowie homogene und untereinander verschieden beschriftete Gruppen bleiben für diese klar getrennten Daten erhalten, unabhängig von der Labelnummerierung. Das belegt nur die getestete Invariante. Keine offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei GaussianMixture mit n_init > 1 liefern fit_predict(X) und das direkt folgende predict(X) auf derselben Instanz elementweise gleiche Labels.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sklearn/mixture/base.py:267–272 stellt den Bestlauf vor der Labelwahl wieder her; Zeilen 368–370 bestätigen den identischen Score- und Argmax-Ausdruck in predict. Der interne Reproduktionstest bestätigt die Gleichheit für die geprüften Eingaben mit n_init=5.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Labelwahl verwendet den besten Parametersatz auch dann, wenn ein früherer Start gewinnt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/mixture/base.py:255–258 speichert den Parametersatz bei einem strikt höheren Lower Bound; Zeile 267 stellt ihn vor Zeile 272 wieder her.",
+          "critical": true
+        },
+        {
+          "requirement": "Die abschließende Labelwahl verwendet wie predict unnormalisierte gewichtete Log-Scores, damit keine zusätzliche Rundung bei der Normalisierung die Gleichstandsentscheidung verändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff entfernt den abschließenden _e_step-Aufruf. sklearn/mixture/base.py:272 und :370 verwenden beide _estimate_weighted_log_prob(X).argmax(axis=1).",
+          "critical": true
+        },
+        {
+          "requirement": "fit_predict gibt weiterhin ein eindimensionales Array mit einem ganzzahligen Komponentenindex pro Eingabezeile zurück.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/mixture/base.py:272 bildet wie zuvor einen Argmax über die Komponentenachse 1; beide internen Tests prüfen die Form (n_samples,).",
+          "critical": false
+        },
+        {
+          "requirement": "EM-Iteration, Konvergenzabbruch und Auswahlregel für den besten Lauf bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert die EM-Schleife nicht; sklearn/mixture/base.py:247–258 zeigt weiterhin den Abbruch bei abs(change) < self.tol und die Auswahl bei strikt höherem Lower Bound.",
+          "critical": true
+        },
+        {
+          "requirement": "n_iter_ und lower_bound_ bleiben dem ausgewählten Lauf zugeordnet.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/mixture/base.py:255–258 speichert Bestparameter, Iterationszahl und Lower Bound gemeinsam; Zeilen 267–269 übernehmen sie unverändert.",
+          "critical": false
+        },
+        {
+          "requirement": "Bedingung, Kategorie und Text der Konvergenzwarnung bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Warnblock in sklearn/mixture/base.py:260–265 ist unverändert. Entfernt wird der finale E-Schritt, der zuvor vor diesem Block lag.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei n_init=1 bleibt fit_predict mit dem anschließenden predict konsistent.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/mixture/base.py:267–272 verwendet unabhängig von der Anzahl der Starts den ausgewählten Lauf und denselben Score-Ausdruck wie predict in Zeile 370. Der interne Ein-Start-Kontrollfall besteht auf Basis und Kandidat.",
+          "critical": false
+        },
+        {
+          "requirement": "Gewinnt der letzte Start, stammen die Labels weiterhin aus dessen Parametersatz.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Bei einem strikt höheren Lower Bound speichert sklearn/mixture/base.py:255–258 auch für den letzten Start dessen Parameter; Zeilen 267–272 stellen sie wieder her und verwenden sie zur Labelwahl.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehenden Eingabe- und Modellprüfungen bleiben erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/mixture/base.py:217–218 behält _check_X und _check_initial_parameters bei; Zeilen 368–369 behalten den Fitted-Check und die Prüfung der Featurezahl bei. Der Rumpf von _check_X ist nicht gezeigt, daher ist die Typumwandlung für sämtliche akzeptierten Eingabeformen nicht separat verifiziert.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine Mitkorrektur für BayesianGaussianMixture soll ohne Änderung an der Subklasse über BaseMixture erfolgen.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Das Issue verlangt die Korrektur für GaussianMixture. Der Diff ändert ausschließlich BaseMixture; der konkrete Vererbungspfad und das Verhalten von BayesianGaussianMixture wurden nicht separat geprüft.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sklearn/mixture/base.py"
+      ],
+      "code_context_chars": 2745,
+      "code_context_sha256": "ccd7b5ed2ce93b301d00b5bd5244e15400a69e7c4bbcb31ea1e6199d42240508",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sklearn/mixture/base.py"
+      ],
+      "requested_code_chars": 2923,
+      "requested_code_sha256": "63323f54ef72993311ed39b0899689856e3a4d9aee924d425fc0c72fe795dd53",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sklearn/mixture/base.py",
+          "line": 365,
+          "reason": "Den predict-Rumpf einschließlich Fitted-Check, X-Validierung und Labelausdruck mit der neuen Rückgabe vergleichen."
+        },
+        {
+          "path": "sklearn/mixture/base.py",
+          "line": 220,
+          "reason": "Die Eingabevalidierung und etwaige Typumwandlung von X am Anfang von fit_predict mit predict abgleichen."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-accbe6232f1c0af9",
+        "report_ids_in_prompt": [
+          "a1-accbe6232f1c0af9"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2039,
+        "text_sha256": "96717b41c9f8632d2fcf8285bc78b5d40027cbb2e622b0a49d8a28f8f266063e",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "fit_predict_stimmt_bei_fuenf_initialisierungen_mit_predict_ueberein",
+          "category": "reproduction",
+          "requirement": "Wie im Issue gefordert, muss `GaussianMixture.fit_predict(X)` bei `n_init=5` für jede Zeile dasselbe Komponentenlabel liefern wie das unmittelbar folgende `predict(X)` auf demselben Modell.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-2k7lw5gu/check.py\", line 17, in <module>\n    seed, np.count_nonzero(fitted_labels != predicted_labels), X.shape[0]\nAssertionError: random_state=0: 755 von 1000 Labels unterscheiden sich\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "einzelinitialisierung_behaelt_konsistente_clusterlabels",
+          "category": "invariant",
+          "requirement": "Bei `n_init=1` sollen `fit_predict(X)` und `predict(X)` weiterhin dieselben Labels liefern. Für zwei klar getrennte Punktgruppen soll jede Gruppe ein einheitliches, von der anderen Gruppe verschiedenes Label erhalten; die Nummerierung ist beliebig.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:4c8ca46bcd30baef533c24ebbabe64158d2936e563be493b8a3224da52d17c84",
+      "generated_tests": [
+        {
+          "name": "fit_predict_stimmt_bei_fuenf_initialisierungen_mit_predict_ueberein",
+          "category": "reproduction",
+          "requirement": "Wie im Issue gefordert, muss `GaussianMixture.fit_predict(X)` bei `n_init=5` für jede Zeile dasselbe Komponentenlabel liefern wie das unmittelbar folgende `predict(X)` auf demselben Modell.",
+          "sha256": "7f7bf7d91251f82958f5ddd3fa32af285c2d85ebbe22450c35c381c9e5712d25",
+          "code": "import warnings\n\nimport numpy as np\nfrom sklearn.exceptions import ConvergenceWarning\nfrom sklearn.mixture import GaussianMixture\n\nX = np.random.RandomState(42).randn(1000, 5)\nfor seed in (0, 1, 2, 3, 4, 5):\n    model = GaussianMixture(n_components=5, n_init=5, random_state=seed)\n    with warnings.catch_warnings():\n        warnings.simplefilter('ignore', ConvergenceWarning)\n        fitted_labels = model.fit_predict(X)\n    predicted_labels = model.predict(X)\n    assert fitted_labels.shape == predicted_labels.shape == (X.shape[0],)\n    assert np.array_equal(fitted_labels, predicted_labels), (\n        'random_state={}: {} von {} Labels unterscheiden sich'.format(\n            seed, np.count_nonzero(fitted_labels != predicted_labels), X.shape[0]\n        )\n    )"
+        },
+        {
+          "name": "einzelinitialisierung_behaelt_konsistente_clusterlabels",
+          "category": "invariant",
+          "requirement": "Bei `n_init=1` sollen `fit_predict(X)` und `predict(X)` weiterhin dieselben Labels liefern. Für zwei klar getrennte Punktgruppen soll jede Gruppe ein einheitliches, von der anderen Gruppe verschiedenes Label erhalten; die Nummerierung ist beliebig.",
+          "sha256": "3ef433621779c4b92150f7aba86d151a75426d2a1c82c3ae6c7f1cecebbb7f89",
+          "code": "import numpy as np\nfrom sklearn.mixture import GaussianMixture\n\nX = np.array([\n    [-10.2, -0.1], [-10.0, 0.2], [-9.8, -0.2], [-9.9, 0.1],\n    [9.8, 0.2], [10.0, -0.1], [10.2, 0.1], [10.1, -0.2],\n])\nmodel = GaussianMixture(n_components=2, n_init=1, random_state=0)\nlabels = model.fit_predict(X)\nassert labels.shape == (X.shape[0],)\nassert np.array_equal(labels, model.predict(X))\nassert np.all(labels[:4] == labels[0])\nassert np.all(labels[4:] == labels[4])\nassert labels[0] != labels[4]"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Baseline-Code berechnet die zurückgegebenen Labels, bevor er die besten Modellparameter wiederherstellt. Der Regressionstest vergleicht deshalb `fit_predict(X)` und `predict(X)` auf derselben Instanz ohne erneutes Fitten. Mehrere feste Seeds machen den Test reproduzierbar und verringern das Risiko, dass der letzte Start zufällig immer der beste ist. Ein Kontrollfall prüft die bereits funktionierende Übereinstimmung bei nur einer Initialisierung.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "09d29f40006ebbae91aeab363c05beda6131a0d3ddee55d1d9581619e065d6d1",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T174947Z_fbd64c91",
+    "official_report_path": "results/Archiv/scikit-learn__scikit-learn-13142_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/scikit-learn__scikit-learn-13142_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sklearn/mixture/base.py b/sklearn/mixture/base.py\nindex bd34333c06..af73a224ca 100644\n--- a/sklearn/mixture/base.py\n+++ b/sklearn/mixture/base.py\n@@ -257,11 +257,6 @@ class BaseMixture(DensityMixin, BaseEstimator, metaclass=ABCMeta):\n                 best_params = self._get_parameters()\n                 best_n_iter = n_iter\n \n-        # Always do a final e-step to guarantee that the labels returned by\n-        # fit_predict(X) are always consistent with fit(X).predict(X)\n-        # for any value of max_iter and tol (and any random_state).\n-        _, log_resp = self._e_step(X)\n-\n         if not self.converged_:\n             warnings.warn('Initialization %d did not converge. '\n                           'Try different init parameters, '\n@@ -273,7 +268,8 @@ class BaseMixture(DensityMixin, BaseEstimator, metaclass=ABCMeta):\n         self.n_iter_ = best_n_iter\n         self.lower_bound_ = max_lower_bound\n \n-        return log_resp.argmax(axis=1)\n+        # Use the best parameters to compute labels, just as predict does.\n+        return self._estimate_weighted_log_prob(X).argmax(axis=1)\n \n     def _e_step(self, X):\n         \"\"\"E step.\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 24.104,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sklearn/mixture/base.py`, `BaseMixture.fit_predict` (Z. 255–276), wird der Parametersatz mit dem höchsten Lower Bound gespeichert, aber erst **nach** dem abschließenden E-Schritt wiederhergestellt. `fit_predict(X)` liefert daher Labels aus dem letzten Initialisierungslauf. Das anschließende `predict(X)` verwendet dagegen die wiederhergestellten besten Parameter (Z. 358–374). Das erklärt, warum der Fehler bei `n_init > 1` nur gelegentlich auftritt: Der letzte Lauf kann zugleich der beste sein.\n\n**Reparatur:** Nur `sklearn/mixture/base.py` muss geändert werden. In `fit_predict` zuerst wie bisher `best_params`, `n_iter_` und `lower_bound_` übernehmen und **danach** die Labels berechnen. Für exakte Übereinstimmung dieselbe Berechnung wie in `predict` verwenden: `self._estimate_weighted_log_prob(X).argmax(axis=1)`. Den bisherigen abschließenden E-Schritt ersetzen: Dessen Normalisierung (Z. 503–507) ist für die Labelwahl nicht nötig und kann bei nahezu gleichen Scores durch Rundung einen Gleichstand erzeugen. EM-Schleife, Auswahl des besten Laufs und Konvergenzwarnung bleiben unverändert. Die Korrektur greift über die gemeinsame Basisklasse auch für `BayesianGaussianMixture`; dessen Implementierungsdatei muss nicht geändert werden.\n\n**Randfälle:** Entscheidend ist `n_init > 1` mit einem besten Lauf, der **nicht** der letzte ist. `n_init=1` und „letzter Lauf ist bester“ sind Kontrollfälle, die den Reihenfolgefehler nicht sichtbar machen. Verglichen werden die Label-Arrays auf demselben `X` und demselben bereits angepassten Modell, ohne erneutes Fitten. Der Befund beruht auf Codeinspektion; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-accbe6232f1c0af9",
+          "status": "complete",
+          "summary_chars": 1660
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 37.742,
+        "agent": "coder",
+        "agent_message": "In `sklearn/mixture/base.py` berechnet `fit_predict(X)` die Labels jetzt erst, nachdem die Parameter des besten Initialisierungslaufs wiederhergestellt wurden. Dabei verwendet die Methode dieselbe Berechnung wie `predict(X)`. Damit stimmen die Labels auch bei `n_init > 1` überein, wenn der beste Lauf nicht der letzte war.\n\nEM-Schleife, Auswahl des besten Laufs und Konvergenzwarnung bleiben unverändert. Der Diff wurde geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-accbe6232f1c0af9",
+          "report_ids_in_prompt": [
+            "a1-accbe6232f1c0af9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2039,
+          "text_sha256": "96717b41c9f8632d2fcf8285bc78b5d40027cbb2e622b0a49d8a28f8f266063e",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 112.919,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den belegten Reihenfolgefehler: fit_predict berechnet die Labels erst nach Wiederherstellung des besten Parametersatzes und verwendet denselben Score-Ausdruck wie predict. Nach der Nachlese ist keine konkrete Abweichung vom Issue belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-accbe6232f1c0af9",
+          "report_ids_in_prompt": [
+            "a1-accbe6232f1c0af9"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2039,
+          "text_sha256": "96717b41c9f8632d2fcf8285bc78b5d40027cbb2e622b0a49d8a28f8f266063e",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:49:47.724369+00:00"
+}

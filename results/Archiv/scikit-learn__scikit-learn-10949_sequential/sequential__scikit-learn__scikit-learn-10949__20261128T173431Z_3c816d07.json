@@ -1,0 +1,511 @@
+{
+  "run_id": "20261128T173431Z_3c816d07",
+  "timestamp_utc": "2026-11-28T17:34:31.909515+00:00",
+  "architecture": "sequential",
+  "instance_id": "scikit-learn__scikit-learn-10949",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "scikit-learn/scikit-learn",
+  "base_commit": "3b5abf76597ce6aff76192869f92647c1b5259e7",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 55065,
+    "output_tokens": 5801,
+    "total_tokens": 60866,
+    "model_calls": 15,
+    "duration_seconds": 103.071,
+    "agent_duration_seconds": 1.111,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1187,
+        "output_tokens": 62
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1709,
+        "output_tokens": 110
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4270,
+        "output_tokens": 139
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4422,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4684,
+        "output_tokens": 487
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2104,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3165,
+        "output_tokens": 34
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4087,
+        "output_tokens": 980
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5127,
+        "output_tokens": 80
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4538,
+        "output_tokens": 240
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3882,
+        "output_tokens": 209
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3077,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3095,
+        "output_tokens": 151
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3212,
+        "output_tokens": 887
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6506,
+        "output_tokens": 2339
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2071,
+      "read_file": 20334,
+      "apply_patch": 205,
+      "replace_text": 138,
+      "get_git_diff": 1896
+    },
+    "tool_calls": 14,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 8,
+      "apply_patch": 1,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1
+    },
+    "patch_attempts": 3,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 25\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 16272,
+        "output_tokens": 832,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 29075,
+        "output_tokens": 1743,
+        "model_calls": 8
+      },
+      "test_designer": {
+        "input_tokens": 3212,
+        "output_tokens": 887,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6506,
+        "output_tokens": 2339,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den gemeldeten Fehler: `check_array` erfasst die ursprünglichen DataFrame-Spaltentypen für die Warnung und vergleicht sie nach der Validierung mit dem Ergebnis-Dtype. Der interne Reproduktionstest bestätigt die erwartete Warnung bei unveränderter float64-Ausgabe. Im sichtbaren Diff ist keine konkrete relevante Regression belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die Dtype-Warnung in `check_array`. Beim homogenen object-DataFrame werden die gleichen ursprünglichen Spaltentypen zu einem Meldungseintrag zusammengefasst. Die Spaltentypen steuern nicht die Konvertierung. Für gemischte Spaltentypen legt das Issue keinen Meldungstext fest.",
+      "analyst_constraints": "Die zentralen Analystenwarnungen sind berücksichtigt: Die Spaltentypen werden nur bei aktivierter Warnoption und nur als Fallback erfasst. Der Patch behält die Prüfung für eine gewöhnliche DataFrame-Spalte namens `dtype` bei und vergleicht bei gemischten Spalten die einzelnen Dtypes statt eines gemeinsamen Typs. Die Erkennung über `kind` ist eine Plausibilitätsprüfung, keine vollständige Validierung beliebiger fremder Dtype-Objekte.",
+      "regression_risks": "Für Eingaben mit gültigem Einzel-Dtype, etwa NumPy-Arrays und SciPy-Sparse-Matrizen, bleibt dieser Typ die alleinige Vergleichsgrundlage. Die vorhandenen Konvertierungs-, Validierungs- und Kopierzweige werden nicht geändert. Nicht durch die internen Tests abgedeckt sind gemischte Spalten, Sonder-Dtypes und array-ähnliche Fremdobjekte, deren `dtypes`-Attribut bei aktivierter Warnoption nun gelesen werden kann.",
+      "counterexample": "Ein DataFrame mit einer Spalte namens `dtype` vom Typ int64 und einer zweiten Spalte vom Typ float64 prüft zwei Randbedingungen zugleich: Bei gewöhnlichem Zeilenindex hat die als `array.dtype` gelieferte Spalte kein `kind`, sodass die Prüfung in Zeilen 464–467 auf die echten Spaltentypen zurückfällt. Ergibt die unveränderte Konvertierung float64, bleibt beim Vergleich in Zeilen 588–593 nur int64 übrig. Der Code warnt damit einmal über die tatsächlich geänderte Spalte, obwohl der gemeinsame Ergebnis-Dtype bereits float64 ist.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `dataframe_object_to_float64_warns` prüft ndarray-Rückgabe, float64, Werte sowie genau eine DataConversionWarning mit dem Wortlaut des Issues. Die Baseline scheitert an der leeren Meldungsliste, nicht an der Konvertierung; der Kandidat besteht. `dataframe_conversion_without_opt_in_is_silent` prüft dieselbe Ausgabe ohne Warnung bei deaktivierter Option; PASS/PASS belegt die erhaltene Opt-in-Semantik. `dataframe_unchanged_dtype_is_silent` prüft ndarray, unveränderte float32-Werte und das Ausbleiben der Warnung; PASS/PASS belegt die erhaltene Stille ohne Dtype-Wechsel. Diese beiden Invariantentests belegen für sich keine Reparatur. Die Ergebnisse stammen aus internen, nicht aus offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Für den homogenen object-DataFrame bei `warn_on_dtype=True` genau eine `DataConversionWarning` mit dem Text `Data with input dtype object was converted to float64.` ausgeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:469–479 erfasst die object-Spaltentypen; Zeilen 588–593 deduplizieren den Namen und rufen `warnings.warn` einmal auf. Der interne Reproduktionstest prüft Kategorie und exakten Text.",
+          "critical": true
+        },
+        {
+          "requirement": "Beim Reproduktionsfall das float64-ndarray mit unveränderten Werten und gleicher Form zurückgeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in sklearn/utils/validation.py trennt die Warnmetadaten von der Konvertierung und lässt die Rückgabe in Zeile 598 unverändert. Der Reproduktionstest prüft Container, Dtype und Array-Gleichheit einschließlich Form.",
+          "critical": true
+        },
+        {
+          "requirement": "Spaltentypen nur bei aktivierter Warnoption, vor der Array-Konvertierung und als Fallback bei fehlendem gültigem Einzel-Dtype erfassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:464–479 prüft zuerst `dtype_orig` und liest `dtypes` nur im Fallback unter `if warn_on_dtype`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Dtype-Auswahl für `dtype='numeric'`, explizite Zieltypen und Dtype-Listen nicht durch die Spaltentypen ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:469–479 schreibt nur nach `dtypes_orig`, nicht nach `dtype` oder `dtype_orig`. Der numerische Zweig ab Zeile 481 und der weitere Konvertierungscode sind im Diff unverändert; `dtypes_orig` wird nur im Warnblock gelesen.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei deaktiviertem `warn_on_dtype` keine Dtype-Konvertierungswarnung ausgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:588–593 führt den Warnblock nur bei aktivierter Option aus. Der interne Opt-out-Test besteht auf Baseline und Kandidat.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei unverändertem Dtype keine Konvertierungswarnung ausgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:589–593 warnt nur bei einer nichtleeren Menge abweichender Dtypes. Der interne float32-Invariantentest prüft diesen Fall direkt.",
+          "critical": true
+        },
+        {
+          "requirement": "Aus leeren oder nicht erkennbaren Spaltentypinformationen keine Konvertierungswarnung ableiten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:470–479 belässt den Fallback ohne iterierbare Typen oder bei einem Eintrag ohne `kind` leer. Ein leeres Tupel führt in Zeilen 588–593 ebenfalls zu keiner Warnung. Das belegt den Umgang mit fehlenden oder erkennbar ungeeigneten Metadaten, nicht die Verträglichkeit beliebiger Fremdobjekte.",
+          "critical": false
+        },
+        {
+          "requirement": "Bestehende Validierungsfehler beibehalten und nicht durch eine vorgezogene Konvertierungswarnung ersetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert keine Validierungszweige. Insbesondere liegen die Mindestgrößenfehler in sklearn/utils/validation.py:575–586 weiterhin vor dem Warnblock in Zeilen 588–593.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine DataFrame-Spalte namens `dtype` nicht als Einzel-Dtype behandeln, wenn sie kein Dtype-Objekt ist.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die bisherige `kind`-Prüfung in sklearn/utils/validation.py:464–467 bleibt unverändert. Ist sie negativ, liest der neue Fallback in Zeilen 473–479 die Spaltentypen.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei gemischten Spaltentypen nach erfolgreicher Validierung höchstens einmal warnen, wenn mindestens ein Spaltentyp vom Ergebnis abweicht.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:588–593 vergleicht jeden erfassten Spaltentyp einzeln und enthält genau einen Warnaufruf. Ein gemeinsamer Eingabe-Dtype wird für diesen Vergleich nicht berechnet.",
+          "critical": false
+        },
+        {
+          "requirement": "Keine pandas-Pflichtabhängigkeit einführen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:469–479 nutzt Attributzugriffe ohne pandas-Import oder pandas-Typprüfung.",
+          "critical": false
+        },
+        {
+          "requirement": "Das Warnverhalten für Eingaben mit gültigem Einzel-Dtype beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sklearn/utils/validation.py:471–472 übernimmt den Einzel-Dtype als einziges Vergleichselement; Zeilen 588–593 verwenden denselben Dtype-Vergleich sowie dieselbe Warnkategorie und Meldungsform wie zuvor.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sklearn/utils/validation.py"
+      ],
+      "code_context_chars": 3485,
+      "code_context_sha256": "0a8752a127b4df17a488a42c0ba72ca705b13ad20303106c6e9f4d5a48923766",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c3bf210acf4e062a",
+        "report_ids_in_prompt": [
+          "a1-c3bf210acf4e062a"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2133,
+        "text_sha256": "5ec401c7f3592f52d223dd2f8eb52dfadc1568eb968cbc48c6030713784a80cb",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "dataframe_object_to_float64_warns",
+          "category": "reproduction",
+          "requirement": "Für den homogenen object-DataFrame aus dem Issue muss check_array mit warn_on_dtype=True die Werte als float64-Array zurückgeben und die angegebene DataConversionWarning auslösen. Auf der Baseline fehlt die Warnung, weil kein ursprünglicher Einzel-Dtype erkannt wird.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-nyov88mh/check.py\", line 19, in <module>\n    assert messages == ['Data with input dtype object was converted to float64.'], messages\nAssertionError: []\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "dataframe_conversion_without_opt_in_is_silent",
+          "category": "invariant",
+          "requirement": "Mit warn_on_dtype=False darf dieselbe object-zu-float64-Konvertierung keine DataConversionWarning auslösen. Die Option steuert die Warnung, nicht die Konvertierung.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "dataframe_unchanged_dtype_is_silent",
+          "category": "invariant",
+          "requirement": "Bei einem homogenen float32-DataFrame ohne Dtype-Wechsel darf warn_on_dtype=True keine DataConversionWarning auslösen. Die Ausgabe muss Werte und float32-Dtype beibehalten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e0cc1b968460023cfd99ab5f830f5bfa45444fab00d9e05b7ece491be0e0bd0e",
+      "generated_tests": [
+        {
+          "name": "dataframe_object_to_float64_warns",
+          "category": "reproduction",
+          "requirement": "Für den homogenen object-DataFrame aus dem Issue muss check_array mit warn_on_dtype=True die Werte als float64-Array zurückgeben und die angegebene DataConversionWarning auslösen. Auf der Baseline fehlt die Warnung, weil kein ursprünglicher Einzel-Dtype erkannt wird.",
+          "sha256": "651deecb8f58842911c44970d911d0078097bf38c6f8338938a345408e31f78c",
+          "code": "import warnings\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.exceptions import DataConversionWarning\nfrom sklearn.utils.validation import check_array\n\nvalues = [[1, 2, 3], [2, 3, 4]]\nframe = pd.DataFrame(values, dtype=object)\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always')\n    checked = check_array(frame, warn_on_dtype=True)\n\nassert isinstance(checked, np.ndarray), type(checked)\nassert checked.dtype == np.dtype('float64'), checked.dtype\nnp.testing.assert_array_equal(checked, np.array(values, dtype='float64'))\nmessages = [str(w.message) for w in caught\n            if issubclass(w.category, DataConversionWarning)]\nassert messages == ['Data with input dtype object was converted to float64.'], messages\n"
+        },
+        {
+          "name": "dataframe_conversion_without_opt_in_is_silent",
+          "category": "invariant",
+          "requirement": "Mit warn_on_dtype=False darf dieselbe object-zu-float64-Konvertierung keine DataConversionWarning auslösen. Die Option steuert die Warnung, nicht die Konvertierung.",
+          "sha256": "e3a8d91a8a034b13ef1e37271219c2fd5e72c1d584ca01b61d6a269c6c69bea4",
+          "code": "import warnings\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.exceptions import DataConversionWarning\nfrom sklearn.utils.validation import check_array\n\nvalues = [[1, 2, 3], [2, 3, 4]]\nframe = pd.DataFrame(values, dtype=object)\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always')\n    checked = check_array(frame, warn_on_dtype=False)\n\nassert isinstance(checked, np.ndarray), type(checked)\nassert checked.dtype == np.dtype('float64'), checked.dtype\nnp.testing.assert_array_equal(checked, np.array(values, dtype='float64'))\nmessages = [str(w.message) for w in caught\n            if issubclass(w.category, DataConversionWarning)]\nassert not messages, messages\n"
+        },
+        {
+          "name": "dataframe_unchanged_dtype_is_silent",
+          "category": "invariant",
+          "requirement": "Bei einem homogenen float32-DataFrame ohne Dtype-Wechsel darf warn_on_dtype=True keine DataConversionWarning auslösen. Die Ausgabe muss Werte und float32-Dtype beibehalten.",
+          "sha256": "3df186a1edfc546ae9d691b45759b31f8741a6e02daacafdca9319eb578df414",
+          "code": "import warnings\n\nimport numpy as np\nimport pandas as pd\nfrom sklearn.exceptions import DataConversionWarning\nfrom sklearn.utils.validation import check_array\n\nexpected = np.array([[1.5, 2.25], [3.5, 4.25]], dtype='float32')\nframe = pd.DataFrame(expected, dtype='float32')\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always')\n    checked = check_array(frame, warn_on_dtype=True)\n\nassert isinstance(checked, np.ndarray), type(checked)\nassert checked.dtype == expected.dtype, checked.dtype\nnp.testing.assert_array_equal(checked, expected)\nmessages = [str(w.message) for w in caught\n            if issubclass(w.category, DataConversionWarning)]\nassert not messages, messages\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionsfall prüft die im Issue fehlende Warnung getrennt von der bereits funktionierenden Konvertierung. Zwei Gegenproben stellen sicher, dass die Warnung weder bei deaktivierter Option noch bei unverändertem Dtype erscheint. Für gemischte Spaltentypen legt das Issue keine eindeutige Erwartung fest.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "40f5a61a0ce68793a6b95f704e7f2be7f23716e4d7794d5c123607612cc2473b",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T173616Z_1c8074d5",
+    "official_report_path": "results/Archiv/scikit-learn__scikit-learn-10949_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/scikit-learn__scikit-learn-10949_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sklearn/utils/validation.py b/sklearn/utils/validation.py\nindex fe1f7236ec..46fae1f50b 100644\n--- a/sklearn/utils/validation.py\n+++ b/sklearn/utils/validation.py\n@@ -466,6 +466,18 @@ def check_array(array, accept_sparse=False, accept_large_sparse=True,\n         # not a data type (e.g. a column named dtype in a pandas DataFrame)\n         dtype_orig = None\n \n+    if warn_on_dtype:\n+        dtypes_orig = ()\n+        if dtype_orig is not None:\n+            dtypes_orig = (dtype_orig,)\n+        else:\n+            # DataFrames expose column dtypes. Use them only for the warning.\n+            dtypes = getattr(array, 'dtypes', None)\n+            if hasattr(dtypes, '__iter__'):\n+                dtypes = tuple(dtypes)\n+                if all(hasattr(dt, 'kind') for dt in dtypes):\n+                    dtypes_orig = dtypes\n+\n     if dtype_numeric:\n         if dtype_orig is not None and dtype_orig.kind == \"O\":\n             # if input is object, convert to float.\n@@ -573,10 +585,12 @@ def check_array(array, accept_sparse=False, accept_large_sparse=True,\n                              % (n_features, shape_repr, ensure_min_features,\n                                 context))\n \n-    if warn_on_dtype and dtype_orig is not None and array.dtype != dtype_orig:\n-        msg = (\"Data with input dtype %s was converted to %s%s.\"\n-               % (dtype_orig, array.dtype, context))\n-        warnings.warn(msg, DataConversionWarning)\n+    if warn_on_dtype:\n+        changed_dtypes = {str(dt) for dt in dtypes_orig if array.dtype != dt}\n+        if changed_dtypes:\n+            msg = (\"Data with input dtype %s was converted to %s%s.\"\n+                   % (', '.join(sorted(changed_dtypes)), array.dtype, context))\n+            warnings.warn(msg, DataConversionWarning)\n \n     if copy and np.may_share_memory(array, array_orig):\n         array = np.array(array, dtype=dtype, order=order)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 20.023,
+        "agent": "analyst",
+        "agent_message": "**Betroffene Produktionsdatei:** `sklearn/utils/validation.py`, Funktion `check_array`.\n\n**Ursache:** `check_array` ermittelt den Eingabe-Dtype ausschließlich über `array.dtype` (Zeilen 464–467). Ein pandas-DataFrame stellt seine Spaltentypen über `dtypes` bereit; `dtype_orig` bleibt daher `None`. Die Konvertierung funktioniert trotzdem: Nach `np.asarray` (Zeile 513) wandelt der Standardpfad `dtype=\"numeric\"` das entstandene `object`-Array in `float64` um (Zeilen 549–551). Nur die Warnung fällt aus, weil sie `dtype_orig is not None` voraussetzt (Zeilen 576–579).\n\n**Reparaturplan:** Bei `warn_on_dtype=True` und fehlendem gültigem Einzel-Dtype vor `np.asarray` die Spaltentypen aus `dtypes` erfassen. Diese Information nur für die Warnung verwenden, damit die bestehende Konvertierungslogik für `dtype=\"numeric\"`, explizite Zieltypen und Dtype-Listen unverändert bleibt. Nach erfolgreicher Validierung die ursprünglichen Typen mit `array.dtype` vergleichen und höchstens eine `DataConversionWarning` ausgeben. Für den homogenen Reproduktionsfall ergibt das exakt `Data with input dtype object was converted to float64.` Eine pandas-Pflichtabhängigkeit ist dafür nicht nötig.\n\n**Randfälle:** Ohne `warn_on_dtype` oder bei unverändertem Dtype keine Warnung ausgeben. Bei leeren oder nicht verlässlich bestimmbaren Spaltentypen keine Konvertierungswarnung ableiten; die vorhandenen Validierungsfehler beibehalten. Der Schutz für eine DataFrame-Spalte namens `dtype` muss bestehen bleiben. Für gemischte Spaltentypen legt die Issue keinen Meldungstext fest. Sinnvoll ist eine einzige Warnung, sobald mindestens ein Spaltentyp vom Ergebnis abweicht: Ein Vergleich nur mit dem gemeinsamen NumPy-Dtype könnte die Umwandlung einzelner Spalten verschleiern.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c3bf210acf4e062a",
+          "status": "complete",
+          "summary_chars": 1754
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 54.775,
+        "agent": "coder",
+        "agent_message": "`sklearn/utils/validation.py` geändert: `check_array` berücksichtigt bei `warn_on_dtype=True` jetzt auch die ursprünglichen Spaltentypen eines DataFrames. Wird der `object`-DataFrame aus dem Beispiel in `float64` konvertiert, löst das die erwartete `DataConversionWarning` aus.\n\nDie Konvertierungslogik bleibt unverändert. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c3bf210acf4e062a",
+          "report_ids_in_prompt": [
+            "a1-c3bf210acf4e062a"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2133,
+          "text_sha256": "5ec401c7f3592f52d223dd2f8eb52dfadc1568eb968cbc48c6030713784a80cb",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 103.07,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den gemeldeten Fehler: `check_array` erfasst die ursprünglichen DataFrame-Spaltentypen für die Warnung und vergleicht sie nach der Validierung mit dem Ergebnis-Dtype. Der interne Reproduktionstest bestätigt die erwartete Warnung bei unveränderter float64-Ausgabe. Im sichtbaren Diff ist keine konkrete relevante Regression belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c3bf210acf4e062a",
+          "report_ids_in_prompt": [
+            "a1-c3bf210acf4e062a"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2133,
+          "text_sha256": "5ec401c7f3592f52d223dd2f8eb52dfadc1568eb968cbc48c6030713784a80cb",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:36:16.460024+00:00"
+}

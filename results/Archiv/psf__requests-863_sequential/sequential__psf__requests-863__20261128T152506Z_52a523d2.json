@@ -1,0 +1,492 @@
+{
+  "run_id": "20261128T152506Z_52a523d2",
+  "timestamp_utc": "2026-11-28T15:25:06.579528+00:00",
+  "architecture": "sequential",
+  "instance_id": "psf__requests-863",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "psf/requests",
+  "base_commit": "a0df2cbb10419037d11d04352b3175405ab52941",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 43336,
+    "output_tokens": 5993,
+    "total_tokens": 49329,
+    "model_calls": 13,
+    "duration_seconds": 92.129,
+    "agent_duration_seconds": 0.631,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 888,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1221,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3928,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4136,
+        "output_tokens": 75
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4970,
+        "output_tokens": 438
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1767,
+        "output_tokens": 21
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1815,
+        "output_tokens": 129
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3476,
+        "output_tokens": 110
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3610,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3741,
+        "output_tokens": 63
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2266,
+        "output_tokens": 857
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4794,
+        "output_tokens": 1883
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6724,
+        "output_tokens": 2069
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1274,
+      "read_file": 17646,
+      "replace_text": 60,
+      "get_git_diff": 578
+    },
+    "tool_calls": 18,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 10,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 15143,
+        "output_tokens": 846,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 14409,
+        "output_tokens": 338,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2266,
+        "output_tokens": 857,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 11518,
+        "output_tokens": 3952,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die belegte Doppelverschachtelung: `requests/models.py:146–153` übernimmt die Funktionen aus einem Listenwert direkt in die interne Ereignisliste. Der interne Reproduktionstest zeigt, dass zwei Response-Hooks danach in der vorgegebenen Reihenfolge ausgeführt werden. Eine konkrete revisionspflichtige Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff erweitert gezielt `Request.__init__` um Listenwerte und belässt den bisherigen Registrierungspfad für gewöhnliche Einzel-Callables. Die sichtbare Session-Zusammenführung überschreibt gleichnamige Standardwerte, statt Listen zu verketten. Zwischen Merge und Konstruktor läuft allerdings noch der `args`-Hook; ein vollständiger Session-Aufruf wurde nicht getestet.",
+      "analyst_constraints": "Der Patch übernimmt die Listenelemente in einen eigenen Container, erhält ihre Reihenfolge und lässt leere Listen für bekannte Ereignisse wirkungslos. Die Nachlese stützt die beschriebene Request-Priorität, präzisiert aber die Weitergabe: `Request` erhält die Argumente nach dem `args`-Dispatch. Das bisherige Ausnahmeverhalten für unbekannte Ereignisse ist ohne den Rumpf von `register_hook()` nicht direkt verifiziert.",
+      "regression_risks": "Der Einzelwert-Zweig und die spätere manuelle Registrierung bleiben unverändert; dafür liegt ein interner Invariantentest vor. Der neue Listenzweig umgeht `register_hook()`, sodass überschreibende Implementierungen bei Listenwerten nicht aufgerufen werden. Für reguläre Listen war der bisherige Pfad jedoch gerade der belegte Fehlerpfad. Session-, Leerlisten- und Ausnahmefälle wurden nicht ausgeführt.",
+      "counterexample": "Wenn eine Session zwei `response`-Hooks vorgibt und der Request ausdrücklich `hooks={'response': []}` übergibt, ersetzt `kwargs.update(local_kwarg)` den Session-Wert durch die leere Liste. Die anschließende Bereinigung entfernt nur `None`, nicht `[]`. Sofern der `args`-Hook den Wert nicht ändert, registriert `Request.__init__` mit `extend([])` keinen Response-Hook. Der lokale Wert fällt also nicht auf die Session-Defaults zurück.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Reproduktionstest prüft die exakte Aufrufliste und damit Anzahl, Reihenfolge und übergebenes Objekt. Die Baseline scheitert plausibel schon beim Aufruf der verschachtelten Liste; der Kandidat besteht dieselbe Assertion. Der Invariantentest prüft separat, dass ein im Konstruktor gesetzter Einzel-Hook vor einem später manuell registrierten Hook läuft. PASS/PASS belegt nur diese erhaltene Invariante. Beide Tests rufen den Dispatcher direkt auf; sie belegen weder den Session-Pfad noch einen vollständigen Request-Versand. Die gemeldete SyntaxWarning widerlegt die Testergebnisse nicht. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine Liste von Funktionen als Wert eines bekannten Ereignisses im `hooks`-Dictionary akzeptieren und flach registrieren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:146–153` initialisiert die interne Ereignisliste und fügt mit `extend` die Elemente statt der Eingabeliste selbst hinzu.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei einem Dispatch jeden registrierten Listeneintrag einmal und in Eingabereihenfolge aufrufen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:151–153` erhält die Reihenfolge; der interne Reproduktionstest prüft für zwei Response-Hooks die exakte Aufrufliste.",
+          "critical": true
+        },
+        {
+          "requirement": "Mehrere für ein Ereignis konfigurierte Session-Hooks ohne manuelle Nachregistrierung nutzbar machen.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "`requests/sessions.py:28–53` verändert Listenwerte beim sichtbaren Merge nicht, und `requests/sessions.py:223–231` führt von der Zusammenführung über den `args`-Dispatch zu `Request(**args)`. Die Ausschnitte zeigen weder den Inhalt von `self.__attrs__` noch den vollständigen `args`-Dispatch; ein interner Session-Test liegt nicht vor. Erreicht der Listenwert den Konstruktor, wird er dort korrekt übernommen.",
+          "critical": true
+        },
+        {
+          "requirement": "Einen gewöhnlichen Einzel-Callable weiterhin im Konstruktor akzeptieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:152–155` führt Nicht-Listen wie zuvor `register_hook()` zu; der interne Invariantentest deckt eine einzelne Funktion ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine spätere manuelle Registrierung weiterhin nach den bereits registrierten Hooks einordnen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert `register_hook()` nicht. Im internen Invariantentest läuft der später registrierte Hook auf beiden Ständen nach dem Einzel-Hook aus dem Konstruktor.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Eingabeliste nicht als internen Hook-Container übernehmen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:144–147, 153` erzeugt eigene Ereignislisten und übernimmt nur die Elementreferenzen.",
+          "critical": false
+        },
+        {
+          "requirement": "Für eine leere Liste an einem bekannten Ereignis keinen Hook registrieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:147, 152–153`: `extend([])` lässt die initialisierte Liste leer.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei `hooks=None` oder `hooks={}` keine Hooks registrieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:149–151` verwendet in beiden Fällen ein leeres Dictionary; die Schleife hat keine Einträge.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei unbekannten Ereignissen das bisherige `KeyError`-Verhalten erhalten.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`requests/models.py:146–153` löst im Listenzweig beim Zugriff auf einen nicht initialisierten Ereignisschlüssel `KeyError` aus. Der bisherige Pfad lief über `register_hook()`; dessen Rumpf ist nicht im Produktionsausschnitt enthalten.",
+          "critical": false
+        },
+        {
+          "requirement": "Bei gleichnamigen Session- und Request-Ereignissen den Request-Wert bevorzugen, statt Hooks zu verketten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/sessions.py:44–51` ersetzt beim Merge gleichnamige Standardwerte mit `update` und behandelt lokales `None` weiterhin als Löschung. Der Patch ändert diesen Merge nicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Andere Iterables nicht neu als Hook-Sequenzen behandeln.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:152–155` beschränkt den neuen Zweig auf `list`; Werte wie Tupel bleiben auf dem bisherigen Registrierungspfad.",
+          "critical": false
+        },
+        {
+          "requirement": "Verschachtelte Listen nicht rekursiv abflachen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/models.py:153` ruft `extend` genau einmal auf; eine innere Liste bleibt ein einzelnes Element.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "requests/models.py"
+      ],
+      "code_context_chars": 1000,
+      "code_context_sha256": "818321c2939bf631ff427f58bb71f4c83573164bef134c2463e5e8d4a35d0610",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "requests/sessions.py"
+      ],
+      "requested_code_chars": 2614,
+      "requested_code_sha256": "c993341e7db05a3b2d2df996aadbf2e6d67cdeeb0ff669df8fa0dd1dd989a428",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "requests/sessions.py",
+          "line": 40,
+          "reason": "Prüfen, ob `merge_kwargs()` Session-Listenwerte für Hook-Ereignisse beibehält und wie gleichnamige Request-Werte behandelt werden."
+        },
+        {
+          "path": "requests/sessions.py",
+          "line": 224,
+          "reason": "Prüfen, wie `Session.request()` das Hook-Dictionary in die Argumente für `Request` übernimmt und ob die Listenwerte den korrigierten Konstruktor erreichen."
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-2643733ad7eaf3f4",
+        "report_ids_in_prompt": [
+          "a1-2643733ad7eaf3f4"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2008,
+        "text_sha256": "06ce49b3ee37906d3485fe5a134cdcdae0f07c4ec990fb11965e6c485e1e220f",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "response_hook_liste_wird_in_reihenfolge_ausgefuehrt",
+          "category": "reproduction",
+          "requirement": "Laut Issue darf der Wert für ein Ereignis in Request(hooks=...) eine Liste von Funktionen sein. Beim Auslösen des Ereignisses muss jede Funktion genau einmal in der angegebenen Reihenfolge laufen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-w0nw74j1/check.py\", line 18, in <module>\n    dispatch_hook('response', request.hooks, response)\n  File \"/testbed/requests/hooks.py\", line 44, in dispatch_hook\n    _hook_data = hook(hook_data)\nTypeError: 'list' object is not callable\n",
+          "candidate_error": "/testbed/requests/models.py:796: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.status_code is 0:\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "einzelner_response_hook_bleibt_manuell_erweiterbar",
+          "category": "invariant",
+          "requirement": "Das Issue erweitert die erlaubten Dictionary-Werte, ohne die bisherige Übergabe einer einzelnen Funktion oder die manuelle Registrierung zu ersetzen. Der im Konstruktor gesetzte Hook muss vor dem später registrierten Hook laufen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "/testbed/requests/models.py:796: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if self.status_code is 0:\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:4dcddfdcbc2bcba96327de327f411c671e695366f4e7d09781f64c1758053b18",
+      "generated_tests": [
+        {
+          "name": "response_hook_liste_wird_in_reihenfolge_ausgefuehrt",
+          "category": "reproduction",
+          "requirement": "Laut Issue darf der Wert für ein Ereignis in Request(hooks=...) eine Liste von Funktionen sein. Beim Auslösen des Ereignisses muss jede Funktion genau einmal in der angegebenen Reihenfolge laufen.",
+          "sha256": "e920c1afc30e2cef0c75658f949882dce388220c8a24dbc548a3b71564c91903",
+          "code": "from requests.hooks import dispatch_hook\nfrom requests.models import Request\n\ncalls = []\nresponse = object()\n\n\ndef first(value):\n    calls.append(('first', value))\n\n\ndef second(value):\n    calls.append(('second', value))\n\n\nrequest = Request(method='GET', url='http://example.invalid/',\n                  hooks={'response': [first, second]})\ndispatch_hook('response', request.hooks, response)\nassert calls == [('first', response), ('second', response)], calls\n"
+        },
+        {
+          "name": "einzelner_response_hook_bleibt_manuell_erweiterbar",
+          "category": "invariant",
+          "requirement": "Das Issue erweitert die erlaubten Dictionary-Werte, ohne die bisherige Übergabe einer einzelnen Funktion oder die manuelle Registrierung zu ersetzen. Der im Konstruktor gesetzte Hook muss vor dem später registrierten Hook laufen.",
+          "sha256": "9f57065972c5eb7e1508abf6510ea7b1e9322d5fb50b46b9862c8cffc0742c79",
+          "code": "from requests.hooks import dispatch_hook\nfrom requests.models import Request\n\ncalls = []\nresponse = object()\n\n\ndef initial(value):\n    calls.append(('initial', value))\n\n\ndef added(value):\n    calls.append(('added', value))\n\n\nrequest = Request(method='GET', url='http://example.invalid/',\n                  hooks={'response': initial})\nrequest.register_hook('response', added)\ndispatch_hook('response', request.hooks, response)\nassert calls == [('initial', response), ('added', response)], calls\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests prüfen die tatsächliche Ausführung der Response-Hooks ohne Netzwerkzugriff. Auf der Baseline wird die übergebene Liste als ein einzelner Hook registriert; dadurch werden ihre beiden Funktionen nicht wie erwartet aufgerufen. Der zweite Test sichert ab, dass ein einzelner Hook im Konstruktor weiterhin mit einem später per register_hook registrierten Hook zusammenspielt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "d1517326a73157f10f7baad2b292c0e826124f5383d9793813ba76fc8f0a7fba",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T152639Z_e93ca253",
+    "official_report_path": "results/Archiv/psf__requests-863_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/psf__requests-863_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/requests/models.py b/requests/models.py\nindex d8456375..22ec0c91 100644\n--- a/requests/models.py\n+++ b/requests/models.py\n@@ -148,8 +148,11 @@ class Request(object):\n \n         hooks = hooks or {}\n \n-        for (k, v) in list(hooks.items()):\n-            self.register_hook(event=k, hook=v)\n+        for (event, hook) in list(hooks.items()):\n+            if isinstance(hook, list):\n+                self.hooks[event].extend(hook)\n+            else:\n+                self.register_hook(event=event, hook=hook)\n \n         #: Session.\n         self.session = session\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 18.709,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `requests/models.py` (`Request.__init__`, Z. 143–152) wird jeder Wert aus `hooks` unverändert an `register_hook()` übergeben. Dort hängt `append()` den Wert als einzelnes Element an (Z. 463–466). Aus `{'response': [f, g]}` wird so intern `{'response': [[f, g]]}`. `dispatch_hook()` erwartet eine flache Liste und versucht deshalb, die innere Liste aufzurufen (`requests/hooks.py`, Z. 37–46).\n\n**Reparatur:** Nur `Request.__init__` in `requests/models.py` ändern: Ist der Wert eine Liste, mit `self.hooks[event].extend(value)` in die bereits initialisierte Event-Liste übernehmen. Einzelne Werte weiterhin über `register_hook()` registrieren. So bleiben die Reihenfolge und die Semantik der manuellen Registrierung erhalten, ohne die übergebene Liste mit dem Request zu teilen.\n\n**Session-Pfad:** `Session.request()` reicht Listenwerte über `merge_kwargs()` unverändert an `Request(**args)` weiter (`requests/sessions.py`, Z. 22–53, 217–231). Die Korrektur greift daher auch für Session-Hooks. Session- und Request-Hooks für dasselbe Ereignis werden weiterhin nicht verkettet: Der Request-Wert überschreibt den Session-Wert. Weder Session noch Dispatcher benötigen eine Änderung.\n\n**Randfälle:** Einzelne Callables funktionieren unverändert; mehrere Callables laufen in Listenreihenfolge; eine leere Liste registriert nichts; `hooks=None` oder `{}` bleiben wirkungslos. Unbekannte Ereignisse lösen weiterhin `KeyError` aus. Verschachtelte Listen, andere Iterables und die Validierung nicht aufrufbarer Elemente sind nicht Teil der Issue. Die Analyse beruht auf dem gelesenen Code; es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-2643733ad7eaf3f4",
+          "status": "complete",
+          "summary_chars": 1629
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 30.857,
+        "agent": "coder",
+        "agent_message": "Updated `requests/models.py` so `Request.__init__()` accepts a single callable or a list of callables for each hook event. List entries are registered in order without nesting or sharing the caller’s list. Single-callable registration and session hook precedence are unchanged.\n\nNo tests were run.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2643733ad7eaf3f4",
+          "report_ids_in_prompt": [
+            "a1-2643733ad7eaf3f4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2008,
+          "text_sha256": "06ce49b3ee37906d3485fe5a134cdcdae0f07c4ec990fb11965e6c485e1e220f",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 92.128,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die belegte Doppelverschachtelung: `requests/models.py:146–153` übernimmt die Funktionen aus einem Listenwert direkt in die interne Ereignisliste. Der interne Reproduktionstest zeigt, dass zwei Response-Hooks danach in der vorgegebenen Reihenfolge ausgeführt werden. Eine konkrete revisionspflichtige Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2643733ad7eaf3f4",
+          "report_ids_in_prompt": [
+            "a1-2643733ad7eaf3f4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2008,
+          "text_sha256": "06ce49b3ee37906d3485fe5a134cdcdae0f07c4ec990fb11965e6c485e1e220f",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T15:26:39.209268+00:00"
+}

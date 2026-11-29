@@ -1,0 +1,533 @@
+{
+  "run_id": "20261128T181211Z_e3d5a1e7",
+  "timestamp_utc": "2026-11-28T18:12:11.394841+00:00",
+  "architecture": "sequential",
+  "instance_id": "scikit-learn__scikit-learn-15512",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "scikit-learn/scikit-learn",
+  "base_commit": "b8a4da8baa1137f173e7035f104067c7d2ffde22",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 92462,
+    "output_tokens": 9715,
+    "total_tokens": 102177,
+    "model_calls": 19,
+    "duration_seconds": 156.515,
+    "agent_duration_seconds": 2.06,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1285,
+        "output_tokens": 20
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1843,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4127,
+        "output_tokens": 214
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6908,
+        "output_tokens": 262
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6625,
+        "output_tokens": 161
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4537,
+        "output_tokens": 195
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2556,
+        "output_tokens": 608
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2298,
+        "output_tokens": 71
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3477,
+        "output_tokens": 125
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5231,
+        "output_tokens": 540
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5789,
+        "output_tokens": 39
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5036,
+        "output_tokens": 712
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4067,
+        "output_tokens": 125
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5519,
+        "output_tokens": 557
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5666,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5680,
+        "output_tokens": 123
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3431,
+        "output_tokens": 1649
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8107,
+        "output_tokens": 2073
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 10280,
+        "output_tokens": 2117
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 3350,
+      "read_file": 34071,
+      "apply_patch": 302,
+      "get_git_diff": 3141
+    },
+    "tool_calls": 25,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 15,
+      "apply_patch": 3,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 2
+    },
+    "patch_attempts": 3,
+    "failed_patch_attempts": 2,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch fragment without header at line 43: @@ -315,9 +324,11 @@\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 27881,
+        "output_tokens": 1569,
+        "model_calls": 7
+      },
+      "coder": {
+        "input_tokens": 42763,
+        "output_tokens": 2307,
+        "model_calls": 9
+      },
+      "test_designer": {
+        "input_tokens": 3431,
+        "output_tokens": 1649,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 18387,
+        "output_tokens": 4190,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch macht Nichtkonvergenz mit vorhandenen Zentrumskandidaten durch eine `ConvergenceWarning` erkennbar, auch bei `verbose=False`. `fit()` unterdrückt die Warnung nicht. Die bisherigen Rückgabewerte bleiben erhalten, und die Dokumentation unterscheidet nun zwischen vorläufigen Clustern und dem Fall ohne Zentren.",
+    "review_checks": {
+      "issue_alignment": "Der Patch löst das im Issue geschilderte Erkennungsproblem durch eine programmatisch abfangbare Warnung, nicht durch ein neues Statusattribut oder eine Sentinel-Rückgabe für jeden nicht konvergierten Lauf. `affinity_propagation()` und `AffinityPropagation` dokumentieren diese kompatible Verhaltensweise.",
+      "analyst_constraints": "Die entscheidenden Analystenwarnungen sind berücksichtigt: Ein `break` aufgrund des Konvergenzkriteriums verhindert auch im letzten erlaubten Durchlauf eine Nichtkonvergenzwarnung. Der Zweig ohne Kandidaten enthält weiterhin genau eine Warnanweisung und liefert leere Indizes sowie ein `-1` pro Sample. Die frühen Sonderfall-Rückgaben umgehen die neue Warnlogik.",
+      "regression_risks": "Die zusätzliche Warnung ist beabsichtigt und kann bei einem Warnfilter mit Aktion `error` zur Ausnahme werden. Berechnung und Rückgabe der Cluster, die bestehende Validierung und die Übernahme der Ergebnisse in `fit()` bleiben unverändert. Die Angabe zu einem leeren `cluster_centers_` gilt für den euklidischen Zweig: Bei `affinity='precomputed'` setzt `fit()` dieses Attribut nicht. Die Implementierung von `predict()` ist im vorliegenden Ausschnitt nicht vollständig sichtbar.",
+      "counterexample": "Endet ein Lauf mit drei Trainingssamples und durchgehend falschem `E`, kann er trotz stabiler Belegung wegen `K == 0` nicht über das Konvergenzkriterium abbrechen. Nach Ablauf des Budgets überspringt er den neuen Warnzweig für `K > 0` und erreicht ausschließlich den bisherigen Zweig ohne Zentren: eine `ConvergenceWarning`, `[]` als Zentrumsindizes und `[-1, -1, -1]` als Label-Array.",
+      "test_evidence_assessment": "Nachweisgrad: `not_verified`. Der Reproduktionstest prüft mit Sentinel oder aufgezeichneter `ConvergenceWarning` das gewünschte Signal; für den berichteten Basislauf mit vorhandenen Kandidaten wäre ein Fehlschlag plausibel, weil dort weder Sentinel noch Warnung zu erwarten sind. Der Invariantentest prüft den richtigen Grenzfall, indem er das Budget auf die Iterationszahl eines Referenzlaufs setzt und Warnungsfreiheit sowie gleiche Ergebnisse verlangt. Für die Baseline wäre das bei tatsächlich stabilen Kandidaten zu erwarten; die zusätzlich festgeschriebenen drei Einzelcluster sind für die Invariante nicht nötig. Beide Tests brechen auf beiden Versionen bereits beim Konstruktor ab, der `random_state` nicht akzeptiert. Keine Verhaltensassertion wurde erreicht; die Ergebnisse belegen weder einen ungelösten Fehler noch eine Regression oder Reparatur.",
+      "requirement_checks": [
+        {
+          "requirement": "Nichtkonvergenz mit vorhandenen Zentrumskandidaten ohne `verbose` und ohne Schlussfolgerung aus `n_iter_ == max_iter` programmatisch erkennbar machen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In `sklearn/cluster/_affinity_propagation.py:195–216` setzt das natürliche Schleifenende `converged = False`; bei `K > 0` folgt die `ConvergenceWarning` außerhalb des `verbose`-Blocks.",
+          "critical": true
+        },
+        {
+          "requirement": "Das Nichtkonvergenzsignal auch über `AffinityPropagation.fit()` verfügbar machen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sklearn/cluster/_affinity_propagation.py:396–405` ruft die Funktion nach der Auswahl der Affinität direkt und ohne Warnungsunterdrückung auf. Der euklidische und der vorberechnete Zweig verwenden denselben Aufruf.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei beibehaltenen vorläufigen Clustern in beiden Docstrings Warnung, potenziell degenerierte Ergebnisse und den Fall ohne Kandidaten unterscheiden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sklearn/cluster/_affinity_propagation.py:93–97` und `:327–331` beschreiben die Warnung, die potenziell degenerierten Ergebnisse und die Sentinel-Labels nur für den Fall ohne Zentren.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei Nichtkonvergenz mit Kandidaten die bisherige Berechnung und die Rückgabe von Zentrumsindizes und Labels beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sklearn/cluster/_affinity_propagation.py:212–230` fügt vor der unveränderten Verfeinerung und Zuordnung nur die Warnung ein. Die Zentrumsindizes bleiben ein sortiertes Array, und `searchsorted` liefert ein ganzzahliges Label pro Sample.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei erfülltem Konvergenzkriterium im letzten erlaubten Durchlauf keine Nichtkonvergenzwarnung ausgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Das `break` in `sklearn/cluster/_affinity_propagation.py:195–205` überspringt das Schleifen-`else` auch im letzten Durchlauf. Mit `converged = True` wird die Warnung in Zeilen 212–216 nicht ausgelöst.",
+          "critical": true
+        },
+        {
+          "requirement": "Ohne Kandidaten genau eine `ConvergenceWarning` auslösen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Zweige in `sklearn/cluster/_affinity_propagation.py:212–233` schließen sich gegenseitig aus. Für `K == 0` wird nur die Warnanweisung in Zeilen 232–233 erreicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Ohne Kandidaten die bisherige leere Liste für Zentrumsindizes und ein ganzzahliges `-1` je Trainingssample zurückgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sklearn/cluster/_affinity_propagation.py:234–240` verwendet `np.array([-1] * n_samples)` und `[]` und gibt beide unverändert zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Den frühen Sonderfall für ein Sample beziehungsweise gleiche Ähnlichkeiten und Präferenzen nicht als Budgeterschöpfung behandeln.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die unveränderten frühen Rückgaben in `sklearn/cluster/_affinity_propagation.py:131` und `:135` umgehen die geänderte Schleifen- und Warnlogik und liefern bei angeforderter Iterationszahl weiterhin `0`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Eingabevalidierung und das Ausnahmeverhalten bei ungültiger Ähnlichkeitsmatrix, Dämpfung oder Affinität beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert keine Validierung. Die gezeigten `ValueError`-Pfade in `sklearn/cluster/_affinity_propagation.py:115`, `:120` und `:392–394` bleiben vor dem geänderten Kontrollfluss.",
+          "critical": false
+        },
+        {
+          "requirement": "Die optionale Iterationszahl und die Rückgabestruktur der Funktion sowie die Ergebnisübernahme in `fit()` beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sklearn/cluster/_affinity_propagation.py:237–240` gibt `it + 1` nur bei `return_n_iter=True` zurück. `fit()` fordert dieses dritte Ergebnis an, übernimmt alle drei Werte und berechnet `cluster_centers_` nur im nicht vorberechneten Zweig (`:396–405`).",
+          "critical": false
+        },
+        {
+          "requirement": "Bei Ausweitung der Sentinel-Rückgabe die Indizierung in `fit()` und den Leerzentren-Pfad in `predict()` für die neuen Fälle absichern.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Der Patch weitet die Sentinel-Rückgabe nicht aus: `sklearn/cluster/_affinity_propagation.py:212–235` berechnet bei `K > 0` weiterhin Cluster und verwendet nur bei `K == 0` die bisherigen Sentinel-Werte. Der Diff ändert `predict()` nicht.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sklearn/cluster/_affinity_propagation.py"
+      ],
+      "code_context_chars": 5975,
+      "code_context_sha256": "c03280c497f109c40d5f129248a38aa237da0204990fac9a1970948bb2e363fa",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "sklearn/cluster/_affinity_propagation.py"
+      ],
+      "requested_code_chars": 3593,
+      "requested_code_sha256": "580da7b490f719422429e9416dbf341db152c7fc1f00ae073eaaa543896b8146",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "sklearn/cluster/_affinity_propagation.py",
+          "line": 233,
+          "reason": "Den vollständigen `K == 0`-Zweig auf Warnkategorie, Warnanzahl, leere Zentrumsindizes und ein `-1` pro Sample prüfen."
+        },
+        {
+          "path": "sklearn/cluster/_affinity_propagation.py",
+          "line": 401,
+          "reason": "Den Aufruf in `AffinityPropagation.fit()` prüfen: Ist die Warnung für Aufrufer sichtbar, und wie werden Zentrumsindizes und Labels in beiden Affinitätszweigen übernommen?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-6bc4a7ad500b9b92",
+        "report_ids_in_prompt": [
+          "a1-6bc4a7ad500b9b92"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2388,
+        "text_sha256": "fe9d70a0c56ab9a46b2002c436615627d6ee4aac816cb4828b65a788335fc5c3",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Nichtkonvergenz_ohne_verbose_erkennbar",
+          "category": "reproduction",
+          "requirement": "Das Issue verlangt für den nicht konvergierenden Beispiellauf ein ohne verbose auswertbares Signal. Akzeptiert werden leere Zentrumsindizes mit genau einem -1-Label pro Eingabezeile gemäß Dokumentation oder eine programmatisch abfangbare ConvergenceWarning gemäß Analystenvorschlag. Die Baseline liefert bei vorhandenen Zentrumskandidaten keines dieser Signale.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-vtan5qc6/check.py\", line 14, in <module>\n    random_state=0).fit(X)\nTypeError: __init__() got an unexpected keyword argument 'random_state'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-lwzkqylp/check.py\", line 14, in <module>\n    random_state=0).fit(X)\nTypeError: __init__() got an unexpected keyword argument 'random_state'\n",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "Konvergenz_im_letzten_Durchlauf_ohne_Warnung",
+          "category": "invariant",
+          "requirement": "Wie im Issue und im Analystenbericht hervorgehoben, belegt n_iter_ == max_iter keine Nichtkonvergenz. Bei stabilen, eindeutigen Zentrumskandidaten muss ein auf genau die benötigte Iterationszahl begrenzter Lauf dieselben Zentren und Labels liefern wie der Lauf mit größerem Budget, ohne ConvergenceWarning.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-u2w2je_u/check.py\", line 22, in <module>\n    reference = fit_without_convergence_warning(20)\n  File \"/tmp/mas-review-case-u2w2je_u/check.py\", line 17, in fit_without_convergence_warning\n    random_state=0, copy=True).fit(S)\nTypeError: __init__() got an unexpected keyword argument 'random_state'\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-k5exqv40/check.py\", line 22, in <module>\n    reference = fit_without_convergence_warning(20)\n  File \"/tmp/mas-review-case-k5exqv40/check.py\", line 17, in fit_without_convergence_warning\n    random_state=0, copy=True).fit(S)\nTypeError: __init__() got an unexpected keyword argument 'random_state'\n",
+          "comparison": "invalid_baseline"
+        }
+      ],
+      "image_id": "sha256:b2854e68b923a7e27d3776a4041f8a861c1b5004f0c4bd3aa06dd0d4c40d8d0c",
+      "generated_tests": [
+        {
+          "name": "Nichtkonvergenz_ohne_verbose_erkennbar",
+          "category": "reproduction",
+          "requirement": "Das Issue verlangt für den nicht konvergierenden Beispiellauf ein ohne verbose auswertbares Signal. Akzeptiert werden leere Zentrumsindizes mit genau einem -1-Label pro Eingabezeile gemäß Dokumentation oder eine programmatisch abfangbare ConvergenceWarning gemäß Analystenvorschlag. Die Baseline liefert bei vorhandenen Zentrumskandidaten keines dieser Signale.",
+          "sha256": "beb4c5a182fb8b7646d5fcc0cee4f14b075cd2f8b3bc875f389e2c755285c320",
+          "code": "import warnings\n\nimport numpy as np\nfrom sklearn.cluster import AffinityPropagation\nfrom sklearn.exceptions import ConvergenceWarning\n\nX = np.array([[1, 0, 0, 0, 0, 0],\n              [0, 1, 1, 1, 0, 0],\n              [0, 0, 1, 0, 0, 1]], dtype=float)\nwith warnings.catch_warnings(record=True) as caught:\n    warnings.simplefilter('always', ConvergenceWarning)\n    model = AffinityPropagation(affinity='euclidean', verbose=False,\n                                copy=False, max_iter=2,\n                                random_state=0).fit(X)\n\ncenters = np.asarray(model.cluster_centers_indices_)\nlabels = np.asarray(model.labels_)\nsentinel = centers.shape == (0,) and np.array_equal(labels, [-1, -1, -1])\nwarned = any(issubclass(item.category, ConvergenceWarning) for item in caught)\nassert sentinel or warned, (\n    'Nichtkonvergenz ohne Sentinel und ohne ConvergenceWarning: '\n    'centers={!r}, labels={!r}'.format(centers, labels)\n)\n"
+        },
+        {
+          "name": "Konvergenz_im_letzten_Durchlauf_ohne_Warnung",
+          "category": "invariant",
+          "requirement": "Wie im Issue und im Analystenbericht hervorgehoben, belegt n_iter_ == max_iter keine Nichtkonvergenz. Bei stabilen, eindeutigen Zentrumskandidaten muss ein auf genau die benötigte Iterationszahl begrenzter Lauf dieselben Zentren und Labels liefern wie der Lauf mit größerem Budget, ohne ConvergenceWarning.",
+          "sha256": "e82d9a253092c86d46e0e973874294d86a189598c0a1b3106050c16a18bec896",
+          "code": "import warnings\n\nimport numpy as np\nfrom sklearn.cluster import AffinityPropagation\nfrom sklearn.exceptions import ConvergenceWarning\n\nS = np.array([[0., -1., -2.],\n              [-1., 0., -3.],\n              [-2., -3., 0.]])\n\n\ndef fit_without_convergence_warning(budget):\n    with warnings.catch_warnings(record=True) as caught:\n        warnings.simplefilter('always', ConvergenceWarning)\n        model = AffinityPropagation(affinity='precomputed', preference=0.,\n                                    convergence_iter=2, max_iter=budget,\n                                    random_state=0, copy=True).fit(S)\n    assert not any(issubclass(item.category, ConvergenceWarning)\n                   for item in caught), 'Unerwartete ConvergenceWarning'\n    return model\n\nreference = fit_without_convergence_warning(20)\nassert 0 < reference.n_iter_ < 20\nassert np.array_equal(reference.cluster_centers_indices_, [0, 1, 2])\nassert np.array_equal(reference.labels_, [0, 1, 2])\n\nboundary = fit_without_convergence_warning(reference.n_iter_)\nassert boundary.n_iter_ == boundary.max_iter\nassert np.array_equal(boundary.cluster_centers_indices_,\n                      reference.cluster_centers_indices_)\nassert np.array_equal(boundary.labels_, reference.labels_)\n"
+        }
+      ],
+      "reproductions_improved": 0,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Der Reproduktionstest verwendet die Daten aus dem Issue und prüft, ob Nichtkonvergenz auch ohne Konsolenausgabe programmatisch erkennbar ist. Er akzeptiert sowohl die dokumentierten Sentinel-Rückgaben als auch die vom Analysten vorgeschlagene ConvergenceWarning, ohne vorläufige Cluster als Sollwerte festzuschreiben. Der Invariantentest prüft die Gegenrichtung: Braucht ein nachweislich konvergierender Lauf das gesamte Budget, darf das allein keine Nichtkonvergenzwarnung auslösen.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "4033850b9977f5fc28c1297b5fb9355f3c6efeced4c180171695188d5e29f4b6",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T181448Z_e95e7318",
+    "official_report_path": "results/Archiv/scikit-learn__scikit-learn-15512_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/scikit-learn__scikit-learn-15512_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sklearn/cluster/_affinity_propagation.py b/sklearn/cluster/_affinity_propagation.py\nindex 4806afee90..5d518c5c7b 100644\n--- a/sklearn/cluster/_affinity_propagation.py\n+++ b/sklearn/cluster/_affinity_propagation.py\n@@ -90,8 +90,11 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,\n     For an example, see :ref:`examples/cluster/plot_affinity_propagation.py\n     <sphx_glr_auto_examples_cluster_plot_affinity_propagation.py>`.\n \n-    When the algorithm does not converge, it returns an empty array as\n-    ``cluster_center_indices`` and ``-1`` as label for each training sample.\n+    When the algorithm does not converge, it issues a ``ConvergenceWarning``.\n+    If any cluster centers are found, they and their labels are returned but\n+    may be degenerate. If no cluster centers are found,\n+    ``cluster_centers_indices`` is empty and every training sample is labeled\n+    ``-1``.\n \n     When all training samples have equal similarities and equal preferences,\n     the assignment of cluster centers and labels depends on the preference.\n@@ -193,11 +196,13 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,\n             se = np.sum(e, axis=1)\n             unconverged = (np.sum((se == convergence_iter) + (se == 0))\n                            != n_samples)\n-            if (not unconverged and (K > 0)) or (it == max_iter):\n+            if not unconverged and K > 0:\n+                converged = True\n                 if verbose:\n                     print(\"Converged after %d iterations.\" % it)\n                 break\n     else:\n+        converged = False\n         if verbose:\n             print(\"Did not converge\")\n \n@@ -205,6 +210,10 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,\n     K = I.size  # Identify exemplars\n \n     if K > 0:\n+        if not converged:\n+            warnings.warn(\"Affinity propagation did not converge, this model \"\n+                          \"may return degenerate cluster centers and labels.\",\n+                          ConvergenceWarning)\n         c = np.argmax(S[:, I], axis=1)\n         c[I] = np.arange(K)  # Identify clusters\n         # Refine the final set of exemplars and clusters and return results\n@@ -315,9 +324,11 @@ class AffinityPropagation(ClusterMixin, BaseEstimator):\n     The algorithmic complexity of affinity propagation is quadratic\n     in the number of points.\n \n-    When ``fit`` does not converge, ``cluster_centers_`` becomes an empty\n-    array and all training samples will be labelled as ``-1``. In addition,\n-    ``predict`` will then label every sample as ``-1``.\n+    When ``fit`` does not converge, it issues a ``ConvergenceWarning``.\n+    If any cluster centers are found, they and their labels may be degenerate.\n+    If no cluster centers are found, ``cluster_centers_`` is empty and all\n+    training samples are labeled ``-1``. In this case, ``predict`` also labels\n+    every sample as ``-1``.\n \n     When all training samples have equal similarities and equal preferences,\n     the assignment of cluster centers and labels depends on the preference.\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 32.793,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sklearn/cluster/_affinity_propagation.py` erkennt `affinity_propagation()` die Nichtkonvergenz, verwendet sie aber nicht bei der Ergebnisauswahl. Die Schleife unterscheidet zwischen erfülltem Konvergenzkriterium und ausgeschöpftem Iterationsbudget (Z. 170–182). Danach entscheidet allein `K > 0`, ob Clusterzentren und Labels berechnet werden (Z. 184–204). Deshalb kann das Beispiel trotz Nichtkonvergenz `[2]` und `[0, 0, 0]` liefern. Nur der Fall `K == 0` erzeugt bisher leere Zentren, `-1`-Labels und eine `ConvergenceWarning` (Z. 205–210). `AffinityPropagation.fit()` übernimmt die Rückgabewerte unverändert (Z. 385–392).\n\n**Empfohlene Reparatur in derselben Produktionsdatei:** Das Ergebnis des vorhandenen Konvergenzkriteriums bis zur Ergebnisauswahl mitführen. Bei erschöpftem Budget und `K > 0` die bisherigen Ergebnisse aus Kompatibilitätsgründen beibehalten, aber unabhängig von `verbose` eine `ConvergenceWarning` ausgeben. Die Docstrings von `affinity_propagation()` und `AffinityPropagation` entsprechend korrigieren: Ohne Konvergenz können vorläufige Zentren und Labels zurückgegeben werden; fehlen Clusterkandidaten, gibt es leere Zentren und durchgehend `-1`. Die Warnung ist auch programmatisch abfangbar. Falls stattdessen die bisher dokumentierte Sentinel-Rückgabe verbindlich sein soll, muss auch Nichtkonvergenz mit `K > 0` in den Sentinel-Zweig führen. Das wäre eine bewusste Verhaltensänderung für bestehende Aufrufer.\n\n**Randfälle:** Konvergenz im letzten erlaubten Schleifendurchlauf darf keine Warnung auslösen; `n_iter_ == max_iter` reicht daher nicht als Statussignal. Bei `K == 0` sollte es weiterhin genau eine Warnung und ein `-1` pro Eingabepunkt geben. Der frühe Sonderfall für ein Sample bzw. gleiche Ähnlichkeiten liegt vor der Schleife und sollte nicht als ausgeschöpftes Iterationsbudget gelten. Falls die Sentinel-Rückgabe ausgeweitet wird, muss sie auch mit der nachfolgenden Indizierung in `fit()` und dem Leerzentren-Pfad in `predict()` funktionieren.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-6bc4a7ad500b9b92",
+          "status": "complete",
+          "summary_chars": 2009
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 74.876,
+        "agent": "coder",
+        "agent_message": "Updated `sklearn/cluster/_affinity_propagation.py` so that affinity propagation emits a `ConvergenceWarning` whenever it fails to converge, even with `verbose=False`. The warning can be caught programmatically, without relying on `n_iter_ == max_iter`.\n\nFor backward compatibility, the algorithm still returns provisional centers and labels when it finds them. If it finds no centers, it still returns empty centers and `-1` for every sample. Both docstrings now explain this distinction. Convergence on the final allowed iteration does not trigger the warning.\n\nNo tests were run.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6bc4a7ad500b9b92",
+          "report_ids_in_prompt": [
+            "a1-6bc4a7ad500b9b92"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2388,
+          "text_sha256": "fe9d70a0c56ab9a46b2002c436615627d6ee4aac816cb4828b65a788335fc5c3",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 156.515,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch macht Nichtkonvergenz mit vorhandenen Zentrumskandidaten durch eine `ConvergenceWarning` erkennbar, auch bei `verbose=False`. `fit()` unterdrückt die Warnung nicht. Die bisherigen Rückgabewerte bleiben erhalten, und die Dokumentation unterscheidet nun zwischen vorläufigen Clustern und dem Fall ohne Zentren.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-6bc4a7ad500b9b92",
+          "report_ids_in_prompt": [
+            "a1-6bc4a7ad500b9b92"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2388,
+          "text_sha256": "fe9d70a0c56ab9a46b2002c436615627d6ee4aac816cb4828b65a788335fc5c3",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T18:14:48.798944+00:00"
+}

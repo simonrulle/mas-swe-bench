@@ -1,0 +1,431 @@
+{
+  "run_id": "20261128T150838Z_a22d2c31",
+  "timestamp_utc": "2026-11-28T15:08:38.894209+00:00",
+  "architecture": "sequential",
+  "instance_id": "pallets__flask-4045",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pallets/flask",
+  "base_commit": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 27398,
+    "output_tokens": 2784,
+    "total_tokens": 30182,
+    "model_calls": 10,
+    "duration_seconds": 51.419,
+    "agent_duration_seconds": 0.391,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 768,
+        "output_tokens": 102
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1021,
+        "output_tokens": 82
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2964,
+        "output_tokens": 117
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4131,
+        "output_tokens": 347
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1566,
+        "output_tokens": 82
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3144,
+        "output_tokens": 88
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3260,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3419,
+        "output_tokens": 56
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2187,
+        "output_tokens": 525
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 4938,
+        "output_tokens": 1370
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 881,
+      "read_file": 15967,
+      "replace_text": 65,
+      "get_git_diff": 497
+    },
+    "tool_calls": 13,
+    "tool_calls_by_name": {
+      "search_code": 5,
+      "read_file": 6,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 8884,
+        "output_tokens": 648,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 11389,
+        "output_tokens": 241,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2187,
+        "output_tokens": 525,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 4938,
+        "output_tokens": 1370,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch weist punktierte lokale Blueprint-Namen bereits bei der Konstruktion mit ValueError ab. Für punktfreie Namen wird derselbe Initialisierungspfad wie zuvor ausgeführt. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ergänzt ausschließlich die Validierung von Blueprint.name in src/flask/blueprints.py. Er verändert weder die Zusammensetzung verschachtelter Endpoint-Namen noch die Verarbeitung von import_name oder URL-Pfaden.",
+      "analyst_constraints": "Die zentrale Warnung zur Mehrdeutigkeit bei verschachtelten Blueprints wird für den Konstruktorparameter name adressiert: Ein lokaler Name kann keinen Punkt mehr einbringen, während Flask weiterhin Punkte als Trennzeichen erzeugen kann. Die Prüfung erfolgt nach dem Aufruf des Basiskonstruktors, aber vor der Namenszuweisung und unabhängig von einer Registrierung.",
+      "regression_risks": "Für punktfreie Strings bleiben Namenszuweisung und weitere Initialisierung unverändert. Die vorhandene Endpoint-Validierung wird nicht geändert. Der interne Invariantentest belegt die Auflösbarkeit des verschachtelten Endpoints, aber wegen seiner fehlschlagenden Präfix-Assertion nicht den anschließenden HTTP-Aufruf.",
+      "counterexample": "Ein Blueprint mit name='reports', import_name='myapp.reports' und einem gültigen expliziten root_path wird durch die neue Prüfung nicht abgewiesen: Sie durchsucht nur 'reports', nicht den gepunkteten Importnamen. Mit name='.' greift dieselbe Prüfung dagegen vor der Namenszuweisung, obwohl keine Registrierung erfolgt.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der interne Reproduktionstest zählt Namen, deren Konstruktion keinen ValueError auslöst. Die Baseline akzeptiert alle vier geprüften Punktvarianten; der Kandidat weist sie ab. Das misst die gewünschte Ablehnung ohne Registrierung und setzt keinen bestimmten Meldungstext voraus. Beim Invariantentest liefert url_for('parent.child.show') in beiden Versionen '/item.txt'. Damit sind der gepunktete Endpoint und der gepunktete URL-Pfad im Testaufbau auflösbar. Die exakte Erwartung '/parent/child/item.txt' scheitert bereits auf der Baseline und misst zusätzlich eine vom Issue unabhängige Präfix-Semantik. Die nachfolgenden HTTP-Assertions wurden nicht erreicht; FAIL/FAIL belegt hier keine Patch-Regression. Es wurden keine offiziellen Tests ausgeführt.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein lokaler Blueprint-Name mit einem Punkt muss abgewiesen werden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/flask/blueprints.py:191–194 prüft den Namen und löst vor self.name = name einen ValueError aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ablehnung muss bereits beim Erzeugen erfolgen, auch ohne spätere Registrierung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Prüfung steht in Blueprint.__init__ (src/flask/blueprints.py:171, 191–194); der interne Reproduktionstest ruft nur den Konstruktor auf.",
+          "critical": true
+        },
+        {
+          "requirement": "Führende, abschließende und wiederholte Punkte sind ebenfalls unzulässig.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Die Teilstringprüfung in src/flask/blueprints.py:191 ist unabhängig von Position und Anzahl der Punkte; alle drei Varianten sind auch im Reproduktionstest enthalten.",
+          "critical": true
+        },
+        {
+          "requirement": "Punktfreie lokale Eltern- und Kindnamen bleiben zulässig.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Für punktfreie Strings verzweigt src/flask/blueprints.py:191–204 nicht in den Fehlerpfad und führt die bisherige Attributinitialisierung aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Aus punktfreien lokalen Namen zusammengesetzte verschachtelte Endpoints dürfen weiterhin Punkte enthalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur Blueprint.__init__; im internen Invariantentest löst der Kandidat parent.child.show erfolgreich zu /item.txt auf, bevor die separate Präfix-Assertion scheitert.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein Punkt in import_name soll nicht durch die neue Namensprüfung verboten werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/flask/blueprints.py:184–192 reicht import_name unverändert an den Basiskonstruktor weiter und prüft ausschließlich name.",
+          "critical": false
+        },
+        {
+          "requirement": "Punkte in URL-Pfaden sollen weiterhin zulässig sein.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert die URL-Regelverarbeitung nicht. Im internen Invariantentest liefert url_for auf dem Kandidaten den Pfad /item.txt.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Prüfung lokaler Endpoint-Namen bleibt unverändert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk ergänzt die Prüfung von name in Blueprint.__init__; Blueprint.add_url_rule wird nicht geändert.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/flask/blueprints.py"
+      ],
+      "code_context_chars": 2076,
+      "code_context_sha256": "78a8e807c4417859562d6767428d7aa82ec22ff7df329fa661adb6609126034e",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-0e65e468eb47e8e3",
+        "report_ids_in_prompt": [
+          "a1-0e65e468eb47e8e3"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1662,
+        "text_sha256": "7e7f8a63dbb8f473af7133b20c88dac27d796ca052d433bc8920f6c0a2d78849",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "lokaler_blueprintname_mit_punkt_wird_abgewiesen",
+          "category": "reproduction",
+          "requirement": "Laut Issue ist jeder Punkt im Blueprint-Namen unzulässig. Der öffentliche Konstruktor soll für solche Namen einen ValueError auslösen, auch wenn der Blueprint nie registriert wird. Der Meldungstext ist nicht vorgegeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-bdlwqzqe/check.py\", line 11, in <module>\n    assert not accepted, 'Blueprint akzeptierte ungueltige Namen: {!r}'.format(accepted)\nAssertionError: Blueprint akzeptierte ungueltige Namen: ['parent.child', '.child', 'child.', 'parent..child']\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "verschachtelter_endpoint_mit_punkten_bleibt_nutzbar",
+          "category": "invariant",
+          "requirement": "Die Einschränkung gilt für lokale Blueprint-Namen. Zwei punktfrei benannte, verschachtelte Blueprints müssen weiterhin über den zusammengesetzten Endpoint parent.child.show adressierbar sein; ein Punkt im URL-Pfad bleibt zulässig.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-govfmmcq/check.py\", line 16, in <module>\n    assert path == '/parent/child/item.txt', path\nAssertionError: /item.txt\n",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-kt9ds132/check.py\", line 16, in <module>\n    assert path == '/parent/child/item.txt', path\nAssertionError: /item.txt\n",
+          "comparison": "invalid_baseline"
+        }
+      ],
+      "image_id": "sha256:1425b0801ddf4b2607e552e56516cce3d389bab0a3ce06f58e6fa6a7835c703c",
+      "generated_tests": [
+        {
+          "name": "lokaler_blueprintname_mit_punkt_wird_abgewiesen",
+          "category": "reproduction",
+          "requirement": "Laut Issue ist jeder Punkt im Blueprint-Namen unzulässig. Der öffentliche Konstruktor soll für solche Namen einen ValueError auslösen, auch wenn der Blueprint nie registriert wird. Der Meldungstext ist nicht vorgegeben.",
+          "sha256": "e16d2168b0efb1df3e4e737c591a2be152d915d1b885b28de64da5a2fdcac945",
+          "code": "from flask import Blueprint\n\naccepted = []\nfor name in ('parent.child', '.child', 'child.', 'parent..child'):\n    try:\n        Blueprint(name, __name__)\n    except ValueError:\n        continue\n    accepted.append(name)\n\nassert not accepted, 'Blueprint akzeptierte ungueltige Namen: {!r}'.format(accepted)\n"
+        },
+        {
+          "name": "verschachtelter_endpoint_mit_punkten_bleibt_nutzbar",
+          "category": "invariant",
+          "requirement": "Die Einschränkung gilt für lokale Blueprint-Namen. Zwei punktfrei benannte, verschachtelte Blueprints müssen weiterhin über den zusammengesetzten Endpoint parent.child.show adressierbar sein; ein Punkt im URL-Pfad bleibt zulässig.",
+          "sha256": "3e5d29a837bf93435207c402c2ddf8cc95a507c9648fe39c71b13fe4271975a4",
+          "code": "from flask import Blueprint, Flask, url_for\n\napp = Flask(__name__)\nparent = Blueprint('parent', __name__, url_prefix='/parent')\nchild = Blueprint('child', __name__, url_prefix='/child')\n\n@child.route('/item.txt', endpoint='show')\ndef show_item():\n    return 'child view'\n\nparent.register_blueprint(child)\napp.register_blueprint(parent)\n\nwith app.test_request_context():\n    path = url_for('parent.child.show')\nassert path == '/parent/child/item.txt', path\n\nresponse = app.test_client().get(path)\nassert response.status_code == 200, response.status_code\nassert response.data == b'child view', response.data\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft die öffentliche Blueprint-Erzeugung ohne Registrierung: Ein Punkt ist an jeder Position im lokalen Namen unzulässig, unabhängig vom genauen Fehlertext. Der Invariantentest prüft die andere Seite der Abgrenzung: Flask muss Punkte weiterhin als Trennzeichen in verschachtelten Endpoint-Namen erzeugen und in URL-Pfaden erlauben.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8a196755a30b6e9575830574d9ea5b392bbe7685ffd7fb91acba6d604f198fb0",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T150930Z_411981c5",
+    "official_report_path": "results/Archiv/pallets__flask-4045_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pallets__flask-4045_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py\nindex 5fb84d86..827cad22 100644\n--- a/src/flask/blueprints.py\n+++ b/src/flask/blueprints.py\n@@ -188,6 +188,9 @@ class Blueprint(Scaffold):\n             template_folder=template_folder,\n             root_path=root_path,\n         )\n+        if \".\" in name:\n+            raise ValueError(\"'name' may not contain a dot '.' character.\")\n+\n         self.name = name\n         self.url_prefix = url_prefix\n         self.subdomain = subdomain\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 13.829,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `Blueprint.__init__` übernimmt `name` ungeprüft (`src/flask/blueprints.py:171–192`). Bei verschachtelten Blueprints fügt `Blueprint.register` einen Punkt als Trennzeichen hinzu (Zeile 350), und `BlueprintSetupState.add_url_rule` setzt daraus den vollständigen Endpoint zusammen (Zeile 101). Dadurch kann ein einzelner Blueprint namens `parent.child` denselben Endpoint-Namen erzeugen wie ein Blueprint `child` unter `parent`. Die vorhandene Punktprüfung in `Blueprint.add_url_rule` (Zeilen 363–368) prüft nur den lokalen Endpoint und den Namen der View-Funktion, nicht den Blueprint-Namen.\n\n**Reparatur:** Nur `src/flask/blueprints.py` ändern. In `Blueprint.__init__` direkt vor `self.name = name` prüfen, ob `\".\" in name` gilt, und dann `ValueError(\"'name' may not contain a dot '.' character.\")` auslösen. So wird der ungültige Name bereits beim Erzeugen abgewiesen, auch wenn der Blueprint nie registriert wird.\n\n**Randfälle und Abgrenzung:** Führende, abschließende und wiederholte Punkte sind gleichermaßen ungültig. Punktfreie Eltern- und Kindnamen bleiben zulässig; ihre zusammengesetzten Endpoint-Namen müssen weiterhin Punkte enthalten dürfen. Die Prüfung betrifft nur `name`, nicht `import_name` oder URL-Pfade. Die Issue legt keinen exakten Meldungstext fest.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-0e65e468eb47e8e3",
+          "status": "complete",
+          "summary_chars": 1283
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 22.883,
+        "agent": "coder",
+        "agent_message": "Updated `src/flask/blueprints.py` so `Blueprint(...)` raises `ValueError` if its name contains a dot. Dots remain valid as separators in endpoint names generated by nesting blueprints.\n\nOnly the constructor changed. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-0e65e468eb47e8e3",
+          "report_ids_in_prompt": [
+            "a1-0e65e468eb47e8e3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1662,
+          "text_sha256": "7e7f8a63dbb8f473af7133b20c88dac27d796ca052d433bc8920f6c0a2d78849",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 51.419,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch weist punktierte lokale Blueprint-Namen bereits bei der Konstruktion mit ValueError ab. Für punktfreie Namen wird derselbe Initialisierungspfad wie zuvor ausgeführt. Eine konkrete Abweichung vom Issue ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-0e65e468eb47e8e3",
+          "report_ids_in_prompt": [
+            "a1-0e65e468eb47e8e3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1662,
+          "text_sha256": "7e7f8a63dbb8f473af7133b20c88dac27d796ca052d433bc8920f6c0a2d78849",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T15:09:30.822127+00:00"
+}

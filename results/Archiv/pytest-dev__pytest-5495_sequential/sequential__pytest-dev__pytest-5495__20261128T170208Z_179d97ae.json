@@ -1,0 +1,463 @@
+{
+  "run_id": "20261128T170208Z_179d97ae",
+  "timestamp_utc": "2026-11-28T17:02:08.719570+00:00",
+  "architecture": "sequential",
+  "instance_id": "pytest-dev__pytest-5495",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "1aefb24b37c30fba8fd79a744829ca16e252f340",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 40779,
+    "output_tokens": 6571,
+    "total_tokens": 47350,
+    "model_calls": 12,
+    "duration_seconds": 109.632,
+    "agent_duration_seconds": 0.977,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 910,
+        "output_tokens": 57
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1011,
+        "output_tokens": 35
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2022,
+        "output_tokens": 113
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3993,
+        "output_tokens": 567
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1803,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2827,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3864,
+        "output_tokens": 419
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4311,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3609,
+        "output_tokens": 130
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2368,
+        "output_tokens": 1905
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6386,
+        "output_tokens": 1769
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7675,
+        "output_tokens": 1491
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 96,
+      "read_file": 16719,
+      "replace_text": 71,
+      "get_git_diff": 1162
+    },
+    "tool_calls": 10,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 6,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 7936,
+        "output_tokens": 772,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 16414,
+        "output_tokens": 634,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2368,
+        "output_tokens": 1905,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 14061,
+        "output_tokens": 3260,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Für zwei `bytes`-Operanden unterdrückt der Patch die irreführende Längenmeldung und zeigt am ersten abweichenden Index Byte-Literale statt Ganzzahlen. Eine konkrete Abweichung vom Issue ist nicht belegt. Offen bleibt, ob der Aufrufer bei einer leeren Liste von Sequenzdetails den bisherigen Gesamtdiff bzw. Verbositätshinweis weiterhin anhängt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf `_compare_eq_sequence` in `src/_pytest/assertion/util.py`. Er entfernt die im Issue beanstandete Ordinalwertmeldung und behebt dieselbe Verwechslung in der Indexmeldung. Das Issue verlangt keinen bestimmten Ersatztext.",
+      "analyst_constraints": "Die Warnungen zu beiden Operandenreihenfolgen, gemeinsamen Präfixen und nicht druckbaren Bytes sind im geänderten Helper berücksichtigt. Andere und gemischte Sequenztypen bleiben auf dem generischen Pfad. Die Nachlese zeigt die Diff-Erzeugung und den Verbositätshinweis, aber nicht deren Aufruf nach einem leeren Ergebnis von `_compare_eq_sequence`.",
+      "regression_risks": "Bei reinen Byte-Längenunterschieden liefert der Helper jetzt absichtlich eine leere Liste. Der sichtbare Iterable-Formatter ist unverändert; ob er in diesem Fall weiterhin aufgerufen wird, ist nicht nachgewiesen. Für andere und gemischte Sequenzen bleiben Elementzugriff, Indexformat und Längenzweig unverändert.",
+      "counterexample": "Bei `b'AB\\x00Z' == b'AB\\xff'` sind die ersten beiden Bytes gleich. An Index 2 formatiert der Helper die Ein-Byte-Slices als `b'\\x00' != b'\\xff'`. Danach gibt er die Indexmeldung zurück, ohne für das zusätzliche `Z` links eine Ganzzahlmeldung auszugeben.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Längentest verlangt alle drei Assertion-Zeilen mit sichtbaren Byte-Operanden und verwirft die konkreten Zusatzmeldungen mit 49 oder 52; die Baseline scheitert genau an diesen Meldungen, der Patch besteht. Der Indextest verlangt die Assertion-Zeile mit sichtbarem Escape und verwirft `At index 1 diff: 255 != 49`; FAIL/PASS belegt das Verschwinden dieser Meldung, nicht den exakten Ersatztext. Diesen belegt der Code. Der Listentest verlangt sowohl die Indexmeldung mit 52 und 49 als auch die Meldung über das zusätzliche Element 50; PASS/PASS belegt nur den Erhalt dieser Invariante. Keiner der internen Tests prüft den Gesamtdiff oder den Verbositätshinweis.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei unterschiedlichen Längen zweier Byte-Strings das erste zusätzliche Byte nicht als bloßen Ordinalwert melden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der im Diff gezeigte Return nach `src/_pytest/assertion/util.py:273` überspringt für zwei `bytes` den Längenzweig. Der interne Längentest reproduziert die Meldungen mit 49 und 52 nur auf der Baseline.",
+          "critical": true
+        },
+        {
+          "requirement": "Die verglichenen Byte-Operanden in der Assertion-Zeile als Byte-Literale sichtbar lassen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert nur den Detail-Helper ab `src/_pytest/assertion/util.py:256`. Beide internen Reproduktionen prüfen die Assertion-Zeilen mit Byte-Literalen und bestehen auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Die irreführende Längenmeldung sowohl bei längerem linkem als auch bei längerem rechtem Byte-Operand vermeiden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Byte-Return nach `src/_pytest/assertion/util.py:273` kommt vor der Berechnung von `len_diff` und hängt nicht von dessen Vorzeichen ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch einen reinen Längenunterschied nach nichtleerem gemeinsamem Präfix ohne Ordinalwertmeldung behandeln.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/assertion/util.py:261–271` durchläuft das gemeinsame Präfix ohne Indexmeldung. Anschließend gibt der Byte-Zweig die leere Liste vor dem generischen Längenzweig zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Am ersten abweichenden Index zweier Byte-Strings Ein-Byte-Literale statt Ordinalwerte anzeigen, auch bei gleicher Länge.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/assertion/util.py:261–271` formatiert nach der ersten Abweichung die Ein-Byte-Slices mit `!r` und beendet die Schleife, unabhängig von einer Längendifferenz.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht druckbare Bytes ohne Dekodierung als Escape darstellen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/assertion/util.py:263–269` verwendet `!r` auf dem `bytes`-Slice; ein Byte mit Wert 255 erscheint damit als `b'\\xff'`.",
+          "critical": false
+        },
+        {
+          "requirement": "Gesamtdiff und Verbositätshinweis auch bei einer leeren Liste von Byte-Sequenzdetails beibehalten.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "`src/_pytest/assertion/util.py:241–253` zeigt den unveränderten Hinweis und Diff-Formatter. Nicht sichtbar ist der aufrufende Kontrollfluss, der bestimmt, ob der Formatter auch bei leerer Rückgabe von `_compare_eq_sequence` erreicht wird. Die internen Tests prüfen diese Ausgabe nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Index- und Längendetails für andere und gemischte Sequenztypen unverändert lassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/assertion/util.py:260,266–269` behält die direkte Elementdarstellung bei, wenn mindestens ein Operand kein `bytes` ist. Nur zwei `bytes` überspringen laut Diff den unveränderten Längenzweig; der interne Listentest bestätigt seinen konkreten Fall mit PASS/PASS.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/assertion/util.py"
+      ],
+      "code_context_chars": 1512,
+      "code_context_sha256": "1b1c415e230ad5649914184071c3d67abb2b1fb2d9481e56934da3b8fcaf5a6f",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "src/_pytest/assertion/util.py"
+      ],
+      "requested_code_chars": 1354,
+      "requested_code_sha256": "59e4cfaa7c8a9ee666c7858922b1ef2df114cb819611db96b68efec2bae02adb",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "src/_pytest/assertion/util.py",
+          "line": 226,
+          "reason": "Zeigt der Aufrufer von `_compare_eq_sequence` den bisherigen Gesamtdiff bzw. Verbositätshinweis auch dann an, wenn der Helper für einen reinen Byte-Längenunterschied eine leere Detailliste zurückgibt?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c4db2537d6cf66d6",
+        "report_ids_in_prompt": [
+          "a1-c4db2537d6cf66d6"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1932,
+        "text_sha256": "a25819590f5d125ca589df26e614d33bc14c2a765a4ffff8d02e30907c2a8a3e",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "bytes_laengenunterschied_ohne_nackten_ordinalwert",
+          "category": "reproduction",
+          "requirement": "Bei den Issue-Beispielen b'' == b'42' und b'' == b'1' müssen die Byte-Operanden sichtbar bleiben. Eine Zusatzzeile darf das erste zusätzliche Byte nicht ausschließlich als 52 bzw. 49 melden. Dasselbe gilt bei vertauschten Operanden; ob die Zusatzzeile entfällt oder verständlicher formuliert wird, bleibt offen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-05s6px77/check.py\", line 37, in <module>\n    assert not misleading, misleading\nAssertionError: ['E         Right contains 2 more items, first extra item: 52', 'E         Right contains one more item: 49', 'E         Left contains one more item: 49']\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "bytes_indexabweichung_ohne_nackte_ordinalwerte",
+          "category": "reproduction",
+          "requirement": "Die im Analystenbericht belegte Variante derselben Ordinalwert-Verwirrung tritt nach einem gemeinsamen Präfix auf: Bei b'A\\xff' und b'A1' darf die Indexerklärung nicht nur 255 und 49 gegenüberstellen. Die Operanden bleiben als Byte-Literale mit sichtbarem Escape erkennbar; eine bestimmte neue Indexmeldung ist nicht vorgeschrieben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "ert not any(re.search(r'\\bAt index 1 diff:\\s*255\\s*!=\\s*49\\s*$', line)\nAssertionError: ============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-4.6.1.dev144+g1aefb24b3.d20260815, py-1.11.0, pluggy-0.13.1 -- /opt/miniconda3/envs/testbed/bin/python\nrootdir: /tmp/tmpl9bffk1f, inifile: /tmp/tmpl9bffk1f/pytest.ini\ncollecting ... collected 1 item\n\n../tmp/tmpl9bffk1f/test_bytes_index.py::te",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "listen_behalten_ganzzahlige_sequenzdetails",
+          "category": "invariant",
+          "requirement": "Bei [52] == [49, 50] sind 52, 49 und 50 tatsächliche Listenelemente und keine Byte-Ordinalwerte. Die Baseline meldet die Abweichung an Index 0 und das zusätzliche Element 50 auf der rechten Seite. Beide Details bleiben erhalten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:86b356cf05ac9a623ba8943849e25ce2d0bcebc506753b1361595e5ad488a9b3",
+      "generated_tests": [
+        {
+          "name": "bytes_laengenunterschied_ohne_nackten_ordinalwert",
+          "category": "reproduction",
+          "requirement": "Bei den Issue-Beispielen b'' == b'42' und b'' == b'1' müssen die Byte-Operanden sichtbar bleiben. Eine Zusatzzeile darf das erste zusätzliche Byte nicht ausschließlich als 52 bzw. 49 melden. Dasselbe gilt bei vertauschten Operanden; ob die Zusatzzeile entfällt oder verständlicher formuliert wird, bleibt offen.",
+          "sha256": "cc038a59604097573a6a3b8299a66b2bf7eff1c84e081ff91751821245854254",
+          "code": "import os\nimport re\nimport subprocess\nimport sys\nimport tempfile\n\nsource = (\n    \"def test_two_extra():\\n\"\n    \"    assert b'' == b'42'\\n\\n\"\n    \"def test_one_extra():\\n\"\n    \"    assert b'' == b'1'\\n\\n\"\n    \"def test_one_extra_on_left():\\n\"\n    \"    assert b'1' == b''\\n\"\n)\nenv = os.environ.copy()\nenv.pop('PYTEST_ADDOPTS', None)\nenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\nwith tempfile.TemporaryDirectory() as directory:\n    path = os.path.join(directory, 'test_bytes_length.py')\n    config = os.path.join(directory, 'pytest.ini')\n    with open(path, 'w', encoding='ascii') as stream:\n        stream.write(source)\n    with open(config, 'w', encoding='ascii') as stream:\n        stream.write('[pytest]\\n')\n    result = subprocess.run(\n        [sys.executable, '-B', '-m', 'pytest', '-vv', '--color=no',\n         '-p', 'no:cacheprovider', '--noconftest', '-c', config, path],\n        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n        universal_newlines=True,\n    )\noutput = result.stdout + result.stderr\nassert result.returncode == 1, output\nfor comparison in (\"b'' == b'42'\", \"b'' == b'1'\", \"b'1' == b''\"):\n    assert 'AssertionError: assert ' + comparison in output, output\nmisleading = [line for line in output.splitlines()\n              if re.search(r'\\b(?:Left|Right) contains\\b.*:\\s*(?:49|52)\\s*$', line, re.I)]\nassert not misleading, misleading"
+        },
+        {
+          "name": "bytes_indexabweichung_ohne_nackte_ordinalwerte",
+          "category": "reproduction",
+          "requirement": "Die im Analystenbericht belegte Variante derselben Ordinalwert-Verwirrung tritt nach einem gemeinsamen Präfix auf: Bei b'A\\xff' und b'A1' darf die Indexerklärung nicht nur 255 und 49 gegenüberstellen. Die Operanden bleiben als Byte-Literale mit sichtbarem Escape erkennbar; eine bestimmte neue Indexmeldung ist nicht vorgeschrieben.",
+          "sha256": "bbc6cf16201a6f795384d9d7273dfd8e41204c24dab5a537fe4bb238455272ec",
+          "code": "import os\nimport re\nimport subprocess\nimport sys\nimport tempfile\n\nenv = os.environ.copy()\nenv.pop('PYTEST_ADDOPTS', None)\nenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\nwith tempfile.TemporaryDirectory() as directory:\n    path = os.path.join(directory, 'test_bytes_index.py')\n    config = os.path.join(directory, 'pytest.ini')\n    with open(path, 'w', encoding='ascii') as stream:\n        stream.write(\"def test_different_byte():\\n    assert b'A\\\\xff' == b'A1'\\n\")\n    with open(config, 'w', encoding='ascii') as stream:\n        stream.write('[pytest]\\n')\n    result = subprocess.run(\n        [sys.executable, '-B', '-m', 'pytest', '-vv', '--color=no',\n         '-p', 'no:cacheprovider', '--noconftest', '-c', config, path],\n        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n        universal_newlines=True,\n    )\noutput = result.stdout + result.stderr\nassert result.returncode == 1, output\nassert r\"AssertionError: assert b'A\\xff' == b'A1'\" in output, output\nassert not any(re.search(r'\\bAt index 1 diff:\\s*255\\s*!=\\s*49\\s*$', line)\n               for line in output.splitlines()), output"
+        },
+        {
+          "name": "listen_behalten_ganzzahlige_sequenzdetails",
+          "category": "invariant",
+          "requirement": "Bei [52] == [49, 50] sind 52, 49 und 50 tatsächliche Listenelemente und keine Byte-Ordinalwerte. Die Baseline meldet die Abweichung an Index 0 und das zusätzliche Element 50 auf der rechten Seite. Beide Details bleiben erhalten.",
+          "sha256": "652083a7a9fcdb7084527a3257f7d8eb000b005849758084b085264f543bc3fc",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nenv = os.environ.copy()\nenv.pop('PYTEST_ADDOPTS', None)\nenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\nwith tempfile.TemporaryDirectory() as directory:\n    path = os.path.join(directory, 'test_integer_list.py')\n    config = os.path.join(directory, 'pytest.ini')\n    with open(path, 'w', encoding='ascii') as stream:\n        stream.write('def test_list():\\n    assert [52] == [49, 50]\\n')\n    with open(config, 'w', encoding='ascii') as stream:\n        stream.write('[pytest]\\n')\n    result = subprocess.run(\n        [sys.executable, '-B', '-m', 'pytest', '-vv', '--color=no',\n         '-p', 'no:cacheprovider', '--noconftest', '-c', config, path],\n        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n        universal_newlines=True,\n    )\noutput = result.stdout + result.stderr\nassert result.returncode == 1, output\nassert 'At index 0 diff: 52 != 49' in output, output\nassert 'Right contains one more item: 50' in output, output"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests prüfen die sichtbare Ausgabe tatsächlich umgeschriebener Assertions. Die Baseline erklärt zusätzliche oder abweichende Bytes mit bloßen Ganzzahlen, obwohl die Operanden bereits als Byte-Literale erscheinen. Die Reproduktionen verlangen deshalb keinen bestimmten Ersatztext und lassen auch das Weglassen der irreführenden Detailzeile zu. Der Listentest sichert ab, dass echte Ganzzahlelemente weiterhin als solche erklärt werden.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "335421f7964c21193a8c352db84c8d1948fac7cb8f870bd2d6f857c91332f733",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T170359Z_f83bcaf8",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-5495_sequential/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-5495_sequential/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py\nindex 762e5761d..d4bb635af 100644\n--- a/src/_pytest/assertion/util.py\n+++ b/src/_pytest/assertion/util.py\n@@ -257,12 +257,23 @@ def _compare_eq_sequence(left, right, verbose=0):\n     explanation = []\n     len_left = len(left)\n     len_right = len(right)\n+    comparing_bytes = isinstance(left, bytes) and isinstance(right, bytes)\n     for i in range(min(len_left, len_right)):\n         if left[i] != right[i]:\n+            if comparing_bytes:\n+                # Slicing gives byte literals rather than integer values.\n+                left_item, right_item = left[i : i + 1], right[i : i + 1]\n+            else:\n+                left_item, right_item = left[i], right[i]\n             explanation += [\n-                \"At index {} diff: {!r} != {!r}\".format(i, left[i], right[i])\n+                \"At index {} diff: {!r} != {!r}\".format(i, left_item, right_item)\n             ]\n             break\n+\n+    # The byte strings themselves show the length difference more clearly.\n+    if comparing_bytes:\n+        return explanation\n+\n     len_diff = len_left - len_right\n \n     if len_diff:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 19.09,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `src/_pytest/assertion/util.py` (`assertrepr_compare`, Z. 127–147) werden `bytes` bei `==` als Sequenzen behandelt, nicht als Text: `istext` erkennt nur `str`. `_compare_eq_sequence` liest das erste zusätzliche Element per Index (`right[len_left]` bzw. `left[len_right]`, Z. 268–275). Bei `bytes` ergibt das eine Ganzzahl, daher `52` statt `b'4'` und `49` statt `b'1'`. Dieselbe Ursache betrifft auch die Meldung `At index … diff` (Z. 260–264). Der `Full diff` entsteht separat aus den formatierten Operanden und zeigt bereits die Byte-Literale.\n\n**Reparatur:** Die Änderung auf `_compare_eq_sequence` in derselben Datei begrenzen. Sind **beide** Operanden `bytes`, beim ersten abweichenden Index die Ein-Byte-Slices `left[i:i+1]` und `right[i:i+1]` mit `repr` ausgeben. Für zwei `bytes`-Operanden die generische Meldung über zusätzliche Elemente weglassen: Bei einem reinen Längenunterschied zeigen die Vergleichszeile und der vorhandene Diff bereits, welche Seite länger ist. Den Diff samt Verbositätsverhalten sowie den Vergleich anderer und gemischter Sequenztypen unverändert lassen.\n\n**Randfälle:** Neben `b''` gegen `b'42'` und `b'1'` auch die umgekehrte Operandenreihenfolge, einen nichtleeren gemeinsamen Präfix und gleich lange Werte mit einem abweichenden Byte berücksichtigen. Ein nicht druckbares Byte muss als Escape wie `b'\\xff'` sichtbar bleiben; dafür ist keine Dekodierung nötig. Das Issue legt den gewünschten Wortlaut nicht fest. Das Weglassen der Zusatzmeldung ist daher eine Empfehlung, keine explizite Anforderung.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c4db2537d6cf66d6",
+          "status": "complete",
+          "summary_chars": 1553
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 34.674,
+        "agent": "coder",
+        "agent_message": "In `src/_pytest/assertion/util.py` zeigt der Vergleich zweier `bytes`-Werte das erste abweichende Byte jetzt als Byte-Literal (`b'4'` statt `52`). Nicht druckbare Bytes bleiben als Escape-Sequenzen wie `b'\\xff'` sichtbar.\n\nBei unterschiedlichen Längen entfällt für zwei `bytes`-Werte die irreführende Meldung über zusätzliche Elemente. Die Vergleichszeile und der bisherige Diff bleiben unverändert, ebenso das Verhalten für andere oder gemischte Sequenztypen.\n\nDen Diff habe ich geprüft; Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c4db2537d6cf66d6",
+          "report_ids_in_prompt": [
+            "a1-c4db2537d6cf66d6"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1932,
+          "text_sha256": "a25819590f5d125ca589df26e614d33bc14c2a765a4ffff8d02e30907c2a8a3e",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 109.631,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Für zwei `bytes`-Operanden unterdrückt der Patch die irreführende Längenmeldung und zeigt am ersten abweichenden Index Byte-Literale statt Ganzzahlen. Eine konkrete Abweichung vom Issue ist nicht belegt. Offen bleibt, ob der Aufrufer bei einer leeren Liste von Sequenzdetails den bisherigen Gesamtdiff bzw. Verbositätshinweis weiterhin anhängt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c4db2537d6cf66d6",
+          "report_ids_in_prompt": [
+            "a1-c4db2537d6cf66d6"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1932,
+          "text_sha256": "a25819590f5d125ca589df26e614d33bc14c2a765a4ffff8d02e30907c2a8a3e",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:03:59.081137+00:00"
+}

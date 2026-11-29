@@ -1,0 +1,465 @@
+{
+  "run_id": "20261128T151723Z_7741423f",
+  "timestamp_utc": "2026-11-28T15:17:23.015363+00:00",
+  "architecture": "cyclic",
+  "instance_id": "psf__requests-2317",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "psf/requests",
+  "base_commit": "091991be0da19de9108dbe5e3752917fea3d7fdc",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 47815,
+    "output_tokens": 5480,
+    "total_tokens": 53295,
+    "model_calls": 13,
+    "duration_seconds": 86.232,
+    "agent_duration_seconds": 0.595,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 929,
+        "output_tokens": 70
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1072,
+        "output_tokens": 158
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4484,
+        "output_tokens": 117
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5274,
+        "output_tokens": 143
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6298,
+        "output_tokens": 434
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1847,
+        "output_tokens": 90
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3124,
+        "output_tokens": 45
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3194,
+        "output_tokens": 65
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3284,
+        "output_tokens": 60
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2537,
+        "output_tokens": 94
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2860,
+        "output_tokens": 770
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5815,
+        "output_tokens": 1884
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7097,
+        "output_tokens": 1550
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 2536,
+      "read_file": 19375,
+      "replace_text": 124,
+      "get_git_diff": 833
+    },
+    "tool_calls": 22,
+    "tool_calls_by_name": {
+      "search_code": 7,
+      "read_file": 12,
+      "replace_text": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 2,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 18057,
+        "output_tokens": 922,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 13986,
+        "output_tokens": 354,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2860,
+        "output_tokens": 770,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 12912,
+        "output_tokens": 3434,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die gemeldete Fehlkonvertierung in `Session.request()`: Unter Python 3 wird `b'GET'` als ASCII zu `'GET'` dekodiert, statt zur Textdarstellung des Bytes-Objekts zu werden. Die Großschreibung bleibt erhalten. Unter Python 2 durchlaufen native Byte-Strings unverändert die Konvertierung. Eine relevante Abweichung ist nicht belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die Methodenkonvertierung in `Session.request()` und den zugehörigen Import. Er korrigiert den an den Adapter übergebenen Methodenwert, ohne eine Änderung am HTTP-Status eines konkreten Servers vorauszusetzen.",
+      "analyst_constraints": "Die Nachlese bestätigt die ASCII-Standardkodierung und die unveränderte Rückgabe nativer Strings. Die Warnungen sind mit einer Plattformabgrenzung zutreffend: Nicht-ASCII-Bytes scheitern unter Python 3 früh; native Python-2-Bytes werden nicht neu validiert. Beliebige Nicht-String-Objekte werden nicht mehr pauschal in Text umgewandelt. Der direkte Pfad über `Request.prepare()` bleibt unverändert.",
+      "regression_risks": "Aufrufer, die sich auf die bisherige implizite Umwandlung etwa von Zahlen verlassen, können nun bereits vor der Request-Erstellung einen `AttributeError` erhalten. Auch Nicht-ASCII-Unicode kann unter Python 2 nun schon bei der ASCII-Kodierung scheitern. Diese Fälle betreffen keine gültigen HTTP-Methodentokens. Für native Methodenstrings zeigt der Diff keinen geänderten Normalisierungs- oder Rückgabepfad.",
+      "counterexample": "Gedanklicher Randfall: `Session.request(b'm-search', ...)` dekodiert unter Python 3 den Wert zu `'m-search'` (`requests/utils.py:655–669`) und erzeugt danach `'M-SEARCH'` (`requests/sessions.py:428–432`). Der Bindestrich bleibt erhalten; der Fix ist nicht auf `GET` oder eine feste Methodenliste beschränkt.",
+      "test_evidence_assessment": "reproduction_improved. Der interne Reproduktionstest prüft am RecordingAdapter für `b'GET'` und `b'get'` sowohl den exakten Wert `'GET'` als auch den nativen Typ `str`. Die Baseline scheitert wie erwartet an der Wertprüfung mit zweimal `\"B'GET'\"`; der Kandidat besteht beide Assertions. Der separate Invariantentest prüft für natives `'get'` den Adapterwert `'GET'`; PASS/PASS belegt nur den Erhalt der Großschreibung. Die Tests belegen weder einen Python-2-Lauf noch das Verhalten eines realen Servers; es sind keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Unter Python 3 muss `Session.request(b'GET', ...)` die Methode als nativen String `'GET'` statt als Byte-Repräsentation an den Adapter übergeben.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`requests/utils.py:655–671` dekodiert die Bytes als ASCII; `requests/sessions.py:428–432` setzt den großgeschriebenen Wert beim Erstellen des Requests. Der interne Reproduktionstest beobachtet Wert und Typ am Adapter.",
+          "critical": true
+        },
+        {
+          "requirement": "Der unter Python 2.6 bereits funktionierende Pfad für native Byte-Methoden darf sich nicht ändern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "In `requests/compat.py:96–98` sind `bytes` und `builtin_str` beide das native `str`. `requests/utils.py:663–664` gibt diesen Typ unverändert zurück; `requests/sessions.py:432` behält die Großschreibung bei. Statisch belegt, nicht auf Python 2 ausgeführt.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine kleingeschriebene Byte-Methode wie `b'get'` muss als natives `'GET'` ankommen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/sessions.py:428–432` dekodiert vor `.upper()`; die zweite Eingabe des internen Reproduktionstests prüft diesen Fall einschließlich Typ.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein nativer Methodenstring wie `'get'` muss weiterhin zu `'GET'` normalisiert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/utils.py:663–664` lässt native Strings unverändert; `requests/sessions.py:432` normalisiert weiterhin mit `.upper()`. Der Invariantentest beobachtet auf Basis und Kandidat denselben Adapterwert.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht-ASCII-Bytes sollen unter Python 3 früh scheitern, statt als Byte-Repräsentation weitergereicht zu werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/utils.py:655,669` verwendet ASCII-Dekodierung ohne abweichende Fehlerbehandlung. Beispielsweise löst ein Byte mit Wert 255 einen `UnicodeDecodeError` aus, bevor `requests/sessions.py:431` den Request erstellt. Unter Python 2 greift für native Bytes stattdessen der unveränderte Rückgabepfad.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bisherige implizite Textkonvertierung beliebiger Nicht-String-Objekte ist für dieses Issue nicht erforderlich.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Das Issue betrifft Byte-Strings, keine beliebigen Objekte. Der Verhaltensunterschied ist konkret: Beispielsweise hat eine Ganzzahl weder die in `requests/utils.py:667` aufgerufene Methode `encode` noch die in Zeile 669 aufgerufene Methode `decode`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Reparatur soll auf `Session.request()` begrenzt bleiben und den direkten Pfad über `Request.prepare()` nicht ändern.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vollständige Diff ändert nur `requests/sessions.py:16,428`; `requests/models.py` ist nicht Teil des Diffs.",
+          "critical": false
+        },
+        {
+          "requirement": "Den für die Methodenkonvertierung nicht mehr benötigten `builtin_str`-Import aus `sessions.py` entfernen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`requests/sessions.py:16` entfernt `builtin_str`; der bestehende Import von `to_native_string` in Zeile 21 deckt den neuen Aufruf in Zeile 428 ab.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "requests/sessions.py",
+        "requests/adapters.py",
+        "requests/compat.py"
+      ],
+      "code_context_chars": 4146,
+      "code_context_sha256": "121defce82bf42faebd16bae573874ce0aef0defd8499b31df475b0fa4cdb98f",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [
+        "requests/utils.py"
+      ],
+      "requested_code_chars": 1180,
+      "requested_code_sha256": "53067f755edfea47278610c9d483434cb209ffd56c96d275d9a857a918636573",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "requests/utils.py",
+          "line": 665,
+          "reason": "Den vollständigen Körper von `to_native_string` einschließlich Standardkodierung prüfen: Bleiben native Python-2-Byte-Strings unverändert, und wie behandelt der Helfer Nicht-ASCII-Bytes und andere Eingabetypen?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-2a721c8c0b7a52b3",
+        "report_ids_in_prompt": [
+          "a1-2a721c8c0b7a52b3"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2089,
+        "text_sha256": "130c5ee89a7974533f9957231fea8c3f6a37af0f3a662bc883fb7772c533e320",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "bytes_get_als_http_methode",
+          "category": "reproduction",
+          "requirement": "Die in der Issue gemeldete Eingabe b'GET' muss den Transportadapter als nativer String 'GET' erreichen, nicht als Textdarstellung des Bytes-Objekts. Für b'get' muss außerdem die bestehende Großschreibung gelten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-t13t_ele/check.py\", line 29, in <module>\n    assert adapter.methods == ['GET', 'GET'], repr(adapter.methods)\nAssertionError: [\"B'GET'\", \"B'GET'\"]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "nativer_methodenstring_bleibt_normalisiert",
+          "category": "invariant",
+          "requirement": "Der bereits auf der Baseline unterstützte native String 'get' muss weiterhin als 'GET' beim Transportadapter ankommen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:c6b5c8846507b5e48e307decca28dbdfa4f5ef17070c1087aacde765e8c4b178",
+      "generated_tests": [
+        {
+          "name": "bytes_get_als_http_methode",
+          "category": "reproduction",
+          "requirement": "Die in der Issue gemeldete Eingabe b'GET' muss den Transportadapter als nativer String 'GET' erreichen, nicht als Textdarstellung des Bytes-Objekts. Für b'get' muss außerdem die bestehende Großschreibung gelten.",
+          "sha256": "6bd864ca69287d50575c486608b06f34898d97ca0306b0223cbc32056e8220bf",
+          "code": "from requests import Response, Session\nfrom requests.adapters import BaseAdapter\n\n\nclass RecordingAdapter(BaseAdapter):\n    def __init__(self):\n        self.methods = []\n\n    def send(self, request, **kwargs):\n        self.methods.append(request.method)\n        response = Response()\n        response.status_code = 200\n        response.request = request\n        response.url = request.url\n        return response\n\n    def close(self):\n        pass\n\n\nadapter = RecordingAdapter()\nwith Session() as session:\n    session.trust_env = False\n    session.mount('http://example.invalid/', adapter)\n    for method in (b'GET', b'get'):\n        session.request(method, 'http://example.invalid/resource',\n                        stream=True, allow_redirects=False)\n\nassert adapter.methods == ['GET', 'GET'], repr(adapter.methods)\nassert all(isinstance(method, str) for method in adapter.methods)\n"
+        },
+        {
+          "name": "nativer_methodenstring_bleibt_normalisiert",
+          "category": "invariant",
+          "requirement": "Der bereits auf der Baseline unterstützte native String 'get' muss weiterhin als 'GET' beim Transportadapter ankommen.",
+          "sha256": "b7c04b3b24c9311a1596d6f59a558ea3b72a0bc544ff9074d03717dc6c5e639b",
+          "code": "from requests import Response, Session\nfrom requests.adapters import BaseAdapter\n\n\nclass RecordingAdapter(BaseAdapter):\n    def __init__(self):\n        self.methods = []\n\n    def send(self, request, **kwargs):\n        self.methods.append(request.method)\n        response = Response()\n        response.status_code = 200\n        response.request = request\n        response.url = request.url\n        return response\n\n    def close(self):\n        pass\n\n\nadapter = RecordingAdapter()\nwith Session() as session:\n    session.trust_env = False\n    session.mount('http://example.invalid/', adapter)\n    session.request('get', 'http://example.invalid/resource',\n                    stream=True, allow_redirects=False)\n\nassert adapter.methods == ['GET'], repr(adapter.methods)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Tests beobachten die vorbereitete Methode an einem lokal eingebundenen Transportadapter, ohne eine Netzwerkverbindung aufzubauen. Damit prüfen sie den gemeldeten Aufrufpfad über Session.request(), ohne eine bestimmte Reparatur vorauszusetzen. Auf der Baseline erzeugt builtin_str(b'GET') unter Python 3 die Byte-Repräsentation, die durch die anschließende Großschreibung nicht zu 'GET' wird. Der Vergleichsfall sichert die bestehende Großschreibung nativer Strings ab. Ein konkreter HTTP-Status eines Servers wird nicht vorausgesetzt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "9fdbda259c2e75551a5282e979edf4ca93ba378bee22df393fe02998991cfd1a",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T151849Z_e34fdc16",
+    "official_report_path": "results/Archiv/psf__requests-2317_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/psf__requests-2317_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/requests/sessions.py b/requests/sessions.py\nindex d701ff2e..dfce7cf9 100644\n--- a/requests/sessions.py\n+++ b/requests/sessions.py\n@@ -13,7 +13,7 @@ from collections import Mapping\n from datetime import datetime\n \n from .auth import _basic_auth_str\n-from .compat import cookielib, OrderedDict, urljoin, urlparse, builtin_str\n+from .compat import cookielib, OrderedDict, urljoin, urlparse\n from .cookies import (\n     cookiejar_from_dict, extract_cookies_to_jar, RequestsCookieJar, merge_cookies)\n from .models import Request, PreparedRequest, DEFAULT_REDIRECT_LIMIT\n@@ -425,7 +425,7 @@ class Session(SessionRedirectMixin):\n             If Tuple, ('cert', 'key') pair.\n         \"\"\"\n \n-        method = builtin_str(method)\n+        method = to_native_string(method)\n \n         # Create the Request.\n         req = Request(\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 19.817,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `requests/sessions.py:428` wandelt `Session.request()` die Methode mit `builtin_str(method)` um. Unter Python 3 wird aus `b'GET'` dadurch der Text `\"b'GET'\"`, nicht `\"GET\"`. Das anschließende `.upper()` macht daraus `\"B'GET'\"`, ohne Präfix oder Anführungszeichen zu entfernen. `HTTPAdapter.send()` reicht die vorbereitete Methode an `conn.urlopen()` weiter (`requests/adapters.py:350–363`). Das erklärt den gemeldeten 404. Unter Python 2.6 ist ein Bytestring bereits ein natives `str` (`requests/compat.py:96–98`), daher tritt der Fehler dort nicht auf.\n\n**Reparatur:** In `Session.request()` `builtin_str(method)` durch `to_native_string(method)` ersetzen und den dann unbenutzten `builtin_str`-Import aus `sessions.py` entfernen. `to_native_string` ist dort bereits importiert und dekodiert unter Python 3 Bytes standardmäßig als ASCII, während es native Strings unverändert lässt (`requests/utils.py:655–671`). Die anschließende Großschreibung bleibt bestehen. Für den gemeldeten Aufrufpfad ist nur `requests/sessions.py` zu ändern.\n\n**Randfälle und Abgrenzung:** `b'GET'`, `b'get'` und `'get'` sollen als natives `'GET'` weitergegeben werden; Python-2-Bytestrings sollen sich wie bisher verhalten. Nicht-ASCII-Bytes würden beim Dekodieren früh fehlschlagen, statt als Byte-Repräsentation weitergereicht zu werden. Die bisherige implizite Umwandlung beliebiger Nicht-String-Objekte entfällt; die Issue verlangt dafür keine Unterstützung. Direkte Aufrufe von `Request.prepare()` umgehen `Session.request()` und normalisieren in `PreparedRequest.prepare_method()` bisher nur die Großschreibung (`requests/models.py:246–260, 328–332`). Dieser separate Pfad wäre vom minimalen Fix nicht erfasst.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-2a721c8c0b7a52b3",
+          "status": "complete",
+          "summary_chars": 1710
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 31.543,
+        "agent": "coder",
+        "agent_message": "Fixed `Session.request()` in `requests/sessions.py` to use `to_native_string()` instead of `builtin_str()`. On Python 3, a byte-valued method such as `b'get'` now becomes `'get'` before the existing uppercasing step produces `'GET'`, rather than sending `\"B'GET'\"`. Removed the unused import.\n\nDirect `Request.prepare()` behavior is unchanged. No tests were run.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff",
+          "read_file"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2a721c8c0b7a52b3",
+          "report_ids_in_prompt": [
+            "a1-2a721c8c0b7a52b3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2089,
+          "text_sha256": "130c5ee89a7974533f9957231fea8c3f6a37af0f3a662bc883fb7772c533e320",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 86.232,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die gemeldete Fehlkonvertierung in `Session.request()`: Unter Python 3 wird `b'GET'` als ASCII zu `'GET'` dekodiert, statt zur Textdarstellung des Bytes-Objekts zu werden. Die Großschreibung bleibt erhalten. Unter Python 2 durchlaufen native Byte-Strings unverändert die Konvertierung. Eine relevante Abweichung ist nicht belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-2a721c8c0b7a52b3",
+          "report_ids_in_prompt": [
+            "a1-2a721c8c0b7a52b3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2089,
+          "text_sha256": "130c5ee89a7974533f9957231fea8c3f6a37af0f3a662bc883fb7772c533e320",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T15:18:49.770803+00:00"
+}

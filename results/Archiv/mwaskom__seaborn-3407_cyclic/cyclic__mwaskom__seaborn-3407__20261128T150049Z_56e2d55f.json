@@ -1,0 +1,465 @@
+{
+  "run_id": "20261128T150049Z_56e2d55f",
+  "timestamp_utc": "2026-11-28T15:00:49.344009+00:00",
+  "architecture": "cyclic",
+  "instance_id": "mwaskom__seaborn-3407",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "mwaskom/seaborn",
+  "base_commit": "515286e02be3e4c0ff2ef4addb34a53c4a676ee4",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 40575,
+    "output_tokens": 5225,
+    "total_tokens": 45800,
+    "model_calls": 10,
+    "duration_seconds": 94.59,
+    "agent_duration_seconds": 0.595,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 1550,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1791,
+        "output_tokens": 148
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5924,
+        "output_tokens": 175
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7754,
+        "output_tokens": 483
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2458,
+        "output_tokens": 69
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3421,
+        "output_tokens": 141
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3589,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3817,
+        "output_tokens": 99
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3099,
+        "output_tokens": 1813
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7172,
+        "output_tokens": 2153
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 1497,
+      "read_file": 21575,
+      "replace_text": 61,
+      "get_git_diff": 698
+    },
+    "tool_calls": 16,
+    "tool_calls_by_name": {
+      "search_code": 6,
+      "read_file": 8,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 17019,
+        "output_tokens": 935,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 13285,
+        "output_tokens": 324,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 3099,
+        "output_tokens": 1813,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 7172,
+        "output_tokens": 2153,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt die im Issue gezeigte Ursache: `seaborn/axisgrid.py:1475–1479` speichert jedes Tupellabel unverändert in einem einzelnen Slot eines eindimensionalen Objektarrays. Die Schleife ab Zeile 1485 erhält damit einen vollständigen Spaltenschlüssel statt eines Arrays aus dessen Bestandteilen. Die interne Reproduktion scheitert auf der Baseline beim Spaltenzugriff und besteht mit dem Patch.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert ausschließlich den Aufbau des Diagonal-Caches in `PairGrid.map_diag`. Für das gemeldete `pairplot` mit automatisch gewählten numerischen MultiIndex-Spalten belegt der interne Vergleich, dass das Raster ohne Abflachen der Spalten erzeugt wird und die Scatterplots die richtigen Spaltenwerte erhalten.",
+      "analyst_constraints": "Die Warnung vor der NumPy-Forminferenz ist begründet. Die Einzelzuweisung erhält die Tupel, ihre Reihenfolge und den Objektarray-Typ. Der zweite interne Vergleich bestätigt, dass auch der Callback-Pfad ohne `hue`-Parameter das vollständige Tupellabel verwendet. Explizite `x_vars` und `y_vars` mit genau einer gemeinsamen Variable sind damit abgedeckt; explizites `vars` mit Tupeln und KDE wurden nicht separat ausgeführt.",
+      "regression_risks": "Der Patch ändert weder die Auswahl und Reihenfolge der Diagonalachsen noch die Verzweigung nach Funktionssignatur oder das Rückgabeverhalten. Bei Stringlabels bleibt die Form des Caches unverändert; der interne Invariantentest bestätigt die explizite Reihenfolge und die Datenzuordnung für diesen Fall. Doppelte Labels und partielle MultiIndex-Schlüssel werden weiterhin nicht normalisiert oder neu validiert.",
+      "counterexample": "Bei `x_vars=[('A', '1')]` und `y_vars=[('A', '2')]` teilen die Labels zwar die erste Ebene, sind aber als vollständige Tupel ungleich. Der Vergleich in `seaborn/axisgrid.py:1446–1448` findet daher keine Diagonale. Der Cache in Zeile 1476 hat Länge null, und die Schleife ab Zeile 1485 führt keinen diagonalen Spaltenzugriff aus. Der Patch erzeugt somit keinen versehentlichen Treffer über die gemeinsame erste Ebene.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `pairplot_multiindex_standardauswahl` prüft das 4×4-Raster, vier Histogrammachsen mit Balken und korrekter Gesamtzahl, die exakten Scatter-Koordinaten und unveränderte Eingabespalten. Die Histogramm-Gesamthöhen allein unterscheiden die vier Spalten nicht. Das Baseline-FAIL tritt jedoch bereits am im Issue beschriebenen diagonalen Spaltenzugriff auf; der Kandidat erfüllt die Assertions. `pairgrid_explizite_tupellabels_eine_diagonale` prüft genau einen Callback-Aufruf und die exakten Werte der gemeinsamen Tupelspalte. Das Baseline-FAIL beim Spaltenzugriff im Helper und das Kandidaten-PASS stützen die gemeinsame Fehlerursache. `pairplot_flache_stringlabels_variablenauswahl` prüft Rastergröße, Achsenlabels, Scatter-Werte und Histogramm-Gesamtzahlen. PASS/PASS belegt nur den Erhalt dieser Invariante. Die Layoutwarnung widerspricht keinem Ergebnis. Dies sind interne Verhaltenstests, keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Das gemeldete `pairplot` mit automatisch ausgewählten numerischen MultiIndex-Spalten erzeugt das Paarplot-Raster ohne den diagonalen `KeyError`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`seaborn/axisgrid.py:1475–1485` erhält für die Diagonalschleife vollständige Tupelschlüssel. Der interne Vergleich scheitert auf der Baseline beim diagonalen Spaltenzugriff und prüft auf dem Kandidaten ein 4×4-Raster mit vier Histogrammen und den korrekten Scatter-Werten.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Reparatur verlangt weder das Abflachen noch das Umbenennen der Eingabespalten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`seaborn/axisgrid.py:1475–1479` schreibt nur den internen Cache. Die Standardreproduktion verwendet einen unveränderten MultiIndex und prüft nach dem Aufruf `df.columns.equals(original_columns)`.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Diagonal-Cache bleibt ein eindimensionales NumPy-Objektarray mit unveränderten Labels in der gesammelten Reihenfolge.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`seaborn/axisgrid.py:1476–1478` reserviert genau einen Objektslot pro Label und befüllt die Slots in `enumerate`-Reihenfolge; die Einzelzuweisung expandiert die Tupel nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Korrektur bleibt auf `PairGrid.map_diag` beschränkt und ist für Histogramm- und KDE-Diagonalen nicht separat zu implementieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff-Hunk liegt in `seaborn/axisgrid.py:1475–1479`. Die Cache-Erzeugung unterscheidet nicht nach Plotfunktion und liegt vor der Funktionsverzweigung in Zeile 1481. Der Histogrammpfad ist intern reproduziert; für KDE ist dies ein statischer Befund, kein separater Laufzeitnachweis.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Diagonalabbildung für Funktionen ohne `hue`-Parameter verwendet ebenfalls vollständige Tupelschlüssel.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`seaborn/axisgrid.py:1476–1482` baut den korrigierten Cache vor der Übergabe an `_map_diag_iter_hue` auf. Im internen Vergleich scheitert der Baseline-Helper bei `self.data[var]`, während der Kandidat dem Callback den erwarteten Spaltenvektor liefert.",
+          "critical": true
+        },
+        {
+          "requirement": "Explizite Tupellisten in `x_vars` und `y_vars` mit exakt einer gemeinsamen Variable bilden diese genau einmal auf die Werte der vollständigen Spalte ab.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`seaborn/axisgrid.py:1446–1448` vergleicht die ausgewählten Labels, und Zeilen 1476–1478 erhalten das Tupel auch bei Cache-Länge eins. Die zweite interne Reproduktion prüft genau einen Callback-Aufruf und die exakten Spaltenwerte.",
+          "critical": false
+        },
+        {
+          "requirement": "Eine explizite `vars`-Liste mit vollständigen Tupellabels funktioniert weiterhin als Variablenauswahl.",
+          "source": "analyst",
+          "status": "unclear",
+          "evidence": "Sobald die Tupel in `self.x_vars` und `self.y_vars` vorliegen, bleiben sie in `seaborn/axisgrid.py:1446–1448,1476–1478` erhalten. Die vorgelagerte Aufbereitung von `vars` ist im Ausschnitt nicht sichtbar. Die internen Tupeltests nutzen automatische Auswahl oder explizites `x_vars` und `y_vars`, aber kein `vars` mit Tupeln.",
+          "critical": false
+        },
+        {
+          "requirement": "Disjunkte `x_vars` und `y_vars` lösen keinen diagonalen Spaltenzugriff aus.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Ohne Gleichheit in `seaborn/axisgrid.py:1446–1448` bleibt die Diagonalliste leer. Zeile 1476 erzeugt dann ein leeres Objektarray, und die Schleife in Zeile 1485 hat keine Iteration.",
+          "critical": false
+        },
+        {
+          "requirement": "Einfache String-Spaltenlabels behalten ihre explizite Auswahlreihenfolge und bisherige Darstellung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`seaborn/axisgrid.py:1476–1478` speichert Strings in denselben Positionen wie zuvor. Der interne Invariantentest mit `vars=['y', 'x']` besteht auf Baseline und Kandidat und prüft unter anderem Achsenlabels und Scatter-Werte.",
+          "critical": false
+        },
+        {
+          "requirement": "Doppelte Spaltenlabels und partielle MultiIndex-Schlüssel müssen durch diesen Patch nicht unterstützt werden.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Das Issue verwendet eindeutige, vollständige Spaltenschlüssel. Der Diff in `seaborn/axisgrid.py:1475–1479` behebt den Verlust der Tupelform, ohne Regeln für mehrdeutige oder partielle Schlüssel einzuführen.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "seaborn/axisgrid.py"
+      ],
+      "code_context_chars": 2592,
+      "code_context_sha256": "c6f7a90c5ad710ecdc63f8816a7b3256aabcc38703d6edf874cdf4371fdfb14f",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-9591bc60de8559a3",
+        "report_ids_in_prompt": [
+          "a1-9591bc60de8559a3"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2029,
+        "text_sha256": "03da54e31c7d2dfbd1406869f154565b64d29adc4363e6cb47ebe1a5e45289f9",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "pairplot_multiindex_standardauswahl",
+          "category": "reproduction",
+          "requirement": "Das Issue-Beispiel mit vier numerischen MultiIndex-Spalten muss ohne Abflachen der Labels ein vollständiges 4×4-Paarplot-Raster erzeugen. Jede Variable erhält ein Histogramm, und die Streudiagramme verwenden die Werte der jeweils zugehörigen Spalten.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-021zxnj6/check.py\", line 15, in <module>\n    grid = sns.pairplot(df)\n  File \"/testbed/seaborn/axisgrid.py\", line 2144, in pairplot\n    grid.map_diag(histplot, **diag_kws)\n  File \"/testbed/seaborn/axisgrid.py\", line 1490, in map_diag\n    vector = self.data[var]\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pandas/core/frame.py\", line 3766, in __getitem__\n    indexer",
+          "candidate_error": "/testbed/seaborn/axisgrid.py:118: UserWarning: The figure layout has changed to tight\n  self._figure.tight_layout(*args, **kwargs)\n",
+          "comparison": "improved"
+        },
+        {
+          "name": "pairgrid_explizite_tupellabels_eine_diagonale",
+          "category": "reproduction",
+          "requirement": "Bei expliziten MultiIndex-Labels in x_vars und y_vars muss PairGrid.map_diag die einzige gemeinsame Variable genau einmal und mit den Werten der vollständigen Tupelspalte an die Zeichenfunktion ohne hue-Parameter übergeben.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-zo_ycrri/check.py\", line 19, in <module>\n    grid.map_diag(record)\n  File \"/testbed/seaborn/axisgrid.py\", line 1479, in map_diag\n    return self._map_diag_iter_hue(func, **kwargs)\n  File \"/testbed/seaborn/axisgrid.py\", line 1519, in _map_diag_iter_hue\n    hue_grouped = self.data[var].groupby(self.hue_vals)\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pandas/core/f",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "pairplot_flache_stringlabels_variablenauswahl",
+          "category": "invariant",
+          "requirement": "Für einfache String-Spaltenlabels muss pairplot die explizite Reihenfolge in vars weiterhin beachten und die gewählten Spalten als Histogramme und Streudiagramme darstellen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "/testbed/seaborn/axisgrid.py:118: UserWarning: The figure layout has changed to tight\n  self._figure.tight_layout(*args, **kwargs)\n",
+          "candidate_error": "/testbed/seaborn/axisgrid.py:118: UserWarning: The figure layout has changed to tight\n  self._figure.tight_layout(*args, **kwargs)\n",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:bd81f082cba400f12fc48d9e93a8a9c1a5323fa84caa57ebb7469f3fe1ffa8d1",
+      "generated_tests": [
+        {
+          "name": "pairplot_multiindex_standardauswahl",
+          "category": "reproduction",
+          "requirement": "Das Issue-Beispiel mit vier numerischen MultiIndex-Spalten muss ohne Abflachen der Labels ein vollständiges 4×4-Paarplot-Raster erzeugen. Jede Variable erhält ein Histogramm, und die Streudiagramme verwenden die Werte der jeweils zugehörigen Spalten.",
+          "sha256": "f7e7821d090801624bcb8461047c47ef7e66ed5d784d148a9264013717b0c3e1",
+          "code": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\n\nlabels = [('A', '1'), ('A', '2'), ('B', '1'), ('B', '2')]\nvalues = np.array([[1, 11, 25, 46], [2, 15, 23, 40],\n                   [4, 12, 30, 49], [8, 19, 21, 44]], dtype=float)\ndf = pd.DataFrame(values, columns=pd.MultiIndex.from_tuples(labels))\noriginal_columns = df.columns.copy()\n\ntry:\n    grid = sns.pairplot(df)\n    assert grid.axes.shape == (4, 4)\n    main_axes = set(grid.axes.flat)\n    histogram_axes = [ax for ax in grid.fig.axes if ax not in main_axes]\n    assert len(histogram_axes) == 4\n    for ax in histogram_axes:\n        assert ax.patches, 'Expected histogram bars'\n        assert np.isclose(sum(bar.get_height() for bar in ax.patches), len(df))\n    for row in range(4):\n        for col in range(4):\n            if row == col:\n                continue\n            offsets = [artist.get_offsets() for artist in grid.axes[row, col].collections\n                       if len(artist.get_offsets())]\n            assert len(offsets) == 1\n            np.testing.assert_allclose(offsets[0], values[:, [col, row]])\n    assert df.columns.equals(original_columns)\nfinally:\n    plt.close('all')\n"
+        },
+        {
+          "name": "pairgrid_explizite_tupellabels_eine_diagonale",
+          "category": "reproduction",
+          "requirement": "Bei expliziten MultiIndex-Labels in x_vars und y_vars muss PairGrid.map_diag die einzige gemeinsame Variable genau einmal und mit den Werten der vollständigen Tupelspalte an die Zeichenfunktion ohne hue-Parameter übergeben.",
+          "sha256": "08fe8547080d1b1ad804217dea1759ef7789adf0c85face6ab3a45137d4bbc58",
+          "code": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\n\nlabels = [('A', '1'), ('A', '2'), ('B', '1')]\nvalues = np.array([[1, 10, 30], [3, 20, 50], [7, 40, 60]])\ndf = pd.DataFrame(values, columns=pd.MultiIndex.from_tuples(labels))\nreceived = []\n\ndef record(x, **kwargs):\n    received.append(np.asarray(x).copy())\n\ntry:\n    grid = sns.PairGrid(df, x_vars=[('B', '1'), ('A', '2')],\n                       y_vars=[('A', '2'), ('A', '1')])\n    grid.map_diag(record)\n    assert len(received) == 1, 'Only the shared variable should be mapped'\n    np.testing.assert_array_equal(received[0], values[:, 1])\nfinally:\n    plt.close('all')\n"
+        },
+        {
+          "name": "pairplot_flache_stringlabels_variablenauswahl",
+          "category": "invariant",
+          "requirement": "Für einfache String-Spaltenlabels muss pairplot die explizite Reihenfolge in vars weiterhin beachten und die gewählten Spalten als Histogramme und Streudiagramme darstellen.",
+          "sha256": "c7473feeacb9629f1f2226dcbd3848a91b9d6813a494d78c2cead956f3b12a8d",
+          "code": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\n\nx = [1, 4, 2, 8]\ny = [12, 17, 14, 11]\ndf = pd.DataFrame({'x': x, 'y': y, 'unused': [20, 21, 22, 23]})\n\ntry:\n    grid = sns.pairplot(df, vars=['y', 'x'])\n    assert grid.axes.shape == (2, 2)\n    ax = grid.axes[1, 0]\n    assert ax.get_xlabel() == 'y'\n    assert ax.get_ylabel() == 'x'\n    offsets = [artist.get_offsets() for artist in ax.collections\n               if len(artist.get_offsets())]\n    assert len(offsets) == 1\n    np.testing.assert_allclose(offsets[0], np.column_stack([y, x]))\n    main_axes = set(grid.axes.flat)\n    histogram_axes = [ax for ax in grid.fig.axes if ax not in main_axes]\n    assert len(histogram_axes) == 2\n    for ax in histogram_axes:\n        assert np.isclose(sum(bar.get_height() for bar in ax.patches), len(df))\nfinally:\n    plt.close('all')\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die erste Reproduktion bildet das Issue mit automatisch ausgewählten MultiIndex-Spalten nach und prüft sowohl die Histogramme als auch die Zuordnung der Daten zu den Streudiagrammen. Die zweite prüft die im Analystenbericht beschriebene gemeinsame Fehlerursache über den öffentlichen PairGrid-Aufruf mit expliziten Tupellabels und genau einer gemeinsamen Variable. Beide Tests prüfen sichtbares Verhalten statt Typ oder Form des internen Label-Caches. Der Invariantentest sichert das bestehende Verhalten für einfache String-Spaltenlabels.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "939310cab884e1dace12dac0bba8576389711bfa3a3c5c79afcc97e8661ef950",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T150224Z_0407da53",
+    "official_report_path": "results/Archiv/mwaskom__seaborn-3407_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/mwaskom__seaborn-3407_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/seaborn/axisgrid.py b/seaborn/axisgrid.py\nindex 75349099..19832bb7 100644\n--- a/seaborn/axisgrid.py\n+++ b/seaborn/axisgrid.py\n@@ -1472,7 +1472,10 @@ class PairGrid(Grid):\n                 for ax in diag_axes[1:]:\n                     share_axis(diag_axes[0], ax, \"y\")\n \n-            self.diag_vars = np.array(diag_vars, np.object_)\n+            # Keep tuple-valued column labels as scalars in a 1D array.\n+            self.diag_vars = np.empty(len(diag_vars), dtype=np.object_)\n+            for i, var in enumerate(diag_vars):\n+                self.diag_vars[i] = var\n             self.diag_axes = np.array(diag_axes, np.object_)\n \n         if \"hue\" not in signature(func).parameters:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 19.874,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** `PairGrid.map_diag` verliert die Tupelform der MultiIndex-Spaltenlabels. Die Labels werden zunächst unverändert gesammelt (`seaborn/axisgrid.py:1442–1453`). Bei `np.array(diag_vars, np.object_)` (:1475) erzeugt NumPy aus den gleich langen Tupeln jedoch ein zweidimensionales Array. Die Schleife über `self.diag_vars` liefert deshalb ein Array wie `[\"A\", \"1\"]` statt des Tupels `(\"A\", \"1\")`. Pandas interpretiert `self.data[var]` (:1490) dann als Mehrfachauswahl statt als Zugriff auf eine vollständige MultiIndex-Spalte. Das erklärt den `KeyError` für `\"1\"`.\n\n**Reparatur:** Nur `seaborn/axisgrid.py`, in `PairGrid.map_diag`, ändern: `self.diag_vars` als **eindimensionales Objektarray** der passenden Länge anlegen und jedes Label einzeln in einen Slot schreiben. So bleiben die Tupel, die Reihenfolge und der bisherige Array-Typ erhalten. Das korrigiert auch `_map_diag_iter_hue`, das denselben Cache zur Spaltenauswahl verwendet (:1518–1519). `pairplot` delegiert sowohl Histogramme als auch KDE-Diagonalen an `map_diag` (:2140–2148); dort ist keine separate Änderung nötig. Die Eingabespalten müssen weder umbenannt noch abgeflacht werden.\n\n**Randfälle:** Neben dem Beispiel mit automatisch gewählten Spalten sollten explizite Listen von Tupellabels (`vars`, `x_vars`, `y_vars`), eine einzelne passende Diagonalvariable sowie keine Überschneidung zwischen `x_vars` und `y_vars` berücksichtigt werden. Einfache String-Spaltenlabels sollen unverändert funktionieren. Doppelte Spaltenlabels und unvollständige MultiIndex-Schlüssel sind durch die Issue nicht abgedeckt. Die Diagnose beruht auf Codeinspektion; es wurde nichts ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-9591bc60de8559a3",
+          "status": "complete",
+          "summary_chars": 1650
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 30.493,
+        "agent": "coder",
+        "agent_message": "In `seaborn/axisgrid.py` speichert `PairGrid.map_diag` die Spaltenlabels jetzt einzeln in einem eindimensionalen Objektarray. Dadurch bleiben MultiIndex-Labels als Tupel erhalten, und Pandas wählt beim Diagonalplot die richtige Spalte aus, statt die Tupelbestandteile als separate Schlüssel zu interpretieren. Ein Abflachen der Spalten ist nicht mehr nötig.\n\nDer Diff wurde geprüft. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-9591bc60de8559a3",
+          "report_ids_in_prompt": [
+            "a1-9591bc60de8559a3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2029,
+          "text_sha256": "03da54e31c7d2dfbd1406869f154565b64d29adc4363e6cb47ebe1a5e45289f9",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 94.59,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt die im Issue gezeigte Ursache: `seaborn/axisgrid.py:1475–1479` speichert jedes Tupellabel unverändert in einem einzelnen Slot eines eindimensionalen Objektarrays. Die Schleife ab Zeile 1485 erhält damit einen vollständigen Spaltenschlüssel statt eines Arrays aus dessen Bestandteilen. Die interne Reproduktion scheitert auf der Baseline beim Spaltenzugriff und besteht mit dem Patch.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-9591bc60de8559a3",
+          "report_ids_in_prompt": [
+            "a1-9591bc60de8559a3"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2029,
+          "text_sha256": "03da54e31c7d2dfbd1406869f154565b64d29adc4363e6cb47ebe1a5e45289f9",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T15:02:24.449724+00:00"
+}

@@ -1,0 +1,1020 @@
+{
+  "run_id": "20261128T154546Z_e42853a0",
+  "timestamp_utc": "2026-11-28T15:45:46.254926+00:00",
+  "architecture": "supervisor",
+  "instance_id": "pylint-dev__pylint-5859",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pylint-dev/pylint",
+  "base_commit": "182cc539b8154c0710fcea7e522267e42eba8899",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 152796,
+    "output_tokens": 16626,
+    "total_tokens": 169422,
+    "model_calls": 45,
+    "duration_seconds": 317.926,
+    "agent_duration_seconds": 2.335,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 4,
+    "supervisor_steps": 10,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1383,
+        "output_tokens": 107
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1128,
+        "output_tokens": 67
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1250,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2302,
+        "output_tokens": 36
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2913,
+        "output_tokens": 594
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1865,
+        "output_tokens": 145
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2061,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2790,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3439,
+        "output_tokens": 421
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3887,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3464,
+        "output_tokens": 211
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2143,
+        "output_tokens": 112
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2479,
+        "output_tokens": 1285
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5885,
+        "output_tokens": 2291
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3394,
+        "output_tokens": 126
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2213,
+        "output_tokens": 20
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2261,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2996,
+        "output_tokens": 322
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3345,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3617,
+        "output_tokens": 128
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3407,
+        "output_tokens": 156
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5919,
+        "output_tokens": 2477
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3360,
+        "output_tokens": 164
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2271,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3246,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3566,
+        "output_tokens": 701
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4294,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3669,
+        "output_tokens": 76
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4106,
+        "output_tokens": 279
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4438,
+        "output_tokens": 329
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4435,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4151,
+        "output_tokens": 360
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3467,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3167,
+        "output_tokens": 220
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3482,
+        "output_tokens": 136
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6418,
+        "output_tokens": 2384
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3557,
+        "output_tokens": 123
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2200,
+        "output_tokens": 36
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2894,
+        "output_tokens": 65
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4135,
+        "output_tokens": 159
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4321,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4097,
+        "output_tokens": 105
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3583,
+        "output_tokens": 109
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6411,
+        "output_tokens": 2356
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3387,
+        "output_tokens": 220
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 152,
+      "read_file": 28781,
+      "replace_text": 260,
+      "get_git_diff": 7271,
+      "apply_patch": 59
+    },
+    "tool_calls": 27,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 11,
+      "replace_text": 4,
+      "get_git_diff": 7,
+      "apply_patch": 2
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1,
+      "get_git_diff": 1
+    },
+    "patch_attempts": 6,
+    "failed_patch_attempts": 1,
+    "test_runs": 8,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 4,
+      "test_designer": 1,
+      "reviewer": 4
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "get_git_diff",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 29561,
+        "output_tokens": 1398,
+        "model_calls": 10
+      },
+      "analyst": {
+        "input_tokens": 7593,
+        "output_tokens": 733,
+        "model_calls": 4
+      },
+      "coder": {
+        "input_tokens": 88530,
+        "output_tokens": 3702,
+        "model_calls": 26
+      },
+      "test_designer": {
+        "input_tokens": 2479,
+        "output_tokens": 1285,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 24633,
+        "output_tokens": 9508,
+        "model_calls": 4
+      }
+    },
+    "coder_attempts_completed": 4
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch behebt den gemeldeten W0511-Ausfall für `???:`, ohne die bisherige Wortgrenze für `YES` oder `--notes-rgx` zu ändern. Für den belegten Issue-Geltungsbereich ist keine konkrete Abweichung erkennbar.",
+    "review_checks": {
+      "issue_alignment": "`EncodingChecker.open()` wählt den rechten Abschluss pro literalem Tag. Für `???` akzeptiert der neue Lookahead einen Doppelpunkt, Leerraum oder das Kommentarende. `YES` behält `\\b`. Die Änderung bleibt auf die Musterbildung beschränkt; die beiden internen Reproduktionen melden die erwarteten Warnzeilen und Meldungstexte.",
+      "analyst_constraints": "Die Diagnose zur Wortgrenze und die Warnung vor Präfixtreffern sind zutreffend. Der vorgeschlagene gemeinsame Lookahead ist dagegen keine notwendige Anforderung: Die gezielte Änderung erhält `YES!` und lässt die Abschlusssemantik von `--notes-rgx` unverändert.",
+      "regression_risks": "Für die umgestellten Satzzeichen-Tags entfallen frühere Treffer unmittelbar vor Wortzeichen, etwa `???foo`; das entspricht der geforderten Präfixabgrenzung. Die Sonderbehandlung umfasst ASCII-Satzzeichen aus `string.punctuation` und Unicode-Zeichen der Kategorie `P*`, nicht sämtliche Unicode-Symbole. Das Issue verlangt keine weitergehende Symbolklassifikation, und die internen Tests decken sie nicht ab.",
+      "counterexample": "Bei `--notes=YES,???` und `# ????: kein Tag` passen nach dem Kommentarzeichen zwar drei Fragezeichen, aber das vierte erfüllt den Lookahead nicht. `# YES! weiterhin ein Tag` bleibt dagegen ein Treffer, weil zwischen `S` und `!` weiterhin eine Wortgrenze liegt. Beides folgt statisch aus den jeweiligen Alternativen.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der erste CLI-Test prüft exakt W0511, Zeilennummer und Meldungstext für beide Issue-Zeilen; auf der Baseline fehlt erwartungsgemäß nur `???`, der Kandidat liefert beide. Der zweite Test prüft dieselben Ausgabefelder bei gleichzeitigem `--notes-rgx`: Die Baseline meldet nur `NOTE42`, der Kandidat zusätzlich `???`. Das misst sowohl die Reparatur im kombinierten Zweig als auch den Erhalt dieses Regex-Treffers. Der dritte Test verlangt ausschließlich die Warnung für das eigenständige `YES:`; PASS/PASS belegt den Erhalt der Abgrenzung gegenüber `YESMAN` und `YES_foo`, nicht die Reparatur. Die Spaltenposition und weitere Trenner sind nicht Teil der Assertions. Keine offiziellen SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Ein mit `--notes` konfigurierter reiner Satzzeichen-Tag wie `???` löst vor einem Doppelpunkt W0511 aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:125–137` weist `???` den Lookahead `(?=[:\\s]|$)` zu; der erste CLI-Test meldet auf dem Kandidaten `W0511:2:???: no`.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein gemeinsam konfigurierter Wort-Tag wie `YES` wird weiterhin als W0511 gemeldet.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:125–137` belässt `YES` bei `\\b`; der erste CLI-Test bestätigt `W0511:1:YES: yes`.",
+          "critical": true
+        },
+        {
+          "requirement": "W0511 behält das bestehende Ausgabeformat und die Positionsermittlung.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `pylint/checkers/misc.py` verändert nur Imports und Musterbildung, nicht die Ausgabe. Die Reproduktion bestätigt Meldungs-ID, Zeile und Text; die Spalte wird nicht separat geprüft.",
+          "critical": false
+        },
+        {
+          "requirement": "Einträge aus `--notes` werden literal statt als Regex interpretiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:138` setzt jede literale Alternative weiterhin mit `re.escape(note)` zusammen.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Satzzeichen-Tag wird auch vor Leerraum und am Kommentarende erkannt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:137` enthält dafür ausdrücklich `\\s` und `$`; der Lookahead konsumiert den Trenner nicht.",
+          "critical": true
+        },
+        {
+          "requirement": "`YES` darf nicht als Präfix von `YESMAN` oder `YES_foo` zählen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:125–137` erhält für `YES` die Wortgrenze; der Invariantentest bestätigt beide Ausschlüsse.",
+          "critical": true
+        },
+        {
+          "requirement": "`???` darf nicht als Präfix von `???foo` oder `????:` zählen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Lookahead in `pylint/checkers/misc.py:137` weist sowohl `f` als auch das vierte `?` unmittelbar nach dem konfigurierten Tag zurück.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein aktives `--notes-rgx` bleibt eine eigenständige Regex-Alternative und verhindert den Treffer des literalen Satzzeichen-Tags nicht.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:138–143` hängt die gruppierte Regex mit ihrer bisherigen Wortgrenze als eigene Alternative an; der zweite CLI-Test bestätigt beide Treffer im Kandidaten.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Erkennung verlangt weiter einen `#`-Marker vor dem Tag und erlaubt danach optionalen Leerraum.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:143` kompiliert weiterhin mit dem unverankerten Präfix `#\\s*`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Suche bleibt auf Kommentartokens beschränkt und wird nicht am Tokenanfang verankert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der vollständige Diff in `pylint/checkers/misc.py` verändert `process_tokens()` nicht und fügt dem Muster in Zeile 143 keinen Anfangsanker hinzu. Die Tokenfilterung wurde nicht neu getestet.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Erkennung bleibt unabhängig von Groß- und Kleinschreibung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:143` kompiliert weiterhin mit `re.I`.",
+          "critical": false
+        },
+        {
+          "requirement": "Bereits mögliche Wort-Tag-Treffer vor anderen Satzzeichen wie `YES!` bleiben erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`pylint/checkers/misc.py:125–137` ändert den Abschluss nur für die ausgewählten Satzzeichen-Tags; `YES` behält `\\b`, das vor `!` greift.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "pylint/checkers/misc.py"
+      ],
+      "code_context_chars": 2453,
+      "code_context_sha256": "3edd00e7c96a91d6e54bc9bea34b0c7ab4d54ac3c6fded081deddab2468c03d0",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-8846caba6b2e3959",
+        "report_ids_in_prompt": [
+          "a1-8846caba6b2e3959"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 1925,
+        "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "satzzeichen_tag_vor_doppelpunkt",
+          "category": "reproduction",
+          "requirement": "Das Issue erwartet bei `--notes=YES,???` je eine W0511-Warnung für `# YES: yes` und `# ???: no`. Auf der Baseline fehlt die zweite Warnung, weil zwischen `?` und `:` keine Wortgrenze liegt.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-v1izguap/check.py\", line 16, in <module>\n    assert warnings == ['W0511:1:YES: yes', 'W0511:2:???: no'], (result.stdout, result.stderr)\nAssertionError: ('************* Module notes_example\\nW0511:1:YES: yes\\n', '')\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "satzzeichen_tag_mit_zusaetzlichem_regex",
+          "category": "reproduction",
+          "requirement": "Die Issue-Anforderung an ein literales Satzzeichen-Tag gilt auch bei aktivem `--notes-rgx`: Der Baseline-Code kombiniert beide Optionen als Alternativen. `???: literal` und der unabhängige Regex-Treffer `NOTE42: regex` sollen daher jeweils W0511 auslösen; auf der Baseline fehlt der literale Treffer.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-tx58dig7/check.py\", line 17, in <module>\n    assert warnings == ['W0511:1:???: literal', 'W0511:2:NOTE42: regex'], (result.stdout, result.stderr)\nAssertionError: ('************* Module notes_regex_example\\nW0511:2:NOTE42: regex\\n', '')\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "wort_tag_ist_kein_praefix",
+          "category": "invariant",
+          "requirement": "Die vorhandene rechte Tag-Abgrenzung verhindert Warnungen für `YESMAN:` und `YES_foo:`, wenn nur `YES` konfiguriert ist. Der eigenständige Tag `YES:` muss weiterhin W0511 auslösen.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:12412d9d1d7a06b8fa30dd0ff14ae67177fffee77d1e6ac277606fb7334837cf",
+      "generated_tests": [
+        {
+          "name": "satzzeichen_tag_vor_doppelpunkt",
+          "category": "reproduction",
+          "requirement": "Das Issue erwartet bei `--notes=YES,???` je eine W0511-Warnung für `# YES: yes` und `# ???: no`. Auf der Baseline fehlt die zweite Warnung, weil zwischen `?` und `:` keine Wortgrenze liegt.",
+          "sha256": "208626d26078368d2cb781af3476943a2aaffff2fdd409557ba63e7c7c8dc8c1",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as tmp:\n    path = os.path.join(tmp, 'notes_example.py')\n    with open(path, 'w', encoding='ascii') as source:\n        source.write('# YES: yes\\n# ???: no\\n')\n    result = subprocess.run(\n        [sys.executable, '-m', 'pylint', '--disable=all', '--enable=fixme',\n         '--notes=YES,???', '--msg-template={msg_id}:{line}:{msg}', path],\n        stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,\n    )\n    warnings = [line for line in result.stdout.splitlines() if line.startswith('W0511:')]\n    assert warnings == ['W0511:1:YES: yes', 'W0511:2:???: no'], (result.stdout, result.stderr)\n"
+        },
+        {
+          "name": "satzzeichen_tag_mit_zusaetzlichem_regex",
+          "category": "reproduction",
+          "requirement": "Die Issue-Anforderung an ein literales Satzzeichen-Tag gilt auch bei aktivem `--notes-rgx`: Der Baseline-Code kombiniert beide Optionen als Alternativen. `???: literal` und der unabhängige Regex-Treffer `NOTE42: regex` sollen daher jeweils W0511 auslösen; auf der Baseline fehlt der literale Treffer.",
+          "sha256": "46905044ba77585d684f8cba5246c818e169057e3f1d522055cbcde38741d281",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as tmp:\n    path = os.path.join(tmp, 'notes_regex_example.py')\n    with open(path, 'w', encoding='ascii') as source:\n        source.write('# ???: literal\\n# NOTE42: regex\\n')\n    result = subprocess.run(\n        [sys.executable, '-m', 'pylint', '--disable=all', '--enable=fixme',\n         '--notes=???', '--notes-rgx=NOTE[0-9]+',\n         '--msg-template={msg_id}:{line}:{msg}', path],\n        stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,\n    )\n    warnings = [line for line in result.stdout.splitlines() if line.startswith('W0511:')]\n    assert warnings == ['W0511:1:???: literal', 'W0511:2:NOTE42: regex'], (result.stdout, result.stderr)\n"
+        },
+        {
+          "name": "wort_tag_ist_kein_praefix",
+          "category": "invariant",
+          "requirement": "Die vorhandene rechte Tag-Abgrenzung verhindert Warnungen für `YESMAN:` und `YES_foo:`, wenn nur `YES` konfiguriert ist. Der eigenständige Tag `YES:` muss weiterhin W0511 auslösen.",
+          "sha256": "b60fd1fa6c2fcae40aa70ea7247015e7f0b685bea40fd210c627a40b52cd9aef",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\n\nwith tempfile.TemporaryDirectory() as tmp:\n    path = os.path.join(tmp, 'notes_prefix_example.py')\n    with open(path, 'w', encoding='ascii') as source:\n        source.write('# YESMAN: not a tag\\n# YES_foo: not a tag\\n# YES: standalone\\n')\n    result = subprocess.run(\n        [sys.executable, '-m', 'pylint', '--disable=all', '--enable=fixme',\n         '--notes=YES', '--msg-template={msg_id}:{line}:{msg}', path],\n        stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,\n    )\n    warnings = [line for line in result.stdout.splitlines() if line.startswith('W0511:')]\n    assert warnings == ['W0511:3:YES: standalone'], (result.stdout, result.stderr)\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der erste CLI-Test bildet das Issue direkt nach und prüft, dass beide konfigurierten Tags mit dem richtigen Warntext und der richtigen Zeilennummer gemeldet werden. Der zweite prüft denselben Fehler für den separaten Baseline-Zweig mit aktivem `--notes-rgx`. Der Invariantentest stellt sicher, dass längere Bezeichner nicht als Treffer für `YES` gelten. Die Tests legen nicht fest, welche weiteren Satzzeichen neben dem Doppelpunkt als Trenner akzeptiert werden müssen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "1f37ee2e9591b5d55c68d3426fc3ae13e285d97f46ee3e0769373a4dfaa11a2f",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T155105Z_c061ed92",
+    "official_report_path": "results/Archiv/pylint-dev__pylint-5859_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pylint-dev__pylint-5859_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/pylint/checkers/misc.py b/pylint/checkers/misc.py\nindex 69149e61a..9786b3bf8 100644\n--- a/pylint/checkers/misc.py\n+++ b/pylint/checkers/misc.py\n@@ -28,7 +28,9 @@\n \"\"\"Check source code is ascii only or has an encoding declaration (PEP 263).\"\"\"\n \n import re\n+import string\n import tokenize\n+import unicodedata\n from typing import TYPE_CHECKING, List, Optional\n \n from astroid import nodes\n@@ -119,13 +121,26 @@ class EncodingChecker(BaseChecker):\n     def open(self):\n         super().open()\n \n-        notes = \"|\".join(re.escape(note) for note in self.config.notes)\n+        note_patterns = []\n+        for note in self.config.notes:\n+            boundary = r\"\\b\"\n+            if (\n+                note\n+                and not re.match(r\"\\w\", note[-1])\n+                and all(\n+                    char in string.punctuation\n+                    or unicodedata.category(char).startswith(\"P\")\n+                    for char in note\n+                )\n+            ):\n+                # A word boundary cannot separate two non-word characters.\n+                boundary = r\"(?=[:\\s]|$)\"\n+            note_patterns.append(re.escape(note) + boundary)\n+        notes = \"|\".join(note_patterns) or r\"\\b\"\n         if self.config.notes_rgx:\n-            regex_string = rf\"#\\s*({notes}|{self.config.notes_rgx})\\b\"\n-        else:\n-            regex_string = rf\"#\\s*({notes})\\b\"\n+            notes = rf\"{notes}|(?:{self.config.notes_rgx})\\b\"\n \n-        self._fixme_pattern = re.compile(regex_string, re.I)\n+        self._fixme_pattern = re.compile(rf\"#\\s*({notes})\", re.I)\n \n     def _check_encoding(\n         self, lineno: int, line: bytes, file_encoding: str\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.552,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Bei identischem `:`-Trenner erzeugt `YES` eine W0511-Warnung, `???` dagegen nicht. Ohne Patch oder Ursachenbefund soll der Analyst die zuständige Matcher-Logik lokalisieren und prüfen, ob eine Wortgrenze nach dem Tag die Punktuationsvariante ausschließt. Dabei soll er klären, welche vorhandenen Abgrenzungen Teiltreffer verhindern und erhalten bleiben müssen.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 20.513,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `pylint/checkers/misc.py:119–128` hängt `EncodingChecker.open()` ein `\\b` an die gesamte Tag-Alternation, mit und ohne `notes-rgx`. Die Werte aus `--notes` werden bereits mit `re.escape()` maskiert; `???` wird also literal erkannt. Der Treffer scheitert erst danach: Zwischen `S` und `:` liegt eine Wortgrenze, zwischen `?` und `:` nicht, weil beide Nichtwortzeichen sind.\n\n**Zu erhaltende Abgrenzungen:** `#\\s*` verlangt einen `#`-Marker vor dem Tag und erlaubt Leerraum dazwischen. `EncodingChecker.process_tokens()` wendet das Muster nur auf Kommentartokens an, verwendet aber `.search()` — der Marker ist also nicht am Anfang verankert (`misc.py:155–163, 190–198`). Die rechte Abgrenzung darf nicht ersatzlos entfallen: `YES` darf etwa nicht als Präfix von `YESMAN` oder `YES_foo` zählen.\n\n**Reparaturplan:** In `EncodingChecker.open()` die rechte Wortgrenze in beiden Musterzweigen durch einen gemeinsamen, nicht konsumierenden Abschluss wie `(?=[:\\s]|$)` ersetzen. Damit zählen `YES:` und `???:` ebenso wie Tags vor Leerraum oder am Kommentarende; `YESMAN`, `???foo` und `????:` zählen nicht als Treffer für die konfigurierten Tags `YES` bzw. `???`. Literales Escaping, `notes-rgx` als Regex-Alternative, Groß-/Kleinschreibung und Warnungsausgabe bleiben unverändert.\n\n**Kompatibilitätsfrage:** Ein expliziter Trenner ist enger als das bisherige `\\b`: Zum Beispiel konnte `YES!` bisher matchen. Die Issue belegt `:` als erforderlichen Trenner, legt aber nicht fest, welche weiteren Satzzeichen weiterhin erlaubt sein sollen.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-8846caba6b2e3959",
+          "status": "complete",
+          "summary_chars": 1546
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 23.797,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-8846caba6b2e3959] lokalisiert den Fehler in EncodingChecker.open(): Das literale `???` ist korrekt maskiert, scheitert aber am abschließenden `\\b` vor `:`. Implementiere die Korrektur in beiden Musterzweigen und ergänze Regressionstests für W0511 bei `YES:` und `???:` sowie gegen Präfixtreffer wie `YESMAN`. Prüfe dabei den im Bericht genannten Kompatibilitätsfall `YES!`, damit die Korrektur nicht unbeabsichtigt bisher erkannte Tags ausschließt.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 42.705,
+        "agent": "coder",
+        "agent_message": "`pylint/checkers/misc.py`: Die Erkennung von W0511 akzeptiert jetzt `# ???: no`, wenn `???` in `--notes` steht. Die korrigierte Abgrenzung gilt auch bei gesetztem `--notes-rgx`.\n\n`YES:` und `YES!` bleiben gültig; `YESMAN` zählt weiterhin nicht als Treffer für `YES`. Ein Satzzeichen-Tag muss nun vor einem Doppelpunkt, Leerraum oder dem Kommentarende stehen. Dadurch zählt etwa `???foo` nicht als Treffer für `???`.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurden keine Regressionstests ergänzt oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 45.92,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue Patch ist noch ungeprüft. Er ergänzt einen Abschluss für Tags vor Doppelpunkt, Leerraum oder Kommentarende und erhält für wortendende Tags die bisherige Wortgrenze. Der Reviewer soll prüfen, dass das Issue-Beispiel für YES und ??? jeweils W0511 ausgibt, dass YESMAN und ???foo keine Fehlalarme auslösen und dass YES! sowie die Option notes-rgx weiterhin wie vorgesehen funktionieren.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 99.48,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt das gemeldete Beispiel, ändert aber in `pylint/checkers/misc.py:122–129` auch die Abgrenzung benutzerdefinierter `--notes-rgx`-Treffer. Mit `--notes=YES --notes-rgx='FIXME:'` wurde `# FIXME:cleanup` bisher gemeldet: Zwischen `:` und `c` liegt eine Wortgrenze. Jetzt scheitern beide Alternativen der Abschlussbedingung, und W0511 entfällt.\nKonkrete Korrektur: Wende in `EncodingChecker.open()` die neue Abschlussbedingung nur auf den gruppierten literalen `--notes`-Zweig an und behalte für den separat gruppierten `--notes-rgx`-Zweig das bisherige `\\b` bei, ohne die Nummerierung der Capturing Groups zu ändern.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 102.653,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review bestätigt die Korrektur für `???:`, belegt aber eine Regression: Mit `--notes-rgx='FIXME:'` wird `# FIXME:cleanup` nicht mehr gemeldet. In `EncodingChecker.open()` soll die neue Abschlussbedingung nur für literale `--notes`-Tags gelten; der Regex-Zweig soll das bisherige `\\b` und seine Capture-Gruppennummerierung behalten. Ergänze einen Regressionstest für beide Treffer bei gemeinsam gesetzten Optionen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 118.298,
+        "agent": "coder",
+        "agent_message": "In `pylint/checkers/misc.py` gilt die erweiterte Abschlussbedingung jetzt nur für literale `--notes`-Tags. Dadurch wird `# ???: no` als W0511 erkannt. Der separate `--notes-rgx`-Zweig behält seine bisherige Wortgrenze und die Nummerierung der Capture-Gruppen bei, sodass auch `# FIXME:cleanup` mit `--notes-rgx='FIXME:'` weiterhin erkannt wird.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest ergänzt. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 122.123,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 2 wurde noch nicht geprüft und adressiert den konkreten Einwand aus dem Review von Versuch 1: Die neue Abschlussbedingung gilt nur für literale Tags, während der separate `--notes-rgx`-Zweig weiterhin `\\b` verwendet. Der Reviewer soll unabhängig prüfen, dass `# FIXME:cleanup` mit `--notes-rgx='FIXME:'` wieder W0511 auslöst, die Nummerierung der Capture-Gruppen unverändert bleibt und `YES:` sowie `???:` weiterhin erkannt werden, ohne längere Tags wie `YESMAN` oder `????:` fälschlich zu melden.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 164.309,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt das gemeldete Beispiel, ändert aber auch das Verhalten gemischter literaler Tags. Bei `--notes=TODO!` und `# TODO!urgent` traf das bisherige `\\b` zwischen `!` und `u`. In `pylint/checkers/misc.py:125` scheitern nun beide Alternativen: Vor der Grenze steht kein Wortzeichen, und danach folgt weder Doppelpunkt noch Leerraum noch Kommentarende. Die bisherige W0511-Warnung entfällt für einen Tag außerhalb des Issue-Geltungsbereichs.\nKonkrete Korrektur: Wähle in `EncodingChecker.open()` den rechten Abschluss pro literalem `--notes`-Eintrag: Verwende für nichtleere reine Satzzeichen-Tags `(?=[:\\s]|$)`, behalte für alle übrigen literalen Tags das bisherige `\\b` bei und lasse den `notes-rgx`-Zweig unverändert.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 167.788,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review bestätigt beide erwarteten W0511-Meldungen, belegt aber eine Regression: Bei `--notes=TODO!` wird `# TODO!urgent` nicht mehr erkannt, weil `(?<=\\w)` die bisher gültige Wortgrenze zwischen `!` und `u` ausschließt. Wähle in `EncodingChecker.open()` den Abschluss pro maskiertem Literal: `(?=[:\\s]|$)` nur für nichtleere reine Satzzeichen-Tags, sonst weiterhin `\\b`. Behalte die bisherige Abgrenzung für `notes-rgx` bei und ergänze Regressionstests für das Issue-Beispiel und den gemischten Tag.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 12,
+        "elapsed_seconds": 210.674,
+        "agent": "coder",
+        "agent_message": "In `pylint/checkers/misc.py` verwendet `EncodingChecker.open()` für nichtleere `--notes`-Tags, die ausschließlich aus Satzzeichen bestehen, einen Abschluss vor Doppelpunkt, Leerraum oder Kommentarende. Dadurch wird `# ???: no` als W0511 erkannt. Gemischte Tags behalten die bisherige Wortgrenze, sodass `# TODO!urgent` mit `--notes=TODO!` weiterhin erkannt wird. Auch für `--notes-rgx` bleibt die Wortgrenze erhalten.\n\nEs wurden keine Tests hinzugefügt oder ausgeführt. Die abschließende Diff-Abfrage wurde vom Tool blockiert.",
+        "tools_called": [
+          "read_file",
+          "get_git_diff",
+          "replace_text",
+          "get_git_diff",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 3,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 13,
+        "elapsed_seconds": 214.081,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Das ablehnende Review bezog sich auf Coder-Versuch 2; der geänderte Patch aus Versuch 3 wurde noch nicht geprüft. Er wählt den Abschluss jetzt pro literalem Tag und behält für gemischte Tags wie `TODO!` die bisherige Wortgrenze bei. Prüfe unabhängig, ob `# TODO!urgent` wieder W0511 auslöst, beide Zeilen des Issue-Beispiels gemeldet werden und `notes-rgx` auch bei gleichzeitig konfigurierten literalen Tags unverändert funktioniert.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 14,
+        "elapsed_seconds": 252.382,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt das gemeldete Beispiel, entfernt aber einen bestehenden Treffer: Mit `--notes=___` meldete die Baseline für `# ___! Aufräumen` W0511, weil `_` ein Regex-Wortzeichen ist und `!` nicht. In `pylint/checkers/misc.py:125–133` wird `_` über `string.punctuation` als Satzzeichen eingestuft. Dadurch ersetzt der Patch die funktionierende Wortgrenze durch einen Lookahead, der `!` nicht akzeptiert.\nKonkrete Korrektur: Verwende in `pylint/checkers/misc.py:125–133` den neuen Lookahead nur für reine Satzzeichen-Tags, deren letztes Zeichen kein Regex-Wortzeichen (`\\w`) ist; behalte andernfalls `\\b` bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 3,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 15,
+        "elapsed_seconds": 255.553,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Versuch 3 behebt `???:`, verliert aber laut Review den bisherigen W0511-Treffer für `# ___! Aufräumen`: `_` zählt für `string.punctuation` als Satzzeichen, für Regex `\\w` jedoch als Wortzeichen. Beschränke den neuen Lookahead auf reine Satzzeichen-Tags, deren letztes Zeichen kein Regex-Wortzeichen ist, und behalte sonst `\\b` bei. Sichere beide Fälle mit Regressionstests ab.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 16,
+        "elapsed_seconds": 268.215,
+        "agent": "coder",
+        "agent_message": "In `pylint/checkers/misc.py` verwendet `--notes` den neuen Lookahead nur für reine Satzzeichen-Tags, die mit einem Regex-Nichtwortzeichen enden. Damit wird `# ???: no` als `W0511` erkannt. Tags wie `___` behalten dagegen die bisherige Wortgrenze `\\b`, sodass `# ___! Aufräumen` weiterhin erkannt wird.\n\nNur Produktionscode wurde geändert. Es wurden keine Tests hinzugefügt oder ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "get_git_diff",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 4,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 17,
+        "elapsed_seconds": 271.439,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Patchversuch 4 behebt den konkreten Ablehnungsgrund aus dem Review von Versuch 3: Endet ein Tag mit einem Regex-Wortzeichen wie `_`, bleibt `\\b` erhalten, sodass `___!` weiterhin erkannt werden sollte. Für `???` bleibt der Lookahead erhalten. Der geänderte Patch ist noch ungeprüft; der Reviewer soll beide Fälle sowie die Kombination mit `--notes-rgx` unabhängig testen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 18,
+        "elapsed_seconds": 312.716,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch behebt den gemeldeten W0511-Ausfall für `???:`, ohne die bisherige Wortgrenze für `YES` oder `--notes-rgx` zu ändern. Für den belegten Issue-Geltungsbereich ist keine konkrete Abweichung erkennbar.",
+        "patch_applicable": true,
+        "reviewed_iteration": 4,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 19,
+        "elapsed_seconds": 317.925,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat Patch 4 akzeptiert. Der CLI-Test reproduziert die erwarteten W0511-Meldungen für `YES: yes` und `???: no`; ein weiterer Test bestätigt, dass der literale Satzzeichen-Tag auch bei aktivem `--notes-rgx` erkannt wird. Die bisherige Wortgrenze für `YES` bleibt erhalten. Es gibt keinen konkreten Befund, der eine Überarbeitung erfordert.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8846caba6b2e3959",
+          "report_ids_in_prompt": [
+            "a1-8846caba6b2e3959"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 1925,
+          "text_sha256": "ce127e7c408d529eb541e62d76526ca29e5ac4eaab90c819baf58d21926191bf",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T15:51:04.980700+00:00"
+}

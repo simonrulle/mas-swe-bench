@@ -1,0 +1,766 @@
+{
+  "run_id": "20261128T172823Z_bf2bb185",
+  "timestamp_utc": "2026-11-28T17:28:23.801079+00:00",
+  "architecture": "supervisor",
+  "instance_id": "pytest-dev__pytest-9359",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "e2ee3144ed6e241dea8d96215fcdca18b3892551",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 149092,
+    "output_tokens": 18179,
+    "total_tokens": 167271,
+    "model_calls": 32,
+    "duration_seconds": 300.548,
+    "agent_duration_seconds": 2.206,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 2,
+    "supervisor_steps": 6,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1926,
+        "output_tokens": 116
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1679,
+        "output_tokens": 48
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2342,
+        "output_tokens": 82
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4274,
+        "output_tokens": 177
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5047,
+        "output_tokens": 198
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6638,
+        "output_tokens": 609
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2422,
+        "output_tokens": 142
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2614,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3471,
+        "output_tokens": 209
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3708,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3984,
+        "output_tokens": 65
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2670,
+        "output_tokens": 127
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3110,
+        "output_tokens": 2139
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 7470,
+        "output_tokens": 2571
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 9032,
+        "output_tokens": 2992
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 4015,
+        "output_tokens": 147
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2877,
+        "output_tokens": 70
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4049,
+        "output_tokens": 358
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5357,
+        "output_tokens": 774
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6149,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5706,
+        "output_tokens": 714
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5140,
+        "output_tokens": 67
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4443,
+        "output_tokens": 70
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4560,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4485,
+        "output_tokens": 94
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5625,
+        "output_tokens": 778
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5585,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5591,
+        "output_tokens": 133
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 4411,
+        "output_tokens": 148
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8196,
+        "output_tokens": 2715
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8327,
+        "output_tokens": 2395
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 4189,
+        "output_tokens": 126
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 4229,
+      "read_file": 32362,
+      "replace_text": 276,
+      "get_git_diff": 6151,
+      "apply_patch": 34
+    },
+    "tool_calls": 28,
+    "tool_calls_by_name": {
+      "search_code": 8,
+      "read_file": 12,
+      "replace_text": 4,
+      "get_git_diff": 3,
+      "apply_patch": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1
+    },
+    "patch_attempts": 5,
+    "failed_patch_attempts": 1,
+    "test_runs": 4,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 2,
+      "test_designer": 1,
+      "reviewer": 2
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 19633,
+        "output_tokens": 806,
+        "model_calls": 6
+      },
+      "analyst": {
+        "input_tokens": 19980,
+        "output_tokens": 1114,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 73344,
+        "output_tokens": 3447,
+        "model_calls": 16
+      },
+      "test_designer": {
+        "input_tokens": 3110,
+        "output_tokens": 2139,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 33025,
+        "output_tokens": 10673,
+        "model_calls": 4
+      }
+    },
+    "coder_attempts_completed": 2
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch setzt die exklusive Grenze des Fehlerausschnitts vor das erste `@` der nachfolgenden dekorierten Definition. Ein interner Reproduktionstest belegt diese Verbesserung für eine mehrzeilige Assertion vor zwei Dekoratoren. Der Test des exakten Issue-Beispiels scheitert auf beiden Ständen bereits an einer Prüfung des Erklärungstexts und erreicht die Prüfung auf die überzählige Dekoratorzeile nicht. Das ist kein Beleg für einen fortbestehenden Fehler bei der Ausschnittsgrenze.",
+    "review_checks": {
+      "issue_alignment": "Der Diff korrigiert die AST-basierte Quelltextgrenze in `src/_pytest/_code/source.py`, statt den Traceback pauschal nach der markierten Zeile abzuschneiden. Er ändert weder die Assertion-Umschreibung noch den Formatter. Die exakte Ausgabe des Issue-Beispiels unter Python 3.9.6 bleibt durch den vorliegenden Bericht nicht verifiziert.",
+      "analyst_constraints": "Der Patch behandelt alle drei genannten Knotentypen, wahrt die nullbasierte Indizierung und lässt undekorierte Definitionen unverändert. Er berücksichtigt zusätzlich den Fall, dass die AST-Zeile des Dekoratorausdrucks unterhalb des öffnenden `@` liegt. Die Referenz in `src/_pytest/assertion/rewrite.py:712–717` stützt die Wahl des ersten Dekorators, belegt aber für sich genommen weder dessen physische Startzeile noch die konkrete Ausgabe unter Python 3.9.",
+      "regression_risks": "Die zusätzliche Tokenisierung läuft einmal pro Bereichsberechnung mit dekorierten Definitionen und erfasst dabei den gesamten `Source`. Der sichtbare Aufrufer wurde an die neue Hilfsfunktionssignatur angepasst; weitere Aufrufer und die Laufzeitwirkung sind im Ausschnitt nicht überprüfbar. Der interne Invariantentest zeigt keine Ausgaberegression für die getestete undekorierte Definition.",
+      "counterexample": "Gedanklicher Randfall auf Python 3.9: Eine mehrzeilige Assertion enthält innerhalb von Klammern einen Matrixoperator `@` am Anfang einer physischen Fortsetzungszeile; danach folgt eine Klasse mit einem Dekorator der Form `@(\\n    deco\\n)`. Innerhalb der Assertion setzt `NL` den Zustand nicht auf Zeilenanfang zurück, daher wird der Matrixoperator nicht als Dekorator erfasst. Nach dem abschließenden `NEWLINE` wird das echte `@` erfasst. Auch wenn der AST den Namen `deco` erst auf der Folgezeile verortet, wählt die Suche die Zeile des öffnenden `@` als Grenze.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved` für den gestapelten Fall; `not_verified` für das exakte Issue-Beispiel. Im ersten Test wurden Exitcode und Markierung der ersten Assertion auf beiden Ständen geprüft. Beide Läufe scheiterten danach an der Forderung nach einer `E`-Zeile mit dem exakten Teilstring `assert 1 == 75`. Dieser Teilstring steht zwar im Issue-Transkript, ist aber keine notwendige Vorbedingung, um das Überlaufen des Quelltextausschnitts zu messen. Die gekürzten Ausgaben zeigen weder den tatsächlichen Erklärungstext noch, ob `@t` enthalten war. Das FAIL/FAIL rechtfertigt deshalb keine Revision. Im zweiten Test war die vollständige mehrzeilige Assertion bereits auf der Baseline sichtbar; erst die für den Bug entscheidende Abwesenheitsprüfung auf `@first` und `@second` scheiterte. Auf dem Patch bestanden beide Prüfungen. Im dritten Test belegt PASS/PASS nur, dass die vollständige Assertion vor der undekorierten Definition sichtbar und `def inner():` ausgeblendet bleibt; es belegt keine Reparatur. Es liegen keine offiziellen Testergebnisse vor.",
+      "requirement_checks": [
+        {
+          "requirement": "Die Dekoratorzeile der auf die fehlgeschlagene Assertion folgenden inneren Funktion darf nicht im Fehlerausschnitt erscheinen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/_code/source.py:146–212`: Die Grenzberechnung verwendet für die dekorierte Definition die Zeile des ersten öffnenden `@` statt der `def`-Zeile. Der gestapelte Reproduktionstest bestätigt die Wirkung für denselben Grenzmechanismus.",
+          "critical": true
+        },
+        {
+          "requirement": "Die erste fehlgeschlagene Assertion bleibt als Fehlerstelle markiert.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "Im ersten internen Test erreichten beide Läufe die nachgelagerte Prüfung des Erklärungstexts; die davor liegende Prüfung der mit `>` markierten exakten Quelltextzeile war erfolgreich.",
+          "critical": true
+        },
+        {
+          "requirement": "Der Fehlerbericht behält die Assertion-Erklärung bei; das Issue zeigt sie als `assert 1 == 75`.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "Der Diff ändert die Quelltextgrenze, nicht die Assertion-Umschreibung. Der exakte Teilstring in einer `E`-Zeile wurde auf beiden Ständen nicht gefunden; wegen der gekürzten Ausgabe lässt sich nicht feststellen, welche Erklärung tatsächlich erschien.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Korrektur darf eine mehrzeilige Assertion nicht nach der markierten Zeile abschneiden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`src/_pytest/_code/source.py:212–225` verwendet weiter die berechnete Statement-Grenze und die vorhandene Endkorrektur. Der zweite interne Test bestätigt die zusammenhängende Assertion einschließlich ihrer schließenden Klammer auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei gestapelten Dekoratoren muss die Grenze vor dem ersten Dekorator liegen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `src/_pytest/_code/source.py`, Hunk ab Zeile 143, nutzt `x.decorator_list[0]` zur Zuordnung des öffnenden `@`. Im zweiten internen Test sind auf dem Patch weder `@first` noch `@second` im Bericht sichtbar.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Decorator-Grenze gilt für `FunctionDef`, `AsyncFunctionDef` und `ClassDef`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `src/_pytest/_code/source.py`, Hunk ab Zeile 143, führt alle drei Typen ausdrücklich im selben Zweig. Der vorliegende Verhaltenstest deckt davon nur `FunctionDef` ab.",
+          "critical": false
+        },
+        {
+          "requirement": "AST-Zeilennummern bleiben bei der Verwendung als Slice-Grenzen korrekt nullbasiert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff in `src/_pytest/_code/source.py`, Hunk ab Zeile 143, speichert sowohl normale Statement-Zeilen als auch ermittelte `@`-Zeilen über `values.append(start_lineno - 1)`.",
+          "critical": true
+        },
+        {
+          "requirement": "Undekorierte Definitionen behalten ihre bisherige Statement-Grenze.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Ohne `decorator_list` bleibt im Diff `start_lineno = x.lineno`; der dritte interne Test bestätigt für die getestete undekorierte Funktion unveränderte Ausgabegrenzen.",
+          "critical": false
+        },
+        {
+          "requirement": "Traceback-Formatter und öffentlicher Rückgabevertrag der Bereichsberechnung bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff ändert weder `src/_pytest/_code/code.py` noch die Signatur oder den Rückgabetyp von `getstatementrange_ast()` in `src/_pytest/_code/source.py:198–203`. Nur der interne Aufruf in Zeile 212 erhält zusätzlich `source`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Korrektur soll den bereits korrekten Ausschnitt auf älteren Python-Versionen nicht verschlechtern.",
+          "source": "issue",
+          "status": "unclear",
+          "evidence": "Für eine Definition, deren AST-Zeile bereits auf das erste `@` zeigt, ergibt die neue Berechnung dieselbe Grenze. Der Bericht nennt jedoch keine Ausführung unter Python 3.7.10 und belegt die Kompatibilität dort nicht zur Laufzeit.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/_code/source.py",
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "code_context_chars": 3689,
+      "code_context_sha256": "6622306c9f27ac7a9f8ce8beba9e0ce5d24db4821a48bdcdc1644f362435445d",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_still_fails",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-23c21a6b3e468b4d",
+        "report_ids_in_prompt": [
+          "a1-23c21a6b3e468b4d"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2060,
+        "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "reproduction_unresolved",
+      "evidence_level": "reproduction_still_fails",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Fehlerbericht ohne nachfolgenden Dekorator",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben, muss pytest die erste Assertion als Fehlerstelle markieren und `assert 1 == 75` ausgeben, ohne die nachfolgende Dekoratorzeile der inneren Funktion anzuzeigen.",
+          "baseline": "failed",
+          "candidate": "failed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-_bggkic_/check.py\", line 57, in <module>\n    assert any(line.strip().startswith('E') and 'assert 1 == 75' in line\nAssertionError: F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_right_statement _____________________________\n\nfoo = 1\n\n    ",
+          "candidate_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-_wls5i5q/check.py\", line 57, in <module>\n    assert any(line.strip().startswith('E') and 'assert 1 == 75' in line\nAssertionError: F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_right_statement _____________________________\n\nfoo = 1\n\n    ",
+          "comparison": "unresolved"
+        },
+        {
+          "name": "Mehrzeilige Assertion vor zwei Dekoratoren",
+          "category": "reproduction",
+          "requirement": "Der Fehlerausschnitt muss die gesamte mehrzeilige Assertion bis zur schließenden Klammer zeigen und vor dem ersten Dekorator des nächsten Statements enden. Keiner der beiden Dekoratoren gehört zum Fehlerausschnitt.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-i3j_qjnf/check.py\", line 51, in <module>\n    assert '@first' not in lines and '@second' not in lines, output\nAssertionError: F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_multiline ________________________________\n\n    def test_multi",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Mehrzeilige Assertion vor undekorierter Definition",
+          "category": "invariant",
+          "requirement": "Auch ohne Dekoratoren endet der Fehlerausschnitt an der nächsten Definition, nicht mitten in der fehlgeschlagenen Assertion. Die Fortsetzungszeilen und die schließende Klammer bleiben sichtbar; die nachfolgende Definition bleibt unsichtbar.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:2e02a2ef0319324258f44b86e78e1a6a3da4ecc939449dc35b025ce8c6629c39",
+      "generated_tests": [
+        {
+          "name": "Fehlerbericht ohne nachfolgenden Dekorator",
+          "category": "reproduction",
+          "requirement": "Wie im Issue beschrieben, muss pytest die erste Assertion als Fehlerstelle markieren und `assert 1 == 75` ausgeben, ohne die nachfolgende Dekoratorzeile der inneren Funktion anzuzeigen.",
+          "sha256": "d097e22900ad220964a42db56c12165b8ac25e634ea72a7f02e698e0f8bd4d78",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nimport pytest\n\nsource = '''from pytest import fixture\n\n\ndef t(foo):\n    return foo\n\n\n@fixture\ndef foo():\n    return 1\n\n\ndef test_right_statement(foo):\n    assert foo == (3 + 2) * (6 + 9)\n\n    @t\n    def inner():\n        return 2\n\n    assert 2 == inner\n\n\n@t\ndef outer():\n    return 2\n'''\nenv = os.environ.copy()\nfor key in ('PYTEST_ADDOPTS', 'PYTEST_PLUGINS'):\n    env.pop(key, None)\nenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\nenv['PYTHONDONTWRITEBYTECODE'] = '1'\nenv['PYTHONPATH'] = str(Path(pytest.__file__).resolve().parent.parent)\nwith tempfile.TemporaryDirectory() as directory:\n    root = Path(directory)\n    (root / 'pytest.ini').write_text('[pytest]\\n', encoding='ascii')\n    (root / 'test_statement.py').write_text(source, encoding='ascii')\n    result = subprocess.run(\n        [sys.executable, '-m', 'pytest', '-c', 'pytest.ini', '-p', 'no:cacheprovider',\n         '--tb=long', '--color=no', '-q', 'test_statement.py'],\n        cwd=directory, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,\n        universal_newlines=True,\n    )\n\noutput = result.stdout\nassert result.returncode == 1, output\nmarked = [line.lstrip()[1:].strip() for line in output.splitlines()\n          if line.lstrip().startswith('>')]\nassert 'assert foo == (3 + 2) * (6 + 9)' in marked, output\nassert any(line.strip().startswith('E') and 'assert 1 == 75' in line\n           for line in output.splitlines()), output\nassert '@t' not in [line.strip() for line in output.splitlines()], output"
+        },
+        {
+          "name": "Mehrzeilige Assertion vor zwei Dekoratoren",
+          "category": "reproduction",
+          "requirement": "Der Fehlerausschnitt muss die gesamte mehrzeilige Assertion bis zur schließenden Klammer zeigen und vor dem ersten Dekorator des nächsten Statements enden. Keiner der beiden Dekoratoren gehört zum Fehlerausschnitt.",
+          "sha256": "c10a0de84f59becdbfb06e5bf52fbb9ec5807a7e659619ae4c953311edd0e5b6",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nimport pytest\n\nsource = '''def first(obj):\n    return obj\n\n\ndef second(obj):\n    return obj\n\n\ndef test_multiline():\n    actual = 1\n    assert actual == (\n        20\n        + 22\n    )\n\n    @first\n    @second\n    def inner():\n        return 42\n'''\nenv = os.environ.copy()\nfor key in ('PYTEST_ADDOPTS', 'PYTEST_PLUGINS'):\n    env.pop(key, None)\nenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\nenv['PYTHONDONTWRITEBYTECODE'] = '1'\nenv['PYTHONPATH'] = str(Path(pytest.__file__).resolve().parent.parent)\nwith tempfile.TemporaryDirectory() as directory:\n    root = Path(directory)\n    (root / 'pytest.ini').write_text('[pytest]\\n', encoding='ascii')\n    (root / 'test_statement.py').write_text(source, encoding='ascii')\n    result = subprocess.run(\n        [sys.executable, '-m', 'pytest', '-c', 'pytest.ini', '-p', 'no:cacheprovider',\n         '--tb=long', '--color=no', '-q', 'test_statement.py'],\n        cwd=directory, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,\n        universal_newlines=True,\n    )\n\noutput = result.stdout\nassert result.returncode == 1, output\nlines = [line.lstrip().lstrip('>').strip() for line in output.splitlines()]\nexpected = ['assert actual == (', '20', '+ 22', ')']\nassert any(lines[i:i + len(expected)] == expected for i in range(len(lines))), output\nassert '@first' not in lines and '@second' not in lines, output"
+        },
+        {
+          "name": "Mehrzeilige Assertion vor undekorierter Definition",
+          "category": "invariant",
+          "requirement": "Auch ohne Dekoratoren endet der Fehlerausschnitt an der nächsten Definition, nicht mitten in der fehlgeschlagenen Assertion. Die Fortsetzungszeilen und die schließende Klammer bleiben sichtbar; die nachfolgende Definition bleibt unsichtbar.",
+          "sha256": "c33bfaf87f7d26b26742a7b1ec2d797de04fd1ef3cadad54317d883e67849d1c",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nimport pytest\n\nsource = '''def test_multiline():\n    actual = 1\n    assert actual == (\n        10\n        + 11\n    )\n\n    def inner():\n        return 21\n'''\nenv = os.environ.copy()\nfor key in ('PYTEST_ADDOPTS', 'PYTEST_PLUGINS'):\n    env.pop(key, None)\nenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\nenv['PYTHONDONTWRITEBYTECODE'] = '1'\nenv['PYTHONPATH'] = str(Path(pytest.__file__).resolve().parent.parent)\nwith tempfile.TemporaryDirectory() as directory:\n    root = Path(directory)\n    (root / 'pytest.ini').write_text('[pytest]\\n', encoding='ascii')\n    (root / 'test_statement.py').write_text(source, encoding='ascii')\n    result = subprocess.run(\n        [sys.executable, '-m', 'pytest', '-c', 'pytest.ini', '-p', 'no:cacheprovider',\n         '--tb=long', '--color=no', '-q', 'test_statement.py'],\n        cwd=directory, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,\n        universal_newlines=True,\n    )\n\noutput = result.stdout\nassert result.returncode == 1, output\nlines = [line.lstrip().lstrip('>').strip() for line in output.splitlines()]\nexpected = ['assert actual == (', '10', '+ 11', ')']\nassert any(lines[i:i + len(expected)] == expected for i in range(len(lines))), output\nassert 'def inner():' not in lines, output"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 1,
+      "test_plan_rationale": "Die Tests prüfen den sichtbaren Fehlerbericht über die pytest-CLI, ohne die interne AST-Berechnung vorzuschreiben. Der erste Fall bildet das gemeldete Beispiel nach. Der zweite prüft, dass bei mehreren nachfolgenden Dekoratoren keiner im Bericht erscheint, die mehrzeilige Assertion aber vollständig sichtbar bleibt. Der dritte sichert die Ausgabe vor einer undekorierten Definition. Die Reproduktionen sind für betroffene Laufzeiten wie Python 3.9 vorgesehen; auf älteren Laufzeiten kann die unveränderte Baseline das erwartete Verhalten bereits zeigen.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "4ecb4b433b57d2b16a49a28e6dec7df49af58d83fe8740094e8571bf755747d0",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "reproduction_unresolved",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T173325Z_c7c0ada3",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-9359_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-9359_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/src/_pytest/_code/source.py b/src/_pytest/_code/source.py\nindex 6f54057c0..d9e7309fe 100644\n--- a/src/_pytest/_code/source.py\n+++ b/src/_pytest/_code/source.py\n@@ -143,13 +143,43 @@ def deindent(lines: Iterable[str]) -> List[str]:\n     return textwrap.dedent(\"\\n\".join(lines)).splitlines()\n \n \n-def get_statement_startend2(lineno: int, node: ast.AST) -> Tuple[int, Optional[int]]:\n+def _decorator_start_lines(source: Source) -> Iterator[int]:\n+    lines = (line + \"\\n\" for line in source.lines)\n+    at_start = True\n+    for tok in tokenize.generate_tokens(lambda: next(lines, \"\")):\n+        if tok.type == tokenize.NEWLINE:\n+            at_start = True\n+        elif tok.type not in (\n+            tokenize.NL,\n+            tokenize.COMMENT,\n+            tokenize.INDENT,\n+            tokenize.DEDENT,\n+        ):\n+            # Only an @ at the start of a logical line begins a decorator.\n+            if at_start and tok.type == tokenize.OP and tok.string == \"@\":\n+                yield tok.start[0]\n+            at_start = False\n+\n+\n+def get_statement_startend2(\n+    lineno: int, node: ast.AST, source: Source\n+) -> Tuple[int, Optional[int]]:\n     # Flatten all statements and except handlers into one lineno-list.\n     # AST's line numbers start indexing at 1.\n     values: List[int] = []\n+    decorator_lines: Optional[List[int]] = None\n     for x in ast.walk(node):\n         if isinstance(x, (ast.stmt, ast.ExceptHandler)):\n-            values.append(x.lineno - 1)\n+            start_lineno = x.lineno\n+            if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\n+                if x.decorator_list:\n+                    # The decorator expression may start below its opening @.\n+                    if decorator_lines is None:\n+                        decorator_lines = list(_decorator_start_lines(source))\n+                    index = bisect_right(decorator_lines, x.decorator_list[0].lineno)\n+                    if index:\n+                        start_lineno = decorator_lines[index - 1]\n+            values.append(start_lineno - 1)\n             for name in (\"finalbody\", \"orelse\"):\n                 val: Optional[List[ast.stmt]] = getattr(x, name, None)\n                 if val:\n@@ -179,7 +209,7 @@ def getstatementrange_ast(\n             warnings.simplefilter(\"ignore\")\n             astnode = ast.parse(content, \"source\", \"exec\")\n \n-    start, end = get_statement_startend2(lineno, astnode)\n+    start, end = get_statement_startend2(lineno, astnode, source)\n     # We need to correct the end:\n     # - ast-parsing strips comments\n     # - there might be empty lines\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.963,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Im Python-3.9-Traceback reicht der Quellausschnitt der fehlgeschlagenen Assertion bis zur separaten Zeile `@t` der inneren Funktion; unter Python 3.7 endet er an der Assertion. Da noch keine Ursachenanalyse vorliegt, soll der Analyst die Berechnung des Statement-Endes im Traceback verfolgen und klären, welche AST-Zeilennummern zur falschen Grenze führen und wie sich mehrzeilige Assertions weiterhin vollständig anzeigen lassen.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 28.225,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** pytest markiert die richtige Fehlerzeile, berechnet aber das Ende des Quellausschnitts zu spät. In `src/_pytest/_code/source.py:146–165` sammelt `get_statement_startend2()` die `lineno`-Werte der AST-Statements und verwendet den nächsten Eintrag als exklusive Slice-Grenze. Zeigt `FunctionDef.lineno` auf `def inner` statt auf `@t`, fehlt die Dekoratorzeile in dieser Liste: Der Slice schließt `def inner` aus, enthält aber noch `@t`. Die Nachbearbeitung in `getstatementrange_ast()` entfernt am Ende Leer- und Kommentarzeilen, nicht aber die stehen gebliebene Dekoratorzeile. Das erklärt den gemeldeten Unterschied zwischen Python 3.7 und 3.9; die AST-Werte wurden hier nicht zur Laufzeit geprüft.\n\n**Reparatur:** In `get_statement_startend2()` für dekorierte `FunctionDef`-, `AsyncFunctionDef`- und `ClassDef`-Knoten die früheste Zeile aus der Definition und ihrem ersten Dekorator als Statement-Anfang verwenden. Die Umrechnung auf den nullbasierten Index bleibt unverändert. `src/_pytest/assertion/rewrite.py:712–717` verwendet für dekorierte Funktionen bereits ausdrücklich die Zeile des ersten Dekorators. In `src/_pytest/_code/code.py` ist keine Änderung nötig: `TracebackEntry.getsource()` übernimmt die berechnete Endgrenze, und der Formatter gibt die enthaltenen Zeilen aus.\n\n**Wichtige Randfälle:** Den Ausschnitt nicht pauschal bei `self.lineno + 1` abschneiden. Bei einer mehrzeiligen Assertion müssen auch Fortsetzungszeilen und die schließende Klammer sichtbar bleiben; die nächste Statement-Grenze liegt nun vor dem ersten `@`. Bei gestapelten Dekoratoren darf keiner in den Ausschnitt geraten. Undekorierte Definitionen behalten ihre bisherige Grenze.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-23c21a6b3e468b4d",
+          "status": "complete",
+          "summary_chars": 1681
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 31.907,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-23c21a6b3e468b4d] lokalisiert den Fehler in get_statement_startend2(): Wenn der AST die Definitionszeile statt der Dekoratorzeile als Statement-Anfang liefert, endet der Quellausschnitt erst nach @t. Es gibt noch keinen Patch. Der Coder soll die Grenze bei dekorierten Funktionen, asynchronen Funktionen und Klassen auf die früheste Zeile von Definition und erstem Dekorator setzen und mit einem Regressionstest absichern, dass gestapelte Dekoratoren nicht erscheinen und mehrzeilige Assertions vollständig sichtbar bleiben.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 43.534,
+        "agent": "coder",
+        "agent_message": "Fixed `src/_pytest/_code/source.py` so traceback excerpts stop before the first decorator of a following function, async function, or class. This keeps stacked decorators out of the failure output without truncating multiline assertions. Undecorated definitions retain their existing behavior.\n\nNo tests were added or run.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 46.353,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, noch ungeprüfte Patch setzt den Befund aus [a1-23c21a6b3e468b4d] um: Bei dekorierten Funktionen, asynchronen Funktionen und Klassen beginnt die nächste Statement-Grenze spätestens am ersten Dekorator. Prüfe unabhängig, ob im gemeldeten Python-3.9-Fall die zusätzliche `@t`-Zeile entfällt, mehrzeilige Assertions vollständig bleiben und gestapelte Dekoratoren sowie undekorierte Definitionen korrekt behandelt werden.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 151.034,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch korrigiert die Grenze für einzeilige Dekoratoren wie `@t`, verwechselt aber bei mehrzeiligen Dekoratoren den Beginn des Ausdrucks mit dem Beginn des Dekorators. Bei `@(` auf Zeile 10, `deco` auf Zeile 11, `)` auf Zeile 12 und `def` auf Zeile 13 liefert `src/_pytest/_code/source.py:156–157` die Zeile von `deco` als exklusive Grenze. Damit enthält der Slice an Zeile 201 noch `@(`, aber nicht dessen schließende Klammer. Die Tokenisierung dieses Slices endet mit `TokenError`; der sichtbare Handler an Zeile 205 korrigiert diesen Fehler nicht. Der abgeschnittene Funktionsrest lässt offen, wie sich das letztlich im Fehlerbericht äußert. Die falsche Grenze und der unvollständige Tokenisierungsinput sind dennoch konkret belegt.\nKonkrete Korrektur: Ermittle in `src/_pytest/_code/source.py` für dekorierte Definitionen die physische Zeile des einleitenden `@` des ersten Dekorators aus den Tokens der vollständigen Quelle und verwende sie statt `decorator_list[0].lineno` für die Statement-Grenze.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 154.294,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt einen konkreten Fehler im Patch: Bei einem mehrzeiligen Dekorator mit `@(` auf einer eigenen Zeile zeigt `decorator_list[0].lineno` erst auf die Folgezeile. Dadurch bleibt `@(` im Ausschnitt der vorherigen Assertion und die Tokenisierung scheitert mit `TokenError`. Der Coder soll die physische Zeile des ersten Dekorator-`@` anhand der Tokens der vollständigen Quelle bestimmen und einen Regressionstest ergänzen, der prüft, dass der Dekorator fehlt, die mehrzeilige Assertion aber vollständig sichtbar bleibt.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 217.421,
+        "agent": "coder",
+        "agent_message": "`src/_pytest/_code/source.py` now uses the physical line of the first decorator’s `@` as the statement boundary. This keeps the decorator out of the preceding assertion’s traceback excerpt, even when `@(` is on its own line, while preserving the full multiline assertion.\n\nI checked the complete diff. No tests were added or run because this change was restricted to production code.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "read_file",
+          "search_code",
+          "get_git_diff",
+          "read_file",
+          "search_code",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 220.661,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Coder-Versuch 2 ändert den zuletzt geprüften Patch gezielt: Die Statement-Grenze wird jetzt anhand des einleitenden `@`-Tokens in der vollständigen Quelle bestimmt, statt anhand der möglicherweise späteren AST-Zeile des Dekoratorausdrucks. Prüfe unabhängig, ob bei `@(` mit dem Ausdruck auf der Folgezeile kein Dekoratorfragment im Fehlerausschnitt bleibt, ob die Zuordnung bei gestapelten Dekoratoren stimmt und ob das gemeldete `@t`-Beispiel sowie mehrzeilige Assertions weiterhin korrekt ausgegeben werden.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 297.079,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch setzt die exklusive Grenze des Fehlerausschnitts vor das erste `@` der nachfolgenden dekorierten Definition. Ein interner Reproduktionstest belegt diese Verbesserung für eine mehrzeilige Assertion vor zwei Dekoratoren. Der Test des exakten Issue-Beispiels scheitert auf beiden Ständen bereits an einer Prüfung des Erklärungstexts und erreicht die Prüfung auf die überzählige Dekoratorzeile nicht. Das ist kein Beleg für einen fortbestehenden Fehler bei der Ausschnittsgrenze.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "reproduction_unresolved",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_still_fails",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 300.547,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Ein Verhaltenstest bestätigt, dass die mehrzeilige Assertion einschließlich ihrer schließenden Klammer sichtbar bleibt und beide nachfolgenden Dekoratorzeilen fehlen. Im exakten Issue-Beispiel blieb die richtige Assertion markiert; die Prüfung des Erklärungstexts scheiterte sowohl vor als auch nach dem Patch und belegt daher keine Regression.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-23c21a6b3e468b4d",
+          "report_ids_in_prompt": [
+            "a1-23c21a6b3e468b4d"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2060,
+          "text_sha256": "cb8b6417c0dfa464bbd6f9bcceb03a40a8d9e7c1cab36e90768217e8338f0aab",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:33:25.098234+00:00"
+}

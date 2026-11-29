@@ -1,0 +1,458 @@
+{
+  "run_id": "20261128T170514Z_39231921",
+  "timestamp_utc": "2026-11-28T17:05:14.264755+00:00",
+  "architecture": "cyclic",
+  "instance_id": "pytest-dev__pytest-5495",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "pytest-dev/pytest",
+  "base_commit": "1aefb24b37c30fba8fd79a744829ca16e252f340",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 39029,
+    "output_tokens": 6592,
+    "total_tokens": 45621,
+    "model_calls": 13,
+    "duration_seconds": 114.434,
+    "agent_duration_seconds": 0.938,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 908,
+        "output_tokens": 24
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 945,
+        "output_tokens": 53
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1205,
+        "output_tokens": 82
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2962,
+        "output_tokens": 108
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3692,
+        "output_tokens": 550
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1789,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2488,
+        "output_tokens": 35
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3386,
+        "output_tokens": 286
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3700,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3311,
+        "output_tokens": 93
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2356,
+        "output_tokens": 1170
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5396,
+        "output_tokens": 2393
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6891,
+        "output_tokens": 1748
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 698,
+      "read_file": 13240,
+      "replace_text": 71,
+      "get_git_diff": 1094
+    },
+    "tool_calls": 10,
+    "tool_calls_by_name": {
+      "search_code": 3,
+      "read_file": 5,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 0,
+    "failed_tool_calls_by_name": {},
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 9712,
+        "output_tokens": 817,
+        "model_calls": 5
+      },
+      "coder": {
+        "input_tokens": 14674,
+        "output_tokens": 464,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2356,
+        "output_tokens": 1170,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 12287,
+        "output_tokens": 4141,
+        "model_calls": 2
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch entfernt die irreführende Ordinalzahl bei reinen Längenunterschieden zwischen Bytefolgen und zeigt Positionsunterschiede als Byte-Literale an. Die Nachlese bestätigt, dass auch eine leere Sequenz-Erklärung um die Iterable-Details ergänzt wird. Kein konkreter Revisionsgrund ist belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert nur die Diagnose für zwei `bytes`-Operanden im Sequenzvergleich. Das Issue verlangt keine bestimmte Ersatzmeldung; den Zusatzhinweis wegzulassen behebt daher die gemeldete Verwechslung, solange die Byte-Operanden sichtbar bleiben.",
+      "analyst_constraints": "Die Warnung zum frühen Return ist ausgeräumt: `assertrepr_compare()` prüft `explanation is not None`, nicht den Wahrheitswert der Liste. Der Positionsvergleich verwendet Ein-Byte-Slices ohne Dekodierung. Gemischte Vergleiche und reine `bytearray`-Vergleiche nehmen den neuen Zweig nicht.",
+      "regression_risks": "Für Nicht-Bytes bleibt die Längenlogik unverändert. Bei einem Positionsunterschied verwendet die Formatierung nun die lokal gespeicherten Indexwerte; die Anzahl der Indexzugriffe bleibt für diesen Zweig gleich. Bei `bytes`-Unterklassen mit überschriebenem Slicing kann sich die Darstellung anders verhalten als bei gewöhnlichen `bytes`; dieser Fall ist nicht getestet.",
+      "counterexample": "Gedanklicher Randfall: `b'\\xff\\x00' == b'\\xff'` hat links ein zusätzliches Byte und einen gemeinsamen, nicht druckbaren Präfix. Die Schleife prüft nur Index 0, findet dort keinen Unterschied und liefert `[]`, ohne `0` als zusätzliches Element zu melden. Zeilen 142–145 ergänzen anschließend trotzdem das Iterable-Ergebnis.",
+      "test_evidence_assessment": "reproduction_improved: Der interne Reproduktionstest fordert Exitcode 1 und beide Byte-Operandenpaare in den AssertionError-Zeilen. Seine Regex verwirft `52` und `49` in den vorhandenen Formulierungen für zusätzliche Elemente; die gezeigte Baseline-Zeile mit `first extra item: 52` trifft dieses Muster. Das gemeldete FAIL/PASS stützt die Reparatur für die beiden Issue-Beispiele. Der Listentest verlangt dagegen ausdrücklich `Right contains one more item: 52`, weil 52 dort der tatsächliche Elementwert ist. Sein PASS/PASS belegt nur diese Invariante. Positionsunterschiede, umgekehrte Operandenreihenfolge und die Iterable-Details bei verschiedenen Verbositätsstufen werden nicht durch diese Assertions geprüft. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Die gemeldeten Byte-Längenvergleiche geben 52 bzw. 49 nicht als Wert des ersten zusätzlichen Elements aus.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:260–273 verlässt für zwei `bytes` die Sequenzfunktion vor der generischen Längenmeldung; der interne Reproduktionstest meldet FAIL/PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Byte-Operanden bleiben in den gemeldeten Assertion-Meldungen erkennbar.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:142–147,160–163 ergänzt die Iterable-Erklärung und stellt ihr die Zusammenfassung voran. Der interne Reproduktionstest fordert beide vollständigen Operandenpaare und meldet PASS für den Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Der erste Unterschied an einer gemeinsamen Position erscheint auch bei gleich langen Bytefolgen als Byte-Literal statt als Integer.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:261–271 vergleicht die gemeinsamen Positionen und formatiert beim ersten Unterschied die Ein-Byte-Slices mit `!r`.",
+          "critical": true
+        },
+        {
+          "requirement": "Nicht druckbare Bytes werden bei Positionsunterschieden ohne Dekodierung als escapte Byte-Literale dargestellt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:263–269 formatiert die `bytes`-Slices direkt mit `!r`; für gewöhnliche `bytes` ergibt ein Slice mit dem Wert 255 die Darstellung `b'\\xff'`.",
+          "critical": false
+        },
+        {
+          "requirement": "Der Längenhinweis mit Ordinalwert entfällt bei leerem Operand auf beiden Seiten sowie bei unterschiedlich langen Bytefolgen mit gemeinsamem Präfix, unabhängig von der Zahl zusätzlicher Bytes.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:260–273 begrenzt den Positionsvergleich symmetrisch auf die gemeinsame Länge; der frühe Return hängt nur von den beiden Operandentypen ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch eine leere Sequenz-Erklärung lässt den unveränderten Iterable-Pfad für den Verbositätshinweis bzw. den vollständigen Diff zu.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:142–147 ruft `_compare_eq_iterable()` unabhängig vom Inhalt der Sequenz-Erklärung auf und erweitert auch `[]`; erst danach wird in Zeilen 160–163 über den Rückgabewert entschieden. Zeilen 247–253 zeigen die unveränderte Erzeugung des vollständigen Diffs.",
+          "critical": true
+        },
+        {
+          "requirement": "Andere Sequenzen behalten ihre bisherigen Vergleichsmeldungen, insbesondere für tatsächlich numerische Listenelemente.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:260–273 verwendet für andere Sequenzen weiterhin indexierte Werte und fällt in die unveränderte Längenlogik. Der interne Listentest meldet PASS/PASS für `[] == [52]`.",
+          "critical": true
+        },
+        {
+          "requirement": "Gemischte Vergleiche und reine `bytearray`-Vergleiche erhalten keine Byte-Sonderbehandlung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:260 verlangt auf beiden Seiten `isinstance(..., bytes)`; andernfalls greifen weder die neuen Slices noch der frühe Return.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Sequenzfunktion behält eine Liste als Rückgabecontainer bei und führt für gewöhnliche `bytes` keine Dekodierungsfehler ein.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "src/_pytest/assertion/util.py:257,265,269,273 initialisiert und liefert weiterhin dieselbe Erklärungsliste; Slicing und `!r` erfordern keine Dekodierung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "src/_pytest/assertion/util.py"
+      ],
+      "code_context_chars": 1497,
+      "code_context_sha256": "dcafb166d85f418170afd995cfc26fd7d297c83fd643178f9c70119e179f27f3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [
+        "src/_pytest/assertion/util.py"
+      ],
+      "requested_code_chars": 1781,
+      "requested_code_sha256": "6e41d49156e7187386aaf29dc610d19b683a7bf63788bb9a47210d059c955b48",
+      "requested_code_truncated": false,
+      "requested_code_requests": [
+        {
+          "path": "src/_pytest/assertion/util.py",
+          "line": 147,
+          "reason": "Den Gleichheitsvergleich um die Sequenz- und Iterable-Aufrufe nachlesen: Wird der Iterable-Hinweis bzw. Detaildiff auch ergänzt, wenn `_compare_eq_sequence()` eine leere Liste zurückgibt?"
+        }
+      ],
+      "review_model_passes": 2,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-8030f35987a40962",
+        "report_ids_in_prompt": [
+          "a1-8030f35987a40962"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2021,
+        "text_sha256": "5677ebf97e4b7f805641774c2ee31b09d9d08f244b7e834518819dfc641142d9",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "bytes_laengendifferenz_ohne_irrefuehrende_ordinale",
+          "category": "reproduction",
+          "requirement": "Für die beiden gemeldeten Vergleiche muss die Ausgabe die Byte-Operanden erkennbar zeigen, ohne 52 bzw. 49 als Wert des zusätzlichen Elements zu melden. Das Issue schreibt keine bestimmte Ersatzformulierung vor.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "iple_extra_bytes FAILED       [ 50%]\n../tmp/tmp22bmw7ip/test_bytes.py::test_one_extra_byte FAILED             [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_multiple_extra_bytes ___________________________\n\n    def test_multiple_extra_bytes():\n>       assert b\"\" == b\"42\"\nE       AssertionError: assert b'' == b'42'\nE         Right contains 2 more items, first extra item: 52\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "liste_meldet_zusaetzlichen_integer_unveraendert",
+          "category": "invariant",
+          "requirement": "Die Baseline meldet bei [] == [52] den Wert 52 als zusätzliches Element auf der rechten Seite. Anders als beim Byte-Vergleich ist 52 hier tatsächlich der Wert des Listenelements; der Hinweis soll erhalten bleiben.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:86b356cf05ac9a623ba8943849e25ce2d0bcebc506753b1361595e5ad488a9b3",
+      "generated_tests": [
+        {
+          "name": "bytes_laengendifferenz_ohne_irrefuehrende_ordinale",
+          "category": "reproduction",
+          "requirement": "Für die beiden gemeldeten Vergleiche muss die Ausgabe die Byte-Operanden erkennbar zeigen, ohne 52 bzw. 49 als Wert des zusätzlichen Elements zu melden. Das Issue schreibt keine bestimmte Ersatzformulierung vor.",
+          "sha256": "6d53e356cf7f59f3f4bdd4022ed6eb25d1e3a95c93c0eb2f86b0f61453d00a3a",
+          "code": "import os\nimport re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    config = root / 'pytest.ini'\n    config.write_text('[pytest]\\n', encoding='ascii')\n    source = root / 'test_bytes.py'\n    source.write_text(\n        'def test_multiple_extra_bytes():\\n'\n        '    assert b\"\" == b\"42\"\\n\\n'\n        'def test_one_extra_byte():\\n'\n        '    assert b\"\" == b\"1\"\\n',\n        encoding='ascii',\n    )\n    env = os.environ.copy()\n    env.pop('PYTEST_ADDOPTS', None)\n    env['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\n    result = subprocess.run(\n        [sys.executable, '-m', 'pytest', '-c', str(config), '--color=no', '-v', str(source)],\n        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n        universal_newlines=True,\n    )\n    output = result.stdout + result.stderr\n    assert result.returncode == 1, output\n    for literal in ('42', '1'):\n        assert \"AssertionError: assert b'' == b'{}'\".format(literal) in output, output\n    misleading = re.findall(\n        r'(?:first extra item|contains one more item):\\s*(?:52|49)\\s*$',\n        output, re.MULTILINE,\n    )\n    assert not misleading, output\n"
+        },
+        {
+          "name": "liste_meldet_zusaetzlichen_integer_unveraendert",
+          "category": "invariant",
+          "requirement": "Die Baseline meldet bei [] == [52] den Wert 52 als zusätzliches Element auf der rechten Seite. Anders als beim Byte-Vergleich ist 52 hier tatsächlich der Wert des Listenelements; der Hinweis soll erhalten bleiben.",
+          "sha256": "4327f53aab716dab8671495c0e501981e568f611821eb178ae0b20ed840b9c7f",
+          "code": "import os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    config = root / 'pytest.ini'\n    config.write_text('[pytest]\\n', encoding='ascii')\n    source = root / 'test_list.py'\n    source.write_text('def test_extra_integer():\\n    assert [] == [52]\\n', encoding='ascii')\n    env = os.environ.copy()\n    env.pop('PYTEST_ADDOPTS', None)\n    env['PYTEST_DISABLE_PLUGIN_AUTOLOAD'] = '1'\n    result = subprocess.run(\n        [sys.executable, '-m', 'pytest', '-c', str(config), '--color=no', '-v', str(source)],\n        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,\n        universal_newlines=True,\n    )\n    output = result.stdout + result.stderr\n    assert result.returncode == 1, output\n    assert 'Right contains one more item: 52' in output, output\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest prüft beide Issue-Beispiele über die tatsächliche Assertion-Rewriting-Ausgabe. Er verlangt, dass die Byte-Operanden sichtbar bleiben und die Ordinalzahlen nicht mehr als zusätzliche Elemente ausgegeben werden. Ob der Zusatzhinweis entfällt oder ein Byte-Literal zeigt, bleibt offen. Der Invariantentest prüft, dass ein tatsächlich als Integer vorliegendes Listenelement weiterhin numerisch gemeldet wird.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "335421f7964c21193a8c352db84c8d1948fac7cb8f870bd2d6f857c91332f733",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261128T170709Z_cc514a67",
+    "official_report_path": "results/Archiv/pytest-dev__pytest-5495_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/pytest-dev__pytest-5495_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py\nindex 762e5761d..a5ecad51b 100644\n--- a/src/_pytest/assertion/util.py\n+++ b/src/_pytest/assertion/util.py\n@@ -257,12 +257,21 @@ def _compare_eq_sequence(left, right, verbose=0):\n     explanation = []\n     len_left = len(left)\n     len_right = len(right)\n+    comparing_bytes = isinstance(left, bytes) and isinstance(right, bytes)\n     for i in range(min(len_left, len_right)):\n         if left[i] != right[i]:\n+            if comparing_bytes:\n+                # Indexing bytes gives integers; slices preserve the byte literals.\n+                left_item, right_item = left[i : i + 1], right[i : i + 1]\n+            else:\n+                left_item, right_item = left[i], right[i]\n             explanation += [\n-                \"At index {} diff: {!r} != {!r}\".format(i, left[i], right[i])\n+                \"At index {} diff: {!r} != {!r}\".format(i, left_item, right_item)\n             ]\n             break\n+    if comparing_bytes:\n+        return explanation\n+\n     len_diff = len_left - len_right\n \n     if len_diff:\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 20.298,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `src/_pytest/assertion/util.py` behandelt `assertrepr_compare()` zwei `bytes`-Operanden bei `==` als Sequenzen, nicht als Text (`istext()` akzeptiert nur `str`, Z. 84–89; Vergleichsauswahl Z. 127–147). `_compare_eq_sequence()` liest das erste zusätzliche Element mit `left[len_right]` bzw. `right[len_left]` (Z. 256–285). Ein solcher Indexzugriff liefert bei `bytes` einen Integer. Daher erscheint für `b\"42\"` die `52` und für `b\"1\"` die `49`. Dieselbe Ursache betrifft auch `At index … diff`, wenn sich zwei Bytes an einer gemeinsamen Position unterscheiden.\n\n**Reparaturvorschlag:** Nur `_compare_eq_sequence()` ändern. Wenn beide Operanden `bytes` sind, den ersten Positionsunterschied mit Ein-Byte-Slices (`left[i:i+1]`, `right[i:i+1]`) als Byte-Literale darstellen und die generische Meldung über zusätzliche Elemente weglassen. Bei einem reinen Längenunterschied zeigen bereits die Operanden in der Assertion den Unterschied. Der vorhandene Iterable-Pfad bleibt unverändert und liefert weiterhin den Hinweis auf `-v` bzw. den vollständigen Diff. Andere Sequenzen behalten ihre bisherigen Meldungen.\n\n**Randfälle:** Leere Bytes links und rechts, ein oder mehrere zusätzliche Bytes, ein gemeinsamer Präfix mit unterschiedlich langen Operanden und ein Positionsunterschied bei gleicher Länge. Nicht druckbare Bytes wie `b\"\\xff\"` sollen als escapte Byte-Literale erscheinen, ohne Dekodierung. Die Issue legt nicht fest, ob die Längenmeldung entfallen oder ein Byte-Literal statt des Integers anzeigen soll; beides behebt die irreführende Zahl. Gemischte Vergleiche und `bytearray` sind nicht Teil des beschriebenen Problems.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-8030f35987a40962",
+          "status": "complete",
+          "summary_chars": 1642
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 33.766,
+        "agent": "coder",
+        "agent_message": "Updated `src/_pytest/assertion/util.py` so rewritten assertions comparing two `bytes` objects show the first differing byte as a literal, such as `b'4'`, rather than as an integer like `52`.\n\nFor length differences, the assertion no longer reports an extra byte as an integer. The displayed operands and verbose diff still show which bytes are present. Other sequence comparisons are unchanged.\n\nReviewed the diff; no tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8030f35987a40962",
+          "report_ids_in_prompt": [
+            "a1-8030f35987a40962"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2021,
+          "text_sha256": "5677ebf97e4b7f805641774c2ee31b09d9d08f244b7e834518819dfc641142d9",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 114.433,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch entfernt die irreführende Ordinalzahl bei reinen Längenunterschieden zwischen Bytefolgen und zeigt Positionsunterschiede als Byte-Literale an. Die Nachlese bestätigt, dass auch eine leere Sequenz-Erklärung um die Iterable-Details ergänzt wird. Kein konkreter Revisionsgrund ist belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-8030f35987a40962",
+          "report_ids_in_prompt": [
+            "a1-8030f35987a40962"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2021,
+          "text_sha256": "5677ebf97e4b7f805641774c2ee31b09d9d08f244b7e834518819dfc641142d9",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-28T17:07:09.335515+00:00"
+}
