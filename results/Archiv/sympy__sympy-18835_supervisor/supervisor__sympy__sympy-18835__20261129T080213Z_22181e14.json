@@ -1,0 +1,1218 @@
+{
+  "run_id": "20261129T080213Z_22181e14",
+  "timestamp_utc": "2026-11-29T08:02:13.924715+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sympy__sympy-18835",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "516fa83e69caf1e68306cfc912a13f36c434d51c",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "review_execution_classification_policy_version": "generated-direct-test-dependency-v23",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 172011,
+    "output_tokens": 21711,
+    "total_tokens": 193722,
+    "model_calls": 52,
+    "duration_seconds": 420.813,
+    "agent_duration_seconds": 2.807,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 6,
+    "supervisor_steps": 14,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1291,
+        "output_tokens": 94
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1023,
+        "output_tokens": 30
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1101,
+        "output_tokens": 37
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2137,
+        "output_tokens": 528
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1814,
+        "output_tokens": 125
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1990,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2672,
+        "output_tokens": 731
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3432,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3839,
+        "output_tokens": 117
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2193,
+        "output_tokens": 108
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3026,
+        "output_tokens": 732
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5831,
+        "output_tokens": 2365
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3538,
+        "output_tokens": 149
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2141,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2893,
+        "output_tokens": 96
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3018,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3429,
+        "output_tokens": 123
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3541,
+        "output_tokens": 112
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5840,
+        "output_tokens": 2510
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3511,
+        "output_tokens": 159
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2198,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2981,
+        "output_tokens": 380
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3379,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3774,
+        "output_tokens": 375
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3450,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3476,
+        "output_tokens": 478
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3588,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3577,
+        "output_tokens": 162
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3547,
+        "output_tokens": 142
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5869,
+        "output_tokens": 2767
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3575,
+        "output_tokens": 164
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2203,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3012,
+        "output_tokens": 502
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3543,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3954,
+        "output_tokens": 144
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3537,
+        "output_tokens": 144
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5843,
+        "output_tokens": 2707
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3424,
+        "output_tokens": 113
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2196,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2992,
+        "output_tokens": 218
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3266,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3669,
+        "output_tokens": 127
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3415,
+        "output_tokens": 127
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5837,
+        "output_tokens": 2039
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3284,
+        "output_tokens": 148
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2174,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2933,
+        "output_tokens": 79
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3041,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3458,
+        "output_tokens": 109
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3297,
+        "output_tokens": 133
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5852,
+        "output_tokens": 2133
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3407,
+        "output_tokens": 118
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 118,
+      "read_file": 19131,
+      "replace_text": 490,
+      "get_git_diff": 8974,
+      "apply_patch": 320
+    },
+    "tool_calls": 25,
+    "tool_calls_by_name": {
+      "search_code": 1,
+      "read_file": 9,
+      "replace_text": 7,
+      "get_git_diff": 6,
+      "apply_patch": 2
+    },
+    "failed_tool_calls": 2,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 2
+    },
+    "patch_attempts": 9,
+    "failed_patch_attempts": 2,
+    "test_runs": 12,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 6,
+      "test_designer": 1,
+      "reviewer": 6
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: patch failed: sympy/utilities/iterables.py:2112\nerror: sympy/utilities/iterables.py: patch does not apply\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 43374,
+        "output_tokens": 1836,
+        "model_calls": 14
+      },
+      "analyst": {
+        "input_tokens": 4261,
+        "output_tokens": 595,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 86278,
+        "output_tokens": 4027,
+        "model_calls": 28
+      },
+      "test_designer": {
+        "input_tokens": 3026,
+        "output_tokens": 732,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 35072,
+        "output_tokens": 14521,
+        "model_calls": 6
+      }
+    },
+    "coder_attempts_completed": 6
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch erkennt Größenänderungen der übergebenen Liste beim Fortsetzen von `uniq`, bevor die Iteration weiterläuft oder still endet. Die Prüfung erfasst auch Ausgaben aus dem rekursiven Fallback und vergleicht dort weiterhin die Länge der ursprünglichen Liste. Im sichtbaren Code ist keine für das Issue relevante Abweichung belegt.",
+    "review_checks": {
+      "issue_alignment": "Das Issue beschreibt die stille Verfälschung beim Ändern einer übergebenen Liste. Der Diff ergänzt die gewünschte Längenprüfung und dokumentiert den Zeitpunkt des `RuntimeError`. Wörterbücher und Mengen dienen im Issue als Vergleich; eine neue Prüfung für sämtliche längenbehafteten Iterables ist nicht erforderlich.",
+      "analyst_constraints": "Die zentrale Warnung ist berücksichtigt: Eine Prüfung erst im nächsten Schleifendurchlauf wäre bei einem bereits erschöpften Listeniterator zu spät. Der Diff prüft direkt nach allen vier `yield`-Stellen; beim Slice-Fallback prüft der äußere Frame seine eigene Eingabe. Der Vorschlag, `len()` für beliebige Eingaben zu versuchen, geht über das auf Listen bezogene Issue hinaus.",
+      "regression_risks": "Unveränderte Listen durchlaufen dieselbe Deduplizierung mit einer zusätzlichen Längenabfrage pro fortgesetzter Ausgabe. Bei Nicht-Listen überspringt die Hilfsfunktion dank Kurzschlussauswertung die Längenabfrage. Die anfängliche Längenermittlung ist vom bestehenden `TypeError`-Fallback getrennt; der beabsichtigte `RuntimeError` wird von diesem Fallback nicht abgefangen. Für Listensubklassen mit ungewöhnlichem, zustandsabhängigem `__len__` liegt keine Verhaltensevidenz vor.",
+      "counterexample": "Gedanklicher Gegenfall: Bei `[1, 1, 2]` liefert der erste Aufruf `1`. Entfernt der Aufrufer dann das erste Element, steht der Listeniterator in `[1, 2]` bereits auf Index 1 und könnte direkt `2` liefern. Stattdessen vergleicht `check_size()` unmittelbar nach dem `yield` die aktuelle Länge 2 mit der anfänglichen Länge 3 und löst vor dem nächsten Schritt von `enumerate` den `RuntimeError` aus.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der erste Reproduktionstest verlangt nach dem Entfernen des einzigen Elements einen `RuntimeError` statt des von `next(iterator, None)` bei regulärer Erschöpfung gelieferten Standardwerts. Die Baseline scheitert an genau dieser Assertion, der Patch besteht. Der zweite Test verlangt nach zwei geprüften Ausgaben nicht hashbarer Elemente und anschließendem Anhängen an die Ursprungsliste ebenfalls `RuntimeError`. Ohne Prüfung kann der rekursive Slice-Pfad regulär enden; der gemeldete Baseline-Fehler an der Ausnahme-Assertion und der Erfolg des Patches passen dazu. Der Invariantentest prüft die exakten Ausgaben und die Reihenfolge für einen längenlosen Generator und eine unveränderte Liste nicht hashbarer Elemente. PASS/PASS belegt nur den Erhalt dieser beiden Verhaltensweisen, nicht die Reparatur. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Eine zwischen Ausgaben vergrößerte oder verkleinerte Eingabeliste muss beim Fortsetzen einen RuntimeError auslösen, statt still weiterzulaufen oder zu enden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2113 erfasst die Anfangslänge; 2117–2119 vergleichen sie mit der aktuellen Länge und lösen bei Abweichung den RuntimeError aus. Der Diff platziert den Aufruf nach jeder Ausgabe.",
+          "critical": true
+        },
+        {
+          "requirement": "Die anfängliche Längenermittlung darf den TypeError-Fallback für nicht hashbare Elemente nicht ungewollt auslösen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2112–2115 behandeln einen TypeError bei der anfänglichen Längenermittlung separat vom ab 2121 beginnenden Deduplizierungspfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Länge null ist eine gültige Anfangslänge und kein Marker für eine deaktivierte Prüfung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2113 speichert auch 0; 2118 prüft explizit auf `is not None`. Eine gewöhnliche leere Liste erzeugt keine Ausgabe, nach der der Aufrufer den Generator fortsetzen könnte.",
+          "critical": false
+        },
+        {
+          "requirement": "Nach einer Ausgabe im Hash-Pfad muss die Prüfung vor dem nächsten Schritt von enumerate erfolgen, auch wenn dieser erschöpft wäre.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2124–2127 im Diff: `check_size()` folgt direkt auf `yield s` im `enumerate`-Rumpf.",
+          "critical": true
+        },
+        {
+          "requirement": "Nach der direkten Ausgabe eines nicht hashbaren Elements muss die Prüfung vor result.append und dem Beginn der Rekursion erfolgen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2128–2134 im Diff: Der Check steht zwischen `yield s` und `result.append(s)`, noch vor der Wahl des Rekursionspfads.",
+          "critical": true
+        },
+        {
+          "requirement": "Nach einer aus einem Slice weitergereichten Ausgabe muss der äußere Frame die ursprüngliche Eingabe prüfen, bevor der innere Generator weiterläuft.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2133–2136 im Diff: Nach der Ausgabe aus `uniq(seq[i + 1:], result)` ruft der äußere Frame seinen eigenen `check_size()` auf, dessen `seq` aus 2117–2119 nicht der Slice ist.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch nach einer weitergereichten Ausgabe aus dem Rekursionszweig ohne Slicing muss der äußere Check vor dem nächsten inneren Iterationsschritt stehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2137–2140 im Diff: `check_size()` steht unmittelbar nach `yield s` in der Schleife über `uniq(seq, result)`.",
+          "critical": true
+        },
+        {
+          "requirement": "Generator-Eingaben ohne len() müssen weiterhin ohne neue Längenanforderung dedupliziert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2113 und 2118 werten für Generatoren kein `len(seq)` aus. Der interne Invariantentest prüft die unveränderte Ausgabe `[1, 4, 5, 2]`.",
+          "critical": true
+        },
+        {
+          "requirement": "Unveränderte Listen mit nicht hashbaren Elementen müssen weiterhin in der Reihenfolge des ersten Auftretens dedupliziert werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2128–2140 im Diff ändern weder die Listenmitgliedschaftsprüfung noch das Anhängen oder die Rekursionsargumente; bei gleicher Länge greifen die Checks nicht ein. Der Invariantentest prüft die dokumentierte Ausgabe `[[1], [2, 1]]`.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Längenprüfung soll auf beliebige längenbehaftete Iterables ausgeweitet werden.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "sympy/utilities/iterables.py:2113 beschränkt die Prüfung auf Listen einschließlich Subklassen. Die allgemeine Längenermittlung ist ein Lösungsvorschlag des Analysten, keine Anforderung des Listen-Issues.",
+          "critical": false
+        },
+        {
+          "requirement": "Gleich lange Änderungen und Änderungen ohne späteres Fortsetzen müssen nicht erkannt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2117–2119 vergleichen ausschließlich die Länge; die Aufrufe nach den `yield`-Stellen laufen erst beim Fortsetzen. Das entspricht der vom Issue vorgeschlagenen Größenprüfung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/utilities/iterables.py"
+      ],
+      "code_context_chars": 2126,
+      "code_context_sha256": "fd2f5afe026b05191e17e7c7559546f6fdf3cc9ae0e4d83bced3aa77746dfa9d",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "reused",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-4ce8499e1f12193c",
+        "report_ids_in_prompt": [
+          "a1-4ce8499e1f12193c"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2236,
+        "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "Entfernen des einzigen Elements",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss das Entfernen aus der übergebenen Liste während der Iteration beim nächsten Fortsetzen RuntimeError auslösen. Das gilt auch, wenn der Listeniterator andernfalls direkt erschöpft wäre.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-3e58od3m/check.py\", line 12, in <module>\n    assert False, 'uniq muss die Verkleinerung melden, statt still zu enden'\nAssertionError: uniq muss die Verkleinerung melden, statt still zu enden\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Anhängen nach Ausgabe eines nicht hashbaren Elements",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte Größenprüfung gilt auch für Listen mit nicht hashbaren Elementen. Nach der zweiten Ausgabe und anschließendem Anhängen an die ursprüngliche Liste muss der nächste Aufruf RuntimeError auslösen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-t4dswhin/check.py\", line 13, in <module>\n    assert False, 'uniq muss das Wachstum der urspruenglichen Liste melden'\nAssertionError: uniq muss das Wachstum der urspruenglichen Liste melden\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "Deduplizierung ohne Größenänderung",
+          "category": "invariant",
+          "requirement": "Die Docstring-Beispiele belegen, dass uniq sowohl Generatoren ohne len() als auch unveränderte Listen mit nicht hashbaren Elementen dedupliziert und die Reihenfolge des ersten Auftretens beibehält.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:33a6cf4afdb3257f284e3ca39cfa6ddaef96a3c5ae1e3b9e54e267c9f08d06d9",
+      "generated_tests": [
+        {
+          "name": "Entfernen des einzigen Elements",
+          "category": "reproduction",
+          "requirement": "Laut Issue muss das Entfernen aus der übergebenen Liste während der Iteration beim nächsten Fortsetzen RuntimeError auslösen. Das gilt auch, wenn der Listeniterator andernfalls direkt erschöpft wäre.",
+          "sha256": "4af5f5f106c3cfa127ba81209c5660e5443a2fdfb55abc80c110005170dfdb70",
+          "code": "from sympy.utilities.iterables import uniq\n\nitems = ['T']\niterator = uniq(items)\nassert next(iterator) == 'T'\nitems.remove('T')\ntry:\n    next(iterator, None)\nexcept RuntimeError:\n    pass\nelse:\n    assert False, 'uniq muss die Verkleinerung melden, statt still zu enden'\n"
+        },
+        {
+          "name": "Anhängen nach Ausgabe eines nicht hashbaren Elements",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte Größenprüfung gilt auch für Listen mit nicht hashbaren Elementen. Nach der zweiten Ausgabe und anschließendem Anhängen an die ursprüngliche Liste muss der nächste Aufruf RuntimeError auslösen.",
+          "sha256": "aba8f7bc995b43821c574b8b0dbea51b99859419d36dba5aebca2c89d7d0b735",
+          "code": "from sympy.utilities.iterables import uniq\n\nitems = [[1], [2]]\niterator = uniq(items)\nassert next(iterator) == [1]\nassert next(iterator) == [2]\nitems.append([3])\ntry:\n    next(iterator, None)\nexcept RuntimeError:\n    pass\nelse:\n    assert False, 'uniq muss das Wachstum der urspruenglichen Liste melden'\n"
+        },
+        {
+          "name": "Deduplizierung ohne Größenänderung",
+          "category": "invariant",
+          "requirement": "Die Docstring-Beispiele belegen, dass uniq sowohl Generatoren ohne len() als auch unveränderte Listen mit nicht hashbaren Elementen dedupliziert und die Reihenfolge des ersten Auftretens beibehält.",
+          "sha256": "ebb0b6b529c90c149eb4926f1b11295d1d5ab1c13c49305ad8ed4ad5e5ef8231",
+          "code": "from sympy.utilities.iterables import uniq\n\nvalues = [1, 4, 1, 5, 4, 2, 1, 2]\nassert list(uniq(value for value in values)) == [1, 4, 5, 2]\nassert list(uniq([[1], [2, 1], [1]])) == [[1], [2, 1]]\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die beiden Reproduktionstests prüfen eine Größenänderung zwischen zwei Aufrufen von next(): Nach dem Entfernen des einzigen Elements darf uniq nicht stillschweigend enden, und nach dem Anhängen an eine Liste mit nicht hashbaren Elementen darf die Änderung der ursprünglichen Liste nicht unbemerkt bleiben. Die Tests verlangen RuntimeError, ohne einen Meldungstext oder eine Implementierung vorzugeben. Der Invariantentest sichert zwei dokumentierte Eingabeformen ohne Mutation ab.",
+      "test_plan_cache": {
+        "status": "reused",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8bb102dcbbf66a95a375d1a02b5ac350da7ce8b85e77ca493757a0373c67cab8",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261129T080916Z_6c65ccf4",
+    "official_report_path": "results/Archiv/sympy__sympy-18835_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-18835_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/utilities/iterables.py b/sympy/utilities/iterables.py\nindex d96e76263b..51b91e8bca 100644\n--- a/sympy/utilities/iterables.py\n+++ b/sympy/utilities/iterables.py\n@@ -2091,6 +2091,9 @@ def uniq(seq, result=None):\n     parameter ``result``  is used internally; it is not necessary to pass\n     anything for this.\n \n+    If ``seq`` is a list, changing its size between iterations raises\n+    ``RuntimeError`` when the iterator is resumed.\n+\n     Examples\n     ========\n \n@@ -2106,22 +2109,35 @@ def uniq(seq, result=None):\n     >>> list(uniq([[1], [2, 1], [1]]))\n     [[1], [2, 1]]\n     \"\"\"\n+    try:\n+        size = len(seq) if isinstance(seq, list) else None\n+    except TypeError:\n+        size = None\n+\n+    def check_size():\n+        if size is not None and len(seq) != size:\n+            raise RuntimeError('sequence changed size during iteration')\n+\n     try:\n         seen = set()\n         result = result or []\n         for i, s in enumerate(seq):\n             if not (s in seen or seen.add(s)):\n                 yield s\n+                check_size()\n     except TypeError:\n         if s not in result:\n             yield s\n+            check_size()\n             result.append(s)\n         if hasattr(seq, '__getitem__'):\n             for s in uniq(seq[i + 1:], result):\n                 yield s\n+                check_size()\n         else:\n             for s in uniq(seq, result):\n                 yield s\n+                check_size()\n \n \n def generate_bell(n):\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.065,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Das Beispiel zeigt, dass `uniq` nach einer Verkürzung der Liste beim Fortsetzen stillschweigend Elemente überspringt. Vor der Implementierung soll der Analyst klären, wo die Längenprüfung in den bestehenden Generatorpfaden greifen muss, damit sie auch eine Mutation nach dem letzten `yield` erkennt, ohne Eingaben ohne `len()` zu beeinträchtigen.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 16.506,
+        "agent": "analyst",
+        "agent_message": "**Betroffene Produktionsdatei:** `sympy/utilities/iterables.py`, `uniq` (Z. 2088–2124).\n\n**Ursache:** `uniq` iteriert mit `enumerate(seq)` direkt über die übergebene Liste (Z. 2112). Entfernt der Aufrufer nach einem `yield` ein Element, kann der Listeniterator beim nächsten Schritt ein Element überspringen oder bereits erschöpft sein. Eine Prüfung am Anfang des Schleifenrumpfs würde deshalb gerade die Mutation nach dem letzten `yield` nicht zuverlässig erkennen.\n\n**Reparaturplan:** Beim Start des Generators einmal `len(seq)` erfassen. Dazu einen eigenen `try/except TypeError` verwenden, getrennt vom vorhandenen Fallback für unhashbare Elemente. Ist keine Länge verfügbar, bleibt die Prüfung deaktiviert; `0` zählt dagegen als gültige Länge. Bei einer Abweichung `RuntimeError` auslösen, etwa mit `sequence changed size during iteration`. Die Prüfung gehört **direkt hinter jedes der vier `yield s`**:\n\n- **Z. 2114:** vor dem nächsten Schritt von `enumerate(seq)`, auch wenn dieser bereits das Ende melden würde.\n- **Z. 2117:** vor `result.append(s)` und vor dem Slicing bzw. dem rekursiven Aufruf.\n- **Z. 2121 und 2124:** beim Weiterreichen rekursiver Ergebnisse, jeweils bevor der innere Generator weiterläuft. Besonders im Slice-Pfad kann der innere Generator allein eine Mutation der ursprünglichen Liste nicht erkennen; der äußere Frame muss seine eigene Eingabe prüfen.\n\n**Randfälle:** Schrumpfen und Wachsen müssen auch nach der letzten Ausgabe beim nächsten `next()` auffallen, statt in `StopIteration` zu enden. Generator-Eingaben ohne `len()` (bereits im Docstring gezeigt, Z. 2104–2105) und unveränderte Listen mit unhashbaren Elementen (Z. 2106–2107) sollen ihr bisheriges Verhalten behalten. Eine reine Längenprüfung erkennt weder Änderungen bei gleicher Länge noch Mutationen, nach denen der Aufrufer den Generator nicht mehr fortsetzt.",
+        "tools_called": [
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-4ce8499e1f12193c",
+          "status": "complete",
+          "summary_chars": 1857
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 19.438,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-4ce8499e1f12193c] erklärt die Ursache und benennt alle vier Prüfstellen; ein Patch fehlt noch. Implementiere die Längenprüfung direkt nach jedem `yield`, damit auch eine Größenänderung nach der letzten Ausgabe beim nächsten `next()` einen `RuntimeError` statt `StopIteration` auslöst. Ergänze Regressionstests für Schrumpfen und Wachsen sowie für den Pfad mit unhashbaren Elementen. Eingaben ohne `len()` sollen weiterhin funktionieren.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 36.845,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/iterables.py` merkt sich `uniq` beim Start die Länge der Eingabe und prüft sie beim Fortsetzen nach jedem `yield`. Wächst oder schrumpft die Eingabe, löst der nächste `next()`-Aufruf einen `RuntimeError` aus – auch nach der letzten Ausgabe und bei nicht hashbaren Elementen. Eingaben ohne `len()` werden weiterhin ohne Größenprüfung verarbeitet.\n\nDer Diff wurde geprüft. Regressionstests wurden nicht ergänzt oder ausgeführt; die Änderung beschränkt sich auf den Produktionscode.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 39.677,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue Patch ist noch ungeprüft. Er erfasst die Ausgangslänge und prüft sie nach allen vier yield-Stellen, einschließlich der rekursiven Pfade. Der Reviewer soll unabhängig testen, ob Entfernen und Anhängen auch nach der letzten Ausgabe beim nächsten next() einen RuntimeError auslösen und ob Generatoren ohne Länge sowie unveränderte Listen mit unhashbaren Elementen ihr bisheriges Verhalten behalten.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 91.641,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Die Mutationserkennung für Listen funktioniert, aber die neue Längenabfrage führt einen Fehler für gültige lazy Eingaben ein: In sympy/utilities/iterables.py:2112–2115 wirft len(range(sys.maxsize + 1)) einen OverflowError, den der Patch nicht abfängt. Damit bricht bereits next(uniq(range(sys.maxsize + 1))) ab; der bisherige Code liefert 0, ohne die Länge abzufragen oder den Bereich zu materialisieren.\nKonkrete Korrektur: Fange beim anfänglichen len(seq) in sympy/utilities/iterables.py:2112–2115 neben TypeError auch OverflowError ab und verwende in beiden Fällen size = None, damit iterierbare Eingaben ohne darstellbare Länge weiterhin funktionieren.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 94.815,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review bestätigt die Mutationserkennung, belegt aber eine Regression: `next(uniq(range(sys.maxsize + 1)))` wirft bei der neuen anfänglichen Längenabfrage `OverflowError`, statt wie zuvor `0` zu liefern. Fange dort neben `TypeError` auch `OverflowError` ab, deaktiviere in diesem Fall mit `size = None` die Größenprüfung und ergänze einen Regressionstest, der nur das erste Element abruft.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 8,
+        "elapsed_seconds": 105.058,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/iterables.py` fängt `uniq` bei der anfänglichen Längenabfrage jetzt auch `OverflowError` ab. Ist die Länge nicht darstellbar, bleibt die Größenprüfung deaktiviert. Dadurch kann `next(uniq(range(sys.maxsize + 1)))` weiterhin `0` liefern, ohne den Bereich zu materialisieren. Die Erkennung von Größenänderungen bei Listen bleibt unverändert.\n\nDer Diff wurde geprüft. Gemäß der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest ergänzt. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 2,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 9,
+        "elapsed_seconds": 107.711,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Coder-Versuch 2 behebt den konkreten Befund aus dem Review von Versuch 1: Die anfängliche Längenabfrage fängt nun auch OverflowError ab. Der geänderte Patch ist noch ungeprüft. Der Reviewer soll bestätigen, dass next(uniq(range(sys.maxsize + 1))) weiterhin lazy 0 liefert und dass Größenänderungen an Listen beim Fortsetzen nach wie vor auch nach der letzten Ausgabe einen RuntimeError auslösen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 10,
+        "elapsed_seconds": 153.601,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch erkennt die im Issue gezeigte Listenmutation, führt aber bei unveränderten Iterator-Eingaben zu einem Fehlalarm, wenn deren `__len__` die verbleibenden Elemente zählt. Ein Iterator mit zwei Elementen meldet in `sympy/utilities/iterables.py:2113` zunächst Länge 2. `enumerate(seq)` verbraucht das erste Element, und beim Fortsetzen nach der ersten Ausgabe vergleicht `check_size()` die verbleibende Länge 1 mit 2. Dadurch entsteht ein `RuntimeError`, obwohl der Aufrufer nichts verändert hat.\nKonkrete Korrektur: Erfasse in `uniq` die verfügbare Länge des jeweiligen äußeren `seq` unmittelbar vor jedem der vier `yield`-Punkte und vergleiche sie direkt nach dem Fortsetzen mit diesem Wert, statt alle Ausgaben gegen die Startlänge zu prüfen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 2,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 11,
+        "elapsed_seconds": 157.083,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review von Versuch 2 belegt eine konkrete Regression: Bei einem unveränderten Iterator mit Restlängen-`__len__` sinkt die Länge schon durch den normalen Elementabruf, sodass der Vergleich mit der Startlänge fälschlich `RuntimeError` auslöst. Erfasse die verfügbare Länge der Eingabe des jeweiligen Frames unmittelbar vor jedem der vier `yield`-Punkte und vergleiche sie direkt nach dem Fortsetzen, bevor die Iteration weiterläuft. Ergänze einen Regressionstest für den unveränderten Restlängen-Iterator und stelle sicher, dass Größenänderungen an Listen weiterhin auch nach der letzten Ausgabe erkannt werden.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 12,
+        "elapsed_seconds": 188.192,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/iterables.py` erfasst `uniq` die verfügbare Länge der jeweiligen Eingabe jetzt unmittelbar vor jedem der vier `yield`-Punkte und prüft sie beim Fortsetzen, bevor das nächste Element abgerufen wird.\n\nDadurch löst der normale Verbrauch eines Iterators mit Restlängen-`__len__` keinen Fehlalarm mehr aus. Wächst oder schrumpft eine Liste zwischen Ausgabe und Fortsetzen, meldet `uniq` weiterhin einen `RuntimeError` – auch nach der letzten Ausgabe, sofern der Generator erneut fortgesetzt wird. Eingaben ohne verfügbare Länge bleiben von der Prüfung ausgenommen.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, habe ich keinen Regressionstest hinzugefügt und keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 3,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 13,
+        "elapsed_seconds": 191.399,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 3 wurde noch nicht unabhängig geprüft. Der neue Diff erfasst die Länge an allen vier `yield`-Stellen unmittelbar vor der Ausgabe und vergleicht sie direkt beim Fortsetzen, bevor `uniq` ein weiteres Element abruft. Damit adressiert er den Fehlalarm aus Versuch 2 bei Iteratoren, deren `__len__` die Restlänge meldet. Der Reviewer soll diesen Fall gezielt testen und prüfen, dass Listenmutationen auch nach der letzten Ausgabe und bei rekursiv weitergereichten Ausgaben weiterhin einen `RuntimeError` auslösen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 14,
+        "elapsed_seconds": 238.873,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "In `sympy/utilities/iterables.py:uniq` erfasst der Patch die Vergleichslänge erst unmittelbar vor jedem `yield`, nicht beim Start der Iteration. Das kann eine Größenänderung an einer gewöhnlichen Liste maskieren: Bei `[a, b, c]` kann `a.__hash__()` während der Mengenprüfung einmalig `a` aus der Liste entfernen. Der Patch speichert danach Länge 2. Beim Fortsetzen besteht die Größenprüfung, und der Listeniterator liefert `c`, wobei `b` übersprungen wird. Es gibt keinen `RuntimeError`.\nKonkrete Korrektur: Erfasse in `sympy/utilities/iterables.py:uniq` die Ausgangslänge einmal pro Generatoraufruf vor dem äußeren `try`, und verwende sie für alle vier bestehenden Prüfungen nach `yield`, statt die Länge vor jeder Ausgabe neu zu erfassen.",
+        "patch_applicable": true,
+        "reviewed_iteration": 3,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 15,
+        "elapsed_seconds": 242.509,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt einen konkreten Fehler: Entfernt `a.__hash__()` das Element `a` aus `[a, b, c]`, speichert `uniq` erst danach die verkürzte Länge und überspringt `b` ohne `RuntimeError`. Erfasse die Ausgangslänge wie in [a1-4ce8499e1f12193c] beschrieben einmal pro Generatoraufruf, vor der Iteration und getrennt vom `TypeError`-Fallback. Verwende sie für alle vier Prüfungen unmittelbar nach `yield`, erhalte das Verhalten für Eingaben ohne `len()` und ergänze einen Regressionstest für die Mutation in `__hash__()`.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 16,
+        "elapsed_seconds": 257.854,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/iterables.py` erfasst `uniq` die Ausgangslänge jetzt einmal beim Start des Generators, noch vor der ersten Hashprüfung. Beim Fortsetzen nach jedem `yield` vergleicht `uniq` die aktuelle Länge mit diesem Ausgangswert und löst bei einer Abweichung `RuntimeError` aus. Damit wird auch die Mutation in `__hash__()` beim Fortsetzen erkannt, statt die bereits verkürzte Liste als Ausgangspunkt zu nehmen. Eingaben ohne ermittelbare Länge bleiben von der Prüfung ausgenommen.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest hinzugefügt. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 4,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 17,
+        "elapsed_seconds": 260.733,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 4 wurde noch nicht geprüft. Der aktuelle Diff behebt den konkreten Ablehnungsgrund aus Versuch 3: `uniq` erfasst `len(seq)` einmal vor der Iterationsschleife und verwendet diesen Ausgangswert bei allen vier Prüfungen unmittelbar nach `yield`. Der Reviewer soll unabhängig prüfen, ob die Größenänderung durch `__hash__` nun beim Fortsetzen einen `RuntimeError` auslöst, ob Mutationen nach der letzten Ausgabe erkannt werden und ob Eingaben ohne `len()` sowie unveränderte Listen mit unhashbaren Elementen weiterhin funktionieren.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 18,
+        "elapsed_seconds": 307.03,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Die Größenprüfung behebt die gezeigte Listenmutation, macht aber einen bisher gültigen Iterator unbrauchbar, dessen `__len__` die Anzahl verbleibender Elemente angibt. Bei einem selbstiterierenden Objekt mit zwei gepufferten Werten erfasst `uniq` zunächst die Länge 2 (sympy/utilities/iterables.py:2112–2115). Das erste `__next__` entnimmt regulär einen Wert. Beim Fortsetzen nach dem ersten `yield` vergleicht `check_size()` 1 mit 2 und wirft `RuntimeError` (2117–2119 und 2126–2127), obwohl der Aufrufer die Eingabe nicht verändert hat. Vor dem Patch wurden beide unterschiedlichen Werte ausgegeben.\nKonkrete Korrektur: Beschränke die Größenüberwachung in `sympy/utilities/iterables.py::uniq` auf Listen (`isinstance(seq, list)`) und passe den Docstring an diesen Geltungsbereich an; behalte die Prüfungen unmittelbar nach allen vier `yield`-Stellen bei.",
+        "patch_applicable": true,
+        "reviewed_iteration": 4,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 19,
+        "elapsed_seconds": 309.661,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt eine konkrete Regression in Versuch 4: Bei einem Iterator, dessen `len()` die verbleibenden Elemente zählt, löst schon normales Weiterlaufen einen falschen `RuntimeError` aus. Beschränke die Größenprüfung auf Listen (`isinstance(seq, list)`), passe den Docstring an und behalte die Prüfung unmittelbar nach allen vier `yield`-Stellen bei. Ergänze einen Regressionstest für den Iterator mit abnehmender Restlänge.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 20,
+        "elapsed_seconds": 321.146,
+        "agent": "coder",
+        "agent_message": "`uniq` prüft in `sympy/utilities/iterables.py` jetzt nur bei Listen, ob sich ihre Größe während der Iteration ändert. Die Prüfung bleibt direkt nach allen vier `yield`-Stellen, sodass auch eine Größenänderung nach der letzten Ausgabe beim nächsten Fortsetzen einen `RuntimeError` auslöst. Iteratoren, deren `len()` die verbleibenden Elemente zählt, lösen dadurch keinen Fehlalarm mehr aus. Der Docstring beschreibt den auf Listen begrenzten Geltungsbereich.\n\nEs wurde nur Produktionscode geändert; ein Regressionstest wurde weder ergänzt noch ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 5,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 21,
+        "elapsed_seconds": 324.44,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Versuch 5 wurde noch nicht geprüft und behebt die in Versuch 4 beanstandete Regression: `len(seq)` wird nur noch für Listen erfasst, sodass Iteratoren mit abnehmender Restlänge nicht fälschlich einen `RuntimeError` auslösen. Der Reviewer soll das mit dem zuvor fehlschlagenden Iterator bestätigen und prüfen, dass Listenwachstum und -schrumpfung auch nach der letzten Ausgabe und in den rekursiven Pfaden für unhashbare Elemente erkannt werden.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 22,
+        "elapsed_seconds": 362.336,
+        "agent": "reviewer",
+        "review_status": "needs_revision",
+        "review_feedback": "Der Patch behebt die gemeldete Größenänderung bei gewöhnlichen Listen, führt aber in sympy/utilities/iterables.py:2112 einen neuen Fehler für iterierbare Listensubklassen ohne nutzbares len() ein. Bei `class UnsizedList(list): __len__ = None` lieferte `next(uniq(UnsizedList([1, 1])))` zuvor `1`; nun wirft bereits die ungeschützte Längenermittlung einen TypeError.\nKonkrete Korrektur: Fange in sympy/utilities/iterables.py:2112 den TypeError der initialen Längenermittlung in einem eigenen try/except ab und setze in diesem Fall `size = None`, ohne die Beschränkung auf Listen oder die vier Prüfstellen nach `yield` zu ändern.",
+        "patch_applicable": true,
+        "reviewed_iteration": 5,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 23,
+        "elapsed_seconds": 365.41,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Der Review belegt eine konkrete Regression: Bei einer Listensubklasse mit `__len__ = None` wirft die ungeschützte initiale Längenermittlung in `uniq` einen TypeError, obwohl `next(uniq(UnsizedList([1, 1])))` zuvor `1` lieferte. Fange diesen TypeError getrennt vom bestehenden Fallback für unhashbare Elemente ab und setze `size = None`. Behalte die Beschränkung auf Listen und alle vier bestätigten Prüfstellen nach `yield` bei. Ergänze einen Regressionstest für die Listensubklasse.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 24,
+        "elapsed_seconds": 375.434,
+        "agent": "coder",
+        "agent_message": "In `sympy/utilities/iterables.py` fängt `uniq` den `TypeError` der initialen Längenermittlung jetzt separat ab. Bei Listensubklassen mit `__len__ = None` bleibt die Größenprüfung deaktiviert, sodass sie weiterhin iteriert werden können. Für Listen mit nutzbarer Länge bleiben alle vier Prüfstellen nach `yield` unverändert.\n\nGemäß der Vorgabe, nur Produktionscode zu ändern, wurde kein Regressionstest ergänzt. Es wurden keine Tests ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 6,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 25,
+        "elapsed_seconds": 378.503,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Patch 6 setzt die konkrete Korrektur aus dem Review von Versuch 5 um: Ein separater `except TypeError` setzt `size = None`, wenn eine Listensubklasse keine nutzbare Länge hat. Die Beschränkung auf Listen und alle vier Prüfungen direkt nach `yield` bleiben erhalten. Der Reviewer soll unabhängig prüfen, dass `UnsizedList([1, 1])` wieder `1` liefert und Größenänderungen bei gewöhnlichen Listen auch nach der letzten Ausgabe weiterhin einen `RuntimeError` auslösen.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 26,
+        "elapsed_seconds": 417.649,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch erkennt Größenänderungen der übergebenen Liste beim Fortsetzen von `uniq`, bevor die Iteration weiterläuft oder still endet. Die Prüfung erfasst auch Ausgaben aus dem rekursiven Fallback und vergleicht dort weiterhin die Länge der ursprünglichen Liste. Im sichtbaren Code ist keine für das Issue relevante Abweichung belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 6,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "reused",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 27,
+        "elapsed_seconds": 420.812,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat Patch 6 akzeptiert. Die Größenprüfung läuft nach jeder Ausgabe, noch bevor die Iteration weiterläuft oder endet. Auch im rekursiven Slice-Pfad prüft der äußere Aufruf weiterhin die ursprüngliche Liste. Der Review bestätigt zudem das unveränderte Verhalten für Generatoren und unveränderte Listen mit nicht hashbaren Elementen. Es ist kein konkreter Mangel belegt, der eine weitere Überarbeitung rechtfertigt.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-4ce8499e1f12193c",
+          "report_ids_in_prompt": [
+            "a1-4ce8499e1f12193c"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2236,
+          "text_sha256": "c39688f4cfdcbff4d5a926dbe527cfc7c417c04916e5437d719c2a77f8dbf55d",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-29T08:09:16.009271+00:00"
+}

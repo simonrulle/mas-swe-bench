@@ -1,0 +1,566 @@
+{
+  "run_id": "20261129T065857Z_058edc3b",
+  "timestamp_utc": "2026-11-29T06:58:57.396154+00:00",
+  "architecture": "cyclic",
+  "instance_id": "sympy__sympy-18199",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "ba80d1e493f21431b4bf729b3e0452cd47eb9566",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "review_execution_classification_policy_version": "generated-direct-test-dependency-v23",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 76169,
+    "output_tokens": 5392,
+    "total_tokens": 81561,
+    "model_calls": 25,
+    "duration_seconds": 110.557,
+    "agent_duration_seconds": 2.156,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 815,
+        "output_tokens": 51
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 907,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2363,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2490,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3493,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2711,
+        "output_tokens": 61
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3719,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2770,
+        "output_tokens": 34
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2781,
+        "output_tokens": 106
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1831,
+        "output_tokens": 92
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3946,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4120,
+        "output_tokens": 197
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4201,
+        "output_tokens": 124
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4097,
+        "output_tokens": 41
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3400,
+        "output_tokens": 84
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3335,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2665,
+        "output_tokens": 81
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2523,
+        "output_tokens": 40
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3710,
+        "output_tokens": 756
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1826,
+        "output_tokens": 92
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3341,
+        "output_tokens": 144
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3518,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3737,
+        "output_tokens": 105
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2579,
+        "output_tokens": 618
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5291,
+        "output_tokens": 2214
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 630,
+      "read_file": 35810,
+      "replace_text": 74,
+      "get_git_diff": 521
+    },
+    "tool_calls": 27,
+    "tool_calls_by_name": {
+      "search_code": 9,
+      "read_file": 16,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "search_code": 1
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 55877,
+        "output_tokens": 2204,
+        "model_calls": 19
+      },
+      "coder": {
+        "input_tokens": 12422,
+        "output_tokens": 356,
+        "model_calls": 4
+      },
+      "test_designer": {
+        "input_tokens": 2579,
+        "output_tokens": 618,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5291,
+        "output_tokens": 2214,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch gibt für einen Nullrest bei positivem Exponenten und Primzahlmodul direkt 0 beziehungsweise [0] zurück. Damit behebt er den im internen Reproduktionstest belegten Fehler bei Kubikwurzeln modulo 7. Der konkrete Aufruf aus dem Issue lieferte dagegen schon auf der Baseline 0.",
+    "review_checks": {
+      "issue_alignment": "Die Änderung in `sympy/ntheory/residue_ntheory.py:778–779` behandelt den fehlenden Nullrestfall, ohne die allgemeinen Wurzelalgorithmen zu ändern. Modulo einer Primzahl kann für einen positiven Exponenten nur der Rest 0 eine Potenz mit Rest 0 ergeben.",
+      "analyst_constraints": "Die zentrale Warnung ist berücksichtigt: Nach erfolgreichem Residuetest und bestandener Primzahlprüfung erreicht ein Nullrest weder `_nthroot_mod1` noch die anschließende ggT-Reduktion. Der interne Baseline-Trace bestätigt den problematischen Aufruf des diskreten Logarithmus. Eine konkrete Inversion von 0 im zweiten Zweig lässt sich aus dem gekürzten Ausschnitt nicht unabhängig bestätigen; der neue Rückgabezweig umgeht aber auch diesen Pfad.",
+      "regression_risks": "Die Ganzzahlkonvertierung, der `sqrt_mod`-Sonderpfad, die bisherige `None`-Rückgabe beim negativen Residuetest und der bestehende `NotImplementedError` für zusammengesetzte Moduln liegen vor der Änderung. Für `n <= 0` und Nichtnullreste greift der neue Rückgabezweig nicht. Das bisherige Verhalten dieser Fälle wird beibehalten, nicht neu validiert.",
+      "counterexample": "Statisch geprüft: Bei `nthroot_mod(25, 6, 5, all_roots=True)` ist 25 ein Nullrest und 5 prim. Nach dem Residuetest greift der neue Zweig und liefert `[0]`, obwohl 6 den Wert `p - 1 = 4` nicht teilt. Die Korrektur ist also nicht auf den im Reproduktionstest abgedeckten direkten `_nthroot_mod1`-Pfad beschränkt.",
+      "test_evidence_assessment": "Nachweisgrad: `reproduction_improved`. Der Test modulo 7 prüft für `a=7` und `a=0` jeweils exakt `0` und `[0]`. Das sind die richtigen Erwartungen, weil modulo 7 kein Nichtnullrest eine Kubikpotenz mit Rest 0 hat. Die Baseline scheitert beim ersten Einzelaufruf im diskreten Logarithmus; der Patch besteht alle vier Assertions. Daraus folgt nicht, dass alle vier Aufrufe auf der Baseline separat fehlschlugen. Der Issue-Aufruf prüft exakt `0` und meldet PASS/PASS: Er belegt Erhalt, keine Reparatur. Der Nichtnulltest prüft exakt `[8, 11]` für vierte Wurzeln von 11 modulo 19 und meldet ebenfalls PASS/PASS; er belegt nur den Erhalt dieses Listenfalls. Keine offiziellen Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei positivem Exponenten und Primzahlmodul muss der Standardaufruf für einen Nullrest 0 liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:776–779` prüft den Primzahlmodul und gibt bei `n > 0` und `a % p == 0` standardmäßig 0 zurück; der interne Test modulo 7 belegt die Reparatur für diesen Fall.",
+          "critical": true
+        },
+        {
+          "requirement": "Der konkrete Aufruf `nthroot_mod(17*17, 5, 17)` muss 0 liefern.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:778–779` erfasst den Aufruf; der interne Invariantentest bestätigt 0 auf Baseline und Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Sowohl `a == 0` als auch positive Vielfache des Primzahlmoduls erfassen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:778` prüft den Rest statt des Rohwerts; der interne Test deckt `a=0` und `a=7` modulo 7 ab.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei `all_roots=True` für den Nullrest genau die Liste `[0]` zurückgeben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:779` gibt `[0]` zurück; beide entsprechenden Assertions des internen Reproduktionstests bestehen auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Nullreste vor `_nthroot_mod1` und vor der ggT-Reduktion für Nichtnullreste abfangen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Rückgabezweig in `sympy/ntheory/residue_ntheory.py:778–779` liegt vor dem direkten Aufruf in Z. 781–782 und vor der Reduktion ab Z. 783.",
+          "critical": true
+        },
+        {
+          "requirement": "Den Nullrest-Sonderfall nicht auf `n == 0` anwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Guard `n > 0` in `sympy/ntheory/residue_ntheory.py:778` schließt den Exponenten 0 aus.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ganzzahlkonvertierung der Eingaben beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:770` konvertiert `a`, `n` und `p` weiterhin vor allen Rückgabezweigen mit `as_int`.",
+          "critical": false
+        },
+        {
+          "requirement": "Den Residuetest und die bisherige `None`-Rückgabe bei negativem Testergebnis beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:774–775` bleibt unverändert und liegt vor dem neuen Zweig.",
+          "critical": false
+        },
+        {
+          "requirement": "Das bestehende Verhalten für zusammengesetzte Moduln nicht durch die Nullrest-Rückgabe umgehen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:774–777` behält sowohl die frühere `None`-Rückgabe als auch den danach erreichbaren `NotImplementedError` vor dem Sonderfall bei.",
+          "critical": true
+        },
+        {
+          "requirement": "Für `n == 2` weiterhin unverändert an `sqrt_mod` delegieren.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/ntheory/residue_ntheory.py:771–772` delegiert vor dem neuen Zweig mit unveränderten Argumenten, einschließlich `all_roots`.",
+          "critical": false
+        },
+        {
+          "requirement": "Für `a % p != 0` die bisherige Wurzelsuche und deren Rückgabeform beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Bei einem Nichtnullrest ist die neue Bedingung in `sympy/ntheory/residue_ntheory.py:778` falsch; der bisherige Ablauf ab Z. 781 bleibt unverändert. Der interne Nichtnulltest bestätigt für einen konkreten Listenfall weiterhin `[8, 11]`.",
+          "critical": true
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/ntheory/residue_ntheory.py"
+      ],
+      "code_context_chars": 1289,
+      "code_context_sha256": "daf4e230b71f9bfcdc85ff7ce842eae0460d5e61dc9f086224efaf44b23cca82",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-c5f5e0f1731afcc0",
+        "report_ids_in_prompt": [
+          "a1-c5f5e0f1731afcc0"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2102,
+        "text_sha256": "580d5e583f803bdca13859c1acfba97b36f1d8a7228519e207240d24183620bd",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "nullrest_bei_kubikwurzeln_modulo_7",
+          "category": "reproduction",
+          "requirement": "Für x**3 ≡ a (mod 7) ist 0 die einzige Wurzel, wenn a gleich 0 oder ein positives Vielfaches von 7 ist. Der Standardaufruf muss 0 liefern, die Abfrage aller Wurzeln genau [0].",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-b4yay105/check.py\", line 4, in <module>\n    root = nthroot_mod(a, 3, 7)\n  File \"/testbed/sympy/ntheory/residue_ntheory.py\", line 780, in nthroot_mod\n    return _nthroot_mod1(a, n, p, all_roots)\n  File \"/testbed/sympy/ntheory/residue_ntheory.py\", line 728, in _nthroot_mod1\n    t = discrete_log(p, s1, h)\n  File \"/testbed/sympy/ntheory/residue_ntheory.py\", line 1296, in discrete_log\n   ",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "issue_beispiel_liefert_weiterhin_null",
+          "category": "invariant",
+          "requirement": "Für das konkrete Issue-Beispiel x**5 ≡ 17*17 (mod 17) bleibt der bereits auf der Baseline gelieferte Einzelwert 0 erhalten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        },
+        {
+          "name": "dokumentierte_nichtnullwurzeln",
+          "category": "invariant",
+          "requirement": "Der dokumentierte Aufruf für x**4 ≡ 11 (mod 19) liefert im Modus für alle Wurzeln weiterhin die Liste [8, 11].",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:3fbc4ff81609eecb1f26540433cbc24b8f6e5454472545e19180137e51883e3e",
+      "generated_tests": [
+        {
+          "name": "nullrest_bei_kubikwurzeln_modulo_7",
+          "category": "reproduction",
+          "requirement": "Für x**3 ≡ a (mod 7) ist 0 die einzige Wurzel, wenn a gleich 0 oder ein positives Vielfaches von 7 ist. Der Standardaufruf muss 0 liefern, die Abfrage aller Wurzeln genau [0].",
+          "sha256": "9fc7e63ac15324ae2d033bf959d8eaa3f777bde73cdaceb0026594e32ff87ce7",
+          "code": "from sympy.ntheory.residue_ntheory import nthroot_mod\n\nfor a in (7, 0):\n    root = nthroot_mod(a, 3, 7)\n    assert root == 0, (a, root)\n    roots = nthroot_mod(a, 3, 7, all_roots=True)\n    assert roots == [0], (a, roots)\n"
+        },
+        {
+          "name": "issue_beispiel_liefert_weiterhin_null",
+          "category": "invariant",
+          "requirement": "Für das konkrete Issue-Beispiel x**5 ≡ 17*17 (mod 17) bleibt der bereits auf der Baseline gelieferte Einzelwert 0 erhalten.",
+          "sha256": "c536e0c50867f4a2902bf464fe17231b71fa2ff04d2b948ba1a7c2bea0621279",
+          "code": "from sympy.ntheory.residue_ntheory import nthroot_mod\n\nroot = nthroot_mod(17 * 17, 5, 17)\nassert root == 0, root\n"
+        },
+        {
+          "name": "dokumentierte_nichtnullwurzeln",
+          "category": "invariant",
+          "requirement": "Der dokumentierte Aufruf für x**4 ≡ 11 (mod 19) liefert im Modus für alle Wurzeln weiterhin die Liste [8, 11].",
+          "sha256": "f17f705800857fe7e88021740312fd3b221f750c5fdcd38b0fc80901b8dac006",
+          "code": "from sympy.ntheory.residue_ntheory import nthroot_mod\n\nroots = nthroot_mod(11, 4, 19, all_roots=True)\nassert roots == [8, 11], roots\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der konkrete Issue-Aufruf liefert laut statischer Verfolgung auf der Baseline bereits 0 und dient daher als Invariante. Der Reproduktionstest wählt einen anderen Primzahlmodul, bei dem der Baseline-Code den Nullrest an die Berechnung für invertierbare Reste weitergibt. Bei positivem Exponenten ist modulo einer Primzahl genau der Rest 0 eine Wurzel von 0. Ein dokumentierter Nichtnullfall sichert zusätzlich die Rückgabe mehrerer Wurzeln ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "fb429ef2a603c20980fa2ed7dc66d00cc148ca8103d92b69662bb6c687f2e162",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261129T070048Z_2ac59204",
+    "official_report_path": "results/Archiv/sympy__sympy-18199_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-18199_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/ntheory/residue_ntheory.py b/sympy/ntheory/residue_ntheory.py\nindex 9a3052d4c3..676590b98a 100644\n--- a/sympy/ntheory/residue_ntheory.py\n+++ b/sympy/ntheory/residue_ntheory.py\n@@ -775,6 +775,8 @@ def nthroot_mod(a, n, p, all_roots=False):\n         return None\n     if not isprime(p):\n         raise NotImplementedError(\"Not implemented for composite p\")\n+    if n > 0 and a % p == 0:\n+        return [0] if all_roots else 0\n \n     if (p - 1) % n == 0:\n         return _nthroot_mod1(a, n, p, all_roots)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 58.586,
+        "agent": "analyst",
+        "agent_message": "**Betroffene Produktionsdatei:** `sympy/ntheory/residue_ntheory.py`, Funktion `nthroot_mod`.\n\n**Ursache:** `is_nthpow_residue` erkennt `a % p == 0` für positive Exponenten bereits als lösbar (Z. 630–644). `nthroot_mod` behandelt den Nullrest danach aber nicht gesondert. Es ruft entweder `_nthroot_mod1` auf, das mit einer Primitivwurzel und diskreten Logarithmen arbeitet (Z. 710–739), oder reduziert die Gleichung mit `x**(p - 1) - 1` (Z. 779–797). Beide Wege setzen nichtnullige Reste voraus. Im zweiten Weg kann der Code sogar versuchen, den Rest `0` zu invertieren.\n\n**Abweichung zur Issue:** Der konkrete Aufruf `nthroot_mod(17*17, 5, 17)` ergibt nach statischer Verfolgung im vorliegenden Stand bereits `0`: Die Schleife reduziert die Exponenten von `(16, 5)` über `(5, 1)` auf `(1, 0)` und erreicht den Rückgabezweig mit `a == 0` (Z. 786–802). Das ist kein verlässlicher Nullrestpfad. Ein aussagekräftigerer Fall ist `(a, n, p) = (7, 3, 7)`: Hier führt der direkte `_nthroot_mod1`-Zweig zu einem diskreten Logarithmus von `0`, obwohl keine Potenz eines invertierbaren Rests `0` ergeben kann.\n\n**Reparatur:** In `nthroot_mod` nach dem Residuetest und der Primzahlprüfung, aber vor den beiden Berechnungszweigen, `if n > 0 and a % p == 0: return [0] if all_roots else 0` einfügen. Für einen Primzahlmodul ist `0` dann die einzige Wurzel. Diese Platzierung lässt die Eingabevalidierung, die Behandlung zusammengesetzter Moduln und die bestehende Delegation für `n == 2` an `sqrt_mod` unverändert.\n\n**Randfälle:** Sowohl `a == 0` als auch positive Vielfache von `p` erfassen; beide Rückgabeformen (`0` und `[0]`) berücksichtigen; `n == 0` nicht als Nullrestfall behandeln. Eingaben mit `a % p != 0` bleiben unverändert.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-c5f5e0f1731afcc0",
+          "status": "complete",
+          "summary_chars": 1723
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 68.77,
+        "agent": "coder",
+        "agent_message": "Fixed `nthroot_mod` in `sympy/ntheory/residue_ntheory.py`. For a prime modulus `p` and positive exponent `n`, the function now handles `a % p == 0` explicitly: it returns `0`, or `[0]` when `all_roots=True`.\n\nThe change preserves input validation, existing behavior for composite moduli, and delegation to `sqrt_mod` when `n == 2`. Reviewed the diff; no tests were run.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c5f5e0f1731afcc0",
+          "report_ids_in_prompt": [
+            "a1-c5f5e0f1731afcc0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2102,
+          "text_sha256": "580d5e583f803bdca13859c1acfba97b36f1d8a7228519e207240d24183620bd",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 110.556,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch gibt für einen Nullrest bei positivem Exponenten und Primzahlmodul direkt 0 beziehungsweise [0] zurück. Damit behebt er den im internen Reproduktionstest belegten Fehler bei Kubikwurzeln modulo 7. Der konkrete Aufruf aus dem Issue lieferte dagegen schon auf der Baseline 0.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-c5f5e0f1731afcc0",
+          "report_ids_in_prompt": [
+            "a1-c5f5e0f1731afcc0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2102,
+          "text_sha256": "580d5e583f803bdca13859c1acfba97b36f1d8a7228519e207240d24183620bd",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-29T07:00:48.811104+00:00"
+}

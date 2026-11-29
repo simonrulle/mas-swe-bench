@@ -1,0 +1,821 @@
+{
+  "run_id": "20261129T090320Z_ca76e40c",
+  "timestamp_utc": "2026-11-29T09:03:20.355937+00:00",
+  "architecture": "cyclic",
+  "instance_id": "sympy__sympy-24909",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "d3b4158dea271485e3daa11bf82e69b8dab348ce",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "review_execution_classification_policy_version": "generated-direct-test-dependency-v23",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 257046,
+    "output_tokens": 11548,
+    "total_tokens": 268594,
+    "model_calls": 46,
+    "duration_seconds": 243.399,
+    "agent_duration_seconds": 16.174,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 889,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1034,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2133,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2984,
+        "output_tokens": 189
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5727,
+        "output_tokens": 190
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5056,
+        "output_tokens": 158
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7855,
+        "output_tokens": 284
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7335,
+        "output_tokens": 165
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9612,
+        "output_tokens": 226
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7796,
+        "output_tokens": 129
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7169,
+        "output_tokens": 276
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7136,
+        "output_tokens": 156
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6698,
+        "output_tokens": 235
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6698,
+        "output_tokens": 78
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4773,
+        "output_tokens": 216
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4625,
+        "output_tokens": 157
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4742,
+        "output_tokens": 234
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7676,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8438,
+        "output_tokens": 197
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7919,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6327,
+        "output_tokens": 180
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6472,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5861,
+        "output_tokens": 209
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5915,
+        "output_tokens": 136
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5726,
+        "output_tokens": 189
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7326,
+        "output_tokens": 120
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6861,
+        "output_tokens": 213
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6847,
+        "output_tokens": 211
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6081,
+        "output_tokens": 136
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4616,
+        "output_tokens": 118
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3559,
+        "output_tokens": 554
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1883,
+        "output_tokens": 86
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3223,
+        "output_tokens": 158
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6436,
+        "output_tokens": 958
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7454,
+        "output_tokens": 88
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6939,
+        "output_tokens": 413
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4170,
+        "output_tokens": 120
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3303,
+        "output_tokens": 171
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2680,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2954,
+        "output_tokens": 105
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4165,
+        "output_tokens": 158
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7615,
+        "output_tokens": 677
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7605,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6974,
+        "output_tokens": 187
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2957,
+        "output_tokens": 630
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 6802,
+        "output_tokens": 2214
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 16822,
+      "read_file": 170858,
+      "apply_patch": 205,
+      "replace_text": 292,
+      "get_git_diff": 5834
+    },
+    "tool_calls": 144,
+    "tool_calls_by_name": {
+      "search_code": 59,
+      "read_file": 78,
+      "apply_patch": 1,
+      "replace_text": 4,
+      "get_git_diff": 2
+    },
+    "failed_tool_calls": 9,
+    "failed_tool_calls_by_name": {
+      "search_code": 8,
+      "apply_patch": 1
+    },
+    "patch_attempts": 5,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: git apply fehlgeschlagen: error: corrupt patch at line 41\n\nHinweis: Wenn der Diff-Kontext nicht passt, wiederhole nicht denselben Patch. Nutze replace_text mit exakt gelesenem old_text und new_text."
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 181886,
+        "output_tokens": 5553,
+        "model_calls": 31
+      },
+      "coder": {
+        "input_tokens": 65401,
+        "output_tokens": 3151,
+        "model_calls": 13
+      },
+      "test_designer": {
+        "input_tokens": 2957,
+        "output_tokens": 630,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 6802,
+        "output_tokens": 2214,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch verhindert, dass `milli * W` und `milli * volt` zu `1` werden. Die internen Vergleichstests zeigen außerdem, dass `milli * W` eine `Quantity` mit dem Kürzel `mW` liefert und sich exakt in `W/1000` umrechnen lässt. Im geprüften Geltungsbereich ist keine konkrete Abweichung belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff behebt die gemeldete Multiplikation mit dem Präfix links. Er verwendet eine bereits passend registrierte Präfixeinheit, wenn sie vorhanden ist; andernfalls gibt er die korrekt skalierte ursprüngliche Einheit zurück. Das Issue verlangt ausdrücklich `mW` für Watt, aber weder die automatische Registrierung beliebiger Präfixeinheiten noch eine Änderung von `W * milli`.",
+      "analyst_constraints": "Die zentrale Warnung ist berücksichtigt: Der `Quantity`-Zweig wird vor der Kürzung auf `1` abgeschlossen. Der Analyst hat recht, dass `self.scale_factor * other` allein das benannte Ergebnis `mW` nicht liefern würde. Der Patch löst das durch Wiederverwendung der vorhandenen Registrierung, nicht durch eine neue Registrierung während der Multiplikation.",
+      "regression_risks": "Für zwei Präfixe bleiben die Kürzung auf `1`, die Suche nach einem passenden Standardpräfix und der numerische Fallback erhalten. Andere Operandentypen werden weiterhin an `super().__mul__` delegiert. `prefix_unit` schreibt weiterhin beide Zuordnungen und liefert eine Liste in der Reihenfolge der Präfixe. Der neue Registry-Lookup und der Fallback für nicht registrierte Kombinationen sind nicht durch eigene Randfalltests abgedeckt.",
+      "counterexample": "Gedanklicher Randfall: Eine benutzerdefinierte Einheit `u` hat den Skalierungsfaktor `1000`, aber keine registrierte Milli-Variante. Der alte Zweig konnte `milli * u` wegen des Skalierungsprodukts `1` zur Zahl `1` kürzen. Im Patch scheitert der Registry-Treffer, und der `Quantity`-Zweig gibt `u/1000` zurück, ohne `u.scale_factor` für die Kürzung heranzuziehen oder eine neue Einheit zu registrieren.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Watt-Test scheitert auf der Baseline bereits an der `Quantity`-Assertion, weil das Ergebnis `1` ist; beim Kandidaten bestehen auch die Prüfung des Kürzels `mW` und der exakten Umrechnung. Der Volt-Test scheitert auf der Baseline erwartungsgemäß an `result != 1` und bestätigt beim Kandidaten zusätzlich die exakte Umrechnung in `volt/1000`; ein benanntes `mV` prüft er nicht. `milli * kilo == 1` besteht auf beiden Ständen und bestätigt nur die erhaltene Invariante. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "`milli * W` liefert eine benannte Einheit mit dem Kürzel `mW`, die exakt `W/1000` entspricht.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/physics/units/prefixes.py:83–91 und 131–136: Eine passend registrierte Präfixeinheit wird zurückgegeben. Der interne Watt-Reproduktionstest bestätigt den Rückgabetyp, das Kürzel und die exakte Umrechnung.",
+          "critical": true
+        },
+        {
+          "requirement": "`milli * volt` behält die Spannungseinheit und entspricht `volt/1000` statt der Zahl `1`.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/physics/units/prefixes.py:83–91 trennt die Einheit von der Präfixkürzung. Der interne Volt-Reproduktionstest bestätigt sowohl `result != 1` als auch die exakte Umrechnung.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine `Quantity` bleibt auch dann als Einheit erhalten, wenn ihr Skalierungsfaktor den Präfixfaktor exakt aufhebt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/physics/units/prefixes.py:83–91: Beide Rückgaben des `Quantity`-Zweigs liegen vor der Kürzung für zwei Präfixe. Ohne passenden Registry-Eintrag wird `self.scale_factor * other` zurückgegeben.",
+          "critical": true
+        },
+        {
+          "requirement": "Eine benannte Präfixeinheit verwendet das zusammengesetzte Name-Kürzel-Paar und behält den korrekten Bezug zur unpräfigierten Einheit.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/physics/units/prefixes.py:131–136 und 158–161 teilen die Namensbildung zwischen Multiplikation und `prefix_unit`. In Zeilen 87–90 setzt die Rückgabe als benannte Einheit einen Registry-Eintrag mit dem passenden Präfixfaktor und `other` als Bezugseinheit voraus.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei der Multiplikation fehlende benannte Präfixeinheiten implizit registrieren.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "sympy/physics/units/prefixes.py:86–91 liest die Registry nur; geschrieben wird weiterhin in `prefix_unit` (Zeilen 158–161). Die implizite Registrierung ist ein vorgeschlagener Lösungsweg, keine Issue-Vorgabe, und für das nachgewiesene `mW`-Ergebnis nicht nötig.",
+          "critical": false
+        },
+        {
+          "requirement": "Zwei inverse Präfixe ohne beteiligte Einheit kürzen sich weiterhin zu `1`.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff zu `sympy/physics/units/prefixes.py:81 ff.` erhält `if fact == 1: return 1` im Präfixzweig. Der interne Invariantentest für `milli * kilo` besteht auf beiden Ständen.",
+          "critical": false
+        },
+        {
+          "requirement": "Nicht inverse Präfixpaare werden weiterhin zu einem passenden Standardpräfix oder zum Produkt der Skalierungsfaktoren vereinfacht.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff zu `sympy/physics/units/prefixes.py:81 ff.` erhält die Suche nach einem exakt passenden Skalierungsfaktor in `PREFIXES` und anschließend `return fact`.",
+          "critical": false
+        },
+        {
+          "requirement": "Operanden, die weder `Quantity` noch `Prefix` sind, verwenden weiterhin den bisherigen Multiplikationsfallback.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/physics/units/prefixes.py:83–94: Nach dem getrennten `Quantity`-Zweig gehen Nicht-Präfixe unverändert an `super().__mul__(other)`.",
+          "critical": false
+        },
+        {
+          "requirement": "`prefix_unit` registriert weiterhin Dimensionsbezug und relativen Skalierungsfaktor und gibt die erzeugten Einheiten als Liste zurück.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/physics/units/prefixes.py:154–164 erhält beide Registry-Schreibzugriffe, `append` und die Listenrückgabe. Die Schleife verwendet die bisherigen Mapping-Werte direkt; die Schlüssel wurden vorher nicht genutzt.",
+          "critical": false
+        },
+        {
+          "requirement": "Auch `W * milli` muss dieselbe benannte Einheit wie `milli * W` ergeben.",
+          "source": "analyst",
+          "status": "not_relevant",
+          "evidence": "Das Issue nennt `W * milli` als beobachteten Vergleich, aber formuliert dafür keinen Sollwert. Der Analyst nennt die Angleichung nur bedingt; der Diff ändert den umgekehrten Multiplikationspfad nicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Die ähnliche Kürzung in der Präfixdivision bleibt außerhalb dieses Multiplikationsfixes.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Diff zu `sympy/physics/units/prefixes.py` ändert `__mul__` und die Konstruktion in `prefix_unit`, nicht die Divisionsmethoden.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/physics/units/prefixes.py",
+        "sympy/physics/units/systems/length_weight_time.py",
+        "sympy/physics/units/systems/si.py"
+      ],
+      "code_context_chars": 5282,
+      "code_context_sha256": "e94916d93b11697f7874af84539d6909a22346241bd0767484de5c4ecc9e3bca",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-bfc04ca801d38831",
+        "report_ids_in_prompt": [
+          "a1-bfc04ca801d38831"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2399,
+        "text_sha256": "5f2daf56ba42b6c855ce7af713a65614c1fd036324547b17b6934e830b69bced",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "milli_watt_ergibt_mW",
+          "category": "reproduction",
+          "requirement": "Laut Issue soll milli * W die Einheit Milliwatt mit dem Kürzel mW ergeben. Ein Milliwatt muss sich exakt in ein Tausendstel Watt umrechnen lassen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-jdv7le2c/check.py\", line 6, in <module>\n    assert isinstance(result, Quantity), 'Erwartet wurde eine Einheit, erhalten: {!r}'.format(result)\nAssertionError: Erwartet wurde eine Einheit, erhalten: 1\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "milli_volt_behaelt_spannungseinheit",
+          "category": "reproduction",
+          "requirement": "Das Issue nennt Volt als zweiten betroffenen Fall. Milli mal Volt darf nicht zur dimensionslosen Zahl 1 werden und muss exakt einem Tausendstel Volt entsprechen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-vc47ui7d/check.py\", line 6, in <module>\n    assert result != 1, 'Die Spannungseinheit wurde durch die Zahl 1 ersetzt'\nAssertionError: Die Spannungseinheit wurde durch die Zahl 1 ersetzt\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "inverse_praefixe_kuerzen_sich",
+          "category": "invariant",
+          "requirement": "Die in der Baseline vorgesehene Kürzung zweier inverser Präfixe ohne beteiligte Einheit soll erhalten bleiben: milli * kilo ergibt 1.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:e3ffa354fe1a6e35ad8f41658ffee2bb876c099cad96901b1adbed48d8d757bc",
+      "generated_tests": [
+        {
+          "name": "milli_watt_ergibt_mW",
+          "category": "reproduction",
+          "requirement": "Laut Issue soll milli * W die Einheit Milliwatt mit dem Kürzel mW ergeben. Ein Milliwatt muss sich exakt in ein Tausendstel Watt umrechnen lassen.",
+          "sha256": "2f713ac018488464f29a6b2891218f870d6e91cfbaaefe2d23dc60515efffd8b",
+          "code": "from sympy import Rational\nfrom sympy.physics.units import Quantity, W, milli\nfrom sympy.physics.units.util import convert_to\n\nresult = milli * W\nassert isinstance(result, Quantity), 'Erwartet wurde eine Einheit, erhalten: {!r}'.format(result)\nassert str(result.abbrev) == 'mW', result.abbrev\nassert convert_to(result, W) == Rational(1, 1000) * W, result\n"
+        },
+        {
+          "name": "milli_volt_behaelt_spannungseinheit",
+          "category": "reproduction",
+          "requirement": "Das Issue nennt Volt als zweiten betroffenen Fall. Milli mal Volt darf nicht zur dimensionslosen Zahl 1 werden und muss exakt einem Tausendstel Volt entsprechen.",
+          "sha256": "d55b31ae6e535732c83ec0904c79f45d81f8536ccde4a77145eec98833276d08",
+          "code": "from sympy import Rational\nfrom sympy.physics.units import milli, volt\nfrom sympy.physics.units.util import convert_to\n\nresult = milli * volt\nassert result != 1, 'Die Spannungseinheit wurde durch die Zahl 1 ersetzt'\nassert convert_to(result, volt) == Rational(1, 1000) * volt, result\n"
+        },
+        {
+          "name": "inverse_praefixe_kuerzen_sich",
+          "category": "invariant",
+          "requirement": "Die in der Baseline vorgesehene Kürzung zweier inverser Präfixe ohne beteiligte Einheit soll erhalten bleiben: milli * kilo ergibt 1.",
+          "sha256": "d0bde0207bfcb49b8149b5784279a19675c2eb24a5126ce4806a45845c147051",
+          "code": "from sympy.physics.units import kilo, milli\n\nresult = milli * kilo\nassert result == 1, result\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Baseline gibt bei einem Skalierungsprodukt von 1 vor der Unterscheidung zwischen Einheit und Präfix die Zahl 1 zurück. Der Watt-Test prüft sowohl die ausdrücklich gewünschte Einheit mW als auch ihre exakte Umrechnung. Der Volt-Test prüft den zweiten gemeldeten Fall, ohne eine bestimmte Darstellung vorzuschreiben. Zwei inverse Präfixe liefern eine dimensionslose 1; diese Vereinfachung soll erhalten bleiben. Für W*milli beschreibt das Issue nur das beobachtete Verhalten, daher wird dafür kein Sollwert festgelegt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "28f4cdfae5f4a01326427b455f0294f5c56cb798887fa2dfbeeeacadaf5c7ec6",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261129T090724Z_1432cc59",
+    "official_report_path": "results/Archiv/sympy__sympy-24909_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-24909_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/physics/units/prefixes.py b/sympy/physics/units/prefixes.py\nindex ca6a642156..33da3b09ae 100644\n--- a/sympy/physics/units/prefixes.py\n+++ b/sympy/physics/units/prefixes.py\n@@ -79,22 +79,30 @@ def __repr__(self):\n                 str(self.name), str(self.abbrev), self._exponent, self.base)\n \n     def __mul__(self, other):\n-        from sympy.physics.units import Quantity\n-        if not isinstance(other, (Quantity, Prefix)):\n+        from sympy.physics.units import Quantity, UnitSystem\n+        if isinstance(other, Quantity):\n+            # A unit must survive even if its scale factor cancels the prefix.\n+            # Reuse registered units without registering new ones in arithmetic.\n+            quantity = _prefixed_quantity(other, self)\n+            if UnitSystem._quantity_scale_factors_global.get(quantity) == (\n+                self.scale_factor, other\n+            ):\n+                return quantity\n+            return self.scale_factor * other\n+\n+        if not isinstance(other, Prefix):\n             return super().__mul__(other)\n \n         fact = self.scale_factor * other.scale_factor\n \n         if fact == 1:\n             return 1\n-        elif isinstance(other, Prefix):\n-            # simplify prefix\n-            for p in PREFIXES:\n-                if PREFIXES[p].scale_factor == fact:\n-                    return PREFIXES[p]\n-            return fact\n \n-        return self.scale_factor * other\n+        # simplify prefix\n+        for p in PREFIXES:\n+            if PREFIXES[p].scale_factor == fact:\n+                return PREFIXES[p]\n+        return fact\n \n     def __truediv__(self, other):\n         if not hasattr(other, \"scale_factor\"):\n@@ -120,6 +128,14 @@ def __rtruediv__(self, other):\n         return other / self.scale_factor\n \n \n+def _prefixed_quantity(unit, prefix):\n+    from sympy.physics.units.quantities import Quantity\n+\n+    return Quantity(\"%s%s\" % (prefix.name, unit.name),\n+                    abbrev=\"%s%s\" % (prefix.abbrev, unit.abbrev),\n+                    is_prefixed=True)\n+\n+\n def prefix_unit(unit, prefixes):\n     \"\"\"\n     Return a list of all units formed by unit and the given prefixes.\n@@ -135,17 +151,12 @@ def prefix_unit(unit, prefixes):\n         [millimeter, centimeter, decimeter]\n     \"\"\"\n \n-    from sympy.physics.units.quantities import Quantity\n     from sympy.physics.units import UnitSystem\n \n     prefixed_units = []\n \n-    for prefix_abbr, prefix in prefixes.items():\n-        quantity = Quantity(\n-                \"%s%s\" % (prefix.name, unit.name),\n-                abbrev=(\"%s%s\" % (prefix.abbrev, unit.abbrev)),\n-                is_prefixed=True,\n-           )\n+    for prefix in prefixes.values():\n+        quantity = _prefixed_quantity(unit, prefix)\n         UnitSystem._quantity_dimensional_equivalence_map_global[quantity] = unit\n         UnitSystem._quantity_scale_factors_global[quantity] = (prefix.scale_factor, unit)\n         prefixed_units.append(quantity)\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 133.489,
+        "agent": "analyst",
+        "agent_message": "**Analyst — Ursache:** `Prefix.__mul__` in `sympy/physics/units/prefixes.py:81–97` behandelt `Quantity` und `Prefix` zunächst gleich. Es multipliziert ihre Skalierungsfaktoren und gibt bei `fact == 1` sofort die Zahl `1` zurück. Für zwei Präfixe ist diese Kürzung sinnvoll; bei einer Einheit löscht sie die Einheit, bevor der vorgesehene Rückgabepfad `self.scale_factor * other` erreicht wird. Der Watt-Pfad über Joule und Newton enthält den Faktor `kilogram` (`sympy/physics/units/systems/length_weight_time.py:74–81`); Volt ist als `joule/coulomb` definiert (`sympy/physics/units/systems/si.py:115`). Das erklärt, warum die Kürzung nicht auf Watt beschränkt ist. `Quantity.scale_factor` kommt aus dem Standard-Einheitensystem (`sympy/physics/units/quantities.py:90–97`).\n\n**Reparaturanweisung:** In `Prefix.__mul__` eine `Quantity` vor jeder Kürzung getrennt behandeln. Für das ausdrücklich gewünschte benannte Ergebnis `mW` die bestehende Konstruktion aus `prefix_unit` wiederverwenden (`prefixes.py:123–153`): Name und Kürzel zusammensetzen, die Bezugseinheit hinterlegen und relativ zu ihr den Präfixfaktor registrieren. Die minimale Variante `self.scale_factor * other` würde zwar die Einheit erhalten, aber nur `watt/1000` statt einer benannten Einheit liefern. Die bisherige Vereinfachung für zwei Präfixe und der Fallback für andere Operanden sollen unverändert bleiben.\n\n**Randfälle und Abgrenzung:** Milli × Watt und Milli × Volt dürfen nicht zu `1` werden; die Einheit muss auch dann erhalten bleiben, wenn das Produkt der Skalierungsfaktoren genau `1` ist. Zwei inverse Präfixe sollen sich weiterhin zu `1` kürzen. `W*milli` nimmt laut Issue einen anderen Pfad; falls beide Operandenreihenfolgen dasselbe Ergebnis liefern sollen, muss dieser Pfad separat angebunden werden. `Prefix.__truediv__` enthält eine ähnliche Einheitskürzung (`prefixes.py:99–113`), ist aber nicht Teil des gemeldeten Multiplikationsfehlers.\n\n**Coder — Stand:** Keine Dateien geändert, kein Patch erstellt und keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-bfc04ca801d38831",
+          "status": "complete",
+          "summary_chars": 2020
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 194.705,
+        "agent": "coder",
+        "agent_message": "Der geprüfte Diff betrifft nur `sympy/physics/units/prefixes.py`. `Prefix.__mul__` behandelt Einheiten jetzt vor der Kürzung von Präfixen. Dadurch verwendet `milli * W` die registrierte Einheit Milliwatt (`mW`), statt `1` zurückzugeben. Ist keine passende Präfixeinheit registriert, bleibt das Ergebnis ein Produkt aus Präfixfaktor und Einheit.\n\nDie funktionale Änderung lag bereits im Arbeitsbaum vor; ich habe ihre Absicht im Code dokumentiert. Die Kürzung inverser Präfixe, die Division und die umgekehrte Operandenreihenfolge bleiben unverändert. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "replace_text",
+          "replace_text",
+          "get_git_diff",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-bfc04ca801d38831",
+          "report_ids_in_prompt": [
+            "a1-bfc04ca801d38831"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2399,
+          "text_sha256": "5f2daf56ba42b6c855ce7af713a65614c1fd036324547b17b6934e830b69bced",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 243.398,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch verhindert, dass `milli * W` und `milli * volt` zu `1` werden. Die internen Vergleichstests zeigen außerdem, dass `milli * W` eine `Quantity` mit dem Kürzel `mW` liefert und sich exakt in `W/1000` umrechnen lässt. Im geprüften Geltungsbereich ist keine konkrete Abweichung belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-bfc04ca801d38831",
+          "report_ids_in_prompt": [
+            "a1-bfc04ca801d38831"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2399,
+          "text_sha256": "5f2daf56ba42b6c855ce7af713a65614c1fd036324547b17b6934e830b69bced",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-29T09:07:24.532375+00:00"
+}

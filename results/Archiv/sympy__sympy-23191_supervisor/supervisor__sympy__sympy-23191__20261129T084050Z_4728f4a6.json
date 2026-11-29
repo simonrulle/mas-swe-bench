@@ -1,0 +1,935 @@
+{
+  "run_id": "20261129T084050Z_4728f4a6",
+  "timestamp_utc": "2026-11-29T08:40:50.428582+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sympy__sympy-23191",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "fa9b4b140ec0eaf75a62c1111131626ef0f6f524",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "review_execution_classification_policy_version": "generated-direct-test-dependency-v23",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 342755,
+    "output_tokens": 14773,
+    "total_tokens": 357528,
+    "model_calls": 57,
+    "duration_seconds": 303.831,
+    "agent_duration_seconds": 19.023,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1784,
+        "output_tokens": 97
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1519,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1924,
+        "output_tokens": 87
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3951,
+        "output_tokens": 201
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5286,
+        "output_tokens": 220
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8953,
+        "output_tokens": 225
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8152,
+        "output_tokens": 145
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 9870,
+        "output_tokens": 48
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6739,
+        "output_tokens": 198
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8435,
+        "output_tokens": 132
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6570,
+        "output_tokens": 155
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8674,
+        "output_tokens": 106
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7133,
+        "output_tokens": 159
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8205,
+        "output_tokens": 156
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6200,
+        "output_tokens": 192
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8205,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6881,
+        "output_tokens": 229
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7878,
+        "output_tokens": 218
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6029,
+        "output_tokens": 125
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6315,
+        "output_tokens": 122
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6241,
+        "output_tokens": 239
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6658,
+        "output_tokens": 76
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6271,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4949,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3958,
+        "output_tokens": 189
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5491,
+        "output_tokens": 310
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5384,
+        "output_tokens": 171
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6290,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5370,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5745,
+        "output_tokens": 141
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4085,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3335,
+        "output_tokens": 88
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4155,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4994,
+        "output_tokens": 112
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5417,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7844,
+        "output_tokens": 106
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 7971,
+        "output_tokens": 241
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 8788,
+        "output_tokens": 172
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5462,
+        "output_tokens": 696
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2408,
+        "output_tokens": 155
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2608,
+        "output_tokens": 122
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5080,
+        "output_tokens": 105
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6669,
+        "output_tokens": 118
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6996,
+        "output_tokens": 89
+      },
+      {
+        "role": "coder",
+        "input_tokens": 5640,
+        "output_tokens": 120
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6767,
+        "output_tokens": 38
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7071,
+        "output_tokens": 177
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7227,
+        "output_tokens": 1553
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6082,
+        "output_tokens": 132
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7755,
+        "output_tokens": 171
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7252,
+        "output_tokens": 1490
+      },
+      {
+        "role": "coder",
+        "input_tokens": 7187,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 6156,
+        "output_tokens": 255
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 3653,
+        "output_tokens": 142
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 3619,
+        "output_tokens": 1706
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 8684,
+        "output_tokens": 2279
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 4790,
+        "output_tokens": 159
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 24710,
+      "read_file": 202830,
+      "apply_patch": 59,
+      "get_git_diff": 5168
+    },
+    "tool_calls": 146,
+    "tool_calls_by_name": {
+      "search_code": 59,
+      "read_file": 84,
+      "apply_patch": 2,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 4,
+    "failed_tool_calls_by_name": {
+      "search_code": 3,
+      "apply_patch": 1
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 12635,
+        "output_tokens": 553,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 235327,
+        "output_tokens": 5850,
+        "model_calls": 38
+      },
+      "coder": {
+        "input_tokens": 82490,
+        "output_tokens": 4385,
+        "model_calls": 13
+      },
+      "test_designer": {
+        "input_tokens": 3619,
+        "output_tokens": 1706,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 8684,
+        "output_tokens": 2279,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch hängt das Basislabel rechts an das vollständige Koeffizientenbild und richtet es an dessen Grundlinie aus. Damit entfällt die Ursache für das verrutschte Label: Die Position hängt nicht mehr davon ab, welche schließende Klammer zuerst im Text vorkommt. Die beiden internen Reproduktionen stützen die Korrektur für vecB und das unausgewertete vecE.",
+    "review_checks": {
+      "issue_alignment": "Der Diff ändert nur `_print_BasisDependent` in `sympy/printing/pretty/pretty.py`. Er behebt den gemeldeten Unicode-Layoutfehler und verwendet dieselbe Komposition auch für ASCII-Vektoren, die vorher abgewiesen wurden. Die Unicode-Komposition wird vom Nicht-Vektor-Zweig mitbenutzt; für diesen Zweig bleibt die ASCII-Ausnahme bestehen.",
+      "analyst_constraints": "Die beiden zentralen Warnungen sind behandelt: Die Suche nach Unicode-Klammerzeichen entfällt ebenso wie die Annahme einer Grundlinie auf Zeile 0 oder 1. Der Patch übernimmt die Grundlinie sowohl beim Anfügen des Basislabels als auch bei der anschließenden Komposition der vollständigen Terme und Trenner. Sonderfälle und Termreihenfolge bleiben im gezeigten Kontrollfluss erhalten.",
+      "regression_risks": "Unicode-Dyaden durchlaufen ebenfalls die neue Grundlinienkomposition; ihr Layout wurde nicht separat geprüft. ASCII-Vektoren sind neu zugelassen, ihre konkrete Terminaldarstellung ist nicht durch die vorliegenden Tests abgesichert. Für einzeilige Einheitsterme liegt ein Invariantentest vor; Nullobjekte, Koeffizienten −1 und mehrere Koordinatensysteme sind nur statisch geprüft.",
+      "counterexample": "Bei `C.i/(1 + x**2) + C.j` hat der erste Term einen mehrzeiligen Koeffizienten, der zweite ist einzeilig. Z. 1119–1120 bilden zuerst den vollständigen Bruchterm mit `i_C` auf der Koeffizientengrundlinie. Z. 1112–1115 und 1122 übergeben den Trenner und `j_C` als einzeilige Bilder an dieselbe horizontale Komposition. Sie werden damit auf Höhe der Bruchgrundlinie angefügt und nicht pauschal auf die zweite Ausgabezeile gesetzt. Das ist eine statische Herleitung, kein ausgeführter Test.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved für die zwei getesteten Unicode-Ausdrücke. Bei vecB prüfen die Assertions ein einzelnes `i_C` rechts vom gesamten Koeffizienten und auf der Zeile des eindeutig längsten Bruchstrichs. Der Baseline-Fehler bei der Spaltenprüfung zeigt das im Zähler eingefügte Label. Beim unausgewerteten vecE sichern Integralzeichen, eindeutiges Label, Spalte und Bruchzeile den konkreten Fall ab; die Baseline scheitert an der falschen Zeile. Für diese beiden Ausdrücke ist der eindeutig längste Strich ein plausibler Marker des Außenbruchs, aber kein allgemeines Kriterium für beliebige Koeffizienten. Der exakte Vergleich mit `i_C + j_C` ist auf beiden Versionen erfolgreich und belegt nur die erhaltene Kurzform und Reihenfolge. `vecE.doit()`, gemischte Summen und ASCII wurden nicht getestet. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Bei vecB mit verschachtelten Klammern steht i_C rechts vom vollständigen Koeffizienten, nicht zwischen den Zählerfaktoren.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1119–1120 klammert zuerst den vollständigen Koeffizienten und fügt dann das Label rechts an; die interne Reproduktion wechselt von FAIL zu PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Beim unausgewerteten vecE steht k_C rechts neben dem vollständigen Koeffizienten auf dessen Grundlinie statt auf einer oberen Integralzeile.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1119–1122 übernimmt die Bildgrundlinie bei beiden Kompositionen; die interne Reproduktion misst die Zeile des äußeren Bruchstrichs und wechselt von FAIL zu PASS.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch beim ausgewerteten vecE.doit() darf das Basislabel nicht in den Koeffizienten geraten.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1119–1120 komponiert den nach der Auswertung verbleibenden allgemeinen Koeffizienten auf demselben Pfad als vollständiges Bild, bevor das Label angefügt wird. Die konkrete Ausgabe wurde nicht getestet.",
+          "critical": true
+        },
+        {
+          "requirement": "Basislabels anhand der Bildgrundlinie platzieren, ohne den Koeffiziententext nach Klammerglyphen zu durchsuchen oder darin Labels zu ersetzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1119–1120 übernimmt beide Rückgabewerte von `parens()` und verwendet `coeff.right(...)`; die im Diff entfernten `replace`- und Glyphensuchen haben keinen Ersatz im Textpfad.",
+          "critical": true
+        },
+        {
+          "requirement": "Vollständige Terme unterschiedlicher Höhe und ihre Plus-Trenner an einer gemeinsamen Grundlinie ausrichten und diese im Rückgabebild erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1112–1122 sammelt vollständige Termbilder und ` + ` in derselben Sequenz und übernimmt das Ergebnis von `stringPict.next(*parts)` einschließlich Grundlinie in `prettyForm`; die alte `flag`-Logik entfällt.",
+          "critical": true
+        },
+        {
+          "requirement": "Die bisherigen einzeiligen Formate für +1, −1 und sonstige Koeffizienten sowie den Plus-Trenner beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1112–1120 behält das bloße Basislabel, das Präfix `(-1) ` bzw. den eingeklammerten Koeffizienten mit Leerzeichen vor dem Label bei. Der interne Invariantentest deckt davon die Summe zweier +1-Terme ab.",
+          "critical": false
+        },
+        {
+          "requirement": "Die bestehende Gruppierung und Sortierung der Vektorterme beibehalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1104–1111 verwendet weiterhin `expr.separate().items()` und sortiert die Komponenten innerhalb jeder Gruppe nach der Stringform ihrer Basis.",
+          "critical": false
+        },
+        {
+          "requirement": "Für ASCII- und Unicode-Vektoren dieselbe, von Klammerglyphen unabhängige Platzierungslogik verwenden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1098–1105 lässt Vektoren in beiden Modi zur gemeinsamen Komposition in Z. 1112–1122 durch. Das belegt den gemeinsamen Layoutpfad, nicht das konkrete ASCII-Ausgabebild.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Reparatur auf die Pretty-Printer-Implementierung begrenzen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der Git-Diff ändert ausschließlich sympy/printing/pretty/pretty.py und darin nur `_print_BasisDependent`.",
+          "critical": false
+        },
+        {
+          "requirement": "Die Null-Sonderbehandlung, den prettyForm-Rückgabetyp und die ASCII-Ausnahme für Nicht-Vektoren erhalten.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/printing/pretty/pretty.py:1098–1102 behält für Nicht-Vektoren die ASCII-Ausnahme vor dem unveränderten Null-Return bei; Z. 1122 liefert für zusammengesetzte Bilder weiterhin `prettyForm`.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/printing/pretty/stringpict.py"
+      ],
+      "code_context_chars": 5004,
+      "code_context_sha256": "011aa8d8cb2d6bb112a8a63c4d66370940a12976ebf3e76d7476cc6d186b0428",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": true,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-29503366c35f83d4",
+        "report_ids_in_prompt": [
+          "a1-29503366c35f83d4"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2546,
+        "text_sha256": "f40268d4b0b816551e998f930e9e96068879231cc4c486654e58e7ec288a193b",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "vecB_basis_rechts_vom_bruch",
+          "category": "reproduction",
+          "requirement": "Beim im Issue gezeigten vecB muss i_C genau einmal rechts neben dem vollständigen Koeffizienten auf Höhe des äußeren Bruchstrichs stehen, statt die Faktoren im Zähler zu trennen.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-582e3j25/check.py\", line 17, in <module>\n    assert column >= max(map(len, coefficient_lines)), output\nAssertionError: ⎛     ⎛y_C⎞    ⎛  5  ⎞⎞    \n⎜2⋅sin⎜───⎟ i_C⋅cos⎝10 ⋅t⎠⎟\n⎜     ⎜  3⎟           ⎟    \n⎜     ⎝10 ⎠           ⎟    \n⎜─────────────────────⎟    \n⎜           4         ⎟    \n⎝         10          ⎠    \n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "vecE_integral_basis_auf_bruchzeile",
+          "category": "reproduction",
+          "requirement": "Beim unausgewerteten vecE aus dem Issue muss k_C rechts vom gesamten Koeffizienten auf Höhe seines äußeren Bruchstrichs erscheinen, nicht auf einer oberen Zeile des Integrals.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-xo14zog5/check.py\", line 26, in <module>\n    assert row == bar_lengths.index(longest_bar), output\nAssertionError: ⎛     ⌠                           ⎞    \n⎜     ⎮       ⎛y_C⎞    ⎛  5  ⎞    ⎟ k_C\n⎜     ⎮ -2⋅cos⎜───⎟⋅cos⎝10 ⋅t⎠    ⎟    \n⎜     ⎮       ⎜  3⎟               ⎟    \n⎜  11 ⎮       ⎝10 ⎠               ⎟    \n⎜10  ⋅⎮ ─────────────────────── dt⎟    \n⎜     ⎮             2           ",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "einzeilige_einheitsvektorsumme",
+          "category": "invariant",
+          "requirement": "Die bereits unterstützte Unicode-Kurzform für zwei Einheitsvektoren desselben Koordinatensystems bleibt einzeilig, in Basisreihenfolge und ohne explizite Koeffizienten 1.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:d3d81e4ab31f3344cd53fd11e6ccf4348446748ec89dc271460661f1c1b37af5",
+      "generated_tests": [
+        {
+          "name": "vecB_basis_rechts_vom_bruch",
+          "category": "reproduction",
+          "requirement": "Beim im Issue gezeigten vecB muss i_C genau einmal rechts neben dem vollständigen Koeffizienten auf Höhe des äußeren Bruchstrichs stehen, statt die Faktoren im Zähler zu trennen.",
+          "sha256": "81d73c18a91ab66371ecd11fe80fb1efb1f3524a9baa6f8bf85e847cf3fe51a2",
+          "code": "import re\n\nfrom sympy import cos, pretty, sin, symbols\nfrom sympy.vector import CoordSys3D\n\nC = CoordSys3D('C')\nt = symbols('t')\nten = symbols('10', positive=True)\ncoefficient = 2 * ten**(-4) * cos(ten**5 * t) * sin(ten**(-3) * C.y)\noutput = pretty(coefficient * C.i, use_unicode=True, wrap_line=False)\nlines = output.splitlines()\nlabel = 'i_C'\nassert output.count(label) == 1, output\nrow = next(index for index, line in enumerate(lines) if label in line)\ncolumn = lines[row].index(label)\ncoefficient_lines = [line.replace(label, '').rstrip() for line in lines]\nassert column >= max(map(len, coefficient_lines)), output\n\n# Der aeussere Bruchstrich ist laenger als der Bruchstrich im Sinus.\nbar_lengths = [max([len(run) for run in re.findall(r'\\u2500+', line)] or [0])\n               for line in coefficient_lines]\nlongest_bar = max(bar_lengths)\nassert longest_bar > 0 and bar_lengths.count(longest_bar) == 1, output\nassert row == bar_lengths.index(longest_bar), output\n"
+        },
+        {
+          "name": "vecE_integral_basis_auf_bruchzeile",
+          "category": "reproduction",
+          "requirement": "Beim unausgewerteten vecE aus dem Issue muss k_C rechts vom gesamten Koeffizienten auf Höhe seines äußeren Bruchstrichs erscheinen, nicht auf einer oberen Zeile des Integrals.",
+          "sha256": "194f38ccaa114b6de6695ac55620f4349a39241d39a5ba9ea402ac820d48b99e",
+          "code": "import re\n\nfrom sympy import Integral, cos, pi, pretty, sin, symbols\nfrom sympy.vector import CoordSys3D, Del\n\nC = CoordSys3D('C')\nt = symbols('t')\nten = symbols('10', positive=True)\neps, mu = 4 * pi * ten**(-11), ten**(-5)\nvec_b = 2 * ten**(-4) * cos(ten**5 * t) * sin(ten**(-3) * C.y) * C.i\nvec_e = (1 / eps) * Integral(Del().cross(vec_b / mu).doit(), t)\noutput = pretty(vec_e, use_unicode=True, wrap_line=False)\nlines = output.splitlines()\nlabel = 'k_C'\nassert output.count(label) == 1, output\nrow = next(index for index, line in enumerate(lines) if label in line)\ncolumn = lines[row].index(label)\ncoefficient_lines = [line.replace(label, '').rstrip() for line in lines]\nassert '\\u2320' in output, output\n\n# Der laengste durchgehende Strich gehoert zum aeusseren Bruch.\nbar_lengths = [max([len(run) for run in re.findall(r'\\u2500+', line)] or [0])\n               for line in coefficient_lines]\nlongest_bar = max(bar_lengths)\nassert longest_bar > 0 and bar_lengths.count(longest_bar) == 1, output\nassert row == bar_lengths.index(longest_bar), output\nassert column >= max(map(len, coefficient_lines)), output\n"
+        },
+        {
+          "name": "einzeilige_einheitsvektorsumme",
+          "category": "invariant",
+          "requirement": "Die bereits unterstützte Unicode-Kurzform für zwei Einheitsvektoren desselben Koordinatensystems bleibt einzeilig, in Basisreihenfolge und ohne explizite Koeffizienten 1.",
+          "sha256": "fd62573be8d11b267f29ee37663e51a15e33d5b792fc2d923253fc5e2041577b",
+          "code": "from sympy import pretty\nfrom sympy.vector import CoordSys3D\n\nC = CoordSys3D('C')\noutput = pretty(C.j + C.i, use_unicode=True, wrap_line=False)\nassert output == 'i_C + j_C', repr(output)\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die beiden Reproduktionsfälle verwenden Ausdrücke aus dem Issue und prüfen unterschiedliche sichtbare Fehler: Bei vecB wird das Basislabel in den Zähler eingefügt; beim unausgewerteten vecE steht es zwar rechts, aber auf der falschen Zeile. Die Tests prüfen Spalte und Zeile relativ zum dargestellten Koeffizienten, ohne einen vollständigen Ausgabeschnappschuss oder eine bestimmte Außenklammer zu verlangen. Eine einzeilige Summe aus zwei Einheitsvektoren sichert das bisherige Kurzformat ab.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "b9da9e905ed7d95a8bc09951dfb086cdd74929666f87e67b064059628ceffd5f",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261129T084555Z_0d4788ec",
+    "official_report_path": "results/Archiv/sympy__sympy-23191_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-23191_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py\nindex 66461181d0..688cc3470d 100644\n--- a/sympy/printing/pretty/pretty.py\n+++ b/sympy/printing/pretty/pretty.py\n@@ -1095,13 +1095,12 @@ def _print_TransferFunctionMatrix(self, expr):\n     def _print_BasisDependent(self, expr):\n         from sympy.vector import Vector\n \n-        if not self._use_unicode:\n+        if not self._use_unicode and not isinstance(expr, Vector):\n             raise NotImplementedError(\"ASCII pretty printing of BasisDependent is not implemented\")\n \n         if expr == expr.zero:\n             return prettyForm(expr.zero._pretty_form)\n-        o1 = []\n-        vectstrs = []\n+        parts = []\n         if isinstance(expr, Vector):\n             items = expr.separate().items()\n         else:\n@@ -1110,87 +1109,17 @@ def _print_BasisDependent(self, expr):\n             inneritems = list(vect.components.items())\n             inneritems.sort(key = lambda x: x[0].__str__())\n             for k, v in inneritems:\n-                #if the coef of the basis vector is 1\n-                #we skip the 1\n+                if parts:\n+                    parts.append(' + ')\n                 if v == 1:\n-                    o1.append(\"\" +\n-                              k._pretty_form)\n-                #Same for -1\n+                    parts.append(k._pretty_form)\n                 elif v == -1:\n-                    o1.append(\"(-1) \" +\n-                              k._pretty_form)\n-                #For a general expr\n-                else:\n-                    #We always wrap the measure numbers in\n-                    #parentheses\n-                    arg_str = self._print(\n-                        v).parens()[0]\n-\n-                    o1.append(arg_str + ' ' + k._pretty_form)\n-                vectstrs.append(k._pretty_form)\n-\n-        #outstr = u(\"\").join(o1)\n-        if o1[0].startswith(\" + \"):\n-            o1[0] = o1[0][3:]\n-        elif o1[0].startswith(\" \"):\n-            o1[0] = o1[0][1:]\n-        #Fixing the newlines\n-        lengths = []\n-        strs = ['']\n-        flag = []\n-        for i, partstr in enumerate(o1):\n-            flag.append(0)\n-            # XXX: What is this hack?\n-            if '\\n' in partstr:\n-                tempstr = partstr\n-                tempstr = tempstr.replace(vectstrs[i], '')\n-                if '\\N{right parenthesis extension}' in tempstr:   # If scalar is a fraction\n-                    for paren in range(len(tempstr)):\n-                        flag[i] = 1\n-                        if tempstr[paren] == '\\N{right parenthesis extension}':\n-                            tempstr = tempstr[:paren] + '\\N{right parenthesis extension}'\\\n-                                         + ' '  + vectstrs[i] + tempstr[paren + 1:]\n-                            break\n-                elif '\\N{RIGHT PARENTHESIS LOWER HOOK}' in tempstr:\n-                    flag[i] = 1\n-                    tempstr = tempstr.replace('\\N{RIGHT PARENTHESIS LOWER HOOK}',\n-                                        '\\N{RIGHT PARENTHESIS LOWER HOOK}'\n-                                        + ' ' + vectstrs[i])\n-                else:\n-                    tempstr = tempstr.replace('\\N{RIGHT PARENTHESIS UPPER HOOK}',\n-                                        '\\N{RIGHT PARENTHESIS UPPER HOOK}'\n-                                        + ' ' + vectstrs[i])\n-                o1[i] = tempstr\n-\n-        o1 = [x.split('\\n') for x in o1]\n-        n_newlines = max([len(x) for x in o1])  # Width of part in its pretty form\n-\n-        if 1 in flag:                           # If there was a fractional scalar\n-            for i, parts in enumerate(o1):\n-                if len(parts) == 1:             # If part has no newline\n-                    parts.insert(0, ' ' * (len(parts[0])))\n-                    flag[i] = 1\n-\n-        for i, parts in enumerate(o1):\n-            lengths.append(len(parts[flag[i]]))\n-            for j in range(n_newlines):\n-                if j+1 <= len(parts):\n-                    if j >= len(strs):\n-                        strs.append(' ' * (sum(lengths[:-1]) +\n-                                           3*(len(lengths)-1)))\n-                    if j == flag[i]:\n-                        strs[flag[i]] += parts[flag[i]] + ' + '\n-                    else:\n-                        strs[j] += parts[j] + ' '*(lengths[-1] -\n-                                                   len(parts[j])+\n-                                                   3)\n+                    parts.append('(-1) ' + k._pretty_form)\n                 else:\n-                    if j >= len(strs):\n-                        strs.append(' ' * (sum(lengths[:-1]) +\n-                                           3*(len(lengths)-1)))\n-                    strs[j] += ' '*(lengths[-1]+3)\n+                    coeff = prettyForm(*self._print(v).parens())\n+                    parts.append(prettyForm(*coeff.right(' ' + k._pretty_form)))\n \n-        return prettyForm('\\n'.join([s[:-3] for s in strs]))\n+        return prettyForm(*stringPict.next(*parts))\n \n     def _print_NDimArray(self, expr):\n         from sympy.matrices.immutable import ImmutableMatrix\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.062,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Im ersten Beispiel steht der Basisvektor mitten im Zähler, im zweiten dagegen rechts neben dem vollständigen Koeffizienten. Ermittle im Pretty-Printer für sympy.vector, welcher Codepfad diesen Unterschied verursacht und wie ein mehrzeiliger Koeffizient mit dem Basisvektor zusammengesetzt werden soll, ohne die Ausrichtung von Vektorsummen zu verschieben.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 150.809,
+        "agent": "analyst",
+        "agent_message": "**Fehlerursache:** Der Vektor-Druckpfad in `sympy/printing/pretty/pretty.py:1137–1193` positioniert den Basisvektor anhand von Klammerzeichen im bereits gerenderten Text statt anhand der Grundlinie des Koeffizienten. Es sind nicht zwei verschiedene Druckpfade: In beiden Fällen entfernt der Code den Basisvektor per `replace` und setzt ihn hinter das **erste** rechte Unicode-Klammer-Mittelstück (`⎟`), das er findet (Zeilen 1144–1153). Bei `vecB` gehört dieses Zeichen zur inneren Klammer von `sin(...)`; deshalb landet `i_C` mitten im Zähler. Bei `vecE` findet der Scan zuerst die Außenklammer; `k_C` steht dadurch zufällig rechts vom vollständigen Koeffizienten, aber nicht auf dessen Grundlinie.\n\n**Reparatur:** Nur `sympy/printing/pretty/pretty.py` ändern. Den Koeffizienten als `prettyForm` behalten, bei Bedarf als Ganzes einklammern und den Basisvektor erst danach mit `prettyForm(*coeff.right(' ' + basis))` rechts anfügen. `parens()` erhält die Grundlinie (`sympy/printing/pretty/stringpict.py:175–199`); die horizontale Komposition richtet die Bilder an ihren Grundlinien aus und füllt oben und unten auf (`stringpict.py:54–85`). Bei einem Bruch steht der Basisvektor damit rechts von der Außenklammer auf Höhe des Bruchstrichs.\n\nDieselbe Komposition für die **vollständigen Vektorterme** und ihre bisherigen ` + `-Trenner verwenden und die resultierende Grundlinie beim Erzeugen der `prettyForm` übernehmen. So stehen auch einzeilige Terme neben Brüchen oder Integralen auf derselben Grundlinie. Die bisherige `flag`-Logik (Zeilen 1165–1193) sollte entfallen: Sie nimmt Zeile 0 oder 1 an und kann die tatsächliche Grundlinie eines mehrzeiligen Terms nicht abbilden. Einzeilige Sonderfälle und Termreihenfolge unverändert lassen.\n\n**Randfälle:** Verschachtelte Klammern im Zähler, Integrale mit hohen Koeffizienten, die ausgewertete Variante `vecE.doit()` und gemischte Vektorsummen. Die Platzierung sollte in ASCII und Unicode nach derselben Logik funktionieren, ohne nach bestimmten Glyphen zu suchen. Das genaue Ausgabeformat wurde nicht durch Ausführung geprüft.\n\n**Änderungsstand:** Kein Patch erstellt, keine Dateien geändert, keine Tests ausgeführt.",
+        "tools_called": [
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-29503366c35f83d4",
+          "status": "complete",
+          "summary_chars": 2167
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 155.113,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-29503366c35f83d4] erklärt beide sichtbaren Fehlplatzierungen: Der Drucker setzt den Basisvektor hinter das erste rechte Unicode-Klammerstück statt rechts neben den vollständigen Koeffizienten auf dessen Grundlinie. Da noch kein Patch vorliegt, soll der Coder Koeffizient, Basisvektor und Summanden über die Grundlinien ihrer prettyForm-Objekte ausrichten. Einzeilige Ausgabe und Termreihenfolge sollen unverändert bleiben; Regressionstests sollen verschachtelte Brüche, Integrale und gemischte Vektorsummen in ASCII und Unicode abdecken.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-29503366c35f83d4",
+          "report_ids_in_prompt": [
+            "a1-29503366c35f83d4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2546,
+          "text_sha256": "f40268d4b0b816551e998f930e9e96068879231cc4c486654e58e7ec288a193b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 232.789,
+        "agent": "coder",
+        "agent_message": "Geändert: `sympy/printing/pretty/pretty.py`. Der Pretty-Printer setzt den Basisvektor rechts neben den vollständigen, eingeklammerten Koeffizienten und richtet ihn an dessen Grundlinie aus. Dadurch landet er bei Brüchen und Integralen nicht mehr mitten im Ausdruck. Auch die Summanden einer Vektorsumme werden an einer gemeinsamen Grundlinie ausgerichtet.\n\nDie Korrektur gilt für ASCII- und Unicode-Vektorausgaben. Einzeilige Unicode-Ausgaben und die Termreihenfolge bleiben unverändert. Tests wurden nicht ausgeführt.",
+        "tools_called": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "apply_patch",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "apply_patch",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-29503366c35f83d4",
+          "report_ids_in_prompt": [
+            "a1-29503366c35f83d4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2546,
+          "text_sha256": "f40268d4b0b816551e998f930e9e96068879231cc4c486654e58e7ec288a193b",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 236.138,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue, ungeprüfte Patch setzt den Befund aus [a1-29503366c35f83d4] um: Er hängt Basisvektoren rechts an den vollständigen Koeffizienten an und richtet Vektorterme an ihrer Grundlinie aus, statt nach Unicode-Klammerzeichen zu suchen. Der Reviewer soll die drei Ausgaben aus dem Issue und gemischte ein- und mehrzeilige Vektorsummen prüfen sowie sicherstellen, dass die neu zugelassene ASCII-Ausgabe für Vector funktioniert und das Verhalten für Dyaden unverändert bleibt.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-29503366c35f83d4",
+          "report_ids_in_prompt": [
+            "a1-29503366c35f83d4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2546,
+          "text_sha256": "f40268d4b0b816551e998f930e9e96068879231cc4c486654e58e7ec288a193b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 300.546,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch hängt das Basislabel rechts an das vollständige Koeffizientenbild und richtet es an dessen Grundlinie aus. Damit entfällt die Ursache für das verrutschte Label: Die Position hängt nicht mehr davon ab, welche schließende Klammer zuerst im Text vorkommt. Die beiden internen Reproduktionen stützen die Korrektur für vecB und das unausgewertete vecE.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-29503366c35f83d4",
+          "report_ids_in_prompt": [
+            "a1-29503366c35f83d4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2546,
+          "text_sha256": "f40268d4b0b816551e998f930e9e96068879231cc4c486654e58e7ec288a193b",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 303.83,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Die Reproduktionen für vecB und das unausgewertete vecE bestätigen, dass das Basislabel rechts vom vollständigen Koeffizienten auf dessen Grundlinie steht. vecE.doit() wurde nicht separat getestet, nutzt laut Prüfung aber denselben korrigierten Layoutpfad. Diff und Review zeigen keinen konkreten weiteren Änderungsbedarf.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-29503366c35f83d4",
+          "report_ids_in_prompt": [
+            "a1-29503366c35f83d4"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2546,
+          "text_sha256": "f40268d4b0b816551e998f930e9e96068879231cc4c486654e58e7ec288a193b",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-29T08:45:55.506390+00:00"
+}

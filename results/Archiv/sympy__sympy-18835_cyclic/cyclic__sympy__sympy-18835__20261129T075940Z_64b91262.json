@@ -1,0 +1,465 @@
+{
+  "run_id": "20261129T075940Z_64b91262",
+  "timestamp_utc": "2026-11-29T07:59:40.491935+00:00",
+  "architecture": "cyclic",
+  "instance_id": "sympy__sympy-18835",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "516fa83e69caf1e68306cfc912a13f36c434d51c",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "review_execution_classification_policy_version": "generated-direct-test-dependency-v23",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": null,
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": true,
+    "input_tokens": 30882,
+    "output_tokens": 4494,
+    "total_tokens": 35376,
+    "model_calls": 11,
+    "duration_seconds": 84.395,
+    "agent_duration_seconds": 1.468,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 0,
+    "model_call_usage": [
+      {
+        "role": "analyst",
+        "input_tokens": 933,
+        "output_tokens": 55
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1036,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2230,
+        "output_tokens": 446
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1795,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2563,
+        "output_tokens": 412
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2993,
+        "output_tokens": 37
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3533,
+        "output_tokens": 703
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3497,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 3477,
+        "output_tokens": 86
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2953,
+        "output_tokens": 736
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5872,
+        "output_tokens": 1858
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 131,
+      "read_file": 6876,
+      "apply_patch": 34,
+      "replace_text": 70,
+      "get_git_diff": 1459
+    },
+    "tool_calls": 8,
+    "tool_calls_by_name": {
+      "search_code": 2,
+      "read_file": 3,
+      "apply_patch": 1,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 1,
+    "failed_tool_calls_by_name": {
+      "apply_patch": 1
+    },
+    "patch_attempts": 2,
+    "failed_patch_attempts": 1,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "apply_patch",
+        "message": "ERROR: Keine Patch-Dateien erkannt"
+      }
+    ],
+    "tokens_by_role": {
+      "analyst": {
+        "input_tokens": 4199,
+        "output_tokens": 610,
+        "model_calls": 3
+      },
+      "coder": {
+        "input_tokens": 17858,
+        "output_tokens": 1290,
+        "model_calls": 6
+      },
+      "test_designer": {
+        "input_tokens": 2953,
+        "output_tokens": 736,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5872,
+        "output_tokens": 1858,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Der Patch erkennt eine beim Fortsetzen noch bestehende Größenänderung der ursprünglichen Liste auf allen Ausgabepfaden. Die Prüfung erfolgt vor dem nächsten Zugriff auf den Iterator, auch nach der letzten Ausgabe. Für den geforderten Listenkontext ist keine konkrete Abweichung belegt.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf `uniq` und dessen Dokumentation. Eine Größenabweichung führt beim nächsten Fortsetzen zu `RuntimeError('sequence changed size during iteration')`, statt weitere Werte zu liefern oder die Iteration regulär zu beenden. Das Beispiel mit Wörterbüchern und Mengen beschreibt das gewünschte Fehlerverhalten, keine Änderung an diesen APIs.",
+      "analyst_constraints": "Die entscheidenden Warnungen sind berücksichtigt: Die Anfangslänge wird getrennt vom Fallback für nicht hashbare Elemente ermittelt, alle vier `yield`-Stellen werden geprüft, und bei rekursiver Ausgabe vergleicht der äußere Aufruf weiterhin die Länge seiner ursprünglichen Eingabe. Gleich große Änderungen und vor dem Fortsetzen rückgängig gemachte Größenänderungen bleiben außerhalb der Längenprüfung; die neue Doku könnte diese Grenze deutlicher ausdrücken.",
+      "regression_risks": "Iterator-Rückgabe, Reihenfolge und Duplikatfilter bleiben unverändert; bei Generatoren ohne `len` ist die Größenprüfung inaktiv. Für benutzerdefinierte Iterables mit teurem oder zustandsabhängigem `__len__` sind die zusätzlichen Aufrufe beobachtbar. Die vorliegende Evidenz deckt solche Typen nicht ab.",
+      "counterexample": "Gedanklicher Randfall: Bei `source = [[1]]` liefert `uniq(source)` zuerst `[1]` über den Fallback für nicht hashbare Elemente. Nach `source.clear()` erreicht das nächste `next()` die Größenprüfung unmittelbar nach `yield`, noch bevor ein Restslice gebildet wird. Der Vergleich 0 gegen 1 löst `RuntimeError` aus, obwohl die Iteration sonst regulär enden würde.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. `uniq_raises_after_list_removal` prüft nach der ersten Ausgabe und dem Entfernen von `T` den Ausnahmetyp beim nächsten `next()`; die Baseline liefert stattdessen `I`, der Patch besteht. `uniq_detects_append_during_unhashable_iteration` prüft nach zwei bestätigten Ausgaben das Anhängen an die ursprüngliche Liste, während die Rekursion über einen Slice läuft; die Baseline liefert stattdessen `[3]`, der Patch besteht. Beide Assertions messen das geforderte Verhalten, ohne einen nicht geforderten exakten Meldungstext festzuschreiben. `uniq_preserves_first_occurrence_order` vergleicht für drei unveränderte Eingaben jeweils die gesamte Ausgabe mit der erwarteten Reihenfolge der Erstvorkommen. PASS/PASS belegt nur diese Invariante, nicht die Reparatur. Es handelt sich nicht um offizielle SWE-bench-Tests.",
+      "requirement_checks": [
+        {
+          "requirement": "Das Entfernen eines Listenelements zwischen zwei Generatorfortsetzungen muss beim nächsten Fortsetzen einen RuntimeError statt eines falschen Folgewerts auslösen.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2117–2119, 2124–2127: Nach der Ausgabe wird vor dem nächsten Schritt des Listeniterators die Länge verglichen. Der interne Entfernungstest beobachtet FAIL auf der Baseline und PASS auf dem Patch.",
+          "critical": true
+        },
+        {
+          "requirement": "Auch eine Vergrößerung der Liste zwischen zwei Fortsetzungen muss erkannt werden.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2117–2119: `!=` erfasst sowohl kleinere als auch größere Längen. Der interne Anhängetest bestätigt den Fehler nach einer rekursiven Ausgabe aus dem Slice.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Ausgangslänge wird beim ersten Start des Generators erfasst, sofern die Eingabe eine Länge unterstützt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2112–2115: Die Längenermittlung steht im Generatorrumpf und läuft vor dem ersten Iterationsschritt.",
+          "critical": true
+        },
+        {
+          "requirement": "Ein TypeError bei der anfänglichen Längenermittlung darf nicht den Fallback für nicht hashbare Elemente auslösen; Generatoren ohne Länge müssen nutzbar bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2112–2121: Der separate Handler setzt `size = None`; die Kurzschlussbedingung verhindert dann weitere `len`-Aufrufe. Der interne Invariantentest bestätigt den dokumentierten Generatorfall.",
+          "critical": true
+        },
+        {
+          "requirement": "Unmittelbar nach jeder Ausgabe muss geprüft werden, auch wenn der Iterator andernfalls sofort erschöpft wäre.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2126–2127, 2130–2131, 2135–2136 und 2139–2140: Jede Ausgabe wird direkt von `check_size()` gefolgt, vor dem nächsten Schleifenschritt, dem Bilden des Slice oder dem regulären Ende.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei der Weitergabe aus einem rekursiv verarbeiteten Slice muss der äußere Generator weiterhin seine ursprüngliche Eingabe prüfen.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2112–2119 und 2133–2136: Die äußere Prüffunktion bindet das äußere `seq` und dessen Ausgangslänge. Sie läuft nach der Weitergabe, bevor der innere Generator erneut fortgesetzt wird.",
+          "critical": true
+        },
+        {
+          "requirement": "Unveränderte Listen behalten die Reihenfolge ihrer Erstvorkommen und die bisherige Duplikatunterdrückung, auch für nicht hashbare Elemente.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2121–2140: `seen`, `result`, Slice und rekursive Übergabe werden wie zuvor verwendet; bei unveränderter Länge greift die neue Prüfung nicht ein. Der interne Invariantentest bestätigt die dokumentierten Listenbeispiele.",
+          "critical": true
+        },
+        {
+          "requirement": "Die API liefert weiterhin einen Iterator statt eines materialisierten Rückgabecontainers.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2088 und 2126–2140: Signatur und Generatorausgaben bleiben erhalten; es wurde keine Materialisierung der Eingabe eingeführt.",
+          "critical": true
+        },
+        {
+          "requirement": "Gleich große Ersetzungen oder vor der Fortsetzung wiederhergestellte Größen müssen nicht erkannt werden.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "sympy/utilities/iterables.py:2117–2119: Verglichen wird nur die beim Fortsetzen beobachtete Länge mit der Ausgangslänge; eine Inhaltsprüfung oder Mutationshistorie wird nicht eingeführt.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/utilities/iterables.py"
+      ],
+      "code_context_chars": 2099,
+      "code_context_sha256": "9a086c6306ee867d9530f72669ab2c40ace49c7a9fe84b9b191d6fd0686ceca3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-1410fe6b9cce6863",
+        "report_ids_in_prompt": [
+          "a1-1410fe6b9cce6863"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2037,
+        "text_sha256": "e5a5b6db307f6db171fdea6c5cbd734a44f8db9435fb312db1cc6cd29981efae",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "uniq_raises_after_list_removal",
+          "category": "reproduction",
+          "requirement": "Wie im Issue gefordert, muss das Entfernen eines Elements aus der übergebenen Liste während der Iteration beim nächsten Fortsetzen einen RuntimeError auslösen, statt einen falschen Folgewert zu liefern.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-t2jpdjbp/check.py\", line 15, in <module>\n    raise AssertionError('Expected RuntimeError, got {!r}'.format(following))\nAssertionError: Expected RuntimeError, got 'I'\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "uniq_detects_append_during_unhashable_iteration",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte Erkennung einer Größenänderung gilt auch für Listen mit nicht hashbaren Elementen. Nach zwei Ausgaben muss ein Anhängen an die ursprüngliche Liste beim nächsten Fortsetzen einen RuntimeError auslösen, auch wenn eine interne Kopie bis dahin unverändert bleibt.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-9sr6wr8g/check.py\", line 15, in <module>\n    raise AssertionError('Expected RuntimeError, got {!r}'.format(following))\nAssertionError: Expected RuntimeError, got [3]\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "uniq_preserves_first_occurrence_order",
+          "category": "invariant",
+          "requirement": "Die dokumentierten Eingabeformen bleiben ohne Größenänderung nutzbar: uniq liefert für Listen, Generatoren ohne Länge und Listen mit nicht hashbaren Elementen nur das jeweils erste Vorkommen in Eingabereihenfolge.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:33a6cf4afdb3257f284e3ca39cfa6ddaef96a3c5ae1e3b9e54e267c9f08d06d9",
+      "generated_tests": [
+        {
+          "name": "uniq_raises_after_list_removal",
+          "category": "reproduction",
+          "requirement": "Wie im Issue gefordert, muss das Entfernen eines Elements aus der übergebenen Liste während der Iteration beim nächsten Fortsetzen einen RuntimeError auslösen, statt einen falschen Folgewert zu liefern.",
+          "sha256": "e4a89c8c8b55ff0f75228180bdc17c916c52497278a1131327f7eb61c836ed5d",
+          "code": "from sympy.utilities.iterables import uniq\n\nsource = list('THISTLE')\niterator = iter(uniq(source))\nfirst = next(iterator)\nassert first == 'T', first\nsource.remove(first)\ntry:\n    following = next(iterator)\nexcept RuntimeError:\n    pass\nexcept StopIteration:\n    raise AssertionError('Expected RuntimeError, not normal exhaustion')\nelse:\n    raise AssertionError('Expected RuntimeError, got {!r}'.format(following))\n"
+        },
+        {
+          "name": "uniq_detects_append_during_unhashable_iteration",
+          "category": "reproduction",
+          "requirement": "Die im Issue geforderte Erkennung einer Größenänderung gilt auch für Listen mit nicht hashbaren Elementen. Nach zwei Ausgaben muss ein Anhängen an die ursprüngliche Liste beim nächsten Fortsetzen einen RuntimeError auslösen, auch wenn eine interne Kopie bis dahin unverändert bleibt.",
+          "sha256": "3d06bfafb8b371fdcaf6d808542e456723c864aa9815a823ea5e96a5cc2474e1",
+          "code": "from sympy.utilities.iterables import uniq\n\nsource = [[1], [2], [3]]\niterator = iter(uniq(source))\nassert next(iterator) == [1]\nassert next(iterator) == [2]\nsource.append([4])\ntry:\n    following = next(iterator)\nexcept RuntimeError:\n    pass\nexcept StopIteration:\n    raise AssertionError('Expected RuntimeError, not normal exhaustion')\nelse:\n    raise AssertionError('Expected RuntimeError, got {!r}'.format(following))\n"
+        },
+        {
+          "name": "uniq_preserves_first_occurrence_order",
+          "category": "invariant",
+          "requirement": "Die dokumentierten Eingabeformen bleiben ohne Größenänderung nutzbar: uniq liefert für Listen, Generatoren ohne Länge und Listen mit nicht hashbaren Elementen nur das jeweils erste Vorkommen in Eingabereihenfolge.",
+          "sha256": "3c5485cd77dc2669382e24293dbd90eeb81346fae274c8c71d0563e07137057a",
+          "code": "from sympy.utilities.iterables import uniq\n\nsource = [1, 4, 1, 5, 4, 2, 1, 2]\nassert list(uniq(source)) == [1, 4, 5, 2]\nassert list(uniq(item for item in source)) == [1, 4, 5, 2]\nassert list(uniq([[1], [2, 1], [1]])) == [[1], [2, 1]]\n"
+        }
+      ],
+      "reproductions_improved": 2,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Die Reproduktion mit THISTLE greift das konkrete Issue-Beispiel auf: Die Baseline liefert nach dem Entfernen von T stillschweigend I. Der zweite Fall prüft die Hypothese zum Fallback: Nach der zweiten Ausgabe läuft die Baseline über einen Slice weiter und bemerkt das Anhängen an die ursprüngliche Liste nicht. Der Invariantentest schützt die dokumentierte Reihenfolge und Duplikatunterdrückung, auch bei Generatoren ohne Länge und bei nicht hashbaren Listenelementen. Die Tests legen keinen exakten Fehlertext fest.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "8bb102dcbbf66a95a375d1a02b5ac350da7ce8b85e77ca493757a0373c67cab8",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": true,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 3
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261129T080106Z_9fd515fc",
+    "official_report_path": "results/Archiv/sympy__sympy-18835_cyclic/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-18835_cyclic/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/utilities/iterables.py b/sympy/utilities/iterables.py\nindex d96e76263b..d79d0fc7c8 100644\n--- a/sympy/utilities/iterables.py\n+++ b/sympy/utilities/iterables.py\n@@ -2091,6 +2091,9 @@ def uniq(seq, result=None):\n     parameter ``result``  is used internally; it is not necessary to pass\n     anything for this.\n \n+    If ``seq`` has a length and its size changes while iteration is paused,\n+    raise a ``RuntimeError`` when iteration resumes.\n+\n     Examples\n     ========\n \n@@ -2106,22 +2109,35 @@ def uniq(seq, result=None):\n     >>> list(uniq([[1], [2, 1], [1]]))\n     [[1], [2, 1]]\n     \"\"\"\n+    try:\n+        size = len(seq)\n+    except TypeError:\n+        size = None\n+\n+    def check_size():\n+        if size is not None and len(seq) != size:\n+            raise RuntimeError('sequence changed size during iteration')\n+\n     try:\n         seen = set()\n         result = result or []\n         for i, s in enumerate(seq):\n             if not (s in seen or seen.add(s)):\n                 yield s\n+                check_size()\n     except TypeError:\n         if s not in result:\n             yield s\n+            check_size()\n             result.append(s)\n         if hasattr(seq, '__getitem__'):\n             for s in uniq(seq[i + 1:], result):\n                 yield s\n+                check_size()\n         else:\n             for s in uniq(seq, result):\n                 yield s\n+                check_size()\n \n \n def generate_bell(n):\n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 13.43,
+        "agent": "analyst",
+        "agent_message": "**Betroffene Produktionsdatei:** `sympy/utilities/iterables.py`, Funktion `uniq` (Zeilen 2088–2124).\n\n**Ursache:** `uniq` gibt Elemente direkt aus einer laufenden Iteration über `seq` aus (Zeilen 2112–2114). Entfernt der Aufrufer nach einem `yield` ein Listenelement, kann der Listeniterator das nächste Element überspringen oder vorzeitig enden. Der Fallback für nicht hashbare Elemente hat dasselbe Problem: Er gibt zuerst ein Element aus und bildet erst danach den Restslice (Zeilen 2115–2121). Sobald der Slice existiert, kann die rekursive Iteration Änderungen an der ursprünglichen Liste nicht selbst erkennen.\n\n**Reparaturplan:** Beim ersten Start des Generators die Länge von `seq` erfassen, sofern `len(seq)` unterstützt wird. Die Längenermittlung getrennt vom bestehenden `except TypeError` halten, damit Eingaben ohne Länge wie Generatoren weiterhin funktionieren. Unmittelbar nach jedem `yield` beim Fortsetzen die Länge mit der Ausgangslänge vergleichen und bei Abweichung `RuntimeError(\"sequence changed size during iteration\")` auslösen. Das gilt für den Hash-Pfad, die erste Ausgabe im Fallback und beide rekursiven Weitergaben. Bei der Weitergabe aus einem Slice muss der äußere Aufruf weiterhin **seine ursprüngliche Eingabe** prüfen.\n\n**Randfälle:** Entfernen und Anhängen sollen beim nächsten Fortsetzen auffallen, auch wenn die Mutation die Iteration sonst sofort beenden würde. Unveränderte Eingaben, Duplikate, nicht hashbare Elemente und Generatoren ohne Länge sollen ihr bisheriges Verhalten behalten. Gleich lange Änderungen oder eine vor dem Fortsetzen wiederhergestellte Länge sind mit der vorgeschlagenen Prüfung nicht erkennbar.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        },
+        "produced_analysis": {
+          "report_id": "a1-1410fe6b9cce6863",
+          "status": "complete",
+          "summary_chars": 1658
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 38.945,
+        "agent": "coder",
+        "agent_message": "Updated `sympy/utilities/iterables.py` so `uniq` raises `RuntimeError` when iteration resumes and the input’s length differs from its starting length. The check also covers unhashable items and recursive iteration, where the original list may have been sliced.\n\nIterables without a length retain their previous behavior. Changes that leave or restore the original length are not detected. No tests were run.",
+        "tools_called": [
+          "read_file",
+          "apply_patch",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-1410fe6b9cce6863",
+          "report_ids_in_prompt": [
+            "a1-1410fe6b9cce6863"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2037,
+          "text_sha256": "e5a5b6db307f6db171fdea6c5cbd734a44f8db9435fb312db1cc6cd29981efae",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": false
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 84.395,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Der Patch erkennt eine beim Fortsetzen noch bestehende Größenänderung der ursprünglichen Liste auf allen Ausgabepfaden. Die Prüfung erfolgt vor dem nächsten Zugriff auf den Iterator, auch nach der letzten Ausgabe. Für den geforderten Listenkontext ist keine konkrete Abweichung belegt.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 3,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-1410fe6b9cce6863",
+          "report_ids_in_prompt": [
+            "a1-1410fe6b9cce6863"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2037,
+          "text_sha256": "e5a5b6db307f6db171fdea6c5cbd734a44f8db9435fb312db1cc6cd29981efae",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-29T08:01:06.012312+00:00"
+}

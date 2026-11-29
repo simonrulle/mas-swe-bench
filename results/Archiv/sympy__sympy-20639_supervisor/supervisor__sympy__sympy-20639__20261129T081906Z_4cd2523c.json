@@ -1,0 +1,667 @@
+{
+  "run_id": "20261129T081906Z_4cd2523c",
+  "timestamp_utc": "2026-11-29T08:19:06.158634+00:00",
+  "architecture": "supervisor",
+  "instance_id": "sympy__sympy-20639",
+  "benchmark_type": "swe-bench-lite",
+  "split": "test",
+  "repository": "sympy/sympy",
+  "base_commit": "eb926a1d0c1158bf43f01eaf673dc84416b5ebb1",
+  "model": "gpt-6.2-sol",
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "api_endpoint": "responses",
+    "orchestration": "local_langgraph",
+    "internal_feedback": "generated_behavior_tests_and_llm_review",
+    "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+    "review_execution_classification_policy_version": "generated-direct-test-dependency-v23",
+    "test_plan_cache_policy_version": "issue-based-test-plan-cached-per-run-v1",
+    "analysis_handoff_policy_version": "explicit-history-receipts-v1",
+    "review_test_image_policy": "local_image_required_no_auto_pull",
+    "review_test_execution_policy": "fail_on_unavailable",
+    "review_protocol_version": "llm-review-v5-generated-tests-analyst-audit",
+    "supervisor_routing_policy_version": "llm-every-transition-guarded-v1",
+    "review_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+    "prompt_sha256": {
+      "analyst": "578009851f2b7c1a3016d4399b17e2d3eb34bd78d48543ced063a8d9457b479c",
+      "coder": "a40533442b4df2c458f4a496a8ee4cc8b3711ad4fe82c32afa7b989d75a74d71",
+      "reviewer": "48585f7a02bb19c41d2bbfff813206ab59ab00f2e2a96a4b84c8df88c4b3d467",
+      "test_designer": "0d0ba032346f2eeef28efabb351089025394d919c090573cf9dff1d45f792d31",
+      "supervisor": "3e725af0dc28636815bf891d323807e8617efee0fa7890b177e4a220bc12a6dd"
+    },
+    "agent_limits": {
+      "max_coder_attempts": 10,
+      "max_analyst_invocations": 6,
+      "max_supervisor_steps": 48,
+      "max_model_rounds_per_agent": 40,
+      "max_tool_calls_per_agent": 120,
+      "max_identical_tool_calls": 2,
+      "max_tool_history_rounds": 3,
+      "tool_result_char_limits": {
+        "read_file": 3500,
+        "search_code": 2200,
+        "list_files": 1600,
+        "get_git_diff": 12000,
+        "apply_patch": 3000,
+        "replace_text": 3000,
+        "default": 3500
+      },
+      "max_agent_invocation_tokens": 500000,
+      "agent_invocation_budget_fraction": 1.0,
+      "agent_finalization_reserve": 2000
+    },
+    "max_total_tokens": 1000000
+  },
+  "metrics": {
+    "repair_success": false,
+    "input_tokens": 115980,
+    "output_tokens": 7288,
+    "total_tokens": 123268,
+    "model_calls": 30,
+    "duration_seconds": 150.958,
+    "agent_duration_seconds": 9.211,
+    "agent_duration_measurement": "python_process_cpu_time",
+    "coder_attempts": 1,
+    "supervisor_steps": 4,
+    "model_call_usage": [
+      {
+        "role": "supervisor",
+        "input_tokens": 1216,
+        "output_tokens": 104
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 959,
+        "output_tokens": 22
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 1515,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 2675,
+        "output_tokens": 195
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3566,
+        "output_tokens": 152
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4772,
+        "output_tokens": 282
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4895,
+        "output_tokens": 271
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4518,
+        "output_tokens": 89
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3746,
+        "output_tokens": 225
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 3805,
+        "output_tokens": 130
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4647,
+        "output_tokens": 107
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5267,
+        "output_tokens": 177
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4640,
+        "output_tokens": 38
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4572,
+        "output_tokens": 137
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4044,
+        "output_tokens": 282
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 4949,
+        "output_tokens": 211
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5710,
+        "output_tokens": 123
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6895,
+        "output_tokens": 184
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 6214,
+        "output_tokens": 109
+      },
+      {
+        "role": "analyst",
+        "input_tokens": 5195,
+        "output_tokens": 561
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 1791,
+        "output_tokens": 137
+      },
+      {
+        "role": "coder",
+        "input_tokens": 1980,
+        "output_tokens": 22
+      },
+      {
+        "role": "coder",
+        "input_tokens": 2536,
+        "output_tokens": 88
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4047,
+        "output_tokens": 392
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4469,
+        "output_tokens": 15
+      },
+      {
+        "role": "coder",
+        "input_tokens": 4254,
+        "output_tokens": 99
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2104,
+        "output_tokens": 127
+      },
+      {
+        "role": "test_designer",
+        "input_tokens": 2573,
+        "output_tokens": 699
+      },
+      {
+        "role": "reviewer",
+        "input_tokens": 5533,
+        "output_tokens": 2120
+      },
+      {
+        "role": "supervisor",
+        "input_tokens": 2893,
+        "output_tokens": 152
+      }
+    ],
+    "tool_response_chars_by_name": {
+      "search_code": 16897,
+      "read_file": 50021,
+      "replace_text": 73,
+      "get_git_diff": 1087
+    },
+    "tool_calls": 63,
+    "tool_calls_by_name": {
+      "search_code": 32,
+      "read_file": 29,
+      "replace_text": 1,
+      "get_git_diff": 1
+    },
+    "failed_tool_calls": 3,
+    "failed_tool_calls_by_name": {
+      "search_code": 3
+    },
+    "patch_attempts": 1,
+    "failed_patch_attempts": 0,
+    "test_runs": 2,
+    "agent_invocations_started": {
+      "analyst": 1,
+      "coder": 1,
+      "test_designer": 1,
+      "reviewer": 1
+    },
+    "failed_tool_samples": [
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      },
+      {
+        "name": "search_code",
+        "message": "ERROR: Identischer Toolaufruf wiederholt; schließe ohne weitere Wiederholung ab."
+      }
+    ],
+    "tokens_by_role": {
+      "supervisor": {
+        "input_tokens": 8004,
+        "output_tokens": 520,
+        "model_calls": 4
+      },
+      "analyst": {
+        "input_tokens": 82584,
+        "output_tokens": 3333,
+        "model_calls": 19
+      },
+      "coder": {
+        "input_tokens": 17286,
+        "output_tokens": 616,
+        "model_calls": 5
+      },
+      "test_designer": {
+        "input_tokens": 2573,
+        "output_tokens": 699,
+        "model_calls": 1
+      },
+      "reviewer": {
+        "input_tokens": 5533,
+        "output_tokens": 2120,
+        "model_calls": 1
+      }
+    },
+    "coder_attempts_completed": 1
+  },
+  "evaluation": {
+    "patch_applicable": true,
+    "review_status": "accepted",
+    "review_feedback": "Die Wurzelerkennung in `sympy/printing/pretty/pretty.py:1955–1958` prüft jetzt die Struktur des Exponenten statt seiner Zerlegung durch `fraction`. Dadurch gelangt `exp(-1)` nicht mehr in den Wurzelzweig, der zuvor eine Wurzel mit Index `-1` erzeugte. Der interne Reproduktionstest stützt die Korrektur.",
+    "review_checks": {
+      "issue_alignment": "Der Diff beschränkt sich auf die Auswahl der Wurzeldarstellung in `PrettyPrinter._print_Pow`. Er korrigiert den gemeldeten Pretty-Printing-Fehler, ohne `fraction`, den Stringdrucker oder den LaTeX-Drucker zu ändern.",
+      "analyst_constraints": "Die zentrale Warnung ist begründet: `fraction` behandelt laut `sympy/simplify/radsimp.py:1075–1080` auch `exp` als zerlegbaren Term; die alte Wurzelbedingung konnte damit einen Ausdruck zulassen, dessen Argument kein Wurzelindex ist. Der Patch trennt rationale Einheitsbrüche von strukturellen `Pow`-Kehrwerten und schließt `exp(-1)` aus. Die Beibehaltung symbolischer Wurzeln ist eine Kompatibilitätsmaßnahme, keine ausdrückliche Issue-Anforderung.",
+      "regression_risks": "Die Schranke für kommutative Potenzen, der Sonderfall für Exponent `-1` und der Zweig für negative rationale Exponenten sind unverändert. Der relevante verbleibende Randbereich sind ungewöhnliche, unevaluiert konstruierte Exponenten, bei denen Strukturprüfung und `fraction`-Zerlegung unterschiedlich entscheiden können. Die internen Tests decken solche Fälle nicht ab; aus dem gezeigten Code ergibt sich dafür keine konkrete Fehlrenderung.",
+      "counterexample": "Für `x**Rational(-1, 3)` greift weder der Sonderfall `e is S.NegativeOne` noch die neue Wurzelprüfung, da der Zähler `-1` statt `1` ist. Zeile 1960 bildet den Kehrwert und druckt `x**Rational(1, 3)` rekursiv. Damit bleibt bei aktivierter Wurzelschreibweise die Kubikwurzel im Nenner; bei deaktivierter Option wird der Nenner als Potenz geschrieben. Das ist eine statische Kontrollflussprüfung.",
+      "test_evidence_assessment": "Nachweisgrad: reproduction_improved. Der Reproduktionstest vergleicht für beide Ausgabemodi die Darstellung mit und ohne `root_notation`. Das misst gezielt den falschen Wechsel in die Wurzeldarstellung: Auf der Baseline zeigt die erste ASCII-Assertion die fehlerhafte `-1`-Wurzel gegenüber einer Potenz mit sichtbarem `e**(-1)`; der Kandidat besteht beide Iterationen. Der frühe Baseline-Abbruch liefert keinen separaten Unicode-Fehlerbefund. Der Vergleich prüft keine exakte Unicode-Referenzausgabe. Der ASCII-Invariantentest besteht auf beiden Versionen; seine Assertions prüfen Wurzelüberstrich, Kubikwurzelindex und Bruch bei deaktivierter Notation, nicht das vollständige Layout. Er belegt nur den Erhalt dieser Stichproben, nicht die Issue-Reparatur. Es wurden keine offiziellen Tests ausgeführt.",
+      "requirement_checks": [
+        {
+          "requirement": "`pi**(1/E)` muss im Pretty-Printer den vollständigen Exponenten statt einer Wurzel mit Index `-1` zeigen, in ASCII und Unicode.",
+          "source": "issue",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:1955–1960`: `exp(-1)` ist weder ein rationaler Einheitsbruch noch ein `Pow`-Kehrwert und gelangt auch nicht in den Zweig für negative rationale Exponenten. Der interne Reproduktionstest bestätigt für den Kandidaten in beiden Modi dieselbe Potenzdarstellung wie bei deaktivierter Wurzelschreibweise.",
+          "critical": true
+        },
+        {
+          "requirement": "Die Korrektur bleibt auf Pretty-Printing beschränkt; `fraction`, `str` und LaTeX bleiben unverändert.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "Der einzige Diff betrifft `sympy/printing/pretty/pretty.py:1950–1960` und entfernt dort nur die lokale Verwendung von `fraction`.",
+          "critical": false
+        },
+        {
+          "requirement": "Positive rationale Einheitsbrüche mit Nenner größer als eins bleiben bei aktivierter Wurzelschreibweise Wurzeln.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:1955–1958` delegiert `Rational`-Exponenten mit `p == 1` und `q > 1` weiter an `_print_nth_root`. Der ASCII-Invariantentest bestätigt die Merkmale für `1/2` und `1/3`.",
+          "critical": true
+        },
+        {
+          "requirement": "Bei `root_notation=False` werden rationale Einheitsbrüche als Exponenten und nicht als Wurzeln dargestellt.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:1955–1958` schließt den Wurzelzweig bei deaktivierter Option aus. Der ASCII-Invariantentest prüft für `1/2` und `1/3` den sichtbaren Bruch und das Fehlen des Wurzelüberstrichs.",
+          "critical": false
+        },
+        {
+          "requirement": "Negative rationale Exponenten behalten die separate Kehrwertdarstellung.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:1953–1954,1959–1960`: Der Sonderfall `-1` und der allgemeine negative rationale Kehrwertzweig sind unverändert; negative rationale Exponenten erfüllen die neue Wurzelbedingung nicht.",
+          "critical": false
+        },
+        {
+          "requirement": "Symbolische Kehrwerte in Form eines tatsächlichen `Pow` mit Exponent `-1` und atomarer Basis sollen im bisherigen Wurzelzweig bleiben.",
+          "source": "analyst",
+          "status": "fulfilled",
+          "evidence": "`sympy/printing/pretty/pretty.py:1952,1955–1958` lässt für kommutative Potenzen und aktivierte Wurzelschreibweise beispielsweise `x**(1/y)` mit einem gewöhnlichen Symbol `y` weiterhin unverändert an `_print_nth_root` durch. Der Testbericht enthält dafür keine eigene Laufzeitprüfung.",
+          "critical": false
+        }
+      ],
+      "inconsistent_accept_with_critical_violation": false,
+      "code_context_sources": [
+        "sympy/printing/pretty/pretty.py",
+        "sympy/simplify/radsimp.py"
+      ],
+      "code_context_chars": 2359,
+      "code_context_sha256": "aaefa43fc045e2f938cf6be893963d7655b2ecd83d5ed80cd4277a161d4774d3",
+      "code_context_policy_version": "diff-hunks-analyst-references-targeted-read-v2",
+      "code_context_truncated": false,
+      "requested_code_sources": [],
+      "requested_code_chars": 0,
+      "requested_code_sha256": "",
+      "requested_code_truncated": false,
+      "requested_code_requests": [],
+      "review_model_passes": 1,
+      "generated_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "test_plan_cache_status": "created",
+      "test_evidence_level": "reproduction_improved",
+      "test_evidence_in_prompt_truncated": false,
+      "test_disagreement_unresolved": false,
+      "analysis_receipt": {
+        "status": "available",
+        "latest_report_id": "a1-d70a3f9a95d13ce0",
+        "report_ids_in_prompt": [
+          "a1-d70a3f9a95d13ce0"
+        ],
+        "last_analyst_attempt_status": "complete",
+        "text_chars": 2178,
+        "text_sha256": "13f7196180158738537537d1b427c49d52f47400e30a63c811d979b9774a7f9e",
+        "truncated_or_older_omitted": false,
+        "recipient": "reviewer"
+      },
+      "patch_truncated": false
+    },
+    "review_test_evidence": {
+      "policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+      "status": "improvement_observed",
+      "evidence_level": "reproduction_improved",
+      "invalid_cases": [],
+      "cases": [
+        {
+          "name": "pi_power_inverse_e_keeps_full_exponent",
+          "category": "reproduction",
+          "requirement": "Wie in den korrekten str- und LaTeX-Ausgaben aus dem Issue muss `pi**(1/E)` als Potenz mit dem vollständigen Exponenten `1/E` erscheinen. In ASCII und Unicode soll die aktivierte Wurzelschreibweise diesen Ausdruck daher genauso darstellen wie die deaktivierte.",
+          "baseline": "failed",
+          "candidate": "passed",
+          "baseline_error": "Traceback (most recent call last):\n  File \"/tmp/mas-review-case-_enn26i1/check.py\", line 7, in <module>\n    assert actual == expected, (use_unicode, actual, expected)\nAssertionError: (False, '-1____\\n\\\\/ pi ', '  / -1\\\\\\n  \\\\e  /\\npi     ')\n",
+          "candidate_error": "",
+          "comparison": "improved"
+        },
+        {
+          "name": "rational_square_and_cube_root_rendering",
+          "category": "invariant",
+          "requirement": "Für die rationalen Exponenten `1/2` und `1/3` bleibt die ASCII-Wurzelschreibweise bei `root_notation=True` erhalten: Beide Ausgaben zeigen den Wurzelüberstrich über `x`, und nur die Kubikwurzel zeigt den Index `3`. Bei `root_notation=False` erscheinen stattdessen die Brüche als Exponenten.",
+          "baseline": "passed",
+          "candidate": "passed",
+          "baseline_error": "",
+          "candidate_error": "",
+          "comparison": "preserved"
+        }
+      ],
+      "image_id": "sha256:08d37b0bda210b9a1bc94e0ed0d783937a2d91c3d87a6726352bc3637a55cd4d",
+      "generated_tests": [
+        {
+          "name": "pi_power_inverse_e_keeps_full_exponent",
+          "category": "reproduction",
+          "requirement": "Wie in den korrekten str- und LaTeX-Ausgaben aus dem Issue muss `pi**(1/E)` als Potenz mit dem vollständigen Exponenten `1/E` erscheinen. In ASCII und Unicode soll die aktivierte Wurzelschreibweise diesen Ausdruck daher genauso darstellen wie die deaktivierte.",
+          "sha256": "0997b34e990f255f7dcf4532951f20e5cffa0d148dced400458c6f89beb664f2",
+          "code": "from sympy import E, pi, pretty\n\nexpr = pi**(1/E)\nfor use_unicode in (False, True):\n    expected = pretty(expr, use_unicode=use_unicode, root_notation=False)\n    actual = pretty(expr, use_unicode=use_unicode, root_notation=True)\n    assert actual == expected, (use_unicode, actual, expected)\n"
+        },
+        {
+          "name": "rational_square_and_cube_root_rendering",
+          "category": "invariant",
+          "requirement": "Für die rationalen Exponenten `1/2` und `1/3` bleibt die ASCII-Wurzelschreibweise bei `root_notation=True` erhalten: Beide Ausgaben zeigen den Wurzelüberstrich über `x`, und nur die Kubikwurzel zeigt den Index `3`. Bei `root_notation=False` erscheinen stattdessen die Brüche als Exponenten.",
+          "sha256": "2cf16fdbe7faa98692b8a362e11accf3a06a6ed5fa780445bbe0906cee87eff9",
+          "code": "from sympy import Rational, Symbol, pretty\n\nx = Symbol('x')\nfor degree in (2, 3):\n    expr = x**Rational(1, degree)\n    root = pretty(expr, use_unicode=False, root_notation=True)\n    power = pretty(expr, use_unicode=False, root_notation=False)\n    assert '_' in root and 'x' in root, (degree, root)\n    assert ('3' in root) == (degree == 3), (degree, root)\n    assert '_' not in power and 'x' in power and '1/' + str(degree) in power, (degree, power)\n"
+        }
+      ],
+      "reproductions_improved": 1,
+      "regressions": 0,
+      "unresolved": 0,
+      "test_plan_rationale": "Der Reproduktionstest nutzt die öffentliche Option `root_notation=False` als Vergleich für die Potenzdarstellung. Auf der Baseline nimmt die Standardeinstellung für `pi**(1/E)` fälschlich den Wurzelzweig mit Index `-1`; mit deaktivierter Wurzelschreibweise bleibt der vollständige Exponent erhalten. Der Invariantentest stellt sicher, dass die Korrektur echte Quadrat- und Kubikwurzeln nicht aus der Wurzeldarstellung verdrängt.",
+      "test_plan_cache": {
+        "status": "created",
+        "policy_version": "issue-based-test-plan-cached-per-run-v1",
+        "issue_sha256": "ede4de53ba4882c882835bb37eefd2666513c9d309fe7da120b89c7e70c67bee",
+        "analysis_changed_since_design": false
+      }
+    },
+    "test_status": "improvement_observed",
+    "review_execution_integrity": "tests_executed",
+    "swe_bench_resolved": false,
+    "status": "evaluated",
+    "review_method": "generated_baseline_patch_tests_plus_llm_review",
+    "review_test_plan_cache": {
+      "policy_version": "issue-based-test-plan-cached-per-run-v1",
+      "status": "planned",
+      "case_count": 2
+    },
+    "official_evaluation_condition": "regular_agent_completion",
+    "official_run_id": "mas_eval_20261129T082138Z_4655a2c5",
+    "official_report_path": "results/Archiv/sympy__sympy-20639_supervisor/swebench_instance_report.json",
+    "official_summary_path": "results/Archiv/sympy__sympy-20639_supervisor/swebench_summary.json"
+  },
+  "run_status": "completed",
+  "termination_reason": "review_accepted",
+  "error": null,
+  "patch": "diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py\nindex df7452ee87..aa7ebeec54 100644\n--- a/sympy/printing/pretty/pretty.py\n+++ b/sympy/printing/pretty/pretty.py\n@@ -1948,14 +1948,14 @@ def _print_nth_root(self, base, expt):\n         return s\n \n     def _print_Pow(self, power):\n-        from sympy.simplify.simplify import fraction\n         b, e = power.as_base_exp()\n         if power.is_commutative:\n             if e is S.NegativeOne:\n                 return prettyForm(\"1\")/self._print(b)\n-            n, d = fraction(e)\n-            if n is S.One and d.is_Atom and not e.is_Integer and self._settings['root_notation']:\n-                return self._print_nth_root(b, e)\n+            if self._settings['root_notation']:\n+                if (isinstance(e, Rational) and e.p == 1 and e.q > 1\n+                        or e.is_Pow and e.exp is S.NegativeOne and e.base.is_Atom):\n+                    return self._print_nth_root(b, e)\n             if e.is_Rational and e < 0:\n                 return prettyForm(\"1\")/self._print(Pow(b, -e, evaluate=False))\n \n",
+  "communication_log": {
+    "format": "langgraph_node_updates_v1",
+    "description": "Agentenwechsel, verkürzte Antworten, LLM-Review und Entscheidungen; keine vollständigen Prompts",
+    "events": [
+      {
+        "sequence": 1,
+        "elapsed_seconds": 3.596,
+        "agent": "supervisor",
+        "next_agent": "analyst",
+        "reason": "Pretty zeigt für pi**(1/E) fälschlich eine Wurzel mit Index −1, während str den Exponenten als exp(-1) ausgibt. Ohne Analyse oder Patch ist konkret zu klären, welcher Zweig in printing.pretty exp(-1) als Wurzelexponenten behandelt und wie er sich von der korrekten Wurzeldarstellung für rationale Exponenten abgrenzen lässt.",
+        "proposed_agent": "analyst",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 2,
+        "elapsed_seconds": 82.128,
+        "agent": "analyst",
+        "agent_message": "**Ursache:** In `sympy/printing/pretty/pretty.py:1950–1965` wählt `PrettyPrinter._print_Pow` die Wurzeldarstellung anhand von `fraction(e)`: Zähler `1`, atomarer Nenner, kein ganzzahliger Exponent und `root_notation=True`. `fraction(exp(-1))` liefert `(1, E)`, weil `fraction` auch `exp` über `as_base_exp()` zerlegt (`sympy/simplify/radsimp.py:1075–1080`). Damit erfüllt `exp(-1)` die Bedingung. `_print_nth_root` liest bei nichtrationalen Exponenten den Index aus `expt.args[0]` (`pretty.py:1919–1924`). Bei `exp(-1)` ist das `-1`, nicht `E`. Die Auswahl des Wurzelzweigs und die Ermittlung des Index beruhen also auf unterschiedlichen Formen desselben Ausdrucks.\n\n**Reparatur:** Nur `sympy/printing/pretty/pretty.py` muss geändert werden. In `_print_Pow` die Wurzelerkennung an die tatsächliche Struktur von `e` binden: Für einen expliziten `Rational` nur bei Zähler `1` und Nenner größer `1` in den Wurzelzweig gehen. Falls die bisherige Wurzelschreibweise für symbolische Kehrwerte erhalten bleiben soll, diese separat als tatsächliches `Pow` mit Exponent `-1` und atomarer Basis zulassen. `exp(-1)` ist kein solches `Pow` und fällt dann in die vorhandene normale Potenzdarstellung durch. `fraction`, `str` und LaTeX brauchen keine Änderung.\n\n**Randfälle für den Review:** `pi**(1/E)` muss in ASCII und Unicode den vollständigen Exponenten statt einer Wurzel mit Index `-1` zeigen. `x**(1/2)` und `x**(1/3)` bleiben bei aktivierter Wurzelschreibweise Quadrat- bzw. Kubikwurzel; mit `root_notation=False` bleibt der Bruch als Exponent sichtbar. Negative rationale Exponenten behalten den separaten Kehrwertzweig. Ob symbolische Kehrwerte als Wurzeln dargestellt werden müssen, geht aus der Issue nicht hervor; ihre bisherige Darstellung zu erhalten vermeidet eine zusätzliche Verhaltensänderung.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "read_file",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code",
+          "search_code",
+          "read_file",
+          "read_file",
+          "search_code",
+          "search_code"
+        ],
+        "analysis_handoff": {
+          "status": "missing",
+          "latest_report_id": "",
+          "report_ids_in_prompt": [],
+          "last_analyst_attempt_status": "missing",
+          "text_chars": 171,
+          "text_sha256": "31baaa56322728ebdec27edeba362b4722062d847e305078753af07c88039356",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        },
+        "produced_analysis": {
+          "report_id": "a1-d70a3f9a95d13ce0",
+          "status": "complete",
+          "summary_chars": 1799
+        }
+      },
+      {
+        "sequence": 3,
+        "elapsed_seconds": 85.213,
+        "agent": "supervisor",
+        "next_agent": "coder",
+        "reason": "Bericht [a1-d70a3f9a95d13ce0] erklärt den Fehler konkret: `fraction(exp(-1))` liefert `(1, E)` und aktiviert damit den Wurzelzweig, der fälschlich `-1` als Wurzelindex liest. Da noch kein Patch vorliegt, soll der Coder die Wurzelerkennung an die tatsächliche Exponentenstruktur binden, die bisherige Darstellung rationaler und symbolischer Wurzeln erhalten und Regressionstests für `pi**(1/E)` in ASCII und Unicode ergänzen.",
+        "proposed_agent": "coder",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-d70a3f9a95d13ce0",
+          "report_ids_in_prompt": [
+            "a1-d70a3f9a95d13ce0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2178,
+          "text_sha256": "13f7196180158738537537d1b427c49d52f47400e30a63c811d979b9774a7f9e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 4,
+        "elapsed_seconds": 101.333,
+        "agent": "coder",
+        "agent_message": "Updated `sympy/printing/pretty/pretty.py` so `pi**(1/E)` uses the normal exponent layout in both ASCII and Unicode instead of displaying a root with index `-1`. The printer now checks the exponent’s structure directly, preserving root notation for rational exponents such as `1/2` and `1/3` and for symbolic reciprocals such as `1/n`.\n\nOnly production code was changed. No tests were added or run.",
+        "tools_called": [
+          "search_code",
+          "read_file",
+          "read_file",
+          "replace_text",
+          "get_git_diff"
+        ],
+        "coder_attempt": 1,
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-d70a3f9a95d13ce0",
+          "report_ids_in_prompt": [
+            "a1-d70a3f9a95d13ce0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2178,
+          "text_sha256": "13f7196180158738537537d1b427c49d52f47400e30a63c811d979b9774a7f9e",
+          "truncated_or_older_omitted": false,
+          "supervisor_assignment_included": true
+        }
+      },
+      {
+        "sequence": 5,
+        "elapsed_seconds": 103.963,
+        "agent": "supervisor",
+        "next_agent": "reviewer",
+        "reason": "Der neue Patch ist noch ungeprüft. Er ersetzt die Wurzelerkennung über fraction(e) durch eine Strukturprüfung, die exp(-1) ausschließt und rationale Einheitsbrüche sowie Kehrwerte atomarer Basen weiterhin zulässt. Der Reviewer soll prüfen, dass pi**(1/E) in ASCII und Unicode mit vollständigem Exponenten erscheint und dass Quadrat- und Kubikwurzeln, symbolische Kehrwerte, negative rationale Exponenten sowie root_notation=False ihr bisheriges Verhalten behalten.",
+        "proposed_agent": "reviewer",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-d70a3f9a95d13ce0",
+          "report_ids_in_prompt": [
+            "a1-d70a3f9a95d13ce0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2178,
+          "text_sha256": "13f7196180158738537537d1b427c49d52f47400e30a63c811d979b9774a7f9e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 6,
+        "elapsed_seconds": 147.801,
+        "agent": "reviewer",
+        "review_status": "accepted",
+        "review_feedback": "Die Wurzelerkennung in `sympy/printing/pretty/pretty.py:1955–1958` prüft jetzt die Struktur des Exponenten statt seiner Zerlegung durch `fraction`. Dadurch gelangt `exp(-1)` nicht mehr in den Wurzelzweig, der zuvor eine Wurzel mit Index `-1` erzeugte. Der interne Reproduktionstest stützt die Korrektur.",
+        "patch_applicable": true,
+        "reviewed_iteration": 1,
+        "test_status": "improvement_observed",
+        "self_generated_test_cases": 2,
+        "review_test_policy_version": "generated-behavior-tests-baseline-patch-isolated-docker-v3-ascii-json",
+        "test_evidence_level": "reproduction_improved",
+        "test_plan_cache_status": "created",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-d70a3f9a95d13ce0",
+          "report_ids_in_prompt": [
+            "a1-d70a3f9a95d13ce0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2178,
+          "text_sha256": "13f7196180158738537537d1b427c49d52f47400e30a63c811d979b9774a7f9e",
+          "truncated_or_older_omitted": false
+        }
+      },
+      {
+        "sequence": 7,
+        "elapsed_seconds": 150.958,
+        "agent": "supervisor",
+        "next_agent": "FINISH",
+        "reason": "Der unabhängige Review hat den Patch akzeptiert. Der Reproduktionstest bestätigt für `pi**(1/E)` in ASCII und Unicode die Potenzdarstellung statt einer Wurzel mit Index `-1`. Die Tests für Quadrat- und Kubikwurzeln bestätigen zudem, dass `root_notation` weiterhin wie vorgesehen wirkt. Der Diff bleibt auf den Pretty-Printer beschränkt; es gibt keinen konkreten Befund, der eine Überarbeitung erfordert.",
+        "proposed_agent": "FINISH",
+        "decision_source": "llm",
+        "analysis_handoff": {
+          "status": "available",
+          "latest_report_id": "a1-d70a3f9a95d13ce0",
+          "report_ids_in_prompt": [
+            "a1-d70a3f9a95d13ce0"
+          ],
+          "last_analyst_attempt_status": "complete",
+          "text_chars": 2178,
+          "text_sha256": "13f7196180158738537537d1b427c49d52f47400e30a63c811d979b9774a7f9e",
+          "truncated_or_older_omitted": false
+        }
+      }
+    ]
+  },
+  "timestamp_completed_utc": "2026-11-29T08:21:38.127325+00:00"
+}
