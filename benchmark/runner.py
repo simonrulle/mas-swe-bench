@@ -50,7 +50,9 @@ from core.limits import (
 )
 from benchmark.metrics import TokenLimitExceeded, collect_metrics
 from benchmark.termination_policy import resolve_termination_reason
-from benchmark.review_integrity import classify_review_execution, infrastructure_problem
+from benchmark.review_integrity import (
+    CLASSIFICATION_POLICY_VERSION, classify_review_execution, infrastructure_problem,
+)
 from benchmark.results import RESULTS_DIRECTORY, ARCHIVE_DIRECTORY, save_result, archive_result
 from benchmark.communication import (
     event_from_update, official_result_complete, can_evaluate_patch,
@@ -154,6 +156,7 @@ def run_benchmark(
             "orchestration": "local_langgraph",
             "internal_feedback": "generated_behavior_tests_and_llm_review",
             "review_test_policy_version": REVIEW_TEST_POLICY_VERSION,
+            "review_execution_classification_policy_version": CLASSIFICATION_POLICY_VERSION,
             "test_plan_cache_policy_version": PLAN_CACHE_POLICY_VERSION,
             "analysis_handoff_policy_version": ANALYSIS_HANDOFF_POLICY_VERSION,
             "review_test_image_policy": "local_image_required_no_auto_pull",

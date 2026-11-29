@@ -103,11 +103,55 @@ def event_from_update(
     return event
 
 
-def agent_run_evaluable(result: dict[str, Any]) -> bool:
-    """Offizielle Bewertung nur nach regulärem Ende oder Tokenbudget-Abbruch.
+def review_dependency_recovery_valid(result: dict[str, Any]) -> bool:
+    """Audited former error may go to the *independent* official harness.
 
-    Technische Fehler, Benutzerabbruch und andere Abbruchgründe bleiben
-    ausgeschlossen. Der ursprüngliche Abschlussstatus wird nie umgeschrieben.
+    Preserve its original error status, review evidence, graph, and metrics.
+    Only an accepted, exported patch with a verified direct missing generated
+    test import can be evaluated. No generic infrastructure error is eligible.
+    """
+    from benchmark.review_integrity import (
+        CLASSIFICATION_POLICY_VERSION, classify_review_execution,
+    )
+    evaluation = result.get("evaluation") or {}
+    evidence = evaluation.get("review_test_evidence") or {}
+    recovery = evaluation.get("review_dependency_recovery") or {}
+    events = (result.get("communication_log") or {}).get("events") or []
+    if not (result.get("run_status") == "error"
+            and result.get("termination_reason") == "review_test_infrastructure_error"
+            and evaluation.get("review_execution_integrity") == "test_dependency_unavailable"
+            and isinstance(recovery, dict)
+            and recovery.get("policy_version") == CLASSIFICATION_POLICY_VERSION
+            and recovery.get("original_run_status") == "error"
+            and recovery.get("original_termination_reason") == "review_test_infrastructure_error"
+            and recovery.get("original_execution_integrity") == "infrastructure_unavailable"
+            and evaluation.get("review_status") == "accepted"
+            and evaluation.get("patch_applicable") is True
+            and isinstance(result.get("patch"), str)
+            and result["patch"].startswith("diff --git ")
+            and isinstance(events, list) and bool(events)):
+        return False
+    final = events[-1]
+    arch = result.get("architecture")
+    if arch in ("cyclic", "sequential"):
+        if final.get("agent") != "reviewer" or final.get("review_status") != "accepted":
+            return False
+    elif arch == "supervisor":
+        if final.get("agent") != "supervisor" or final.get("next_agent") != "FINISH":
+            return False
+    else:
+        return False
+    state = {
+        "review_status": evaluation.get("review_status"),
+        "test_status": evaluation.get("test_status"),
+        "review_test_evidence": evidence,
+    }
+    return classify_review_execution(state) == "test_dependency_unavailable"
+
+
+def agent_run_evaluable(result: dict[str, Any]) -> bool:
+    """Normal completion, token-budget abort, or audited review-dependency
+    recovery. Genuine infrastructure errors and interruptions stay excluded.
     """
     return (
         result.get("run_status") == "completed"
@@ -115,6 +159,7 @@ def agent_run_evaluable(result: dict[str, Any]) -> bool:
             result.get("run_status") == "aborted"
             and result.get("termination_reason") == "token_limit_reached"
         )
+        or review_dependency_recovery_valid(result)
     )
 
 

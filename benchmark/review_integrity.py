@@ -5,7 +5,14 @@ von einer technischen Nichtausführbarkeit. Keine Nachoptimierung eines Patches.
 """
 from __future__ import annotations
 
+import ast
 import re
+
+CLASSIFICATION_POLICY_VERSION = "generated-direct-test-dependency-v23"
+# Narrowly audited optional imports; do not treat missing repository modules as harmless.
+OPTIONAL_GENERATED_TEST_MODULES = frozenset({"numpy", "Cython"})
+_MISSING_MODULE = re.compile(r"(?m)^ModuleNotFoundError: No module named [\'\"]([A-Za-z_][A-Za-z0-9_.]*)[\'\"]\s*$")
+_DIRECT_TEST_LINE = re.compile(r"File [\'\"][^\'\"]*/check\.py[\'\"], line (\d+), in <module>")
 
 EXECUTED = frozenset({
     "inconclusive", "improvement_observed", "reproduction_unresolved",
@@ -57,6 +64,65 @@ def _invalid_generated_imports(evidence: dict, cases: list) -> bool:
     return True
 
 
+def generated_test_missing_dependencies(evidence: dict, cases: list) -> tuple[str, ...]:
+    """Return explicitly imported missing optional modules, only when *all*
+    unassessable generated cases show the same direct-import failure on both
+    baseline and candidate. No generic ImportError, transitive failure, timeout,
+    project import, or missing result marker is exempted from strict checking.
+    """
+    generated = {
+        entry.get("name"): entry.get("code")
+        for entry in evidence.get("generated_tests", [])
+        if isinstance(entry, dict) and isinstance(entry.get("code"), str)
+    }
+    if not cases:
+        return ()
+    found = set()
+    for case in cases:
+        if (not isinstance(case, dict)
+                or case.get("comparison") != "inconclusive_environment"
+                or case.get("baseline") != "environment_error"
+                or case.get("candidate") != "environment_error"):
+            return ()
+        code = generated.get(case.get("name"))
+        if not isinstance(code, str):
+            return ()
+        try:
+            tree = ast.parse(code)
+        except (SyntaxError, ValueError, RecursionError):
+            return ()
+        direct_imports = {}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                direct_imports[node.lineno] = {name.name.split(".")[0] for name in node.names}
+            elif isinstance(node, ast.ImportFrom):
+                direct_imports[node.lineno] = {(node.module or "").split(".")[0]}
+        for side in ("baseline_error", "candidate_error"):
+            error = case.get(side)
+            if not isinstance(error, str):
+                return ()
+            match = _MISSING_MODULE.search(error)
+            if not match:
+                return ()
+            missing = match.group(1).split(".")[0]
+            if missing not in OPTIONAL_GENERATED_TEST_MODULES:
+                return ()
+            # The traceback must point to the generated check.py file at the
+            # exact import statement, not an indirect dependency of the project.
+            frames = list(_DIRECT_TEST_LINE.finditer(error))
+            if not frames:
+                return ()
+            line = int(frames[-1].group(1))
+            if missing not in direct_imports.get(line, set()):
+                return ()
+            if line < 1 or line > len(code.splitlines()):
+                return ()
+            if code.splitlines()[line - 1].strip() not in error:
+                return ()
+            found.add(missing)
+    return tuple(sorted(found))
+
+
 def classify_review_execution(state: dict) -> str:
     if state.get("review_status") not in ("accepted", "needs_revision"):
         return "not_run"
@@ -77,6 +143,8 @@ def classify_review_execution(state: dict) -> str:
             # Docker-/Python-Infrastrukturstörung.
             if _invalid_generated_imports(evidence, cases):
                 return "test_plan_invalid"
+            if generated_test_missing_dependencies(evidence, cases):
+                return "test_dependency_unavailable"
             return "infrastructure_unavailable"
     if status in EXECUTED:
         return "tests_executed"

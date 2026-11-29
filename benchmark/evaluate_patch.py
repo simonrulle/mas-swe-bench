@@ -86,7 +86,7 @@ def main() -> int:
     if not can_evaluate_patch(result):
         raise ValueError(
             "Offizielle Bewertung nur nach regulärem Abschluss oder Tokenlimit-Abbruch "
-            "mit exportiertem Patch (nicht bei Infrastrukturfehler/Benutzerabbruch)"
+            "mit exportiertem Patch; Ausnahme: streng geprüfte Testimport-Reklassifizierung"
         )
     previous_evaluation = result.get("evaluation") or {}
     if (previous_evaluation.get("status") == "evaluated"
@@ -150,6 +150,8 @@ def main() -> int:
     result["evaluation"]["official_evaluation_condition"] = (
         "last_patch_after_token_budget_abort"
         if result.get("termination_reason") == "token_limit_reached"
+        else "after_generated_test_dependency_recovery"
+        if result.get("run_status") == "error"
         else "regular_agent_completion"
     )
     # run_status='aborted' / termination_reason='token_limit_reached' bleiben erhalten.
