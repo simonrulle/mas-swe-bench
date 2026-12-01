@@ -10,6 +10,10 @@ from typing import Any
 
 
 def _short(value: Any, limit: int = 2500) -> str:
+    """Wandelt einen Wert in eine für Logs gekürzte Textdarstellung um.
+
+    Erhält kurze Texte unverändert und kennzeichnet abgeschnittene Inhalte
+    mit der ursprünglichen Gesamtlänge."""
     text = str(value or "")
     if len(text) <= limit:
         return text

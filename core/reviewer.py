@@ -203,6 +203,9 @@ def _safe_requests(parsed) -> list[tuple[str, int, str]]:
 
 
 def _requirement_checks(parsed) -> list[dict]:
+    """Normalisiert strukturierte Anforderungsbewertungen des Reviewer-Modells.
+
+    Begrenzt die Anzahl der Befunde und validiert zulässige Statuswerte."""
     result = []
     for item in (getattr(parsed, "requirement_checks", None) or [])[:12]:
         status = str(getattr(item, "status", "unclear"))
@@ -219,7 +222,24 @@ def _requirement_checks(parsed) -> list[dict]:
 
 
 def reviewer_node(state: AgentState) -> dict:
-    """Ein Review pro Coding-Versuch, bei Bedarf EIN gezielter Lese-Nachschritt."""
+    """Prüft einen Coding-Versuch mit internem Testadapter und LLM-Review.
+
+    Validiert zuerst den Patch und erstellt einen begrenzten Review-Kontext
+    aus Issue, Analystenbefunden und Produktionscode. Soweit möglich,
+    entwirft bzw. lädt der Reviewer eigene Verhaltenstests und führt diese
+    isoliert gegen Baseline und Patch aus. Das strukturierte LLM-Urteil
+    wird bei begründetem Bedarf höchstens einmal nachgeprüft.
+
+    Nur Review-Status, Feedback und technische Evidenz werden an den
+    LangGraph-State zurückgegeben. Eine offizielle SWE-bench-Bewertung
+    erfolgt hier ausdrücklich nicht.
+
+    Args:
+        state: Aktueller Agentenzustand mit Patch und Analyse-Handoff.
+
+    Returns:
+        Review-Feedback, Status, Testevidenz und ggf. Abbruchgrund."""
+
     attempts = state.get("iteration_count", 0)
     if state.get("stagnant_patch_count", 0) > 0:
         return {
@@ -238,6 +258,8 @@ def reviewer_node(state: AgentState) -> dict:
             "test_status": "not_run", "review_test_evidence": {"status": "not_run"},
         }
 
+    # Prüfgrundlage ist der vom Coder zuletzt exportierte Patch; der
+    # offizielle SWE-bench-Harness wird hier ausdrücklich nicht aufgerufen.
     patch_text = str(state.get("current_patch") or "")
     analysis_handoff = format_analysis_handoff(state, max_chars=14000)
     analysis = analysis_handoff.text
@@ -328,6 +350,8 @@ def reviewer_node(state: AgentState) -> dict:
         "und entscheide evidenzbasiert."
     )
 
+    # Der interne Review benötigt eigene LLM-Aufrufe. Auch ein zweiter
+    # Nachlese-/Konsistenzaufruf fließt in H2 und H3 ein.
     record_agent_start("reviewer")
     llm = make_model().with_structured_output(ReviewDecision, include_raw=True)
     first = _invoke_review(llm, base_prompt)
@@ -336,6 +360,8 @@ def reviewer_node(state: AgentState) -> dict:
     requests: list[tuple[str, int, str]] = []
     model_passes = 1
     parsed = first
+    # Maximal eine zusätzliche gezielte Quellcode-Nachlese verhindert
+    # unbegrenzte Review-Schleifen bei unvollständigem Kontext.
     if first_verdict == "inspect":
         requests = _safe_requests(first)
         extra = build_requested_review_context(state["repo_path"], requests)

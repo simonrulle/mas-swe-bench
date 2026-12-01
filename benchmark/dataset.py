@@ -22,6 +22,7 @@ REPO_PATTERN = re.compile(
 
 @dataclass(frozen=True)
 class SWEBenchInstance:
+    """Normalisierte, geprüfte SWE-bench-Aufgabe samt Metadaten und Issue-Text."""
     instance_id: str
     repo: str
     base_commit: str
@@ -30,6 +31,10 @@ class SWEBenchInstance:
 
     @classmethod
     def from_record(cls, record: dict) -> "SWEBenchInstance":
+        """Erzeugt eine typisierte Instanz aus einem rohen Benchmark-Datensatz.
+
+        Prüft Pflichtfelder wie Instanz-ID, Repository, Basis-Commit und Issue-Text,
+        bevor die Felder für die Agentenausführung normalisiert werden."""
         required = (
             "instance_id",
             "repo",
@@ -78,6 +83,10 @@ class SWEBenchInstance:
 def load_instances(
     split: str = "dev",
 ) -> list[SWEBenchInstance]:
+    """Lädt und validiert SWE-bench-Lite-Instanzen des angegebenen Splits.
+
+    Gibt normalisierte ``SWEBenchInstance``-Datensätze zurück und weist
+    unzulässige Splits oder unvollständige Einträge zurück."""
     if split not in VALID_SPLITS:
         raise ValueError(
             f"Unbekannter Split: {split}"
@@ -118,6 +127,9 @@ def get_instance(
     instance_id: str,
     split: str = "dev",
 ) -> SWEBenchInstance:
+    """Sucht eine Instanz anhand ihrer ID im gewählten Benchmark-Split.
+
+    Löst einen ``ValueError`` aus, wenn die ID dort nicht vorhanden ist."""
     for instance in load_instances(split):
         if instance.instance_id == instance_id:
             return instance
@@ -129,6 +141,10 @@ def get_instance(
 
 
 def main() -> None:
+    """Stellt den Kommandozeileneinstieg zur Inspektion des Datensatzes bereit.
+
+    Liest die gewählten CLI-Argumente, lädt den Split und gibt die angeforderten
+    Instanzinformationen aus."""
     parser = argparse.ArgumentParser(
         description="SWE-bench-Lite-Datensatz prüfen"
     )

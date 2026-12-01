@@ -15,6 +15,10 @@ def run_git(
     repository: Path,
     *arguments: str,
 ) -> subprocess.CompletedProcess[str]:
+    """Führt einen Git-Befehl im angegebenen Repository aus.
+
+    Der Aufrufer erhält das vollständige ``CompletedProcess``-Objekt mit
+    Rückgabecode und Ausgaben zur eigenen Fehlerbehandlung."""
     return subprocess.run(
         ["git", *arguments],
         cwd=repository,
@@ -25,6 +29,9 @@ def run_git(
 
 
 def git_output(repository: Path, *arguments: str) -> str:
+    """Führt einen Git-Befehl aus und gibt seine Standardausgabe zurück.
+
+    Abweichende Rückgabecodes werden als Fehler behandelt."""
     result = run_git(repository, *arguments)
 
     if result.returncode != 0:
@@ -37,6 +44,7 @@ def git_output(repository: Path, *arguments: str) -> str:
 
 
 def get_repository_root(path: Path) -> Path:
+    """Liefert das Git-Wurzelverzeichnis zu einem beliebigen Projektpfad."""
     root = git_output(
         path.resolve(),
         "rev-parse",
@@ -62,6 +70,7 @@ def get_git_directory(path: Path) -> Path:
 
 
 def get_head_commit(repository: Path) -> str:
+    """Liest den vollständigen SHA des aktuell ausgecheckten HEAD-Commits."""
     return git_output(repository, "rev-parse", "HEAD")
 
 
@@ -89,6 +98,8 @@ def get_patch(
 
 
 @contextmanager
+# Jeder Durchlauf nutzt einen frischen Git-Worktree am gleichen Basis-Commit.
+# Dadurch beeinflussen frühere Architekturversuche den Codezustand nicht.
 def isolated_worktree(
     source_repository: Path,
     commit: str | None = None,

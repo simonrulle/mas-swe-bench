@@ -22,6 +22,9 @@ INSTANCE_RE = re.compile(r"^([\w.-]+)__([\w.-]+)-(\d+)$")
 
 
 def load_selection(path: Path = DEFAULT_SELECTION) -> list[str]:
+    """Liest eine Instanzliste ein und prüft ihre grundlegende Eindeutigkeit.
+
+    Leere Zeilen und Kommentare werden ignoriert."""
     lines = path.read_text(encoding="utf-8").splitlines()
     selected = [line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")]
     if not selected:
@@ -35,6 +38,7 @@ def load_selection(path: Path = DEFAULT_SELECTION) -> list[str]:
 
 
 def repository_from_id(instance_id: str) -> str:
+    """Extrahiert den Repository-Bezeichner aus einer gültigen SWE-bench-Instanz-ID."""
     match = INSTANCE_RE.fullmatch(instance_id)
     if not match:
         raise ValueError(f"Ungültige instance_id: {instance_id}")
@@ -42,6 +46,9 @@ def repository_from_id(instance_id: str) -> str:
 
 
 def _docker_images() -> tuple[set[str] | None, str | None]:
+    """Fragt die lokal vorhandenen Docker-Images für den Preflight ab.
+
+    Liefert eine aussagekräftige Fehlerbeschreibung, falls Docker nicht antwortet."""
     try:
         result = subprocess.run(
             ["docker", "image", "ls", "--format", "{{.Repository}}:{{.Tag}}"],
@@ -61,6 +68,9 @@ def preflight(
     selected: list[str], *, check_dataset: bool = False, check_docker: bool = False
 ) -> dict[str, Any]:
     # Image aus der öffentlichen Instanz-ID ableiten; keine Benchmark-Testfelder.
+    """Validiert die Auswahlliste und prüft auf Wunsch Datensatz und Docker.
+
+    Erstellt einen strukturierten Bericht über die technischen Voraussetzungen."""
     from core.review_test_runner import image_name
 
     dataset_records: dict[str, Any] = {}
@@ -104,6 +114,7 @@ def preflight(
 
 
 def main() -> None:
+    """Bietet die Kommandozeile für Auswahl-, Metadaten- und Docker-Prüfungen."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", type=Path, default=DEFAULT_SELECTION)
     parser.add_argument("--instance-id", help="Optional: nur eine Aufgabe prüfen")

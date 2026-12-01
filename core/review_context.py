@@ -123,6 +123,10 @@ def _scope_and_exits(lines: list[str], line_number: int) -> str:
 
 def _snippet(root: Path, relative_name: str, target_line: int,
              *, before: int, after: int, label: str, max_chars: int) -> str:
+    """Liest einen begrenzten, sicher adressierten Quellcodeausschnitt um eine Zeile.
+
+    Beachtet Fenstergröße und Zeichenlimit; unzulässige bzw. nicht lesbare
+    Dateien liefern einen leeren Ausschnitt."""
     path = _safe_source(root, relative_name)
     if path is None:
         return ""

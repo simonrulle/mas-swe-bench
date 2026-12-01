@@ -17,6 +17,10 @@ from core.review_test_runner import check_image, image_name
 
 
 def main() -> None:
+    """Prüft oder beschafft die benötigten Docker-Images für interne Reviews.
+
+    Verarbeitet die ausgewählten Instanzen und meldet Verfügbarkeit bzw.
+    Vorbereitungsfehler der Testumgebung über die Kommandozeile."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instance-id", action="append", default=[],
                         help="SWE-bench-Instanz; darf mehrfach angegeben werden")

@@ -19,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def smoke_cases(module: str) -> list[TestCase]:
+    """Erzeugt synthetische Testfälle zur technischen Prüfung der Docker-Sandbox.
+
+    Die Fälle prüfen Infrastruktur-Eigenschaften und keine SWE-bench-Issue-Lösung."""
     return [
         TestCase(
             name="Scratch-Dateien und Subprozess funktionieren",
@@ -51,6 +54,10 @@ assert module is not None
 
 
 def main() -> None:
+    """Startet den technischen Smoke-Test für ein gewähltes Repository-Image.
+
+    Bereitet die Testumgebung vor und protokolliert die Durchführbarkeit der
+    synthetischen Tests ohne zusätzliche LLM-Aufrufe."""
     parser = argparse.ArgumentParser(
         description="Docker-Reproduktionsumgebung ohne LLM-Aufrufe testen"
     )

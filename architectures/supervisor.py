@@ -89,10 +89,23 @@ Antworte ausschließlich im angeforderten strukturierten Format.
 
 
 def build_supervisor_graph():
+    """Erstellt den hierarchischen LangGraph mit LLM-basierter Routenwahl.
+
+    Der Supervisor wird vor dem ersten Fachagenten sowie nach jedem Fachagenten
+    erneut ausgeführt. Zulässige Routen und harte Grenzen stammen aus
+    ``core.limits``; die eigentliche Auswahl trifft das Supervisor-Modell."""
     router = make_model().with_structured_output(SupervisorDecision, include_raw=True)
 
     def supervisor_node(state: AgentState) -> dict:
+        """Bestimmt den nächsten Fachagenten aus dem aktuellen gemeinsamen Zustand.
+
+        Prüft zunächst harte Abbruchbedingungen und ruft ansonsten das strukturierte
+        Supervisor-LLM mit Issue, Analyse-Handoff, Patch und Review-Status auf.
+        Protokolliert dessen Tokenverbrauch sowie Wahl, Begründung und Korrekturen
+        ungültiger Routen; liefert ausschließlich State-Aktualisierungen."""
         next_steps = state.get("supervisor_steps", 0) + 1
+        # Harte Sicherheitslimits schützen vor Endlosschleifen; innerhalb
+        # erlaubter Routen bestimmt grundsätzlich das LLM die Orchestrierung.
         stop, stop_reason = supervisor_hard_stop(state, next_steps)
         termination_reason = ""
         proposed_choice = ""
@@ -104,6 +117,8 @@ def build_supervisor_graph():
             reason = stop_reason
             termination_reason = stop_reason
         else:
+            # Die Menge zulässiger Nachfolger ist ein Guard, kein
+            # deterministischer Ablaufplan wie in der sequenziellen Variante.
             allowed = supervisor_allowed_routes(state)
             review_checks = state.get("review_checks") or {}
             important_checks = review_checks.get("requirement_checks", [])
@@ -133,6 +148,8 @@ def build_supervisor_graph():
             if not isinstance(raw, AIMessage):
                 raise RuntimeError("Supervisor-Antwort ohne Nutzungsdaten")
             usage = raw.usage_metadata or {}
+            # Supervisor-Aufrufe gehören zum Ressourcenverbrauch der
+            # hierarchischen Architektur und werden für H2/H3 mitgezählt.
             record_tokens("supervisor", int(usage.get("input_tokens", 0)),
                           int(usage.get("output_tokens", 0)))
             parsed = response.get("parsed")
@@ -166,6 +183,8 @@ def build_supervisor_graph():
 
         if direct_agent_output_enabled():
             print(f"[SUPERVISOR] {choice} ({decision_source}): {reason}")
+        # Die Routenwahl wird im gemeinsamen AgentState protokolliert;
+        # LangGraph leitet danach zum gewählten Fachagenten weiter.
         update = {
             "next_agent": choice,
             "supervisor_steps": next_steps,
@@ -179,6 +198,11 @@ def build_supervisor_graph():
         return update
 
     def analyst_wrapper(state: AgentState) -> dict:
+        """Ruft den gemeinsamen Analysten auf und ergänzt Supervisor-Buchführung.
+
+        Zählt Analysen und merkt sich, ob der betreffende Coding-Versuch zum
+        Analysezeitpunkt bereits gereviewt war. So kann die Routenlogik redundante
+        Nachanalysen derselben Patchversion verhindern."""
         result = analyst_node(state)
         result["analyst_completed"] = True
         result["analyst_invocations"] = state.get("analyst_invocations", 0) + 1

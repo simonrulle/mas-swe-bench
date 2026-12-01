@@ -42,6 +42,7 @@ POLICY_VERSION = "synthetic-reviewer-quality-paired-v3-expanded-oracles"
 
 
 def digest(text: str) -> str:
+    """Erstellt einen SHA-256-Fingerabdruck über die übergebenen Binärdaten."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -161,6 +162,7 @@ def check_synthetic_import(worktree: Path, instance_id: str, module: str, functi
 
 
 def summarize_review(update: dict, expected: str, patch: str) -> dict:
+    """Extrahiert die wesentlichen Reviewer-Befunde für den Kalibrierbericht."""
     status = update.get("review_status", "not_run")
     evidence = update.get("review_test_evidence") or {}
     cases = evidence.get("cases", [])
@@ -319,6 +321,7 @@ def evaluate_repository(repo: str, anchor: dict, *, max_total_tokens: int = 1000
 
 
 def result_is_current(report: dict, repo: str, anchor: dict) -> bool:
+    """Prüft, ob ein gespeichertes Kalibrierergebnis zum aktuellen Code- und Policy-Stand gehört."""
     return (report.get("policy_version") == POLICY_VERSION
             and report.get("repository") == repo
             and report.get("instance_id") == anchor["instance_id"]
@@ -330,6 +333,7 @@ def result_is_current(report: dict, repo: str, anchor: dict) -> bool:
 
 
 def summarize_smoke(all_reports: list[dict], requested: int) -> dict:
+    """Verdichtet die Resultate der technischen Smoke-Prüfungen."""
     return {
         "policy_version": POLICY_VERSION,
         "mode": "synthetic_import_docker_without_llm",
@@ -344,6 +348,7 @@ def summarize_smoke(all_reports: list[dict], requested: int) -> dict:
 
 
 def summarize(all_reports: list[dict], requested: int) -> dict:
+    """Erstellt eine Gesamtauswertung der Reviewer-Kalibrierfälle."""
     completed = [r for r in all_reports if r.get("status") == "completed"]
     assessments = [r[k] for r in completed for k in ("known_good", "known_faulty")]
     completed_count = sum(a.get("verdict_correct") is not None for a in assessments)
@@ -385,6 +390,7 @@ def summarize(all_reports: list[dict], requested: int) -> dict:
 
 
 def save_json(path: Path, data: dict) -> None:
+    """Schreibt einen Kalibrierbericht als strukturierte UTF-8-JSON-Datei."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tempfile_path = path.with_name(path.name + ".tmp")
     tempfile_path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
@@ -392,6 +398,9 @@ def save_json(path: Path, data: dict) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Steuert die unabhängige Reviewer-Kalibrierung über CLI-Argumente.
+
+    Führt ausgewählte Fälle aus und erstellt eine dokumentierte Gesamtübersicht."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", action="append", default=[], help="Ein Repository; wiederholbar")
     parser.add_argument("--list", action="store_true", help="Nur 12 künstliche Aufgaben anzeigen, keine Modelle/Docker")

@@ -11,6 +11,11 @@ from langgraph.graph.message import add_messages
 
 class AgentState(TypedDict, total=False):
     # Gemeinsame Nachrichtenhistorie
+    """Von LangGraph verwalteter gemeinsamer Zustand der Agentenknoten.
+
+    Die Knoten lesen den aktuellen State und liefern partielle Aktualisierungen.
+    ``messages`` nutzt den ``add_messages``-Reducer; die übrigen Schlüssel
+    tragen Analyse, Patch, Review-Feedback und Steuerungsinformationen."""
     messages: Annotated[list[AnyMessage], add_messages]
 
     # Aufgabe und Repository

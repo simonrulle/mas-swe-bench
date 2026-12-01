@@ -22,6 +22,9 @@ VISIBLE_ROLES = {
 
 
 def _one_line(value: Any, max_chars: int = 280) -> str:
+    """Bereitet untrusted Agentenausgaben für eine sichere einzeilige Terminalanzeige auf.
+
+    Entfernt nicht druckbare Steuerzeichen und begrenzt die Ausgabelänge."""
     text = " ".join(str(value or "").split())
     # Agenten- und Issue-Texte sind untrusted: keine ANSI- oder anderen
     # Terminal-Steuerzeichen unverändert an die lokale Konsole übergeben.

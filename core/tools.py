@@ -19,12 +19,20 @@ EXCLUDED_DIRS = {
 }
 
 class RepositoryTools:
+    """Dateisystem- und Git-Werkzeuge für einen einzelnen isolierten Worktree."""
     def __init__(self, repo_path: str | Path):
+        """Bindet die Repository-Werkzeuge an einen bestehenden lokalen Git-Worktree.
+
+        Validiert, dass der kanonische Pfad auf ein Verzeichnis zeigt."""
         self.root = Path(repo_path).resolve(strict=True)
         if not self.root.is_dir():
             raise ValueError("Repository-Pfad ist kein Verzeichnis")
 
     def _path(self, name: str, *, writing: bool = False) -> Path:
+        """Löst einen relativen Werkzeugpfad sicher innerhalb des Repositorys auf.
+
+        Verhindert absolute Pfade, Verzeichniswechsel außerhalb des Worktrees und
+        unzulässige Schreibzugriffe."""
         if not name or Path(name).is_absolute():
             raise ValueError("Nur relative Dateipfade sind erlaubt")
         target = (self.root / name).resolve(strict=False)
@@ -34,8 +42,13 @@ class RepositoryTools:
             raise ValueError("Testdateien und geschützte Verzeichnisse dürfen nicht verändert werden")
         return target
 
+    # Für die wissenschaftliche Vergleichbarkeit sind Schreibzugriffe
+    # auf Tests und Git-Metadaten ausdrücklich ausgeschlossen.
     @staticmethod
     def _protected(relative: Path) -> bool:
+        """Kennzeichnet Test- und Steuerdateien, die der Coder nicht verändern darf.
+
+        Schützt unter anderem Testverzeichnisse und Git-/GitHub-Metadaten."""
         parts = relative.parts
         name = relative.name.lower()
         return (name.startswith("test_") and name.endswith(".py")) or name.endswith("_test.py") or any(
@@ -43,6 +56,10 @@ class RepositoryTools:
         )
 
     def build(self):
+        """Stellt die freigegebenen LangChain-Werkzeuge für ein Repository zusammen.
+
+        Definiert lesende und schreibende Tool-Funktionen und gibt sie als Sammlung
+        für die Rollenfilterung in ``core.agents`` zurück."""
         @tool
         def list_files(subdirectory: str = "") -> str:
             """Listet bis zu 200 Quelldateien in einem Repository-Unterordner auf."""

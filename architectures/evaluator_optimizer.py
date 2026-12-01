@@ -15,10 +15,18 @@ from core.state import AgentState
 
 
 def route_after_review(state: AgentState) -> Literal["coder", "end"]:
+    """Wählt nach der internen Review zwischen erneuter Codierung und Ende.
+
+    Die Entscheidung folgt den gemeinsamen Grenzen aus ``cyclic_next`` und
+    wertet insbesondere Review-Status, Patch-Fortschritt und Versuchsanzahl aus."""
     return cyclic_next(state)  # type: ignore[return-value]
 
 
 def build_evaluator_optimizer_graph():
+    """Erstellt den zyklischen LangGraph aus Analyst, Coder und Reviewer.
+
+    Nach einem einmaligen Analyse-Knoten führt eine bedingte Kante entweder
+    zum Coder zurück oder beendet die Ausführung. Gibt den kompilierten Graphen zurück."""
     graph = StateGraph(AgentState)
     graph.add_node("analyst", analyst_node)
     graph.add_node("coder", coder_node)
@@ -26,6 +34,8 @@ def build_evaluator_optimizer_graph():
     graph.add_edge(START, "analyst")
     graph.add_edge("analyst", "coder")
     graph.add_edge("coder", "reviewer")
+    # Nur diese bedingte Rückkante unterscheidet den Ablauf von der
+    # sequenziellen Architektur; Analyst und Reviewer bleiben unverändert.
     graph.add_conditional_edges("reviewer", route_after_review,
                                 {"coder": "coder", "end": END})
     return graph.compile()

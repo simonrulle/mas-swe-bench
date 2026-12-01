@@ -119,6 +119,8 @@ Gib ausschließlich das angeforderte strukturierte Ergebnis zurück.
 """
 
 
+# Die Testplanung verwendet Issue/Produktionscode und keine versteckten
+# offiziellen Testfälle; ihr LLM-Aufruf zählt zu den MAS-Ressourcen.
 def design_tests(issue: str, analysis: str, baseline_context: str) -> dict:
     """Ein abgerechneter Modellaufruf; Parserfehler zählen nicht als Testfehler."""
     record_agent_start("test_designer")

@@ -67,6 +67,9 @@ def prefer_existing_image(selection: list[str], chosen: dict[str, str], availabl
 
 
 def local_image_names() -> set[str]:
+    """Liest die lokal verfügbaren Docker-Image-Namen ohne Netzwerkzugriff.
+
+    Bei nicht verfügbarem Docker gibt die Funktion eine leere Menge zurück."""
     try:
         cp = subprocess.run(["docker", "image", "ls", "--format", "{{.Repository}}:{{.Tag}}"],
                             capture_output=True, text=True, timeout=20, check=False)
@@ -76,6 +79,9 @@ def local_image_names() -> set[str]:
 
 
 def import_name(repo: str) -> str:
+    """Leitet den erwarteten Python-Importnamen aus dem Repository ab.
+
+    Beachtet bekannte Abweichungen zwischen Repository- und Paketnamen."""
     project_name = repo.split("/", 1)[1]
     return PACKAGE_IMPORT_ALIASES.get(project_name, project_name.replace("-", "_"))
 
@@ -99,6 +105,7 @@ def synthetic_patch_case(probe_file: str, expected_text: str) -> TestCase:
 
 
 def _stage_result(instance_id: str, repo: str) -> dict:
+    """Initialisiert den standardisierten Auditdatensatz einer Repository-Vorprüfung."""
     return {
         "preflight_policy_version": POLICY_VERSION,
         "review_test_policy_version": REVIEW_TEST_POLICY_VERSION,
@@ -130,6 +137,11 @@ def _cache_repo(repo: str, commit: str) -> Path:
 def run_repository_preflight(
     instance_id: str, repo: str, base_commit: str, *, pull: bool = False
 ) -> dict:
+    """Führt den technischen Preflight für genau ein Repository aus.
+
+    Prüft Docker-Image, Repository-Stand und synthetische Testfälle in einer
+    isolierten Umgebung und zeichnet die Ergebnisse je Prüfungsschritt auf.
+    Dies ist keine offizielle SWE-bench-Bewertung."""
     report = _stage_result(instance_id, repo)
     report["base_commit"] = base_commit
     report["image"] = image_name(instance_id)
@@ -218,6 +230,7 @@ def run_repository_preflight(
 
 
 def _read_cached(path: Path, instance_id: str) -> dict | None:
+    """Liest einen vorhandenen Preflight-Bericht nur bei passender Policy ein."""
     try:
         obj = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -233,6 +246,7 @@ def _read_cached(path: Path, instance_id: str) -> dict | None:
 
 
 def _write_json(path: Path, data: dict) -> None:
+    """Schreibt einen strukturierten Preflight-Bericht als UTF-8-JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
     intermediate = path.with_name(path.name + ".tmp")
     intermediate.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -240,6 +254,7 @@ def _write_json(path: Path, data: dict) -> None:
 
 
 def _print_dev_coverage(chosen: dict[str, str]) -> None:
+    """Zeigt die Abdeckung der Validierungsfälle nach Repositories an."""
     from benchmark.dataset import load_instances
     dev = load_instances("dev")
     groups: dict[str, list[str]] = {}
@@ -254,6 +269,9 @@ def _print_dev_coverage(chosen: dict[str, str]) -> None:
 
 
 def main() -> None:
+    """Startet die Repository-Vorprüfung anhand der CLI-Parameter.
+
+    Wählt passende Instanzen aus und verwaltet Berichte bzw. lokale Images."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", type=Path, default=DEFAULT_SELECTION,
                         help="Feste Hauptauswahl (IDs nur für Image-/Commit-Metadaten)")

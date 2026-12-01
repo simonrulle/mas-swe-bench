@@ -16,10 +16,14 @@ MAX_STORED_REPORTS = 6
 
 
 def _digest(text: str) -> str:
+    """Erzeugt einen kurzen Hash zur eindeutigen Zuordnung eines Handoff-Texts."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 def _reports(state: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Liest die gespeicherten Analystenberichte aus dem gemeinsamen State.
+
+    Begrenzt die Historie und unterstützt bei Bedarf ein älteres State-Format."""
     history = state.get("analysis_history") or []
     reports = [dict(item) for item in history if isinstance(item, dict)] if isinstance(history, list) else []
     if reports:
@@ -93,6 +97,8 @@ class AnalysisHandoff:
     receipt: dict[str, Any]
 
 
+# Analystenberichte werden nachvollziehbar und begrenzt an spätere
+# Agenten weitergegeben; der Receipt dokumentiert tatsächlich genutzte Inhalte.
 def format_analysis_handoff(
     state: Mapping[str, Any], *, max_chars: int = 12000
 ) -> AnalysisHandoff:

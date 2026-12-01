@@ -53,6 +53,10 @@ CODE_DEPENDENCIES = (
 
 
 def implementation_fingerprint(root: Path = ROOT) -> str:
+    """Berechnet den Versionsfingerabdruck der testrelevanten Implementierung.
+
+    Bezieht Dateiinhalte und Policy-Versionen ein, damit vorliegende Preflight-
+    Ergebnisse nur für denselben technischen Stand wiederverwendet werden."""
     digest = hashlib.sha256()
     for relative in CODE_DEPENDENCIES:
         digest.update(relative.encode("ascii") + b"\0")
@@ -64,10 +68,12 @@ def implementation_fingerprint(root: Path = ROOT) -> str:
 
 
 def selection_fingerprint(selected: list[str]) -> str:
+    """Erzeugt einen stabilen SHA-256-Fingerabdruck der geordneten Instanzauswahl."""
     return hashlib.sha256(("\n".join(selected) + "\n").encode("utf-8")).hexdigest()
 
 
 def validate_main_selection(selected: list[str]) -> None:
+    """Prüft die vorab festgelegte Größe und Repository-Verteilung der Hauptauswahl."""
     if len(selected) != EXPECTED_INSTANCES:
         raise ValueError(
             f"Hauptauswahl enthält {len(selected)} statt {EXPECTED_INSTANCES} Instanzen"
@@ -113,6 +119,9 @@ def load_public_metadata(selected: list[str]) -> dict[str, tuple[str, str]]:
 
 def report_file(report_dir: Path, instance_id: str) -> Path:
     # Die bestehende selection-Validierung erlaubt keine Pfadtrennzeichen.
+    """Leitet einen sicheren instanzspezifischen Pfad für den Preflight-Bericht ab.
+
+    Validiert die Instanz-ID vor der Dateipfadkonstruktion."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+-[0-9]+", instance_id):
         raise ValueError("Unsichere Instanz-ID")
     return report_dir / "instances" / (instance_id + ".json")
@@ -122,6 +131,9 @@ def _read_matching_report(
     path: Path, instance_id: str, repo: str, base_commit: str,
     fingerprint: str, selection_hash: str,
 ) -> dict | None:
+    """Liest nur einen zur Instanz, Codeversion und Auswahl passenden Altbericht.
+
+    Ungültige, beschädigte oder veraltete Cache-Einträge werden verworfen."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -190,6 +202,9 @@ def _record_statuses(
 
 def _summarize(selected: list[str], reports: dict[str, dict],
                fingerprint: str, selection_hash: str) -> dict[str, Any]:
+    """Aggregiert Preflight-Einzelergebnisse nach Status und Repository.
+
+    Ergänzt Fingerabdrücke für die spätere Zuordnung zum Untersuchungsstand."""
     summaries: list[dict] = []
     per_repo: dict[str, Counter] = defaultdict(Counter)
     counts = Counter()
@@ -241,6 +256,9 @@ def _summarize(selected: list[str], reports: dict[str, dict],
 
 def select_requested(selected: list[str], *, repos: list[str],
                      instance_ids: list[str], max_instances: int | None) -> list[str]:
+    """Filtert die vorab validierte Auswahl anhand angefragter IDs und Repositories.
+
+    Weist unbekannte Angaben zurück und berücksichtigt eine optionale Obergrenze."""
     available_repos = {repository_from_id(iid) for iid in selected}
     unknown_repos = sorted(set(repos) - available_repos)
     unknown_ids = sorted(set(instance_ids) - set(selected))
@@ -307,6 +325,9 @@ def image_audit(requested: list[str], *, report_dir: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Verarbeitet CLI-Optionen für den Preflight der ausgewählten Instanzen.
+
+    Steuert Ausführung bzw. Image-Audit und schreibt reproduzierbare Berichte."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection", type=Path, default=DEFAULT_SELECTION)
     parser.add_argument("--report-dir", type=Path, default=REPORT_DIRECTORY)

@@ -15,11 +15,17 @@ _IN_UNIFIED_STREAM: ContextVar[bool] = ContextVar("mas_unified_console_stream", 
 
 
 def direct_agent_output_enabled() -> bool:
+    """Entscheidet, ob ein Agent unmittelbar ins Terminal schreiben darf.
+
+    Während zentraler Graph-Protokollierung werden solche Direktmeldungen unterdrückt."""
     return not _IN_UNIFIED_STREAM.get()
 
 
 @contextmanager
 def unified_console_stream() -> Iterator[None]:
+    """Markiert einen Ausführungskontext für vereinheitlichte Terminalausgaben.
+
+    Setzt die Kontextmarkierung im ``finally`` zuverlässig zurück."""
     token = _IN_UNIFIED_STREAM.set(True)
     try:
         yield

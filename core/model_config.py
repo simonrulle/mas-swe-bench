@@ -15,10 +15,14 @@ _ALLOWED_EFFORT = {"low", "medium", "high", "xhigh", "max"}
 
 
 def model_name() -> str:
+    """Liest den verwendeten LLM-Namen aus der Umgebung oder verwendet den Standard."""
     return os.getenv("MODEL_NAME", DEFAULT_MODEL)
 
 
 def reasoning_effort() -> str:
+    """Liest und validiert die konfigurierte Reasoning-Stufe des LLM.
+
+    Ungültige Werte werden mit einem ``ValueError`` abgelehnt."""
     value = os.getenv("MODEL_REASONING_EFFORT", DEFAULT_REASONING_EFFORT)
     if value not in _ALLOWED_EFFORT:
         raise ValueError(

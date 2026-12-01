@@ -68,6 +68,10 @@ CACHE_ROOT = PROJECT_ROOT / "workspace_repos" / "cache"
 
 
 def build_graph(architecture: str):
+    """Wählt die zur Untersuchungsvariante passende LangGraph-Architektur aus.
+
+    Unterstützt nur ``sequential``, ``cyclic`` und ``supervisor``; für
+    unbekannte Architekturen wird ein ``ValueError`` ausgelöst."""
     if architecture == "sequential":
         return build_sequential_graph()
 
@@ -86,6 +90,10 @@ def create_initial_state(
     repository: Path,
     instance: SWEBenchInstance,
 ) -> AgentState:
+    """Initialisiert den gemeinsamen AgentState für genau eine Benchmark-Instanz.
+
+    Übergibt Issue-Text und isolierten Worktree-Pfad und setzt sämtliche
+    Analyse-, Patch-, Review- und Steuerungsfelder auf definierte Startwerte."""
     return {
         "messages": [],
         "issue_description": instance.problem_statement,
@@ -125,10 +133,30 @@ def run_benchmark(
     max_total_tokens: int = DEFAULT_BENCHMARK_TOKEN_LIMIT,
     require_review_tests: bool = False,
 ) -> dict[str, Any]:
-    """Führt genau eine Architektur aus und persistiert auch Abbrüche/Fehler."""
+    """Führt genau einen isolierten Architektur-Instanz-Durchlauf aus.
+
+    Erstellt einen frischen Worktree am Basis-Commit, initialisiert den
+    gemeinsamen LangGraph-State und misst Tokens, Modellaufrufe sowie
+    Bearbeitungsdauer während der Agentenausführung. Speichert auch bei
+    Tokenlimit-Abbruch oder Infrastrukturfehlern den letzten vorhandenen
+    Git-Patch und sämtliche bis dahin erhobenen Ressourcenkennzahlen.
+    Die offizielle SWE-bench-Evaluation folgt separat in ``main``.
+
+    Args:
+        architecture: ``sequential``, ``cyclic`` oder ``supervisor``.
+        base_commit: Erwarteter Repository-Ausgangscommit.
+        instance: Zu bearbeitende SWE-bench-Lite-Instanz.
+        split: Dokumentierter Datensatz-Split.
+        max_total_tokens: Globales Budget für Modellantworten des MAS.
+        require_review_tests: Ob interne Docker-Prüfungen zwingend verfügbar sein müssen.
+
+    Returns:
+        Ergebnisdatensatz mit Status, Patch, Review-Befunden und Metriken."""
     if max_total_tokens < 1:
         raise ValueError("max_total_tokens muss mindestens 1 sein")
 
+    # Jeder Architektur-Instanz-Lauf erhält eine eigene ID; Ergebnisse werden
+    # nicht zwischen Wiederholungen oder Architekturen überschrieben.
     run_id = (
         datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         + "_"
@@ -250,7 +278,11 @@ def run_benchmark(
             initial_state = create_initial_state(repository, instance=instance)
 
             final_state: AgentState | None = None
+            # Messfenster für H2 (Tokens) und H3 (Modellaufrufe) beginnt vor
+            # der Graph-Ausführung; die spätere offizielle Evaluation liegt außerhalb.
             with collect_metrics(max_total_tokens=max_total_tokens) as collector:
+                # H4: monotone verstrichene Zeit inklusive LLM-/Docker-Wartezeiten;
+                # CPU-Prozesszeit wird getrennt und nicht als H4-Wert erfasst.
                 wall_started = time.perf_counter()
                 cpu_started = time.process_time()
                 try:
@@ -263,6 +295,8 @@ def run_benchmark(
                             stream_mode=["updates", "values"],
                             config={"recursion_limit": GRAPH_RECURSION_LIMIT},
                         ):
+                            # Vollständig zusammengesetzte State-Snapshots sichern den
+                            # zuletzt abgeschlossenen Stand für Status/Review-Metriken.
                             if mode == "values":
                                 final_state = payload
                                 if pending_review_route and isinstance(payload, dict):
@@ -286,6 +320,8 @@ def run_benchmark(
                                         print(line, flush=True)
                                     if node == "reviewer" and architecture in ("cyclic", "sequential"):
                                         pending_review_route = True
+                # Die Ausnahme stoppt neue Modell-/Graphschritte, verwirft
+                # aber weder bereits verbuchte Tokens noch Worktree-Änderungen.
                 except TokenLimitExceeded as exc:
                     # Tokenverbrauch der letzten Antwort ist bereits registriert.
                     # Es werden keine weiteren LangGraph-Knoten ausgeführt.
@@ -314,6 +350,8 @@ def run_benchmark(
                         time.process_time() - cpu_started, 3
                     )
 
+            # Der Graph-State dokumentiert Review/Iterationen; diese Daten
+            # sind von den unmittelbar gemessenen Ressourcen zu unterscheiden.
             if final_state is not None:
                 result["metrics"]["coder_attempts"] = max(
                     result["metrics"].get("coder_attempts", 0),
@@ -354,6 +392,8 @@ def run_benchmark(
 
             # Patch vor dem Löschen des isolierten Worktrees sichern,
             # ausdrücklich auch bei Tokenlimit-Abbruch.
+            # Wichtig bei Tokenlimit: Git-Diff des Worktrees ist maßgeblich,
+            # selbst wenn die letzte Coder-Node-Aktualisierung ausblieb.
             try:
                 result["patch"] = get_patch(repository, actual_commit)
             except Exception as exc:
@@ -414,6 +454,12 @@ def validate_new_main_run(instance_id: str, architecture: str, split: str) -> No
 
 
 def main() -> None:
+    """Orchestriert einen vollständigen Benchmarklauf von der CLI bis zum Archiv.
+
+    Prüft Split und Hauptstudienauswahl, startet genau eine Architektur und
+    übergibt einen vorhandenen Patch erst nach Ende des Agentengraphen an den
+    offiziellen SWE-bench-Harness. Die offizielle Evaluation gehört nicht zu
+    den gemessenen Agentenressourcen."""
     parser = argparse.ArgumentParser(
         description="Einzelner isolierter MAS-Benchmark-Durchlauf"
     )
@@ -478,6 +524,8 @@ def main() -> None:
               + " (Fallback auf statischen Reviewer; im JSON als 'unavailable' erfasst)")
     base_commit = instance.base_commit
 
+    # Ein Benchmarklauf erzeugt zunächst nur ein gespeichertes Agentenergebnis.
+    # Über den späteren SWE-bench-Erfolg entscheidet ausschließlich der Harness.
     result = run_benchmark(
         args.architecture,
         base_commit=base_commit,
@@ -487,6 +535,8 @@ def main() -> None:
         require_review_tests=args.require_review_image,
     )
 
+    # H1 verwendet die offizielle Patchbewertung; interne Reviewer-Urteile
+    # und der technische Run-Status sind davon getrennte Messgrößen.
     # Erst NACH Ende des Agentengraphen: offizieller Harness.
     # Auch nach Tokenbudget-Abbruch wird der letzte exportierte Patch bewertet.
     # Seine Ausgaben dürfen niemals in den Agenten-Graphen zurückfließen.

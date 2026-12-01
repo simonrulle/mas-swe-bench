@@ -39,6 +39,10 @@ def _save_json_atomic(path: Path, data: dict) -> None:
 
 
 def _get_latest_result(results_dir: Path, instance_id: str, architecture: str) -> Path:
+    """Ermittelt die zuletzt geänderte gespeicherte Ergebnis-JSON für eine Aufgabe.
+
+    Sucht anhand von Architektur und Instanz-ID und meldet das Fehlen passender
+    Ergebnisdateien ausdrücklich als ``FileNotFoundError``."""
     pattern = f"{architecture}__{instance_id}__*.json"
     matches = list(results_dir.glob(pattern))
     if not matches:
@@ -47,6 +51,10 @@ def _get_latest_result(results_dir: Path, instance_id: str, architecture: str) -
 
 
 def _get_split(result: dict, instance_id: str) -> str:
+    """Ermittelt den Datensatz-Split eines gespeicherten Benchmark-Ergebnisses.
+
+    Nutzt bevorzugt die protokollierte Angabe; bei älteren Ergebnissen wird
+    der Split über die Zugehörigkeit zur SWE-bench-Instanz rekonstruiert."""
     split = result.get("split") or result.get("dataset_split")
     if split in {"dev", "test"}:
         return split
@@ -66,6 +74,12 @@ def _get_split(result: dict, instance_id: str) -> str:
 
 
 def main() -> int:
+    """Bewertet einen vorhandenen Patch unabhängig durch den offiziellen Harness.
+
+    Liest die gespeicherte Ergebnis-JSON, erstellt eine Prediction-JSONL, startet
+    ``swebench.harness.run_evaluation`` und trägt nur ein gültiges offizielles
+    ``resolved`` in die Ergebnisdatei ein. Kein Agent sieht die Harness-Ergebnisse.
+    Gibt einen Prozess-Rückgabecode zurück."""
     parser = argparse.ArgumentParser(description="Offizielle SWE-bench-Bewertung eines abgeschlossenen Agentenlaufs")
     parser.add_argument("--instance-id", required=True)
     parser.add_argument("--architecture", required=True, choices=["sequential", "cyclic", "supervisor"])
@@ -111,6 +125,8 @@ def main() -> int:
         "model_patch": patch,
     }, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # Vom Agenten unabhängiger Evaluationsprozess: dieselbe offizielle
+    # SWE-bench-Infrastruktur für alle drei Architekturvarianten.
     command = [
         str(swebench_python), "-m", "swebench.harness.run_evaluation",
         "--dataset_name", "princeton-nlp/SWE-bench_Lite",
@@ -144,6 +160,8 @@ def main() -> int:
         print("[FEHLER] Instanzbericht enthält keinen booleschen resolved-Wert.", file=sys.stderr)
         return 2
 
+    # H1: Nur der boolesche Harness-Wert bestimmt den Reparaturerfolg.
+    # Ein vorheriger Tokenlimit-Abbruch bleibt im Laufstatus erhalten.
     result.setdefault("evaluation", {})["swe_bench_resolved"] = resolved
     result.setdefault("metrics", {})["repair_success"] = resolved
     result["evaluation"]["status"] = "evaluated"

@@ -124,6 +124,10 @@ def generated_test_missing_dependencies(evidence: dict, cases: list) -> tuple[st
 
 
 def classify_review_execution(state: dict) -> str:
+    """Klassifiziert die technische Durchführbarkeit des internen Reviews.
+
+    Unterscheidet fachliche Prüfbefunde von Abhängigkeits- oder
+    Infrastrukturproblemen; das offizielle SWE-bench-Ergebnis wird hier nicht bestimmt."""
     if state.get("review_status") not in ("accepted", "needs_revision"):
         return "not_run"
     status = state.get("test_status", "not_run")

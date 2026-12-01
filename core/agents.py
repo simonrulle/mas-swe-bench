@@ -110,6 +110,10 @@ def make_model() -> ChatOpenAI:
 
 
 def _tools_for_role(repo_path: str, role: Role, instance_id: str) -> list[BaseTool]:
+    """Erstellt ausschließlich die für Analyst oder Coder zugelassenen Werkzeuge.
+
+    Der Analyst erhält nur lesende Repository-Tools, während der Coder
+    zusätzlich Dateien ändern und einen Git-Diff abrufen darf."""
     tools = RepositoryTools(repo_path).build()
 
     allowed = {
@@ -130,6 +134,10 @@ def _tools_for_role(repo_path: str, role: Role, instance_id: str) -> list[BaseTo
 
 
 def _usage(message: AIMessage) -> tuple[int, int]:
+    """Liest die Eingabe- und Ausgabetokens einer erhaltenen Modellantwort.
+
+    Fehlende Nutzungsdaten werden als Nullen zurückgegeben und anschließend
+    durch die zentrale Metrikprüfung erkannt."""
     usage = message.usage_metadata or {}
 
     return (
@@ -142,6 +150,10 @@ def _tool_result(
     tool: BaseTool,
     arguments: dict[str, Any],
 ) -> str:
+    """Führt ein vom LLM angefordertes Werkzeug lokal aus.
+
+    Kürzt die Rückgabe für den Modellkontext und übersetzt Werkzeugausnahmen
+    in eine ``ERROR:``-Rückmeldung für das Agentenprotokoll."""
     try:
         result = tool.invoke(arguments)
         return bounded_tool_result(tool.name, str(result), TOOL_RESULT_CHAR_LIMITS)
@@ -156,7 +168,29 @@ def run_agent(
     *,
     model: ChatOpenAI | None = None,
 ) -> dict[str, Any]:
-    """Strikt begrenzte lokale Modell-/Tool-Schleife pro Agentenaufruf."""
+    """Führt genau einen Analysten- oder Coder-Knotenaufruf aus.
+
+    Baut einen rollenabhängigen LLM-Prompt mit explizitem Analyse-Handoff,
+    Supervisor-Auftrag und Review-Feedback. Bearbeitet die Modellantworten
+    einschließlich zugelassener lokaler Tool-Aufrufe unter den definierten
+    Runden- und Werkzeuglimits. Jede abgeschlossene Modellantwort fließt
+    in die zentrale Metrikerfassung ein; ein globaler Tokenlimit-Abbruch
+    wird an den Benchmark-Runner weitergereicht.
+
+    Beim Analysten wird ein Bericht im gemeinsamen State abgelegt. Beim
+    Coder werden die tatsächlichen Worktree-Änderungen als vollständiger
+    Git-Patch in ``current_patch`` übernommen; die Topologie entscheidet
+    anschließend über weitere Knotenausführungen.
+
+    Args:
+        state: Aktueller gemeinsamer LangGraph-Zustand.
+        role: ``analyst`` oder ``coder``.
+        model: Optionales injiziertes Sprachmodell, z. B. für Tests.
+
+    Returns:
+        Partielle State-Aktualisierung einschließlich Nachrichten und
+        rollenspezifischer Analyse- oder Patchdaten."""
+
 
     repo_path = str(
         Path(state["repo_path"]).resolve(strict=True)
@@ -183,6 +217,8 @@ def run_agent(
     # Nur abgeschlossene, rollen-echte Analystenberichte verwenden.
     # Niemals eine beliebige letzte AIMessage (z.B. Reviewer/Coder) als
     # Analystenbericht interpretieren. Aeltere Befunde bleiben erhalten.
+    # Agentenkommunikation: fertige Analystenberichte werden aus dem State
+    # explizit in den Prompt übernommen, nicht blind aus allen Messages.
     handoff = format_analysis_handoff(state, max_chars=14000)
     analyst_summary = handoff.text
     supervisor_assignment = str(state.get("supervisor_reason") or "").strip()[:2500]
@@ -264,6 +300,8 @@ def run_agent(
         in_tok, out_tok = _usage(reply)
         input_tokens += in_tok
         output_tokens += out_tok
+        # Zentraler Tokenzähler für H2/H3; kann nach dieser Modellantwort
+        # einen globalen Tokenlimit-Abbruch auslösen.
         record_tokens(role, in_tok, out_tok)
 
         batch: list[BaseMessage] = [reply]
@@ -331,6 +369,8 @@ def run_agent(
         if history[-1]["status"] == "complete":
             result["analysis_summary"] = history[-1]["summary"]
 
+    # Die vollständige Patchversion wird zusätzlich zum gemeinsamen
+    # Repository-Worktree in den AgentState für den Reviewer übergeben.
     if role == "coder":
         diff_tool = next(
             t for t in tools
@@ -357,6 +397,9 @@ def run_agent(
 
 
 def analyst_node(state: AgentState) -> dict[str, Any]:
+    """Startet einen Analystendurchlauf mit dem gemeinsamen Agenten-Executor.
+
+    Gibt State-Änderungen einschließlich Analysebericht und Nachrichten zurück."""
     return run_agent(state, "analyst")
 
 

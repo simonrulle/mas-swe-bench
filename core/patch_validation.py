@@ -21,6 +21,9 @@ class PatchValidation:
 
 def _git(repository: Path, args: list[str], *, env: dict[str, str] | None = None,
          input_text: str | None = None) -> subprocess.CompletedProcess[str]:
+    """Startet einen begrenzten Git-Prozess im gegebenen Repository.
+
+    Liefert Rückgabecode und Ausgaben, ohne Fehler automatisch zu unterdrücken."""
     return subprocess.run(
         ["git", *args], cwd=repository, env=env, input=input_text,
         text=True, capture_output=True, timeout=30, check=False,

@@ -63,6 +63,8 @@ def _archive_older_than(keep: Path, *, dry_run: bool = False) -> list[tuple[Path
     return operations
 
 
+# Ergebnisse werden für abgebrochene und reguläre Läufe identisch
+# persistiert, damit Ressourcenwerte nicht selektiv verloren gehen.
 def save_result(result: dict[str, Any]) -> Path:
     """Write one atomic JSON without moving older or incomplete results."""
     architecture = result["architecture"]
@@ -290,6 +292,10 @@ def load_results(directory: Path | None = None, *, include_archive: bool = False
 
 
 def main() -> None:
+    """Bietet das separate Kommandozeilenwerkzeug zur Archivierung älterer Resultate.
+
+    Dieses Werkzeug wird nicht automatisch bei einem normalen Benchmarklauf
+    aufgerufen; der Runner nutzt ``save_result`` und ``archive_result`` direkt."""
     parser = argparse.ArgumentParser(description="Alte Ergebnis-JSONs ins Archiv verschieben; neuester Agentenlauf bleibt erhalten")
     parser.add_argument("--apply", action="store_true", help="Ohne Option: nur Vorschau; mit Option: wirklich verschieben")
     args = parser.parse_args()

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class QualityCase:
+    """Definition eines kontrollierten Falls für die Reviewer-Kalibrierung."""
     repo: str
     import_candidates: tuple[str, ...]
     function: str
@@ -173,6 +174,9 @@ def issue_for(case: QualityCase, package: str) -> str:
 
 
 def analysis_for(case: QualityCase, package: str) -> str:
+    """Formuliert den erwarteten Analysekontext für einen Kalibrierfall.
+
+    Dient der kontrollierten Eingabe an den Reviewer, nicht als Benchmark-Referenzlösung."""
     return (
         "SYNTHETIC ANALYST REPORT (not a real SWE-bench issue):\n"
         "The baseline exposes the package `" + package + "` but not `" + case.function + "`. "

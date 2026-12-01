@@ -33,6 +33,8 @@ REVIEW_PROTOCOL_VERSION = "llm-review-v5-generated-tests-analyst-audit"
 SUPERVISOR_ROUTING_POLICY_VERSION = "llm-every-transition-guarded-v1"
 
 
+# Beim Evaluator-Optimizer entscheidet der gemeinsame Reviewer über
+# Revisionsbedarf; Python erzwingt zusätzlich Fortschritts- und Versuchsgrenzen.
 def cyclic_next(state: dict) -> str:
     """Nur nach negativer Review und bei Fortschritt eine Coder-Revision."""
     if state.get("stagnant_patch_count", 0) > 0:

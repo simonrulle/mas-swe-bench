@@ -220,6 +220,10 @@ print("{RESULT_PREFIX}" + json.dumps(results, ensure_ascii=True), flush=True)
 
 
 def _read_results(output: str, count: int) -> list[dict] | None:
+    """Extrahiert strukturierte Testfallresultate aus der Docker-Standardausgabe.
+
+    Akzeptiert nur vollständige Resultatlisten mit erwarteter Fallzahl und
+    wohlgeformten Statusfeldern."""
     for line in reversed(output.splitlines()):
         if not line.startswith(RESULT_PREFIX):
             continue
@@ -236,6 +240,10 @@ def _read_results(output: str, count: int) -> list[dict] | None:
 
 def _run_once(image: str, script_path: Path,
               patch_path: Path, setup_script: str) -> dict:
+    """Führt einen Testtreiber in genau einem isolierten Docker-Container aus.
+
+    Übergibt Skripte und Codezustand, begrenzt Ressourcen und schaltet das
+    Netzwerk ab. Liefert den technischen Status und die erfassten Ausgaben."""
     name = f"mas-review-{uuid.uuid4().hex[:12]}"
     command = ["docker", "run", "--rm", "--name", name,
                "--network", "none", "--memory", "4g", "--cpus", "2",
@@ -302,6 +310,8 @@ def compare_results(cases: list[TestCase], baseline: list[dict], candidate: list
             "unresolved": labels.count("unresolved")}
 
 
+# Interne, selbst entworfene Verhaltenstests sind ausschließlich Feedback für
+# die Agenten; sie ersetzen niemals die offizielle SWE-bench-Evaluation.
 def run_generated_tests(repository: str | Path, instance_id: str,
                         cases: list[TestCase], *, prepared_image: str | None = None,
                         image_id: str = "") -> dict:

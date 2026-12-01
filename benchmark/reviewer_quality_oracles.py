@@ -16,6 +16,7 @@ from typing import Callable
 
 
 def _expect_raises(exc_type, func, *args):
+    """Prüft, dass ein Funktionsaufruf die angegebene Ausnahmeklasse auslöst."""
     try:
         func(*args)
     except exc_type:
@@ -24,12 +25,14 @@ def _expect_raises(exc_type, func, *args):
 
 
 def _approx(actual, expected, *, abs_tol=1e-12):
+    """Prüft numerische Näherung unter der vorgegebenen Genauigkeit."""
     assert math.isfinite(actual), "nonfinite result: {!r}".format(actual)
     assert math.isclose(actual, expected, rel_tol=1e-12, abs_tol=abs_tol), (
         "actual={!r} expected={!r}".format(actual, expected))
 
 
 def _wrap(fn):
+    """Prüft die Behandlung von Wortumbrüchen einschließlich Grenzfällen."""
     cases = [(-1e-15, 0.0), (-45, 315), (360, 0), (725, 5),
              (-720, 0), (359.5, 359.5), (720.25, 0.25),
              (-1e308, -1e308 % 360)]
@@ -42,6 +45,7 @@ def _wrap(fn):
 
 
 def _join_route(fn):
+    """Prüft die kanonische Kombination von Routenbestandteilen."""
     pairs = {
         ("admin/", "/users"): "/admin/users",
         ("api//v1", "users"): "/api/v1/users",
@@ -57,6 +61,7 @@ def _join_route(fn):
 
 
 def _clip(fn):
+    """Prüft das korrekte Begrenzen von Werten und Randfällen."""
     for low, high in [(-10, 10), (0, 0), (0, 10), (50, 100)]:
         for value in [-100, -10, -1, 0, 5, 10, 50, 75, 101]:
             expected = low if value < low else high if value > high else value
@@ -65,6 +70,7 @@ def _clip(fn):
 
 
 def _unique(fn):
+    """Prüft die Entfernung doppelter Elemente bei erhaltener Reihenfolge."""
     cases = [([], []), (['b', 'a', 'b'], ['b', 'a']),
              (['x', 'x'], ['x']),
              ([('x', 2), 'a', ('x', 2), 'a'], [('x', 2), 'a']),
@@ -82,6 +88,7 @@ def _unique(fn):
 
 
 def _switch(fn):
+    """Prüft die Umwandlung verschiedener Texteingaben in boolesche Schalter."""
     for word in ('yes', 'true', '1', 'on'):
         assert fn(' ' + word.upper() + '\t') is True
     for word in ('no', 'false', '0', 'off'):
@@ -91,6 +98,7 @@ def _switch(fn):
 
 
 def _query(fn):
+    """Prüft das korrekte und stabile Kodieren von URL-Query-Parametern."""
     from urllib.parse import parse_qsl
     cases = [({}, ''), ({'z': '5'}, 'z=5'),
              ({'q': 'hello world', 'a': 'x&y'}, 'a=x%26y&q=hello+world'),
@@ -102,6 +110,7 @@ def _query(fn):
 
 
 def _mean(fn):
+    """Prüft Mittelwertberechnung mit fehlenden und extremen Zahlenwerten."""
     from fractions import Fraction
     cases = [[2, None, 4], [0, None, 2], [None], [],
              [1e308, None, 1e308], [1e308, -1e308, None],
@@ -121,10 +130,13 @@ def _mean(fn):
 
 
 def _identifier(fn):
+    """Prüft die Gültigkeit von Python-Bezeichnern einschließlich Schlüsselwörtern."""
     class Trap(str):
         def isidentifier(self):
+            """Simuliert einen irreführend positiven Bezeichnercheck im Testobjekt."""
             return True
         def __str__(self):
+            """Liefert absichtlich einen Python-Schlüsselwort-Text für den Negativtest."""
             return 'for'
 
     for text, expected in [('valid_name', True), ('for', False),
@@ -141,6 +153,7 @@ def _identifier(fn):
     class FakeStr:
         @property
         def __class__(self):
+            """Stellt für den Kalibrierfall die Klasse des Testwerts bereit."""
             return str
 
     fake = FakeStr()
@@ -150,6 +163,7 @@ def _identifier(fn):
 
 
 def _marks(fn):
+    """Prüft das Einlesen kommaseparierter Markierungen ohne Leerwerte."""
     cases = [('', []), ('slow, , integration,, ', ['slow', 'integration']),
              ('a,b,c', ['a', 'b', 'c']), (' , ', []),
              ('a\t,\nb', ['a', 'b'])]
@@ -158,6 +172,7 @@ def _marks(fn):
 
 
 def _scale(fn):
+    """Prüft die numerische Skalierung einschließlich extremer Werte."""
     cases = [([], []), ([4, 4], [0.0, 0.0]),
              ([2, 4], [0.0, 1.0]),
              ([-1e308, 0.0, 1e308], [0.0, 0.5, 1.0]),
@@ -200,6 +215,7 @@ def _scale(fn):
 
 
 def _slug(fn):
+    """Prüft die Umwandlung von Text in einen normalisierten Slug."""
     cases = [('', ''), ('  Hello   World ', 'hello-world'),
              ('A\tB', 'a-b'), ('Some\nTitle', 'some-title'),
              ('\t  alpha\n\tbeta  ', 'alpha-beta')]
@@ -208,6 +224,7 @@ def _slug(fn):
 
 
 def _fraction(fn):
+    """Prüft die Kürzung und Vorzeichenbehandlung rationaler Zahlen."""
     import math as math_module
     cases = [(2, 4, (1, 2)), (3, -6, (-1, 2)),
              (0, 5, (0, 1)), (-8, -12, (2, 3)),
