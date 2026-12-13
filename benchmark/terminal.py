@@ -1,3 +1,18 @@
+# =============================================================================
+# KI-TRANSPARENZHINWEIS
+# -----------------------------------------------------------------------------
+# Dieser Quellcode wurde im Rahmen der Masterarbeit
+# "Vergleichende Analyse sequenzieller, hierarchischer und zyklischer
+# Multi-Agenten-Architekturen zur automatisierten Code-Reparatur"
+# unter Zuhilfenahme generativer KI (ChatGPT, OpenAI, GPT-6 Sol) erstellt
+# und/oder überarbeitet.
+#
+# Die KI wurde zur Unterstützung bei der Codegenerierung, Optimierung,
+# Fehleranalyse und Dokumentation eingesetzt.
+# Die Verantwortung für die Implementierung, Überprüfung und
+# Verwendung des Quellcodes liegt beim Verfasser.
+# =============================================================================
+
 """Einheitliche passive Terminalansicht für sequenziell, zyklisch, hierarchisch.
 
 Alle Daten stammen aus bereits beendeten LangGraph-Knoten und dem State.

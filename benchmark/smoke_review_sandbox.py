@@ -1,3 +1,18 @@
+# =============================================================================
+# KI-TRANSPARENZHINWEIS
+# -----------------------------------------------------------------------------
+# Dieser Quellcode wurde im Rahmen der Masterarbeit
+# "Vergleichende Analyse sequenzieller, hierarchischer und zyklischer
+# Multi-Agenten-Architekturen zur automatisierten Code-Reparatur"
+# unter Zuhilfenahme generativer KI (ChatGPT, OpenAI, GPT-6 Sol) erstellt
+# und/oder überarbeitet.
+#
+# Die KI wurde zur Unterstützung bei der Codegenerierung, Optimierung,
+# Fehleranalyse und Dokumentation eingesetzt.
+# Die Verantwortung für die Implementierung, Überprüfung und
+# Verwendung des Quellcodes liegt beim Verfasser.
+# =============================================================================
+
 """Kostet keine Modell-Tokens: echten Reviewer-Docker-Sandboxpfad vorab prüfen.
 
 Verwendet ausschließlich selbst definierte harmlose Scratch-/Import-Tests;
